@@ -54,6 +54,11 @@ VAGNAR = [
     ("Cybex Eos Lux", r"cybex", r"\beos\b", None),
     ("Cybex Coya", r"cybex", r"coya", None),
     ("Cybex Mios", r"cybex", r"mios", None),
+    ("UPPAbaby Vista / Cruz", r"uppa\s?baby", r"\b(vista|cruz)\b", r"20(0\d|1[0-4])"),
+    ("Nuna Mixx Next", r"nuna", r"\bmixx\b", r"mixx\s?2"),
+    ("Mutsy Nexo", r"mutsy", r"\bnexo\b", None),
+    ("Mutsy Evo", r"mutsy", r"\bevo\b", None),
+    ("Easywalker Harvey / Jimmey", r"easy\s?walker", r"harvey|jimmey", None),
 ]
 _VAGNAR = [(n, re.compile(m, re.I), re.compile(p, re.I), re.compile(x, re.I) if x else None) for n, m, p, x in VAGNAR]
 

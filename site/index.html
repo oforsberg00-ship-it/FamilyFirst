@@ -151,6 +151,12 @@ h2.sec{font-size:clamp(26px,3vw,36px);margin-bottom:24px}
 .tiles button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
 .tiles button small{display:block;font-weight:400;font-size:13px;opacity:.75}
 .sub{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+.tip{margin-top:24px;border:1px dashed var(--line);border-radius:14px;padding:14px 18px}
+.tip summary{cursor:pointer;font-weight:700;color:var(--accd);min-height:28px}
+.tip p{margin:12px 0 0}.tipform{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0 4px}
+.tipform label{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:15px}
+.tipform input{font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.tipnote{font-size:14px;color:var(--soft)}
 .sub h3{font-size:19px;margin-bottom:12px}
 .models{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .models button{min-height:52px;padding:10px 16px;border-radius:12px;border:2px solid var(--line);background:var(--alt);text-align:left;font-weight:500}
@@ -366,7 +372,7 @@ const vb=v=>v.startsWith('Stokke')?'Stokke':v.startsWith('Britax')?'Britax Röme
 const vm=v=>v.startsWith('Stokke / Babyzen')?'YOYO':v.replace(vb(v),'').trim();
 const sb=s=>s.startsWith('Bébé Confort')?'Bébé Confort':s.startsWith('Silver Cross')?'Silver Cross':s.startsWith('Britax')?'Britax Römer':s.split(' ')[0];
 const sm=s=>s.replace(/^Britax( Römer)?/,'').replace(sb(s),'').trim()||s;
-const SHOPS={bugaboo:'Bugaboo',cybex:'Cybex',thule:'Thule',stokke:'Stokke',emmaljunga:'Emmaljunga',silvercross:'Silver Cross',joiebaby:'Joie'};
+const SHOPS={bugaboo:'Bugaboo',cybex:'Cybex',thule:'Thule',stokke:'Stokke',emmaljunga:'Emmaljunga',silvercross:'Silver Cross',joiebaby:'Joie',nunababy:'Nuna'};
 const shop=u=>{const h=(u.match(/\/\/([^/]+)/)||[])[1]||'';const k=Object.keys(SHOPS).find(k=>h.includes(k));return k?'Till produkten hos '+SHOPS[k]+(/\/en\/us\//.test(u)?' (USA)':''):'Till produkten hos återförsäljaren'};
 const generic=s=>/^Alla |^Modeller från/.test(s);
 const slug=s=>s.replace(/\+/g,' plus ').replace(/&/g,' och ').normalize('NFKD').replace(/[^\x00-\x7f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
@@ -378,7 +384,7 @@ $('tV').textContent=V.length;$('tS').textContent=S.length;$('tR').textContent=D.
 const match=(v,s)=>D.find(r=>r.v===v&&r.s===s)||D.find(r=>r.v===v&&generic(r.s)&&r.s.includes(sb(s).split(' ')[0]));
 const fits=v=>S.filter(s=>match(v,s));
 // Viktiga anmärkningar: [vagn-regex, babyskydd-regex, text]. Läses även av scripts/bygg_sidor.py.
-const NOTES=/*NOTES*/[["", "Baby-Safe 5Z", "Britax Römer har frivilligt återkallat alla Baby-Safe 5Z och vissa 5Z2 tillverkade före 21 oktober 2023, eftersom bärhandtaget kan lossna. Kontrollera tillverkningsdatum."], ["YOYO", "YOYO", "Bara den Babyzen-märkta versionen passar YOYO. Den vanliga BeSafe-versionen har en annan anslutning."], ["Urban Glide 3 Double", "", "Adaptern är godkänd för barn upp till 9 kg. Höger sufflett ska tas av."], ["^Thule Urban Glide 3$", "", "Adaptern är godkänd för barn upp till 9 kg."], ["^Thule Urban Glide 3$", "Mico (30|NXT)", "Med det här babyskyddet måste vagnens sufflett tas av."], ["Donkey|Bee ", "", "Adaptern är godkänd för barn upp till 13 kg."], ["Donkey", "", "Gäller Mono och Duo. Donkey Twin behöver en annan adapter."], ["^Bugaboo Donkey 5$", "Otter", "Bugaboo listar Otter bara för Donkey 5 i Duo-läge."], ["Bee [356]", "", "Samma adapter passar alla Bee-generationer, men vilka babyskydd som passar skiljer sig mellan dem."], ["^Thule Sleek$", "", "Vi visar bara babyskydd som Thule listar för både första Sleek och Sleek 2. Adaptern sitter i huvudpositionen."], ["^Cybex Priam$", "", "Gäller Priam tillverkad före 2022. Priam 4 (2022 och senare) har en egen adapter för alla Cybex-babyskydd."], ["^Stokke Xplory X$", "", "Gäller Xplory X och äldre Xplory från serienummer 24770. Babyskydd från Stokke by BeSafe och Stokke by Nuna passar utan adapter."], ["Litetrax", "i-Snug", "Joie listar i-Snug 2, men en kund uppger att den inte passade. Prova gärna innan ni köper."], ["Litetrax", "", "Gäller Trax-vagnar från 2023."], ["Charm", "", "Adaptern är godkänd för barn upp till 13 kg."], ["Butterfly", "", "Gäller första Butterfly (2022). Butterfly 2 behöver en annan adapter."], ["Day5", "", "Gäller Day5. Day+, Day3 och äldre behöver en annan adapter."], ["Emmaljunga", "", "Passar bara Sento, NXT 3.0-serien, ALU S och ALU S AIR. Inte Edge, Mondial De Luxe, Duo S, Super Viking eller Viking."]]/*/NOTES*/.map(([vr,sr,t])=>[(v,s)=>(!vr||new RegExp(vr).test(v))&&(!sr||new RegExp(sr).test(s||'')),t]);
+const NOTES=/*NOTES*/[["", "Baby-Safe 5Z", "Britax Römer har frivilligt återkallat alla Baby-Safe 5Z och vissa 5Z2 tillverkade före 21 oktober 2023, eftersom bärhandtaget kan lossna. Kontrollera tillverkningsdatum."], ["YOYO", "YOYO", "Bara den Babyzen-märkta versionen passar YOYO. Den vanliga BeSafe-versionen har en annan anslutning."], ["Urban Glide 3 Double", "", "Adaptern är godkänd för barn upp till 9 kg. Höger sufflett ska tas av."], ["^Thule Urban Glide 3$", "", "Adaptern är godkänd för barn upp till 9 kg."], ["^Thule Urban Glide 3$", "Mico (30|NXT)", "Med det här babyskyddet måste vagnens sufflett tas av."], ["Donkey|Bee ", "", "Adaptern är godkänd för barn upp till 13 kg."], ["Donkey", "", "Gäller Mono och Duo. Donkey Twin behöver en annan adapter."], ["^Bugaboo Donkey 5$", "Otter", "Bugaboo listar Otter bara för Donkey 5 i Duo-läge."], ["Bee [356]", "", "Samma adapter passar alla Bee-generationer, men vilka babyskydd som passar skiljer sig mellan dem."], ["^Thule Sleek$", "", "Vi visar bara babyskydd som Thule listar för både första Sleek och Sleek 2. Adaptern sitter i huvudpositionen."], ["^Cybex Priam$", "", "Gäller Priam tillverkad före 2022. Priam 4 (2022 och senare) har en egen adapter för alla Cybex-babyskydd."], ["^Stokke Xplory X$", "", "Gäller Xplory X och äldre Xplory från serienummer 24770. Babyskydd från Stokke by BeSafe och Stokke by Nuna passar utan adapter."], ["Litetrax", "i-Snug", "Joie listar i-Snug 2, men en kund uppger att den inte passade. Prova gärna innan ni köper."], ["Litetrax", "", "Gäller Trax-vagnar från 2023."], ["UPPAbaby", "", "Listan gäller europeiska babyskydd och kommer från en återförsäljare. Gäller Vista och Cruz från 2015, inte äldre."], ["^Nuna Mixx Next$", "", "Ringadaptern följer med Mixx Next. Äldre Mixx2 hade en annan adapter."], ["Easywalker", "", "Easywalker anger max 13 kg i babyskyddet när det sitter på vagnen."], ["Charm", "", "Adaptern är godkänd för barn upp till 13 kg."], ["Butterfly", "", "Gäller första Butterfly (2022). Butterfly 2 behöver en annan adapter."], ["Day5", "", "Gäller Day5. Day+, Day3 och äldre behöver en annan adapter."], ["Emmaljunga", "", "Passar bara Sento, NXT 3.0-serien, ALU S och ALU S AIR. Inte Edge, Mondial De Luxe, Duo S, Super Viking eller Viking."]]/*/NOTES*/.map(([vr,sr,t])=>[(v,s)=>(!vr||new RegExp(vr).test(v))&&(!sr||new RegExp(sr).test(s||'')),t]);
 let st={step:3,vb:'Bugaboo',v:'Bugaboo Fox',sb:'Maxi-Cosi',s:'Maxi-Cosi Pebble Plus'};
 try{Object.assign(st,JSON.parse(localStorage.getItem('passar-det-2')||'{}'))}catch(e){}
 if(!V.includes(st.v)){st.v=null;st.step=1}
@@ -394,10 +400,12 @@ function body(){
  if(st.step===1){
   h=`<h2 class="q">Vilken barnvagn har ni?</h2><p class="hint">Börja med märket. Märket står oftast på vagnens handtag eller ram.</p>`+tiles(VB,st.vb,'vb',b=>{const n=V.filter(v=>vb(v)===b).length;return n+(n===1?' modell':' modeller')});
   if(st.vb){h+=`<div class="sub"><h3>Vilken ${esc(st.vb)}-modell?</h3><div class="models">${V.filter(v=>vb(v)===st.vb).map(v=>`<button data-v="${esc(v)}">${esc(vm(v))}<small>${esc(D.find(r=>r.v===v).m)}</small></button>`).join('')}</div></div>`}
+  h+=tipBox('vagn');
  }else if(st.step===2){
   h=`<div class="chosen"><span>Vagn: <b>${esc(st.v)}</b></span></div><h2 class="q">Vilket babyskydd har ni, eller funderar på?</h2><p class="hint">Börja med märket. Märket och modellen står på en etikett på babyskyddet.</p>`+tiles([...SB].sort((a,b)=>S.filter(s=>sb(s)===b&&match(st.v,s)).length-S.filter(s=>sb(s)===a&&match(st.v,s)).length||sv(a,b)),st.sb,'sb',b=>{const n=S.filter(s=>sb(s)===b&&match(st.v,s)).length;return n?n+' passar':'inga bekräftade'});
   if(st.sb){h+=`<div class="sub"><h3>Vilken ${esc(st.sb)}-modell?</h3><div class="models">${S.filter(s=>sb(s)===st.sb).map(s=>`<button data-s="${esc(s)}">${esc(sm(s))}<small>${match(st.v,s)?'Passar er vagn':'Inte bekräftat'}</small></button>`).join('')}</div></div>`}
   h+=`<div class="actions"><button class="btn ghost" data-all="1">Visa alla babyskydd som passar ${esc(st.v)}</button></div>`;
+  h+=tipBox('babyskydd');
  }else{
   const r=match(st.v,st.s);
   const pair=`${esc(st.s)} + ${esc(st.v)}`;
@@ -426,6 +434,24 @@ function body(){
  $('stepbody').innerHTML=h;
 }
 function renderTool(){stepsBar();body();save()}
+// Tips om saknade vagnar och babyskydd. Exempeladress tills företaget har en egen e-post: byt bara här.
+const TIPS_EPOST='tips@example.com';
+function tipBox(typ){
+ const vagn=typ==='vagn';
+ return `<details class="tip"><summary>${vagn?'Saknas er vagn? Tipsa oss':'Saknas ert babyskydd? Tipsa oss'}</summary>
+ <p>Vi visar bara kombinationer som tillverkaren eller en butik har bekräftat, och vi lägger till fler ${vagn?'vagnar':'babyskydd'} hela tiden. Skriv vilket ${vagn?'märke och modell ni har':'babyskydd ni har'}, så prioriterar vi det.</p>
+ <div class="tipform"><label>Märke<input id="tip-marke-${typ}" autocomplete="off" placeholder="${vagn?'Till exempel Uppababy':'Till exempel Maxi-Cosi'}"></label>
+ <label>Modell<input id="tip-modell-${typ}" autocomplete="off" placeholder="${vagn?'Till exempel Vista V3':'Till exempel Pebble 360'}"></label></div>
+ <button class="btn" data-tip="${typ}">Skicka tips</button><p class="tipnote" id="tip-svar-${typ}">Knappen öppnar ett färdigt mejl i ditt mejlprogram.</p></details>`;
+}
+function skickaTips(typ){
+ const m=$('tip-marke-'+typ).value.trim(),mo=$('tip-modell-'+typ).value.trim(),svar=$('tip-svar-'+typ);
+ if(!m&&!mo){svar.textContent='Skriv märke eller modell först.';return}
+ const amne=`Tips: saknat ${typ==='vagn'?'barnvagn':'babyskydd'} – ${m} ${mo}`.trim();
+ const text=`Hej!\n\nJag saknar ${typ==='vagn'?'min barnvagn':'mitt babyskydd'} i guiden.\nMärke: ${m}\nModell: ${mo}\n${typ==='babyskydd'&&st.v?'Vagn: '+st.v+'\n':''}`;
+ location.href=`mailto:${TIPS_EPOST}?subject=${encodeURIComponent(amne)}&body=${encodeURIComponent(text)}`;
+ svar.textContent='Tack! Om inget mejl öppnades kan du skicka tipset till '+TIPS_EPOST+'.';
+}
 $('p-kolla').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  if(d.go){st.step=+d.go;st.all=false}
@@ -435,6 +461,7 @@ $('p-kolla').addEventListener('click',e=>{
  else if(d.s){st.s=d.s;st.step=3}
  else if(d.all){st.all=true;st.step=3;if(!st.s||!match(st.v,st.s))st.s=fits(st.v)[0]||st.s;renderTool();window.scrollTo({top:0,behavior:'instant'});return}
  else if(d.pick){st.s=d.pick;st.sb=sb(d.pick);st.step=3;st.all=false}
+ else if(d.tip){skickaTips(d.tip);return}
  else return;
  renderTool();
  if(d.v||d.s||d.pick||d.go)window.scrollTo({top:0,behavior:'instant'});
