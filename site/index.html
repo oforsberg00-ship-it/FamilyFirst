@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Passar det – barnutrustning</title>
 <meta name="claude:search" content="En svensk sajt för småbarnsföräldrar med fem tydliga sidor: start, en guide i tre steg som visar om babyskyddet passar barnvagnen och vilken adapter som behövs, säkerhetsråd för begagnat med kända återkallelser och versionsfällor, begagnade annonser från Tradera med märkning av vad som passar samt berättelsen om varför sajten startades. Kompatibilitetsguide och adapterguide för resesystem.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1d1b);--alt:light-dark(#f3f8f7,#102624);--ink:light-dark(#12201e,#e8f0ee);--soft:light-dark(#4d5e5b,#a9bbb7);--band:#12403c;--panel:light-dark(#ffffff,#132a27);--line:light-dark(#dfe7e5,#24403c);--acc:#ff6b4a;--accd:light-dark(#c4421f,#ff8c70);--ok:light-dark(#1f7a4d,#5fd19b);--okbg:light-dark(#e3f4ea,#16382a);--warn:light-dark(#8a4b00,#ffc27a);--warnbg:light-dark(#fff1dc,#3a2a12)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -223,7 +223,7 @@ details.also summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48
 <div class="band tool" style="padding-top:0"><div class="wrap"><div class="panel">
 <div class="steps" id="steps"></div>
 <div id="stepbody"></div>
-</div><p class="share" style="margin-top:18px">Hellre bläddra? <a href="passar/">Se alla vagnar och babyskydd</a></p></div></div>
+</div><p class="src-note" style="margin-top:14px">Svaret bygger på uppgifter från tillverkare och butiker, med källan angiven. Det ersätter inte bruksanvisningen. Kontrollera alltid viktgränser och montering i manualen för vagn, adapter och babyskydd innan ni använder dem.</p><p class="share" style="margin-top:18px">Hellre bläddra? <a href="passar/">Se alla vagnar och babyskydd</a></p></div></div>
 </section>
 
 <!-- SÄKERHET -->
@@ -255,6 +255,7 @@ details.also summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48
 <div class="band" style="padding-top:0"><div class="wrap">
 <h2 class="sec">Återkallelser och fällor att känna till</h2>
 <div class="list" id="traps"></div>
+<p class="src-note" style="margin-top:14px">Listan är inte komplett och kan sakna nya återkallelser. Sök alltid på modellnamnet hos tillverkaren och i <a href="https://ec.europa.eu/safety-gate-alerts/screen/webReport">EU:s Safety Gate</a> innan ni köper. Rådet om krockar och ålder gäller oavsett vad listan säger.</p>
 </div></div>
 </section>
 
@@ -362,14 +363,29 @@ blockquote{margin:22px 0;padding:18px 22px;border-left:4px solid var(--acc);back
 <div><h2>Kontrollera alltid själv</h2><p>Passar det är en guide och ersätter inte tillverkarens bruksanvisning. Följ alltid viktgränser och anvisningar för vagn, adapter och babyskydd. Uppgifterna kontrollerades 14–15 december 2026.</p></div>
 </div></div>
 </section>
+<section class="page" id="p-integritet">
+<div class="pagehead band"><div class="wrap"><p class="kicker">Integritet</p><h1>Vi samlar inte in uppgifter om dig</h1><p>Senast uppdaterad 15 december 2026.</p></div></div>
+<div class="band"><div class="wrap story"><div>
+<h2>Det här sparas</h2>
+<p>Sajten har inga konton, inga formulär och ingen statistik eller annonsspårning. Vi använder inga kakor.</p>
+<p>Dina val i guiden och filtren under Köp och sälj sparas bara i din egen webbläsare, så att de finns kvar nästa gång. Vi kan inte se dem. Du tar bort dem genom att rensa webbplatsdata i webbläsaren.</p>
+<h2>Andra tjänster</h2>
+<p>Sajten ligger hos GitHub Pages. GitHub tar emot din IP-adress när sidan laddas, som alla webbservrar gör. Bilderna i annonserna under Köp och sälj hämtas direkt från Tradera, och när du klickar på en annons hamnar du hos Tradera. Då gäller deras villkor.</p>
+<h2>Om du mejlar oss</h2>
+<p>Skickar du ett tips om en vagn som saknas använder vi bara mejlet för att svara och lägga in vagnen. Vi sparar det inte längre än vi behöver.</p>
+<h2>Om det ändras</h2>
+<p>Lägger vi till statistik, nyhetsbrev eller länkar där vi får ersättning uppdaterar vi den här sidan först och säger det tydligt.</p>
+</div></div></div>
+</section>
 </main>
 
 <style>
 footer{background:var(--band);color:#cfe3de;padding:28px max(5vw,16px);font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer nav a{color:#cfe3de;padding:6px 10px;min-height:auto}
+footer nav{display:flex;flex-wrap:wrap;gap:2px 4px;margin-left:-10px}
+footer nav a{color:#cfe3de;padding:6px 10px;min-height:auto;display:inline-block;white-space:nowrap}
 </style>
-<footer><div class="wrap"><span>Passar det är ett arbetsnamn. Första versionen, december 2026.</span><nav aria-label="Sidfot"><a href="#kolla">Kolla passform</a><a href="guide/">Guide</a><a href="passar/">Alla vagnar och babyskydd</a><a href="#sakerhet">Säkerhet</a><a href="#om">Om oss</a></nav></div></footer>
+<footer><div class="wrap"><span>Passar det är ett arbetsnamn. Första versionen, december 2026.</span><nav aria-label="Sidfot"><a href="#kolla">Kolla passform</a><a href="guide/">Guide</a><a href="passar/">Alla vagnar och babyskydd</a><a href="#sakerhet">Säkerhet</a><a href="#om">Om oss</a><a href="#integritet">Integritet</a></nav></div></footer>
 
 <script>
 (async()=>{
@@ -528,7 +544,7 @@ $('q').addEventListener('input',e=>{ls.q=e.target.value;ls.n=48;renderSalj()});
 $('moreBtn').addEventListener('click',()=>{ls.n+=48;renderSalj()});
 $('q').value=ls.q;$('sort').value=ls.sort;
 if(LD&&LD.updated)$('srcNote').textContent=`Annonserna kommer från Tradera och uppdaterades ${new Date(LD.updated).toLocaleString('sv-SE',{dateStyle:'short',timeStyle:'short'})}. Märkningen ”passar” bygger på annonsens rubrik, så kontrollera alltid modellen med säljaren.`;
-const PAGES=['hem','kolla','sakerhet','salj','om'];
+const PAGES=['hem','kolla','sakerhet','salj','om','integritet'];
 function route(){
  const id=PAGES.includes(location.hash.slice(1))?location.hash.slice(1):'hem';
  PAGES.forEach(p=>$('p-'+p).classList.toggle('on',p===id));

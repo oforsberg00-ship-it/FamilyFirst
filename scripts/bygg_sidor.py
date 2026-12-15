@@ -158,7 +158,7 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 <meta property="og:type" content="website">
 <meta property="og:url" content="{e(url)}">
 <meta property="og:locale" content="sv_SE">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="{up}fonts/fonts.css">
 <style>{CSS}</style>
 {'<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' if ld else ''}
 </head>
@@ -168,7 +168,7 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 <div class="crumbs">{c}</div>
 {body}
 </div></main>
-<footer><div class="w">{NAMN} är en guide och ersätter inte tillverkarens bruksanvisning. Följ alltid viktgränser och anvisningar för vagn, adapter och babyskydd. Uppgifterna kontrollerades {KONTROLLERAT}.</div></footer>
+<footer><div class="w">{NAMN} är en guide och ersätter inte tillverkarens bruksanvisning. Följ alltid viktgränser och anvisningar för vagn, adapter och babyskydd. Uppgifterna kontrollerades {KONTROLLERAT}. <a href="{up}#integritet">Integritet</a></div></footer>
 </body>
 </html>
 """
