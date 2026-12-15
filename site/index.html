@@ -686,7 +686,7 @@ const norm=t=>String(t).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]
 function sok(q,kind){
  const el=$('searchRes');if(!el)return;const ord=norm(q).split(' ').filter(Boolean);
  if(!ord.length){el.innerHTML='';return}
- const lista=kind==='v'?V:S,hit=lista.filter(x=>{const n=norm(x);return ord.every(o=>n.includes(o))}).slice(0,12);
+ const lista=kind==='v'?V:S,fit=x=>kind==='s'?!!match(st.v,x):kind==='sk'?vagnarFor(x).length>0:true,hit=lista.filter(x=>{const n=norm(x);return ord.every(o=>n.includes(o))}).sort((a,b)=>fit(b)-fit(a)).slice(0,12);
  if(!hit.length){el.innerHTML='<p class="hint" style="grid-column:1/-1;margin:0">Ingen modell hittades. Prova ett kortare ord eller välj märke nedan.</p>';return}
  el.innerHTML=hit.map(x=>{
   if(kind==='v')return `<button data-v="${esc(x)}">${esc(x)}<small>${esc((D.find(r=>r.v===x)||{}).m||'')}</small></button>`;
