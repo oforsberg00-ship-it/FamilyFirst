@@ -188,6 +188,23 @@ h2.sec{font-size:clamp(26px,3vw,36px);margin-bottom:24px}
 .fy{background:var(--ok)}.fn{background:#b8433a}
 .models button.ok small{color:var(--ok);font-weight:700}
 .vrow .acts a.buy{min-height:36px;padding:6px 12px;border-radius:10px;background:var(--band);color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center}
+.sharebar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:18px 0 6px}
+.sharebar span{color:var(--soft);font-size:14px;flex:1 1 220px}
+.sharebtn{display:inline-flex;align-items:center;gap:8px}
+.calc{border:2px dashed var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.calc h4{margin:0 0 4px;font-size:18px}
+.calc label{display:grid;gap:4px;font-size:14px;font-weight:600;margin-top:10px}
+.calc input,.calc select{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--bg);color:inherit}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:420px){.cgrid{grid-template-columns:1fr}}
+.cres{margin-top:14px}
+.crow{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:var(--alt);margin-top:6px}
+.crow.win{background:var(--okbg);color:var(--ok);font-weight:700}
+.cverd{font-weight:700;margin:10px 0 0}
+.sellform{display:grid;grid-template-columns:1fr 2fr;gap:12px;max-width:640px}
+@media(max-width:560px){.sellform{grid-template-columns:1fr}}
+.sellform label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.sellform select{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--bg);color:inherit}
 .modesw{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .modesw button{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);font-weight:700}
 .modesw button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
@@ -331,7 +348,7 @@ details.also summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48
 .src-note{color:var(--soft);font-size:14px;margin-top:20px}
 </style>
 <section class="page" id="p-salj">
-<div class="tool-head band"><div class="wrap"><h1>Köp och sälj</h1><p>Begagnade vagnar, babyskydd och adaptrar från Tradera, uppdaterade varje timme. Köpet sker hos Tradera.</p></div></div>
+<div class="tool-head band"><div class="wrap"><h1>Köp och sälj</h1><p>Begagnade vagnar, babyskydd och adaptrar från Tradera, uppdaterade flera gånger per dygn. Köpet sker hos Tradera.</p></div></div>
 <div class="band" style="padding-top:0"><div class="wrap">
 <div class="mine" id="mine"></div>
 <div class="filters">
@@ -344,12 +361,15 @@ details.also summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48
 <p class="src-note" id="srcNote"></p>
 </div></div>
 <div class="band" style="background:var(--alt)"><div class="wrap">
-<h2 class="sec">Snart: sälj direkt här, med annonsen redan ifylld</h2>
-<div class="how">
-<div><b>Spara er utrustning</b><p>Välj vagn och babyskydd en gång.</p></div>
-<div><b>Vi påminner i rätt tid</b><p>När barnet vuxit ur något föreslår vi att sälja det.</p></div>
-<div><b>Annonsen är klar</b><p>Lägg till ett foto och ett pris. Resten är ifyllt.</p></div>
+<h2 class="sec" id="salj-sjalv">Sälj er vagn eller ert babyskydd</h2>
+<p class="hint" style="max-width:40em">Välj vad ni säljer, så skriver vi annonsen. Den talar om vad det passar ihop med, och det är det köparna letar efter. Kopiera texten och lägg upp annonsen på Tradera.</p>
+<div class="sellform">
+<label>Det här säljer vi<select id="sellTyp"><option value="vagn">Barnvagn</option><option value="skydd">Babyskydd</option></select></label>
+<label>Modell<select id="sellModell"></select></label>
 </div>
+<textarea class="annons" id="sellText" aria-label="Annonstext"></textarea>
+<div class="actions"><button class="btn" id="sellCopy">Kopiera texten</button><a class="btn ghost" href="https://www.tradera.com/" target="_blank" rel="noopener">Till Tradera</a></div>
+<p class="hint" id="sellNote">Fyll i det som står inom hakparentes innan ni publicerar.</p>
 </div></div>
 </section>
 
@@ -451,6 +471,15 @@ const match=(v,s)=>D.find(r=>r.v===v&&r.s===s)||D.find(r=>r.v===v&&generic(r.s)&
 const fits=v=>S.filter(s=>match(v,s));
 const vagnarFor=s=>V.filter(v=>match(v,s));
 const noAd=r=>/^Ingen adapter/.test(r.a);
+// Dela: mobilens delningsmeny om den finns, annars kopieras länken.
+const BAS=location.origin+location.pathname.replace(/index\.html$/,'');
+function dela(path,text,btn){
+ const url=BAS+path;
+ if(navigator.share){navigator.share({title:'Passar det?',text,url}).catch(()=>{});return}
+ const done=()=>{if(btn){const o=btn.innerHTML;btn.textContent='Länken är kopierad';setTimeout(()=>btn.innerHTML=o,2500)}};
+ (navigator.clipboard?navigator.clipboard.writeText(text+'\n'+url):Promise.reject()).then(done,()=>{prompt('Kopiera länken:',url)});
+}
+const SHARE_IC='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v10M5 6l4-4 4 4M3 10v5h12v-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const buyUrl=r=>r.k||r.u;
 const buyLbl=r=>/tradera\.com\/search/.test(buyUrl(r))?'Se begagnade adaptrar på Tradera':shop(buyUrl(r)).replace('Till produkten hos','Köp adaptern hos').replace('Se tillverkarens lista','Se adaptern');
 const YES='<i class="fy" aria-hidden="true">✓</i>',NO='<i class="fn" aria-hidden="true">✕</i>';
@@ -496,6 +525,7 @@ function bodySkydd(){
  const show=st.allv?sorted:sorted.slice(0,8);
  h=`<div class="chosen"><span>Babyskydd: <b>${esc(s)}</b></span></div><h2 class="q">Nu ska ni köpa vagn. Två vägar att välja mellan</h2>
  <div class="jump"><button data-jump="opt1">Behåll babyskyddet<small>${vs.length} vagnar passar</small></button><button data-jump="opt2">Sälj och köp paket<small>${eg.med?'Mittenpris '+kronor(eg.med):'Skapa annonstext'}</small></button></div>`;
+ h+=`<div class="sharebar"><button class="btn sharebtn" data-share="babyskydd/${slug(s)}/" data-sharetext="${esc(`Vagnarna som passar ${s}, enligt tillverkarna:`)}">${SHARE_IC} Dela listan med vagnar</button><span>Bra att skicka till den som ska köpa vagnen.</span></div>`;
  h+=`<div class="opt a" id="opt1"><span class="tagline">Väg 1</span><h3>Behåll babyskyddet</h3><p class="lead">${vs.length?`${vs.length} vagnar passar ${esc(s)} med rätt adapter. Ni köper bara vagn och adapter.`:'Vi har ingen bekräftad vagn för det här babyskyddet än.'}</p>`;
  if(vs.length){
   h+=`<div class="vlist">${show.map(v=>{const r=match(v,s);const u=us[v];return `<div class="vrow"><b>${esc(v)}</b><span class="meta">${esc(r.a)}${r.p?' · '+esc(r.p)+' kr':''}${u.n?` · ${u.n} begagnade just nu${u.min?', från '+kronor(u.min):''}`:''}</span><span class="acts">${noAd(r)?'<span class="meta">Ingen adapter behövs</span>':`<a class="buy" href="${esc(buyUrl(r))}" target="_blank" rel="noopener">${/tradera/.test(buyUrl(r))?'Adapter begagnad':'Köp adaptern'} ↗</a>`}<button data-visa="${esc(v)}">Visa svaret</button>${u.n?`<button class="used" data-salj="${esc(v)}">Se begagnade</button>`:''}</span></div>`}).join('')}</div>${vs.length>8?`<div class="actions"><button class="btn ghost" data-allv="1">${st.allv?'Visa färre':'Visa alla '+vs.length+' vagnar'}</button></div>`:''}`;
@@ -503,6 +533,20 @@ function bodySkydd(){
  h+=`</div>`;
  h+=`<div class="opt" id="opt2"><span class="tagline">Väg 2</span><h3>Sälj babyskyddet och köp ett paket</h3><p class="lead">Många säljer babyskyddet när de köper vagn och tar ett paket med vagn, babyskydd och adapter. Då kan ni få tillbaka en del av pengarna.</p>`;
  h+=eg.n?`<div class="stat"><div><b>${eg.n}</b>${esc(sm(s))} till salu just nu</div>${eg.med?`<div><b>${kronor(eg.med)}</b>mittenpris på Tradera</div>`:''}</div><p class="hint">Priserna är vad säljarna begär eller budar just nu, inte vad de faktiskt sålts för.</p>`:'';
+ if(vs.length){
+  const c=st.calc||(st.calc={});
+  if(!c.v||!vs.includes(c.v))c.v=sorted[0];
+  const ra=match(c.v,s);
+  if(c.ap==null||c.av!==c.v){c.ap=noAd(ra)?0:(ra.p||'');c.av=c.v}
+  if(c.sp==null)c.sp=eg.med||'';
+  h+=`<div class="calc"><h4>Vad blir billigast?</h4><p class="hint">Fyll i priserna ni har sett. Adapterpriset och vad babyskyddet brukar gå för är förifyllda, men går att ändra.</p>
+  <label>Vagnen ni vill ha<select data-calc="v">${vs.map(v=>`<option ${v===c.v?'selected':''}>${esc(v)}</option>`).join('')}</select></label>
+  <div class="cgrid"><label>Vagnens pris<input data-calc="vp" inputmode="numeric" value="${esc(c.vp??'')}" placeholder="kr"></label>
+  <label>Adapterns pris<input data-calc="ap" inputmode="numeric" value="${esc(c.ap??'')}" placeholder="kr"></label>
+  <label>Paketets pris<input data-calc="pp" inputmode="numeric" value="${esc(c.pp??'')}" placeholder="kr"></label>
+  <label>Ni får för babyskyddet<input data-calc="sp" inputmode="numeric" value="${esc(c.sp??'')}" placeholder="kr"></label></div>
+  <div class="cres" id="calcRes"></div></div>`;
+ }
  h+=`${vs.length?`<p>Ett säljargument: ert babyskydd passar ${vs.length} vagnar. Det skriver vi in i annonsen åt er.</p>`:''}<div class="actions"><button class="btn" data-annons="1">${st.annons?'Dölj annonstexten':'Skapa annonstext'}</button><button class="btn ghost" data-paket="1">Se vagnar och paket begagnat</button></div>`;
  if(st.annons){
   const top=vs.slice(0,6).join(', ')+(vs.length>6?` och ${vs.length-6} till`:'');
@@ -538,12 +582,13 @@ function body(){
    ${noAd(r)?'':`<a class="btn prod" href="${esc(buyUrl(r))}" target="_blank" rel="noopener">${esc(buyLbl(r))} <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3H3v12h12v-4M10 3h5v5M15 3L8 10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></a>`}
    ${r.n?`<p class="hint" style="margin:10px 0 0">${esc(r.n)}</p>`:''}
    <small>Uppgiften kommer från: <span class="badge ${c}">${esc(t)}</span> · <a href="${esc(r.u)}" target="_blank" rel="noopener">${r.k?'Se '+esc(vb(st.v))+'s lista':'Se källan'}</a></small></div>
-   ${location.protocol!=='file:'&&!/^Modeller från/.test(r.s)?`<p class="share"><a href="passar/${slug(st.v)}/${slug(st.s)}/">Egen sida för svaret, att dela eller spara</a> · <a href="passar/${slug(st.v)}/">Alla babyskydd som passar ${esc(st.v)}</a></p>`:''}
+   <div class="sharebar"><button class="btn sharebtn" data-share="passar/${slug(st.v)}/${slug(st.s)}/" data-sharetext="${esc(`Ja, ${st.s} passar på ${st.v}${noAd(r)?' utan adapter':' med '+r.a}. Här är källan:`)}">${SHARE_IC} Dela svaret</button><span>Skicka till partnern eller den som ska köpa. Sidan visar svaret, adaptern och källan.</span></div>
+   ${location.protocol!=='file:'?`<p class="share"><a href="passar/${slug(st.v)}/${slug(st.s)}/">Öppna svaret som egen sida</a> · <a href="passar/${slug(st.v)}/">Alla babyskydd som passar ${esc(st.v)}</a></p>`:''}
    ${notes?`<div class="know"><h3>Bra att veta</h3>${notes}</div>`:''}`;
   }else{
    const near=fits(st.v).filter(s=>sb(s)===sb(st.s));
    h=`<div class="answer no"><div class="mark"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">${MFR(st.v)?'<path d="M13 13l14 14M27 13L13 27" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>':'<path d="M14 15a6 6 0 1 1 9 5c-2 1-3 2-3 4" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="20" cy="31" r="2.8" fill="#fff"/>'}</svg></div>
-   <div><p class="pair">${pair}</p>${MFR(st.v)?`<h2>Nej, inte enligt ${esc(vb(st.v))}</h2><p>${esc(st.s)} finns inte med på ${esc(vb(st.v))}s lista över babyskydd som passar ${esc(st.v)}. Använd inte kombinationen utan att ${esc(vb(st.v))} har godkänt den.</p>${KALLA(st.v)?`<p><a href="${esc(KALLA(st.v))}" target="_blank" rel="noopener">Se ${esc(vb(st.v))}s lista</a></p>`:''}`:`<h2>Inte bekräftat av tillverkaren</h2><p>${esc(vb(st.v))} har ingen lista som vi har kunnat kontrollera, och vi visar bara det som tillverkaren eller en butik har bekräftat. Fråga ${esc(vb(st.v))} innan ni köper.</p>`}</div></div>
+   <div><p class="pair">${pair}</p>${MFR(st.v)?`<h2>Nej, inte enligt ${esc(vb(st.v))}</h2><p>${esc(st.s)} finns inte med på ${esc(vb(st.v))}s lista över babyskydd som passar ${esc(st.v)}. Använd inte kombinationen utan att ${esc(vb(st.v))} har godkänt den.</p>${KALLA(st.v)?`<p><a href="${esc(KALLA(st.v))}" target="_blank" rel="noopener">Se ${esc(vb(st.v))}s lista</a></p>`:''}<p><button class="btn ghost sharebtn" data-share="passar/${slug(st.v)}/" data-sharetext="${esc(`${st.s} passar inte på ${st.v} enligt ${vb(st.v)}. Här är babyskydden som passar:`)}">${SHARE_IC} Dela babyskydden som passar</button></p>`:`<h2>Inte bekräftat av tillverkaren</h2><p>${esc(vb(st.v))} har ingen lista som vi har kunnat kontrollera, och vi visar bara det som tillverkaren eller en butik har bekräftat. Fråga ${esc(vb(st.v))} innan ni köper.</p>`}</div></div>
    ${near.length?`<div class="near"><h3>De här ${esc(sb(st.s))}-modellerna passar ${esc(st.v)}</h3><div class="chips">${near.map(s=>`<button data-pick="${esc(s)}">${esc(sm(s))}</button>`).join('')}</div></div>`:''}`;
   }
   h+=`<div class="actions"><button class="btn" data-go="2">Byt babyskydd</button><button class="btn ghost" data-go="1">Byt vagn</button></div>`;
@@ -556,7 +601,14 @@ function body(){
 }
 // Historik över stegen i guiden, så att Tillbaka går till exakt där man var innan.
 const hist=[];
-function renderTool(){stepsBar();body();save();const t=$('backTxt');if(t)t.textContent=hist.length?'Tillbaka':'Till startsidan'}
+function renderTool(){stepsBar();body();save();if($('calcRes'))raknaKalkyl();const t=$('backTxt');if(t)t.textContent=hist.length?'Tillbaka':'Till startsidan'}
+function raknaKalkyl(){
+ const c=st.calc||{},n=x=>{const v=parseInt(String(x??'').replace(/\D/g,''),10);return isNaN(v)?null:v};
+ const vp=n(c.vp),ap=n(c.ap),pp=n(c.pp),sp=n(c.sp)||0,el=$('calcRes');if(!el)return;
+ if(vp==null||pp==null||ap==null){el.innerHTML='<p class="hint">Fyll i vagnens pris, adapterns pris och paketets pris.</p>';return}
+ const v1=vp+ap,v2=pp-sp,d=Math.abs(v1-v2);
+ el.innerHTML=`<div class="crow ${v1<=v2?'win':''}"><span>Väg 1: behåll babyskyddet</span><b>${kronor(v1)}</b></div><div class="crow ${v2<v1?'win':''}"><span>Väg 2: sälj och köp paket</span><b>${kronor(v2)}</b></div><p class="cverd">${d<200?'Ungefär lika dyrt. Välj det som känns smidigast.':(v1<v2?`Att behålla babyskyddet är ${kronor(d)} billigare.`:`Paketet blir ${kronor(d)} billigare om babyskyddet säljs för ${kronor(sp)}.`)}</p>`;
+}
 function goBack(){if(!hist.length){location.hash='hem';return}Object.assign(st,JSON.parse(hist.pop()));renderTool();window.scrollTo({top:0,behavior:'instant'})}
 // Tips om saknade vagnar och babyskydd. Exempeladress tills företaget har en egen e-post: byt bara här.
 const TIPS_EPOST='tips@example.com';
@@ -576,9 +628,11 @@ function skickaTips(typ){
  location.href=`mailto:${TIPS_EPOST}?subject=${encodeURIComponent(amne)}&body=${encodeURIComponent(text)}`;
  svar.textContent='Tack! Om inget mejl öppnades kan du skicka tipset till '+TIPS_EPOST+'.';
 }
+$('p-kolla').addEventListener('input',e=>{const k=e.target.dataset.calc;if(!k)return;st.calc=st.calc||{};st.calc[k]=e.target.value;if(k==='v'){renderTool();return}save();raknaKalkyl()});
 $('p-kolla').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  if(d.back){goBack();return}
+ if(d.share){dela(d.share,d.sharetext||'',b);return}
  if(['go','vb','v','sb','s','all','pick','mode','k','visa','allv'].some(k=>k in d)){const snap=JSON.stringify(st);if(hist[hist.length-1]!==snap){hist.push(snap);if(hist.length>40)hist.shift()}}
  if(d.mode){st.mode=d.mode;if(d.mode==='skydd')st.k=1;else st.step=st.v?(st.step||1):1;st.annons=false;renderTool();return}
  if(st.mode==='skydd'){
@@ -649,7 +703,7 @@ function renderSalj(){
  if(ls.sec!=='alla')rows=rows.filter(l=>l.section===ls.sec);
  rows.sort(ls.sort==='cheap'?(a,b)=>(a.price??1e9)-(b.price??1e9):ls.sort==='dear'?(a,b)=>(b.price??-1)-(a.price??-1):ls.sort==='end'?(a,b)=>new Date(a.endDate||8e15)-new Date(b.endDate||8e15):(a,b)=>(b.id>a.id?1:-1));
  rows.sort((a,b)=>((fitOf(b)||[])[0]==='yes')-((fitOf(a)||[])[0]==='yes'));
- if(!L.length){$('grid').innerHTML=location.protocol==='file:'?'<div class="empty">Annonserna visas bara på webbsidan, inte i en sparad fil. Öppna <a href="https://oforsberg00-ship-it.github.io/FamilyFirst/#salj">oforsberg00-ship-it.github.io/FamilyFirst</a>.</div>':'<div class="empty">Annonserna hämtas varje timme. Kom tillbaka om en stund.</div>';$('moreBtn').hidden=true;return}
+ if(!L.length){$('grid').innerHTML=location.protocol==='file:'?'<div class="empty">Annonserna visas bara på webbsidan, inte i en sparad fil. Öppna <a href="https://oforsberg00-ship-it.github.io/FamilyFirst/#salj">oforsberg00-ship-it.github.io/FamilyFirst</a>.</div>':'<div class="empty">Annonserna hämtas flera gånger per dygn. Kom tillbaka om en stund.</div>';$('moreBtn').hidden=true;return}
  if(!rows.length){$('grid').innerHTML='<div class="empty">Inga annonser matchar just nu. Prova att ta bort filtret eller söka på något annat.</div>';$('moreBtn').hidden=true;return}
  $('grid').innerHTML=rows.slice(0,ls.n).map(l=>{const f=fitOf(l);return `<a class="ad" href="${esc(l.url)}" target="_blank" rel="noopener"><div class="img">${l.image?`<img src="${esc(l.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'Ingen bild'}</div><div class="b">${f?`<span class="fit ${f[0]}">${esc(f[1])}</span>`:''}<h3>${esc(l.title)}</h3><span class="pr">${esc(kr(l.price))}</span><span class="meta">${l.buyNow?'Köp nu':'Auktion'+(l.bids?' · '+l.bids+' bud':'')}${l.endDate?' · '+esc(left(l.endDate)):''}</span><span class="go">${l.source==='Tradera'?'Till annonsen på Tradera':'Till butiken '+esc(l.source)} ↗</span></div></a>`}).join('');
  $('moreBtn').hidden=rows.length<=ls.n;
@@ -660,6 +714,26 @@ $('q').addEventListener('input',e=>{ls.q=e.target.value;ls.n=48;renderSalj()});
 $('moreBtn').addEventListener('click',()=>{ls.n+=48;renderSalj()});
 $('q').value=ls.q;$('sort').value=ls.sort;
 if(LD&&LD.updated)$('srcNote').textContent=`Annonserna kommer från Tradera och uppdaterades ${new Date(LD.updated).toLocaleString('sv-SE',{dateStyle:'short',timeStyle:'short'})}. Märkningen ”passar” bygger på annonsens rubrik, så kontrollera alltid modellen med säljaren.`;
+// Sälj: färdig annonstext för vagn eller babyskydd
+function saljForm(){
+ const typ=$('sellTyp').value,ms=$('sellModell');
+ const lista=typ==='vagn'?V:S;
+ if(ms.dataset.typ!==typ){ms.innerHTML=lista.map(x=>`<option>${esc(x)}</option>`).join('');ms.dataset.typ=typ;
+  const pre=typ==='vagn'?st.v:st.s;if(pre&&lista.includes(pre))ms.value=pre}
+ const m=ms.value;let t;
+ if(typ==='vagn'){
+  const f=fits(m),ads=[...new Set(f.map(x=>match(m,x).a))],r=f.length&&ads.length===1?match(m,f[0]):null,top=f.slice(0,6).join(', ')+(f.length>6?` och ${f.length-6} till`:'');
+  t=`Säljer ${m} i [skick].\n\n${f.length?`Passar bland annat babyskydden ${top}${r&&!noAd(r)?` med ${r.a}`:''}. Adapter ingår: [ja/nej].\n\n`:''}Ingår: [liggdel, sittdel, regnskydd …]\nÅrsmodell: [år]\n\nHämtas i [ort].`;
+ }else{
+  const vs=vagnarFor(m),top=vs.slice(0,6).join(', ')+(vs.length>6?` och ${vs.length-6} till`:'');
+  t=`Säljer ${m} i [skick].\n\n${vs.length?`Passar bland annat ${top} med rätt adapter.\n\n`:''}Tillverkningsdatum: [står på etiketten under skalet]\nHar aldrig varit med i en krock.\nBas ingår: [ja/nej]\n\nHämtas i [ort].`;
+ }
+ $('sellText').value=t;
+ $('sellNote').textContent=typ==='skydd'?'Fyll i det som står inom hakparentes. Skriv bara att babyskyddet aldrig varit med i en krock om det stämmer.':'Fyll i det som står inom hakparentes innan ni publicerar.';
+}
+$('sellTyp').addEventListener('change',saljForm);$('sellModell').addEventListener('change',saljForm);
+$('sellCopy').addEventListener('click',()=>{const t=$('sellText');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>{$('sellNote').textContent='Texten är kopierad. Klistra in den i annonsen på Tradera.'},()=>{document.execCommand&&document.execCommand('copy')})});
+saljForm();
 const PAGES=['hem','kolla','sakerhet','salj','om','integritet'];
 function route(){
  if(location.hash==='#hittavagn'){st.mode='skydd';st.k=1;save();location.replace('#kolla');return}

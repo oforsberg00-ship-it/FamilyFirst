@@ -168,6 +168,7 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 <main><div class="w">
 <div class="crumbs">{c}</div>
 {body}
+<p style="margin-top:28px"><button class="btn ghost" type="button" onclick="if(navigator.share){{navigator.share({{title:document.title,url:location.href}}).catch(function(){{}})}}else{{var b=this;navigator.clipboard.writeText(location.href).then(function(){{b.textContent='Länken är kopierad'}})}}">Dela sidan</button></p>
 </div></main>
 <footer><div class="w">{NAMN} är en guide och ersätter inte tillverkarens bruksanvisning. Följ alltid viktgränser och anvisningar för vagn, adapter och babyskydd. Uppgifterna kontrollerades {KONTROLLERAT}. <a href="{up}#integritet">Integritet</a></div></footer>
 </body>
