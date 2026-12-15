@@ -278,7 +278,7 @@ details.also summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48
 <div class="mine" id="mine"></div>
 <div class="filters">
 <input id="q" type="search" placeholder="Sök, till exempel Pebble eller Fox-adapter" aria-label="Sök bland annonserna">
-<select id="sort" aria-label="Sortera"><option value="new">Nyast först</option><option value="cheap">Lägst pris</option><option value="end">Slutar snart</option></select>
+<select id="sort" aria-label="Sortera"><option value="new">Nyast först</option><option value="cheap">Lägst pris</option><option value="dear">Högst pris</option><option value="end">Slutar snart</option></select>
 </div>
 <div class="tabs" id="tabs"></div>
 <div class="grid" id="grid"></div>
@@ -482,7 +482,7 @@ function renderSalj(){
  const counts={};rows.forEach(l=>counts[l.section]=(counts[l.section]||0)+1);
  $('tabs').innerHTML=[['alla','Allt',rows.length],...SECS.map(s=>[s.id,s.name,counts[s.id]||0]).filter(x=>x[2]||x[0]===ls.sec)].map(([id,n,c])=>`<button data-sec="${esc(id)}" aria-pressed="${id===ls.sec}">${esc(n)}<small>${c}</small></button>`).join('');
  if(ls.sec!=='alla')rows=rows.filter(l=>l.section===ls.sec);
- rows.sort(ls.sort==='cheap'?(a,b)=>(a.price??1e9)-(b.price??1e9):ls.sort==='end'?(a,b)=>new Date(a.endDate||8e15)-new Date(b.endDate||8e15):(a,b)=>(b.id>a.id?1:-1));
+ rows.sort(ls.sort==='cheap'?(a,b)=>(a.price??1e9)-(b.price??1e9):ls.sort==='dear'?(a,b)=>(b.price??-1)-(a.price??-1):ls.sort==='end'?(a,b)=>new Date(a.endDate||8e15)-new Date(b.endDate||8e15):(a,b)=>(b.id>a.id?1:-1));
  rows.sort((a,b)=>((fitOf(b)||[])[0]==='yes')-((fitOf(a)||[])[0]==='yes'));
  if(!L.length){$('grid').innerHTML=location.protocol==='file:'?'<div class="empty">Annonserna visas bara på webbsidan, inte i en sparad fil. Öppna <a href="https://oforsberg00-ship-it.github.io/FamilyFirst/#salj">oforsberg00-ship-it.github.io/FamilyFirst</a>.</div>':'<div class="empty">Annonserna hämtas varje timme. Kom tillbaka om en stund.</div>';$('moreBtn').hidden=true;return}
  if(!rows.length){$('grid').innerHTML='<div class="empty">Inga annonser matchar just nu. Prova att ta bort filtret eller söka på något annat.</div>';$('moreBtn').hidden=true;return}
