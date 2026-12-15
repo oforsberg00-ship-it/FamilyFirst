@@ -1,4 +1,5 @@
-"""Hämtar aktiva annonser för alpin skid- och snowboardutrustning från Traderas officiella API (v4).
+"""Hämtar aktiva annonser för barnutrustning (barnvagnar, babyskydd, bilbarnstolar, adaptrar och tillbehör)
+från Traderas officiella API (v4).
 
 Användning:
     python scripts/fetch_tradera.py
@@ -18,13 +19,16 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from kategorier import SEKTIONER, kategorisera, kon
+from kategorier import SEKTIONER, kategorisera
+import matchning
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = os.environ.get("TRADERA_BASE", "https://api.tradera.com/v4")
-ROOT_CATEGORY = 343077          # "Alpint" på Tradera (skidkläder, slalom, hjälmar, snowboard ...)
+# Traderas kategorier hittas på namnet, så att det fungerar även om Tradera byter id.
+# Vill du styra exakt vilka kategorier som hämtas: sätt TRADERA_CATEGORY_IDS="123,456" som hemlighet.
+KATEGORINAMN = re.compile(r"barnvagn|bilbarnstol|babyskydd|bilstolar", re.I)
 ITEMS_PER_PAGE = 240            # max enligt Traderas dokumentation
-MAX_PAGES = 40                  # säkerhetsgräns, långt under 10 000 anrop/dygn
+MAX_PAGES = 15                  # per kategori; säkerhetsgräns, långt under 10 000 anrop/dygn
 PAUSE_SEK = 1.0                 # var snäll mot API:et
 
 
@@ -69,46 +73,28 @@ def flatten(category: dict, path: list[str], out: dict) -> None:
         flatten(child, full, out)
 
 
-def category_names() -> dict[int, list[str]]:
-    """Returnerar {kategori-id: ["Alpint", "Slalom", "Skidor"]} för allt under ROOT_CATEGORY."""
+def category_tree():
     tree = request("GET", "/categories")
-    roots = tree if isinstance(tree, list) else tree.get("categories") or tree.get("childCategories") or []
+    return tree if isinstance(tree, list) else tree.get("categories") or tree.get("childCategories") or []
 
-    def find(nodes):
-        for n in nodes:
-            if n.get("id") == ROOT_CATEGORY:
-                return n
-            hit = find(n.get("childCategories") or [])
-            if hit:
-                return hit
-        return None
 
-    node = find(roots)
+def category_names(roots: list[dict]) -> dict[int, list[str]]:
+    """Returnerar {kategori-id: ["Barn & Baby", "Barnvagnar", "Tillbehör"]} för hela trädet."""
     out: dict[int, list[str]] = {}
-    if node:
-        flatten(node, [], out)
+    for n in roots:
+        flatten(n, [], out)
     return out
 
 
-LENGTH_RE = re.compile(r"(?<!\d)(\d{2,3})\]?\s?cm\b", re.I)
-SIZE_RE = re.compile(r"\b(?:stl\.?|storlek|size|str\.?|mondo)\s*:?\s*(\d{2}(?:[.,]5)?)", re.I)
-
-
-def parse_length(text: str) -> int | None:
-    """Skid- eller brädlängd i cm, om den står i titeln (t.ex. "Atomic Redster 165 cm")."""
-    for m in LENGTH_RE.finditer(text):
-        cm = int(m.group(1))
-        if 80 <= cm <= 200:
-            return cm
-    return None
-
-
-MONDO_RE = re.compile(r"(\d{2}(?:[.,]5)?)\]?\s?mondo", re.I)
-
-
-def parse_size(text: str) -> str | None:
-    m = SIZE_RE.search(text) or MONDO_RE.search(text)
-    return m.group(1).replace(",", ".") if m else None
+def barnkategorier(cats: dict[int, list[str]]) -> list[int]:
+    """De översta kategorierna vars namn handlar om barnvagnar, babyskydd eller bilbarnstolar."""
+    egna = os.environ.get("TRADERA_CATEGORY_IDS")
+    if egna:
+        return [int(x) for x in egna.split(",") if x.strip()]
+    hits = {cid for cid, path in cats.items() if KATEGORINAMN.search(path[-1] if path else "")}
+    # Hoppa över underkategorier till en kategori som redan är med, annars hämtas samma annons två gånger.
+    top = [cid for cid in hits if not any(KATEGORINAMN.search(x) for x in cats[cid][:-1])]
+    return sorted(top)
 
 
 def best_image(item: dict) -> str | None:
@@ -130,14 +116,12 @@ def to_listing(item: dict, cats: dict[int, list[str]]) -> dict:
     title = (item.get("shortDescription") or "").strip()
     path = cats.get(item.get("categoryId"), [])
     price = item.get("buyItNowPrice") or item.get("maxBid") or item.get("nextBid")
-    tradera_grupp = path[1] if len(path) > 1 else ""
-    sektion, under = kategorisera(tradera_grupp, title)
+    sektion, under = kategorisera(" / ".join(path), title)
     return {
         "id": item.get("id"),
         "title": title,
         "section": sektion,
         "sub": under,
-        "gender": kon(title, sektion),
         "price": price,
         "buyNow": item.get("buyItNowPrice"),
         "bids": item.get("bidCount") or 0,
@@ -145,17 +129,19 @@ def to_listing(item: dict, cats: dict[int, list[str]]) -> dict:
         "image": best_image(item),
         "url": (item.get("itemUrl") or "").replace("http://", "https://", 1),
         "condition": condition(item),
-        "lengthCm": parse_length(title),
-        "size": parse_size(title),
+        "vagn": matchning.vagn(title),
+        "skydd": matchning.skydd(title),
+        "adapterFor": matchning.adapter_for_marke(title) if sektion == "adaptrar" else None,
         "source": "Tradera",
+        "kind": "begagnat",
     }
 
 
-def fetch_all(cats: dict[int, list[str]]) -> list[dict]:
+def fetch_category(category_id: int, cats: dict[int, list[str]]) -> list[dict]:
     listings, page = [], 1
     while page <= MAX_PAGES:
         result = request("POST", "/search/advanced", {
-            "categoryId": ROOT_CATEGORY,
+            "categoryId": category_id,
             "pageNumber": page,
             "itemsPerPage": ITEMS_PER_PAGE,
             "onlyItemsWithThumbnail": True,
@@ -163,7 +149,7 @@ def fetch_all(cats: dict[int, list[str]]) -> list[dict]:
         items = (result or {}).get("items") or []
         listings += [to_listing(i, cats) for i in items if not i.get("isEnded")]
         total_pages = (result or {}).get("totalNumberOfPages") or 1
-        print(f"Sida {page}/{total_pages}: {len(items)} annonser")
+        print(f"  sida {page}/{total_pages}: {len(items)} annonser")
         if page >= total_pages or not items:
             break
         page += 1
@@ -175,8 +161,17 @@ def main() -> None:
     load_env()
     if not os.environ.get("TRADERA_APP_ID") or not os.environ.get("TRADERA_APP_KEY"):
         sys.exit("Saknar TRADERA_APP_ID och TRADERA_APP_KEY. Se README.md.")
-    cats = category_names()
-    listings = fetch_all(cats)
+    cats = category_names(category_tree())
+    ids = barnkategorier(cats)
+    if not ids:
+        sys.exit("Hittade inga barnkategorier hos Tradera. Sätt TRADERA_CATEGORY_IDS, se README.md.")
+    seen, listings = set(), []
+    for cid in ids:
+        print(f"Kategori {cid}: {' / '.join(cats.get(cid, ['?']))}")
+        for l in fetch_category(cid, cats):
+            if l["id"] not in seen:
+                seen.add(l["id"])
+                listings.append(l)
     out = {
         "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "count": len(listings),

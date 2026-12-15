@@ -1,5 +1,5 @@
 """Hämtar produktflöden från butikers affiliateprogram (Awin, Partner-ads, Adtraction m.fl.)
-och lägger till skid- och snowboardprodukterna i site/data.json.
+och lägger till barnutrustningen (vagnar, babyskydd, adaptrar, tillbehör) i site/data.json.
 
 Flödena anges i miljövariabeln FEEDS (en GitHub-hemlighet) som JSON, till exempel:
 
@@ -25,7 +25,8 @@ import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
-from kategorier import SEKTIONER, kategorisera, kon
+from kategorier import SEKTIONER, kategorisera
+import matchning
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "site" / "data.json"
@@ -33,21 +34,21 @@ MAX_PER_BUTIK = 3000
 
 # Bara produkter som matchar något av detta (i kategori eller namn) tas med.
 RELEVANT = re.compile(
-    r"skid|alpin|slalom|snowboard|pjäx|ski\b|skis\b|freeride|offpist|lavin|goggle|skidglas|hjälm|"
-    r"skidjack|skidbyx|skidhandsk|underställ|bindning|vinterjack", re.I)
-UTESLUT = re.compile(r"längdskid|längd\b|cross.?country|skridsko|pulka|kälke|cykel|löpar|vandrings?kängor", re.I)
+    r"barnvagn|duovagn|sittvagn|syskonvagn|sulky|babyskydd|bilbarnstol|bilstol|isofix|adapter|"
+    r"åkpåse|regnskydd|myggnät|liggdel|sittdel|stroller|car ?seat|pram", re.I)
+UTESLUT = re.compile(r"docka|dockvagn|leksak|cykel|hund|husdjur", re.I)
 
 # Vilken av Skidsöks huvudkategorier en butiksprodukt hör till, utifrån butikens kategori + namn.
 BUTIKSKATEGORI = [
-    ("snowboard", r"snowboard"),
-    ("hjalmar", r"hjälm|helmet|goggle|glasögon|ryggskydd"),
-    ("klader", r"jack|byx|overall|handsk|vant|underställ|mössa|fleece|kläder|clothing|pants|jacket"),
-    ("skidor", r"skidor|pjäx|bindning|stavar|alpin|slalom|ski"),
+    ("adaptrar", r"adapter|adaptrar"),
+    ("babyskydd", r"babyskydd|bilbarnstol|bilstol|isofix|car ?seat"),
+    ("tillbehor", r"åkpåse|regnskydd|myggnät|väska|parasoll|mugghållare|ståbräda"),
+    ("vagnar", r"barnvagn|duovagn|sittvagn|syskonvagn|sulky|stroller|pram|chassi"),
 ]
 
 
 def hamta(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "Skidsok/1.0 (+https://github.com/oforsberg00-ship-it/skidsok)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "PassarDet/1.0"})
     with urllib.request.urlopen(req, timeout=120) as resp:
         data = resp.read()
     if data[:2] == b"\x1f\x8b":
@@ -148,8 +149,7 @@ def till_annons(p: dict, butik: str) -> dict | None:
         return None
     if p.get("brand") and p["brand"].lower() not in titel.lower():
         titel = f"{p['brand']} {titel}"
-    grupp = {"skidor": "Slalom", "snowboard": "Snowboard", "klader": "Skidkläder",
-             "hjalmar": "Hjälmar & skidglasögon"}.get(sektion_for(text), "Övrigt alpint")
+    grupp = {"babyskydd": "Bilbarnstolar", "vagnar": "Barnvagnar"}.get(sektion_for(text), "")
     sektion, under = kategorisera(grupp, titel)
     old = p.get("oldPrice")
     return {
@@ -157,7 +157,6 @@ def till_annons(p: dict, butik: str) -> dict | None:
         "title": titel,
         "section": sektion,
         "sub": under,
-        "gender": kon(titel, sektion),
         "price": p["price"],
         "oldPrice": old if old and old > p["price"] else None,
         "buyNow": p["price"],
@@ -165,8 +164,9 @@ def till_annons(p: dict, butik: str) -> dict | None:
         "endDate": None,
         "image": p.get("image"),
         "url": p["url"],
-        "lengthCm": None,
-        "size": None,
+        "vagn": matchning.vagn(titel),
+        "skydd": matchning.skydd(titel),
+        "adapterFor": matchning.adapter_for_marke(titel) if sektion == "adaptrar" else None,
         "condition": "Nytt",
         "kind": "ny",
         "source": butik,
@@ -193,7 +193,7 @@ def main() -> None:
             print(f"{namn}: kunde inte läsas ({e})", file=sys.stderr)
             continue
         data["listings"] += nya
-        print(f"{namn}: {len(nya)} skid- och snowboardprodukter")
+        print(f"{namn}: {len(nya)} produkter")
     data["count"] = len(data["listings"])
     DATA.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
 

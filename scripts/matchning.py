@@ -1,0 +1,101 @@
+"""Känner igen vagn- och babyskyddsmodeller i en annonsrubrik, utifrån databasen i site/compat.json.
+
+Resultatet är alltid en gissning ("trolig modell"): säljarens rubrik avgör, och sajten
+säger aldrig att något passar bara utifrån rubriken.
+"""
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+COMPAT = json.loads((ROOT / "site" / "compat.json").read_text(encoding="utf-8"))
+
+# Hur märkena kan stavas i en rubrik.
+MARKEN = {
+    "Maxi-Cosi": r"maxi[\s\-]?cosi|maxicosi",
+    "Britax Römer": r"britax|r[öo]mer",
+    "Bébé Confort": r"b[ée]b[ée][\s\-]?confort",
+    "Stokke": r"stokke|babyzen",
+    "BeSafe": r"be[\s\-]?safe",
+}
+
+# Vagnar: (namn i databasen, märke, modell, undantag). Modell och märke måste båda finnas i rubriken,
+# utom när modellnamnet är unikt nog (märket står då som None).
+VAGNAR = [
+    ("Bugaboo Butterfly (första generationen)", r"bugaboo", r"butterfly", r"butterfly\s?2"),
+    ("Bugaboo Dragonfly", r"bugaboo", r"dragonfly", None),
+    ("Bugaboo Fox", r"bugaboo", r"\bfox\b", None),
+    ("Thule Urban Glide 3 Double", r"thule", r"urban\s?glide.*(double|dubbel|syskon)", None),
+    ("Thule Charm", r"thule", r"\bcharm\b", None),
+    ("Joolz Day5", r"joolz", r"day\s?5", None),
+    ("Joolz Day+", r"joolz", r"day\s?(\+|plus|3|2)", r"day\s?5"),
+    ("Stokke / Babyzen YOYO", MARKEN["Stokke"], r"yo[\s\-]?yo", None),
+    ("Emmaljunga NXT 3.0 / Sento", r"emmaljunga", r"sento|nxt\s?(90|60|310)?\s?3\.0|alu\s?s", r"edge|viking|mondial|duo s\b"),
+    ("Britax Römer Smile 5Z", MARKEN["Britax Römer"], r"smile\s?(5z|4|iii|3)", None),
+    ("Cybex Balios S / Talos S", r"cybex", r"balios|talos", None),
+    ("Cybex Gazelle S", r"cybex", r"gazelle", None),
+    ("Cybex Eezy S", r"cybex", r"eezy", None),
+    ("Cybex Melio", r"cybex", r"melio", None),
+    ("Cybex Libelle / Orfeo", r"cybex", r"libelle|orfeo", None),
+    ("Cybex Avi / Avi Spin", r"cybex", r"\bavi\b", None),
+    ("Cybex Beezy", r"cybex", r"beezy", None),
+    ("Cybex Eos Lux", r"cybex", r"\beos\b", None),
+    ("Cybex Coya", r"cybex", r"coya", None),
+    ("Cybex Mios", r"cybex", r"mios", None),
+]
+_VAGNAR = [(n, re.compile(m, re.I), re.compile(p, re.I), re.compile(x, re.I) if x else None) for n, m, p, x in VAGNAR]
+
+
+def _marke(namn: str) -> tuple[str, str]:
+    for m, regex in MARKEN.items():
+        if namn.startswith(m) or (m == "Britax Römer" and namn.startswith("Britax")):
+            return m, regex
+    first = namn.split(" ")[0]
+    return first, re.escape(first)
+
+
+def _skydd_regler():
+    regler = []
+    namn = sorted({r["s"] for r in COMPAT if not re.match(r"^(Alla |Modeller från)", r["s"])}, key=len, reverse=True)
+    for s in namn:
+        marke, mregex = _marke(s)
+        modell = re.sub(r"^(Britax( Römer)?|" + re.escape(marke) + r")\s*", "", s).strip()
+        if not modell:
+            continue
+        # "Pebble Plus" ska inte träffa "Pebble Pro": modellen måste sluta vid ett ordslut.
+        mod = r"\b" + r"[\s\-]?".join(re.escape(w) for w in modell.split()) + r"(?![\w+])"
+        regler.append((s, re.compile(mregex, re.I), re.compile(mod, re.I)))
+    return regler
+
+
+_SKYDD = _skydd_regler()
+
+
+def vagn(rubrik: str) -> str | None:
+    for namn, marke, modell, undantag in _VAGNAR:
+        if marke.search(rubrik) and modell.search(rubrik) and not (undantag and undantag.search(rubrik)):
+            return namn
+    return None
+
+
+def skydd(rubrik: str) -> str | None:
+    for namn, marke, modell in _SKYDD:
+        if marke.search(rubrik) and modell.search(rubrik):
+            return namn
+    return None
+
+
+def adapter_for_marke(rubrik: str) -> str | None:
+    """För en adapter: vilket babyskyddsmärke den är gjord för, om rubriken säger det."""
+    for m, regex in [("Maxi-Cosi", MARKEN["Maxi-Cosi"]), ("Cybex", r"cybex"), ("BeSafe", MARKEN["BeSafe"]),
+                     ("Nuna", r"nuna"), ("Britax Römer", MARKEN["Britax Römer"])]:
+        if re.search(r"(för|for|till|to)\s+(\w+\s+)?" + regex, rubrik, re.I) or re.search(regex + r".{0,12}adapt", rubrik, re.I):
+            return m
+    return None
+
+
+if __name__ == "__main__":
+    for t in ["Bugaboo Fox adapter för Maxi-Cosi", "Maxi Cosi Pebble Plus babyskydd okrockad",
+              "Cybex Cloud Z i-Size Babyskydd med Bilstolsbas", "Bugaboo Butterfly 2 adapter",
+              "Babyzen YOYO2 adaptrar till babyskydd", "Maxi-Cosi Pebble Pro i-size"]:
+        print(t, "->", vagn(t), "|", skydd(t), "|", adapter_for_marke(t))

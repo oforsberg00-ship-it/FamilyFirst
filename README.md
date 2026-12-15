@@ -1,16 +1,21 @@
-# Skidsök – första versionen
+# Passar det
 
-En sajt som samlar begagnad skid- och snowboardutrustning på ett ställe. Version 1 hämtar
-aktiva annonser från Traderas officiella API (kategorin Alpint) och visar dem med filter för
-kategori, pris och längd. Varje annons länkar till Tradera, där köpet sker.
+Sajten som svarar på om babyskyddet passar barnvagnen, och som samlar begagnad barnutrustning på ett ställe.
+Kompatibilitetsdatabasen ligger i `site/compat.json`. Sidan Köp och sälj hämtar aktiva annonser för barnvagnar,
+babyskydd, bilbarnstolar, adaptrar och vagnstillbehör från Traderas officiella API varje timme, och märker de
+annonser som passar besökarens vagn och babyskydd. Varje annons länkar till Tradera, där köpet sker.
+
+(Repot hette tidigare Skidsök. Samma Tradera-konto och samma nycklar används.)
 
 ## Vad som finns i mappen
 
 | Fil | Vad den gör |
 |---|---|
-| `scripts/kategorier.py` | Skidsöks egna kategorier och underkategorier. Lägg till sökord här om något hamnar fel. |
+| `scripts/kategorier.py` | Kategorierna för barnutrustning (adaptrar, babyskydd, vagnar, tillbehör). Lägg till sökord här om något hamnar fel. |
+| `scripts/matchning.py` | Känner igen vagn- och babyskyddsmodeller i annonsrubriker, utifrån `site/compat.json`. |
+| `site/compat.json` | Kompatibilitetsdatabasen: vilken vagn, adapter och vilket babyskydd som passar ihop. |
 | `scripts/fetch_tradera.py` | Hämtar annonser från Tradera och sparar dem i `site/data.json`. Behöver inga extra paket. |
-| `site/index.html` | Själva sajten: sökruta, filter, sortering och annonskort. |
+| `site/index.html` | Själva sajten: start, guiden Kolla passform, säkerhet, Köp och sälj och Om oss. |
 | `.github/workflows/uppdatera.yml` | Får GitHub att hämta nya annonser varje timme och publicera sajten gratis. |
 | `.env.example` | Mall för dina nycklar. |
 | `test/mock_api.py` | Låtsas-API för att testa utan riktiga nycklar. |
@@ -44,7 +49,12 @@ kategori, pris och längd. Varje annons länkar till Tradera, där köpet sker.
 - Hämta bara via API:et, aldrig genom att skrapa tradera.com.
 - Länka varje annons till Tradera och ange Tradera som källa (görs redan i sidfoten och på korten).
 - Använd inte annonserna för att träna AI-modeller.
-- Gränsen är 10 000 anrop per dygn och metod. En körning använder ungefär 15 anrop.
+- Gränsen är 10 000 anrop per dygn och metod. En körning använder ungefär 10–30 anrop.
+
+## Vilka Tradera-kategorier som hämtas
+
+Skriptet letar upp Traderas kategorier vars namn innehåller barnvagn, bilbarnstol eller babyskydd, och skriver ut
+dem i loggen under Actions. Vill du styra själv: lägg till hemligheten `TRADERA_CATEGORY_IDS`, till exempel `1000483,1000486`.
 
 ## Nästa steg
 
@@ -53,18 +63,18 @@ kategori, pris och längd. Varje annons länkar till Tradera, där köpet sker.
 3. Sidor per märke och modell, så att sajten hittas på Google.
 4. Fler källor när avtal finns, och sedan Norden.
 
-## Nya produkter från skidbutiker (provision)
+## Nya produkter från barnbutiker (provision)
 
-`scripts/fetch_feeds.py` hämtar butikernas produktflöden från affiliatenätverk och lägger in skid- och snowboardprodukterna bredvid de begagnade annonserna. Länkarna i flödena innehåller din affiliatekod, så köp via Skidsök ger provision.
+`scripts/fetch_feeds.py` hämtar butikernas produktflöden från affiliatenätverk och lägger in barnvagnar, babyskydd, adaptrar och tillbehör bredvid de begagnade annonserna. Länkarna i flödena innehåller din affiliatekod, så köp via sajten ger provision.
 
-1. Skapa ett publisher-konto hos Awin, Partner-ads och/eller Adtraction och ansök till butikernas program (t.ex. AktivVinter, Blue Tomato, Outnorth).
+1. Skapa ett publisher-konto hos Awin, Partner-ads och/eller Adtraction och ansök till butikernas program (t.ex. Babyshop, BabySam, Jollyroom).
 2. När du är godkänd: kopiera flödes-URL:en (Awin: *Create-a-Feed*, CSV · Partner-ads: produktfeed, XML · Adtraction: Google Shopping-XML).
 3. Lägg in alla flöden som en enda GitHub-hemlighet med namnet `FEEDS`:
 
 ```json
 [
-  {"name": "AktivVinter", "url": "FLÖDES-URL", "format": "partnerads"},
-  {"name": "Blue Tomato", "url": "FLÖDES-URL", "format": "awin"},
+  {"name": "Babyshop", "url": "FLÖDES-URL", "format": "partnerads"},
+  {"name": "BabySam", "url": "FLÖDES-URL", "format": "awin"},
   {"name": "Butik X", "url": "FLÖDES-URL", "format": "google"}
 ]
 ```
