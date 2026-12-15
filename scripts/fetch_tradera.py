@@ -134,7 +134,7 @@ def to_listing(item: dict, cats: dict[int, list[str]]) -> dict:
         "adapterFor": matchning.adapter_for_marke(title) if sektion == "adaptrar" else None,
         "source": "Tradera",
         "kind": "begagnat",
-        "start": item.get("startDate"),
+        "typ": item.get("itemType"),
         "ort": ort(item),
     }
 

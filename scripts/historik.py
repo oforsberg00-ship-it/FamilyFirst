@@ -134,7 +134,7 @@ def main():
                   "slut": l.get("endDate")})
         if l.get("bids"):
             a["hogsta_bud"] = max(a.get("hogsta_bud") or 0, pris or 0)
-        for extra in ("ort", "lan", "start"):
+        for extra in ("ort", "typ"):
             if l.get(extra):
                 a[extra] = l[extra]
         synliga[i] = a

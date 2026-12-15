@@ -7,7 +7,7 @@ babyskydd, bilbarnstolar och adaptrar. Historiken ligger på grenen `historik` o
 
 | Fil | Innehåll |
 | --- | --- |
-| `aktiva.json` | Alla annonser som syns just nu: första och senaste observation, pris, Köp nu-pris, bud, sluttid, skick, modell (om den känns igen) och ort (om Tradera anger den). |
+| `aktiva.json` | Alla annonser som syns just nu: första och senaste observation, pris, Köp nu-pris, bud, sluttid, skick, annonstyp (auktion, Köp nu eller butik) och modell, om den känns igen. |
 | `avslutade/ÅÅÅÅ-MM.jsonl` | En rad per annons som har försvunnit, med trolig utgång och slutpris. |
 | `korningar.jsonl` | En rad per körning. Visar hur tät insamlingen har varit. |
 | `statistik.json` | Sammanställning per kategori, vagnmodell och babyskydd: antal, medianpris, andel sålda, medianslutpris och mediantid till försäljning. |
@@ -25,4 +25,4 @@ Ju tätare körningarna är, desto säkrare blir slutpriser och tider. Med körn
 
 ## Integritet
 
-Inga säljarnamn, säljar-id eller kontaktuppgifter sparas. Ort sparas bara om Tradera själv visar den.
+Inga säljarnamn, säljar-id eller kontaktuppgifter sparas. Traderas sökning anger ingen ort, så statistik per region går inte att få härifrån.
