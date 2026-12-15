@@ -39,7 +39,8 @@ STATUS = {
     "Bara märke – verifiera modell": ("mid", "Tillverkaren anger bara märket, kontrollera modellen"),
 }
 BUTIKER = {"bugaboo": "Bugaboo", "cybex": "Cybex", "thule": "Thule", "stokke": "Stokke", "emmaljunga": "Emmaljunga",
-           "silvercross": "Silver Cross", "joiebaby": "Joie"}
+           "silvercross": "Silver Cross", "joiebaby": "Joie",
+           "uppababy": "UPPAbaby", "britax": "Britax Römer", "nunababy": "Nuna", "naturalbabyshower": "Natural Baby Shower", "mypram": "MyPram", "kindermaxx": "Kindermaxx", "samueljohnston": "Samuel Johnston", "myfavouritethingsshop": "My Favourite Things"}
 
 
 def slug(s: str) -> str:
@@ -186,7 +187,12 @@ def bygg_par(v: str, s: str, r: dict) -> None:
     via_marke = generisk(r["s"])
     rubrik = f"Passar {s} på {v}?"
     svar = "Ja, märket passar" if via_marke else "Ja, det passar"
-    pris = f'{r["p"]} kr' if r.get("p") else "Pris kommer"
+    pris = f'{r["p"]} kr' if r.get("p") else ""
+    utan = r['a'].startswith('Ingen adapter')
+    kop = r.get('k') or r['u']
+    kopt = ('Se begagnade adaptrar på Tradera' if 'tradera.com/search' in kop
+            else 'Se adaptern' if re.search(r"\.pdf|support\.|/faq|storyblok", kop)
+            else 'Köp adaptern hos ' + butik(kop))
     notes = "".join(f'<div class="warn">{e(t)}</div>' for t in anm(v, s))
     if via_marke:
         notes = f'<div class="warn">{e(marke(s))} anger att adaptern passar {e(r["s"].lower())}. Kontrollera ändå att just er modell finns med.</div>' + notes
@@ -198,10 +204,11 @@ def bygg_par(v: str, s: str, r: dict) -> None:
     desc = (f"{svar}: {s} passar på {v} med {r['a']}. "
             f"Se vilken adapter ni behöver, vad den kostar och var uppgiften kommer ifrån.")
     body = f"""<h1>{e(rubrik)}</h1>
-<div class="answer"><div class="mark">{BOCK}</div><div><h2>{svar}</h2><p>Med rätt adapter klickar ni fast {e(s)} direkt på {e(v)}.</p></div></div>
-<div class="box"><h3>Det här behöver ni</h3><div class="row"><b>{e(r['a'])}</b><span>{e(pris)}</span></div>
-<a class="btn" href="{e(r['u'])}" target="_blank" rel="noopener">{'Se tillverkarens lista' if re.search(r"\.pdf|support\.|/faq|storyblok", r['u']) else 'Till produkten hos ' + e(butik(r['u']))} ↗</a>
-<p class="small">Gäller vagnmodellerna: {e(r['m'])}. Uppgiften kommer från: <span class="badge {kl}">{e(kt)}</span></p></div>
+<div class="answer"><div class="mark">{BOCK}</div><div><h2>{svar}</h2><p>{'Babyskyddet klickas fast direkt på vagnen, utan adapter.' if utan else f'Med rätt adapter klickar ni fast {e(s)} direkt på {e(v)}.'}</p></div></div>
+<div class="box"><h3>{'Det här behöver ni' if utan else 'Adaptern ni behöver'}</h3><div class="row"><b>{e(r['a'])}</b><span>{'' if utan else e(pris)}</span></div>
+{'' if utan else f'<a class="btn" href="{e(kop)}" target="_blank" rel="noopener">{e(kopt)} ↗</a>'}
+{f'<p class="small">{e(r["n"])}</p>' if r.get('n') else ''}
+<p class="small">Gäller vagnmodellerna: {e(r['m'])}. Uppgiften kommer från: <span class="badge {kl}">{e(kt)}</span> · <a href="{e(r['u'])}" target="_blank" rel="noopener">{'Se tillverkarens lista' if r.get('k') else 'Se källan'}</a></p></div>
 {('<h2>Bra att veta</h2>' + notes) if notes else ''}
 {andra_html}
 <h2>Har ni en annan vagn eller ett annat babyskydd?</h2>
