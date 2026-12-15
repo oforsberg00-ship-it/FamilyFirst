@@ -36,6 +36,8 @@ jobs:
         env:
           FEEDS: ${{ secrets.FEEDS }}
         run: python scripts/fetch_feeds.py
+      - name: Bygg en sida per kombination (för Google)
+        run: python scripts/bygg_sidor.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

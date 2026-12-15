@@ -182,6 +182,7 @@ h2.sec{font-size:clamp(26px,3vw,36px);margin-bottom:24px}
 .answer p{margin:6px 0 0}
 .answer .pair{font-weight:700;font-size:15px;color:var(--soft);margin:0 0 4px}
 .need{margin-top:16px;border:2px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
+.share{margin:14px 0 0;font-size:15px}.share a{color:var(--accd);font-weight:500}
 .need h3{font-size:15px;color:var(--soft);margin-bottom:10px}
 .needrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap}
 .needrow b{font:800 clamp(20px,2.4vw,26px)/1.2 Nunito,sans-serif}
@@ -342,7 +343,7 @@ blockquote{margin:22px 0;padding:18px 22px;border-left:4px solid var(--acc);back
 <div class="band"><div class="wrap story">
 <div><h2>Hur säkra är uppgifterna?</h2><p>Varje kombination är märkt med var den kommer ifrån. Saknas en kombination betyder det att vi inte har bekräftat den, inte att den inte passar.</p>
 <ul class="legend"><li><span class="badge b0">Tillverkare</span> hämtat från tillverkarens egen sida</li><li><span class="badge b1">Återförsäljare</span> från en butik, kontrollera mot tillverkaren</li><li><span class="badge b2">Bara märke</span> källan anger märken men inte modeller</li></ul></div>
-<div><h2>Kontrollera alltid själv</h2><p>Passar det är en guide och ersätter inte tillverkarens bruksanvisning. Följ alltid viktgränser och anvisningar för vagn, adapter och babyskydd. Uppgifterna kontrollerades 14 december 2026.</p></div>
+<div><h2>Kontrollera alltid själv</h2><p>Passar det är en guide och ersätter inte tillverkarens bruksanvisning. Följ alltid viktgränser och anvisningar för vagn, adapter och babyskydd. Uppgifterna kontrollerades 14–15 december 2026.</p></div>
 </div></div>
 </section>
 </main>
@@ -352,7 +353,7 @@ footer{background:var(--band);color:#cfe3de;padding:28px max(5vw,16px);font-size
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer nav a{color:#cfe3de;padding:6px 10px;min-height:auto}
 </style>
-<footer><div class="wrap"><span>Passar det är ett arbetsnamn. Första versionen, december 2026.</span><nav aria-label="Sidfot"><a href="#kolla">Kolla passform</a><a href="#sakerhet">Säkerhet</a><a href="#om">Om oss</a></nav></div></footer>
+<footer><div class="wrap"><span>Passar det är ett arbetsnamn. Första versionen, december 2026.</span><nav aria-label="Sidfot"><a href="#kolla">Kolla passform</a><a href="passar/">Alla vagnar och babyskydd</a><a href="#sakerhet">Säkerhet</a><a href="#om">Om oss</a></nav></div></footer>
 
 <script>
 (async()=>{
@@ -361,13 +362,14 @@ const LD=await fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null)
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ST={"Tillverkare":["b0","Tillverkare"],"Återförsäljare – verifiera":["b1","Återförsäljare, kontrollera"],"Bara märke – verifiera modell":["b2","Bara märke, kontrollera modell"]};
-const vb=v=>v.startsWith('Stokke')?'Stokke':v.startsWith('Britax')?'Britax Römer':v.split(' ')[0];
-const vm=v=>v.startsWith('Stokke')?'YOYO':v.replace(vb(v),'').trim();
-const sb=s=>s.startsWith('Bébé Confort')?'Bébé Confort':s.startsWith('Britax')?'Britax Römer':s.split(' ')[0];
+const vb=v=>v.startsWith('Stokke')?'Stokke':v.startsWith('Britax')?'Britax Römer':v.startsWith('Silver Cross')?'Silver Cross':v.split(' ')[0];
+const vm=v=>v.startsWith('Stokke / Babyzen')?'YOYO':v.replace(vb(v),'').trim();
+const sb=s=>s.startsWith('Bébé Confort')?'Bébé Confort':s.startsWith('Silver Cross')?'Silver Cross':s.startsWith('Britax')?'Britax Römer':s.split(' ')[0];
 const sm=s=>s.replace(/^Britax( Römer)?/,'').replace(sb(s),'').trim()||s;
-const SHOPS={bugaboo:'Bugaboo',cybex:'Cybex',thule:'Thule',stokke:'Stokke',emmaljunga:'Emmaljunga'};
+const SHOPS={bugaboo:'Bugaboo',cybex:'Cybex',thule:'Thule',stokke:'Stokke',emmaljunga:'Emmaljunga',silvercross:'Silver Cross',joiebaby:'Joie'};
 const shop=u=>{const h=(u.match(/\/\/([^/]+)/)||[])[1]||'';const k=Object.keys(SHOPS).find(k=>h.includes(k));return k?'Till produkten hos '+SHOPS[k]+(/\/en\/us\//.test(u)?' (USA)':''):'Till produkten hos återförsäljaren'};
 const generic=s=>/^Alla |^Modeller från/.test(s);
+const slug=s=>s.replace(/\+/g,' plus ').replace(/&/g,' och ').normalize('NFKD').replace(/[^\x00-\x7f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const sv=(a,b)=>a.localeCompare(b,'sv');
 const V=[...new Set(D.map(r=>r.v))].sort(sv);
 const S=[...new Set(D.map(r=>r.s).filter(s=>!generic(s)))].sort(sv);
@@ -375,15 +377,8 @@ const VB=[...new Set(V.map(vb))].sort(sv), SB=[...new Set(S.map(sb))].sort(sv);
 $('tV').textContent=V.length;$('tS').textContent=S.length;$('tR').textContent=D.length;
 const match=(v,s)=>D.find(r=>r.v===v&&r.s===s)||D.find(r=>r.v===v&&generic(r.s)&&r.s.includes(sb(s).split(' ')[0]));
 const fits=v=>S.filter(s=>match(v,s));
-const NOTES=[
- [(v,s)=>/Baby-Safe 5Z/.test(s),"Britax Römer har frivilligt återkallat alla Baby-Safe 5Z och vissa 5Z2 tillverkade före 21 oktober 2023, eftersom bärhandtaget kan lossna. Kontrollera tillverkningsdatum."],
- [(v,s)=>/YOYO/.test(v)&&/YOYO/.test(s),"Bara den Babyzen-märkta versionen passar YOYO. Den vanliga BeSafe-versionen har en annan anslutning."],
- [(v)=>/Urban Glide/.test(v),"Adaptern är godkänd för barn upp till 9 kg. Höger sufflett ska tas av."],
- [(v)=>/Charm/.test(v),"Adaptern är godkänd för barn upp till 13 kg."],
- [(v)=>/Butterfly/.test(v),"Gäller första Butterfly (2022). Butterfly 2 behöver en annan adapter."],
- [(v)=>/Day5/.test(v),"Gäller Day5. Day+, Day3 och äldre behöver en annan adapter."],
- [(v)=>/Emmaljunga/.test(v),"Passar bara Sento, NXT 3.0-serien, ALU S och ALU S AIR. Inte Edge, Mondial De Luxe, Duo S, Super Viking eller Viking."],
-];
+// Viktiga anmärkningar: [vagn-regex, babyskydd-regex, text]. Läses även av scripts/bygg_sidor.py.
+const NOTES=/*NOTES*/[["", "Baby-Safe 5Z", "Britax Römer har frivilligt återkallat alla Baby-Safe 5Z och vissa 5Z2 tillverkade före 21 oktober 2023, eftersom bärhandtaget kan lossna. Kontrollera tillverkningsdatum."], ["YOYO", "YOYO", "Bara den Babyzen-märkta versionen passar YOYO. Den vanliga BeSafe-versionen har en annan anslutning."], ["Urban Glide 3 Double", "", "Adaptern är godkänd för barn upp till 9 kg. Höger sufflett ska tas av."], ["^Thule Urban Glide 3$", "", "Adaptern är godkänd för barn upp till 9 kg."], ["^Thule Urban Glide 3$", "Mico (30|NXT)", "Med det här babyskyddet måste vagnens sufflett tas av."], ["Donkey|Bee ", "", "Adaptern är godkänd för barn upp till 13 kg."], ["Donkey", "", "Gäller Mono och Duo. Donkey Twin behöver en annan adapter."], ["^Bugaboo Donkey 5$", "Otter", "Bugaboo listar Otter bara för Donkey 5 i Duo-läge."], ["Bee [356]", "", "Samma adapter passar alla Bee-generationer, men vilka babyskydd som passar skiljer sig mellan dem."], ["^Thule Sleek$", "", "Vi visar bara babyskydd som Thule listar för både första Sleek och Sleek 2. Adaptern sitter i huvudpositionen."], ["^Cybex Priam$", "", "Gäller Priam tillverkad före 2022. Priam 4 (2022 och senare) har en egen adapter för alla Cybex-babyskydd."], ["^Stokke Xplory X$", "", "Gäller Xplory X och äldre Xplory från serienummer 24770. Babyskydd från Stokke by BeSafe och Stokke by Nuna passar utan adapter."], ["Litetrax", "i-Snug", "Joie listar i-Snug 2, men en kund uppger att den inte passade. Prova gärna innan ni köper."], ["Litetrax", "", "Gäller Trax-vagnar från 2023."], ["Charm", "", "Adaptern är godkänd för barn upp till 13 kg."], ["Butterfly", "", "Gäller första Butterfly (2022). Butterfly 2 behöver en annan adapter."], ["Day5", "", "Gäller Day5. Day+, Day3 och äldre behöver en annan adapter."], ["Emmaljunga", "", "Passar bara Sento, NXT 3.0-serien, ALU S och ALU S AIR. Inte Edge, Mondial De Luxe, Duo S, Super Viking eller Viking."]]/*/NOTES*/.map(([vr,sr,t])=>[(v,s)=>(!vr||new RegExp(vr).test(v))&&(!sr||new RegExp(sr).test(s||'')),t]);
 let st={step:3,vb:'Bugaboo',v:'Bugaboo Fox',sb:'Maxi-Cosi',s:'Maxi-Cosi Pebble Plus'};
 try{Object.assign(st,JSON.parse(localStorage.getItem('passar-det-2')||'{}'))}catch(e){}
 if(!V.includes(st.v)){st.v=null;st.step=1}
@@ -414,6 +409,7 @@ function body(){
    <div class="need"><h3>Det här behöver ni</h3><div class="needrow"><b>${esc(r.a)}</b><span>${r.p?esc(r.p+' kr'):'Pris kommer'}</span></div>
    <a class="btn prod" href="${esc(r.u)}" target="_blank" rel="noopener">${esc(shop(r.u))} <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3H3v12h12v-4M10 3h5v5M15 3L8 10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></a>
    <small>Öppnas i en ny flik. Uppgiften kommer från: <span class="badge ${c}">${esc(t)}</span></small></div>
+   ${location.protocol!=='file:'&&!/^Modeller från/.test(r.s)?`<p class="share"><a href="passar/${slug(st.v)}/${slug(st.s)}/">Egen sida för svaret, att dela eller spara</a> · <a href="passar/${slug(st.v)}/">Alla babyskydd som passar ${esc(st.v)}</a></p>`:''}
    ${notes?`<div class="know"><h3>Bra att veta</h3>${notes}</div>`:''}`;
   }else{
    const near=fits(st.v).filter(s=>sb(s)===sb(st.s));

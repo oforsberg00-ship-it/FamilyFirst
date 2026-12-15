@@ -1,0 +1,298 @@
+"""Bygger en statisk sida per kombination av vagn och babyskydd, så att de kan hittas på Google.
+
+Läser site/compat.json och anmärkningarna (NOTES) i site/index.html och skriver:
+  site/passar/index.html                       översikt över alla vagnar och babyskydd
+  site/passar/<vagn>/index.html                vilka babyskydd passar vagnen
+  site/passar/<vagn>/<babyskydd>/index.html    passar babyskyddet på vagnen
+  site/babyskydd/<babyskydd>/index.html        vilka vagnar passar babyskyddet
+  site/sitemap.xml och site/robots.txt
+
+Körs i GitHub Actions före publicering. Adressen till sajten kan ändras med SITE_URL.
+"""
+import html
+import json
+import os
+import re
+import shutil
+import unicodedata
+from collections import OrderedDict
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
+BASE = os.environ.get("SITE_URL", "https://oforsberg00-ship-it.github.io/FamilyFirst/").rstrip("/") + "/"
+NAMN = "Passar det"
+KONTROLLERAT = "december 2026"
+
+D = json.loads((SITE / "compat.json").read_text(encoding="utf-8"))
+INDEX = (SITE / "index.html").read_text(encoding="utf-8")
+NOTES = json.loads(re.search(r"/\*NOTES\*/(.*?)/\*/NOTES\*/", INDEX, re.S).group(1))
+
+STATUS = {
+    "Tillverkare": ("ok", "Tillverkarens egen lista"),
+    "Återförsäljare – verifiera": ("mid", "Återförsäljarens uppgift, kontrollera med tillverkaren"),
+    "Bara märke – verifiera modell": ("mid", "Tillverkaren anger bara märket, kontrollera modellen"),
+}
+BUTIKER = {"bugaboo": "Bugaboo", "cybex": "Cybex", "thule": "Thule", "stokke": "Stokke", "emmaljunga": "Emmaljunga",
+           "silvercross": "Silver Cross", "joiebaby": "Joie"}
+
+
+def slug(s: str) -> str:
+    s = s.replace("+", " plus ").replace("&", " och ")
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def marke(s: str) -> str:
+    for m in ("Bébé Confort", "Silver Cross", "Britax Römer"):
+        if s.startswith(m.split(" ")[0]):
+            return m
+    return s.split(" ")[0]
+
+
+def butik(u: str) -> str:
+    host = re.sub(r"^https?://", "", u).split("/")[0]
+    for k, v in BUTIKER.items():
+        if k in host:
+            return v
+    return "återförsäljaren"
+
+
+def anm(v: str, s: str) -> list[str]:
+    return [t for vr, sr, t in NOTES if (not vr or re.search(vr, v)) and (not sr or re.search(sr, s))]
+
+
+def generisk(s: str) -> bool:
+    return bool(re.match(r"^(Alla |Modeller från)", s))
+
+
+def sv_sort(x: str) -> str:
+    return x.lower().replace("é", "e")
+
+
+# Alla kombinationer med en källa. "Alla Cybex babyskydd" blir en sida per Cybex-babyskydd i databasen.
+# "Modeller från ..." (bara märken) får ingen egen sida.
+SKYDD = sorted({r["s"] for r in D if not generisk(r["s"])}, key=sv_sort)
+PAR: "OrderedDict[tuple[str, str], dict]" = OrderedDict()
+for r in D:
+    if not generisk(r["s"]):
+        PAR.setdefault((r["v"], r["s"]), r)
+for r in D:
+    m = re.match(r"^Alla (\S+) babyskydd$", r["s"])
+    if m:
+        for s in SKYDD:
+            if marke(s) == m.group(1):
+                PAR.setdefault((r["v"], s), r)
+
+VAGNAR = sorted({v for v, _ in PAR}, key=sv_sort)
+SKYDD_MED_PAR = sorted({s for _, s in PAR}, key=sv_sort)
+
+CSS = """
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1d1b);--alt:light-dark(#f3f8f7,#102624);--ink:light-dark(#12201e,#e8f0ee);
+--soft:light-dark(#4d5e5b,#a9bbb7);--band:#12403c;--line:light-dark(#dfe7e5,#24403c);--acc:#ff6b4a;--accd:light-dark(#c4421f,#ff8c70);
+--ok:light-dark(#1f7a4d,#5fd19b);--okbg:light-dark(#e3f4ea,#16382a);--warnbg:light-dark(#fff4e0,#3a2a10)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 'DM Sans',Arial,sans-serif}
+h1,h2,h3{font-family:Nunito,'DM Sans',sans-serif;line-height:1.15;margin:0 0 12px}
+h1{font-size:clamp(28px,4.5vw,42px)}h2{font-size:24px;margin-top:32px}
+a{color:inherit}
+header{background:var(--band);padding:12px max(5vw,16px)}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font:800 22px Nunito,sans-serif;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}
+header nav a{color:#cfe3de;text-decoration:none;padding:8px 12px;font-weight:500}
+.w{max-width:860px;margin:0 auto}
+main{padding:28px max(5vw,16px) 56px}
+.crumbs{font-size:15px;color:var(--soft);margin-bottom:16px}.crumbs a{color:var(--soft)}
+.answer{display:flex;gap:18px;align-items:center;background:var(--okbg);border-radius:20px;padding:22px;margin:18px 0}
+.answer .mark{flex:none;width:64px;height:64px;border-radius:50%;background:var(--ok);display:grid;place-items:center}
+.answer h2{margin:0 0 4px;font-size:28px}.answer p{margin:0}
+.box{border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 22px;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none;margin-top:14px}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:700}
+.badge.ok{background:var(--okbg);color:var(--ok)}.badge.mid{background:var(--warnbg);color:light-dark(#8a4b00,#ffc27a)}
+.warn{background:var(--warnbg);border-radius:12px;padding:12px 14px;margin:8px 0}
+.small{font-size:15px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;padding:0;list-style:none}
+.grid a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;min-height:48px}
+.grid a:hover{border-color:var(--acc)}
+.grid small{display:block;color:var(--soft);font-size:14px}
+footer{background:var(--alt);padding:24px max(5vw,16px);font-size:15px;color:var(--soft)}
+"""
+LOGO = ('<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#ff6b4a"/>'
+        '<path d="M8.5 15.5l4.2 4.2 8.8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" '
+        'stroke-linejoin="round"/></svg>')
+BOCK = ('<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 21l7 7 14-15" stroke="#fff" '
+        'stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+e = html.escape
+
+
+def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, str]], ld: dict | None = None) -> None:
+    djup = path.count("/")
+    up = "../" * djup
+    url = BASE + path
+    c = " › ".join(f'<a href="{up}{h}">{e(t)}</a>' if h is not None else e(t) for t, h in crumbs)
+    doc = f"""<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{e(url)}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{e(url)}">
+<meta property="og:locale" content="sv_SE">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>{CSS}</style>
+{'<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' if ld else ''}
+</head>
+<body>
+<header><div class="w"><a class="logo" href="{up}">{LOGO}{NAMN}</a><nav><a href="{up}#kolla">Kolla passform</a><a href="{up}passar/">Alla vagnar</a></nav></div></header>
+<main><div class="w">
+<div class="crumbs">{c}</div>
+{body}
+</div></main>
+<footer><div class="w">{NAMN} är en guide och ersätter inte tillverkarens bruksanvisning. Följ alltid viktgränser och anvisningar för vagn, adapter och babyskydd. Uppgifterna kontrollerades {KONTROLLERAT}.</div></footer>
+</body>
+</html>
+"""
+    out = SITE / path / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(doc, encoding="utf-8")
+    URLS.append(url)
+
+
+URLS: list[str] = []
+
+
+def bygg_par(v: str, s: str, r: dict) -> None:
+    kl, kt = STATUS.get(r["st"], ("mid", r["st"]))
+    via_marke = generisk(r["s"])
+    rubrik = f"Passar {s} på {v}?"
+    svar = "Ja, märket passar" if via_marke else "Ja, det passar"
+    pris = f'{r["p"]} kr' if r.get("p") else "Pris kommer"
+    notes = "".join(f'<div class="warn">{e(t)}</div>' for t in anm(v, s))
+    if via_marke:
+        notes = f'<div class="warn">{e(marke(s))} anger att adaptern passar {e(r["s"].lower())}. Kontrollera ändå att just er modell finns med.</div>' + notes
+    andra = [x for (vv, x) in PAR if vv == v and x != s and marke(x) == marke(s)][:12]
+    andra_html = ""
+    if andra:
+        andra_html = (f'<h2>Fler {e(marke(s))}-babyskydd som passar {e(v)}</h2><ul class="grid">'
+                      + "".join(f'<li><a href="../{slug(x)}/">{e(x)}</a></li>' for x in andra) + "</ul>")
+    desc = (f"{svar}: {s} passar på {v} med {r['a']}. "
+            f"Se vilken adapter ni behöver, vad den kostar och var uppgiften kommer ifrån.")
+    body = f"""<h1>{e(rubrik)}</h1>
+<div class="answer"><div class="mark">{BOCK}</div><div><h2>{svar}</h2><p>Med rätt adapter klickar ni fast {e(s)} direkt på {e(v)}.</p></div></div>
+<div class="box"><h3>Det här behöver ni</h3><div class="row"><b>{e(r['a'])}</b><span>{e(pris)}</span></div>
+<a class="btn" href="{e(r['u'])}" target="_blank" rel="noopener">Till produkten hos {e(butik(r['u']))} ↗</a>
+<p class="small">Gäller vagnmodellerna: {e(r['m'])}. Uppgiften kommer från: <span class="badge {kl}">{e(kt)}</span></p></div>
+{('<h2>Bra att veta</h2>' + notes) if notes else ''}
+{andra_html}
+<h2>Har ni en annan vagn eller ett annat babyskydd?</h2>
+<p><a href="../">Alla babyskydd som passar {e(v)}</a> · <a href="../../../babyskydd/{slug(s)}/">Alla vagnar som passar {e(s)}</a></p>
+<a class="btn ghost" href="../../../#kolla">Kolla en annan kombination</a>"""
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{
+        "@type": "Question", "name": rubrik,
+        "acceptedAnswer": {"@type": "Answer", "text": f"{svar}. {s} passar på {v} med {r['a']}."}}]}
+    sida(f"passar/{slug(v)}/{slug(s)}/", f"{rubrik} – {NAMN}", desc, body,
+         [("Start", ""), ("Alla vagnar", "passar/"), (v, f"passar/{slug(v)}/"), (s, None)], ld)
+
+
+def gruppera(namn: list[str]) -> "OrderedDict[str, list[str]]":
+    g: "OrderedDict[str, list[str]]" = OrderedDict()
+    for n in sorted(namn, key=lambda x: (sv_sort(marke(x)), sv_sort(x))):
+        g.setdefault(marke(n), []).append(n)
+    return g
+
+
+def bygg_vagn(v: str) -> None:
+    skydd = [s for (vv, s) in PAR if vv == v]
+    rader = [r for r in D if r["v"] == v]
+    adaptrar = list(OrderedDict.fromkeys(r["a"] for r in rader))
+    g = gruppera(skydd)
+    lista = "".join(f'<h3>{e(m)}</h3><ul class="grid">' + "".join(
+        f'<li><a href="{slug(s)}/">{e(s)}</a></li>' for s in ss) + "</ul>" for m, ss in g.items())
+    extra = "".join(f'<div class="warn">{e(t)}</div>' for t in anm(v, ""))
+    marken = [r["s"] for r in rader if r["s"].startswith("Modeller från")]
+    if marken:
+        extra += f'<div class="warn">Tillverkaren anger bara märken: {e(marken[0].replace("Modeller från ", ""))}. Kontrollera er modell med tillverkaren.</div>'
+    rubrik = f"Vilka babyskydd passar {v}?"
+    desc = f"{len(skydd)} babyskydd passar {v} med rätt adapter. Se listan, vilken adapter ni behöver och vad den kostar."
+    body = f"""<h1>{e(rubrik)}</h1>
+<p>{len(skydd)} babyskydd passar {e(v)} enligt våra källor. Gäller vagnmodellerna: {e(rader[0]['m'])}.</p>
+<div class="box"><h3>Adapter</h3>{''.join(f'<p>{e(a)}</p>' for a in adaptrar)}</div>
+{extra}
+<h2>Välj ert babyskydd</h2>
+{lista}
+<p class="small">Saknas ert babyskydd? Då har vi ingen källa som visar att det passar. Kontrollera med tillverkaren innan ni köper.</p>
+<a class="btn ghost" href="../../#kolla">Kolla i guiden</a>"""
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{
+        "@type": "Question", "name": rubrik,
+        "acceptedAnswer": {"@type": "Answer", "text": f"Med {adaptrar[0]} passar bland annat " + ", ".join(skydd[:8]) + "."}}]}
+    sida(f"passar/{slug(v)}/", f"{rubrik} – {NAMN}", desc, body,
+         [("Start", ""), ("Alla vagnar", "passar/"), (v, None)], ld)
+
+
+def bygg_skydd(s: str) -> None:
+    vagnar = [v for (v, ss) in PAR if ss == s]
+    g = gruppera(vagnar)
+    lista = "".join(f'<h3>{e(m)}</h3><ul class="grid">' + "".join(
+        f'<li><a href="../../passar/{slug(v)}/{slug(s)}/">{e(v)}<small>{e(PAR[(v, s)]["a"])}</small></a></li>'
+        for v in vs) + "</ul>" for m, vs in g.items())
+    extra = "".join(f'<div class="warn">{e(t)}</div>' for t in anm("", s) if not re.search("Otter|i-Snug|Mico", t))
+    rubrik = f"Vilka barnvagnar passar {s}?"
+    desc = f"{s} passar på {len(vagnar)} barnvagnar med rätt adapter. Se vilka och vilken adapter som behövs."
+    body = f"""<h1>{e(rubrik)}</h1>
+<p>{e(s)} passar på {len(vagnar)} {'barnvagn' if len(vagnar) == 1 else 'barnvagnar'} i vår databas. Klicka på vagnen för att se vilken adapter ni behöver.</p>
+{extra}
+{lista}
+<p class="small">Saknas er vagn? Då har vi ingen källa som visar att den passar. Kontrollera med tillverkaren innan ni köper.</p>
+<a class="btn ghost" href="../../#kolla">Kolla i guiden</a>"""
+    sida(f"babyskydd/{slug(s)}/", f"{rubrik} – {NAMN}", desc, body,
+         [("Start", ""), ("Alla vagnar", "passar/"), (s, None)])
+
+
+def bygg_oversikt() -> None:
+    gv = gruppera(VAGNAR)
+    gs = gruppera(SKYDD_MED_PAR)
+    vl = "".join(f'<h3>{e(m)}</h3><ul class="grid">' + "".join(
+        f'<li><a href="{slug(v)}/">{e(v)}<small>{sum(1 for (x, _) in PAR if x == v)} babyskydd passar</small></a></li>'
+        for v in vs) + "</ul>" for m, vs in gv.items())
+    sl = "".join(f'<h3>{e(m)}</h3><ul class="grid">' + "".join(
+        f'<li><a href="../babyskydd/{slug(s)}/">{e(s)}</a></li>' for s in ss) + "</ul>" for m, ss in gs.items())
+    body = f"""<h1>Vilket babyskydd passar vilken barnvagn?</h1>
+<p>Här finns alla {len(VAGNAR)} barnvagnar och {len(SKYDD_MED_PAR)} babyskydd i vår databas, med {len(PAR)} kombinationer som passar. Välj er vagn eller ert babyskydd.</p>
+<h2>Barnvagnar</h2>{vl}
+<h2>Babyskydd</h2>{sl}"""
+    sida("passar/", f"Vilket babyskydd passar vilken barnvagn? – {NAMN}",
+         f"Se vilka babyskydd som passar {len(VAGNAR)} barnvagnar, vilken adapter som behövs och vad den kostar.",
+         body, [("Start", ""), ("Alla vagnar", None)])
+
+
+def main() -> None:
+    for d in ("passar", "babyskydd"):
+        shutil.rmtree(SITE / d, ignore_errors=True)
+    URLS.append(BASE)
+    bygg_oversikt()
+    for v in VAGNAR:
+        bygg_vagn(v)
+    for (v, s), r in PAR.items():
+        bygg_par(v, s, r)
+    for s in SKYDD_MED_PAR:
+        bygg_skydd(s)
+    idag = date.today().isoformat()
+    (SITE / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"<url><loc>{html.escape(u)}</loc><lastmod>{idag}</lastmod></url>\n" for u in URLS)
+        + "</urlset>\n", encoding="utf-8")
+    (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
+    print(f"{len(URLS)} sidor: {len(VAGNAR)} vagnar, {len(SKYDD_MED_PAR)} babyskydd, {len(PAR)} kombinationer")
+
+
+if __name__ == "__main__":
+    main()
