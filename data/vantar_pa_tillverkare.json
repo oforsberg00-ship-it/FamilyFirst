@@ -1,5 +1,5 @@
 {
- "varfor": "Borttagna ur guiden 15 dec 2026: tillverkaren publicerar ingen lista över babyskydd som passar. Läggs tillbaka i site/compat.json när tillverkaren bekräftat.",
+ "varfor": "Borttagna ur guiden 15 dec 2026: vi har inte hittat någon lista från tillverkaren över babyskydd som passar (bara butiker). Läggs tillbaka i site/compat.json när tillverkaren bekräftat.",
  "rader": [
   {
    "v": "Mutsy Nexo",
@@ -100,6 +100,276 @@
    "m": "iGo",
    "u": "https://www.desertcart.com.cy/products/68915741",
    "n": "Butiken anger bara märket Maxi-Cosi"
+  },
+  {
+   "v": "Thule Charm",
+   "s": "Modeller från Thule, Maxi-Cosi, Cybex, Nuna och BeSafe",
+   "a": "Thule Charm car seat adapter",
+   "p": 569,
+   "st": "Bara märke – verifiera modell",
+   "m": "Thule Charm 2-i-1",
+   "u": "https://www.thule.com/sv-se/strollers/strollers-accessories/thule-charm-car-seat-adapters-_-11500701",
+   "n": "Max 13 kg. Exakta modeller finns i Thules PDF – inte inlästa än"
+  },
+  {
+   "v": "Britax Römer Smile III / 4 / 5Z",
+   "s": "Britax Römer Baby-Safe Pro",
+   "a": "Britax Click & Go-adapter",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Smile III, Smile 4, Smile 5Z",
+   "u": "https://www.mypram.com/de/britax-roemer-smile-3-5-maxi-cosi-adapter.html",
+   "n": "Adaptern ingår med Smile 5Z enligt återförsäljare"
+  },
+  {
+   "v": "Britax Römer Smile III / 4 / 5Z",
+   "s": "Britax Römer Baby-Safe 5Z2",
+   "a": "Britax Click & Go-adapter",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Smile III, Smile 4, Smile 5Z",
+   "u": "https://www.mypram.com/de/britax-roemer-smile-3-5-maxi-cosi-adapter.html",
+   "n": "Adaptern ingår med Smile 5Z enligt återförsäljare"
+  },
+  {
+   "v": "Britax Römer Smile III / 4 / 5Z",
+   "s": "Britax Römer Baby-Safe Core",
+   "a": "Britax Click & Go-adapter",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Smile III, Smile 4, Smile 5Z",
+   "u": "https://www.mypram.com/de/britax-roemer-smile-3-5-maxi-cosi-adapter.html",
+   "n": "Adaptern ingår med Smile 5Z enligt återförsäljare"
+  },
+  {
+   "v": "Britax Römer Smile III / 4 / 5Z",
+   "s": "Britax Römer Baby-Safe 3 i-Size",
+   "a": "Britax Click & Go-adapter",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Smile III, Smile 4, Smile 5Z",
+   "u": "https://www.mypram.com/de/britax-roemer-smile-3-5-maxi-cosi-adapter.html",
+   "n": "Adaptern ingår med Smile 5Z enligt återförsäljare"
+  },
+  {
+   "v": "Britax Römer Smile III / 4 / 5Z",
+   "s": "Britax Römer Baby-Safe iSense",
+   "a": "Britax Click & Go-adapter",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Smile III, Smile 4, Smile 5Z",
+   "u": "https://www.mypram.com/de/britax-roemer-smile-3-5-maxi-cosi-adapter.html",
+   "n": "Adaptern ingår med Smile 5Z enligt återförsäljare"
+  },
+  {
+   "v": "Britax Römer Smile III / 4 / 5Z",
+   "s": "Maxi-Cosi Cabriofix",
+   "a": "Britax Click & Go-adapter",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Smile III, Smile 4, Smile 5Z",
+   "u": "https://www.mypram.com/de/britax-roemer-smile-3-5-maxi-cosi-adapter.html",
+   "n": ""
+  },
+  {
+   "v": "Britax Römer Smile III / 4 / 5Z",
+   "s": "Maxi-Cosi Pebble",
+   "a": "Britax Click & Go-adapter",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Smile III, Smile 4, Smile 5Z",
+   "u": "https://www.mypram.com/de/britax-roemer-smile-3-5-maxi-cosi-adapter.html",
+   "n": ""
+  },
+  {
+   "v": "Britax Römer Smile III / 4 / 5Z",
+   "s": "Maxi-Cosi Pebble Plus",
+   "a": "Britax Click & Go-adapter",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Smile III, Smile 4, Smile 5Z",
+   "u": "https://www.mypram.com/de/britax-roemer-smile-3-5-maxi-cosi-adapter.html",
+   "n": ""
+  },
+  {
+   "v": "Britax Römer Smile III / 4 / 5Z",
+   "s": "Maxi-Cosi Rock",
+   "a": "Britax Click & Go-adapter",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Smile III, Smile 4, Smile 5Z",
+   "u": "https://www.mypram.com/de/britax-roemer-smile-3-5-maxi-cosi-adapter.html",
+   "n": ""
+  },
+  {
+   "v": "Britax Römer Smile III / 4 / 5Z",
+   "s": "Cybex Cloud Z",
+   "a": "Britax Click & Go-adapter",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Smile III, Smile 4, Smile 5Z",
+   "u": "https://www.mypram.com/de/britax-roemer-smile-3-5-maxi-cosi-adapter.html",
+   "n": ""
+  },
+  {
+   "v": "Britax Römer Smile III / 4 / 5Z",
+   "s": "Cybex Aton M",
+   "a": "Britax Click & Go-adapter",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Smile III, Smile 4, Smile 5Z",
+   "u": "https://www.mypram.com/de/britax-roemer-smile-3-5-maxi-cosi-adapter.html",
+   "n": ""
+  },
+  {
+   "v": "Britax Römer Smile III / 4 / 5Z",
+   "s": "Cybex Cloud G",
+   "a": "Britax Click & Go-adapter",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Smile III, Smile 4, Smile 5Z",
+   "u": "https://www.mypram.com/de/britax-roemer-smile-3-5-maxi-cosi-adapter.html",
+   "n": ""
+  },
+  {
+   "v": "Britax Römer Smile III / 4 / 5Z",
+   "s": "Cybex Cloud T",
+   "a": "Britax Click & Go-adapter",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Smile III, Smile 4, Smile 5Z",
+   "u": "https://www.mypram.com/de/britax-roemer-smile-3-5-maxi-cosi-adapter.html",
+   "n": ""
+  },
+  {
+   "v": "Cybex Priam",
+   "s": "Maxi-Cosi Pebble",
+   "a": "Cybex Priam adapter för Maxi-Cosi och Cybex",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Priam fram till 2021",
+   "u": "https://mypram.com/en/cybex-priam-adapter-for-maxi-cosi-and-cybex.html",
+   "n": "Gäller Priam före 2022. Priam 4 (2022 och senare) har en egen adapter"
+  },
+  {
+   "v": "Cybex Priam",
+   "s": "Cybex Aton 5",
+   "a": "Cybex Priam adapter för Maxi-Cosi och Cybex",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Priam fram till 2021",
+   "u": "https://mypram.com/en/cybex-priam-adapter-for-maxi-cosi-and-cybex.html",
+   "n": "Gäller Priam före 2022. Priam 4 (2022 och senare) har en egen adapter"
+  },
+  {
+   "v": "Cybex Priam",
+   "s": "Cybex Aton 4",
+   "a": "Cybex Priam adapter för Maxi-Cosi och Cybex",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Priam fram till 2021",
+   "u": "https://mypram.com/en/cybex-priam-adapter-for-maxi-cosi-and-cybex.html",
+   "n": "Gäller Priam före 2022. Priam 4 (2022 och senare) har en egen adapter"
+  },
+  {
+   "v": "Cybex Priam",
+   "s": "Cybex Cloud Q",
+   "a": "Cybex Priam adapter för Maxi-Cosi och Cybex",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Priam fram till 2021",
+   "u": "https://mypram.com/en/cybex-priam-adapter-for-maxi-cosi-and-cybex.html",
+   "n": "Gäller Priam före 2022. Priam 4 (2022 och senare) har en egen adapter"
+  },
+  {
+   "v": "Cybex Priam",
+   "s": "Cybex Cloud Z i-Size",
+   "a": "Cybex Priam adapter för Maxi-Cosi och Cybex",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Priam fram till 2021",
+   "u": "https://mypram.com/en/cybex-priam-adapter-for-maxi-cosi-and-cybex.html",
+   "n": "Gäller Priam före 2022. Priam 4 (2022 och senare) har en egen adapter"
+  },
+  {
+   "v": "Cybex Priam",
+   "s": "Cybex Aton Q i-Size",
+   "a": "Cybex Priam adapter för Maxi-Cosi och Cybex",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Priam fram till 2021",
+   "u": "https://mypram.com/en/cybex-priam-adapter-for-maxi-cosi-and-cybex.html",
+   "n": "Gäller Priam före 2022. Priam 4 (2022 och senare) har en egen adapter"
+  },
+  {
+   "v": "Cybex Priam",
+   "s": "Cybex Aton Q",
+   "a": "Cybex Priam adapter för Maxi-Cosi och Cybex",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Priam fram till 2021",
+   "u": "https://mypram.com/en/cybex-priam-adapter-for-maxi-cosi-and-cybex.html",
+   "n": "Gäller Priam före 2022. Priam 4 (2022 och senare) har en egen adapter"
+  },
+  {
+   "v": "Nuna Triv Next",
+   "s": "Nuna Pipa Next",
+   "a": "Nuna ring adapter (följer med vagnen)",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Triv Next",
+   "u": "https://strolleria.com/collections/strollers-compatible-with-nuna-pipa?page=2",
+   "n": "Källan är en amerikansk återförsäljare. Nuna anger Pipa Next och Pipa Lite för Mixx Next, kontrollera med Nuna"
+  },
+  {
+   "v": "Nuna Triv Next",
+   "s": "Nuna Pipa Lite",
+   "a": "Nuna ring adapter (följer med vagnen)",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Triv Next",
+   "u": "https://strolleria.com/collections/strollers-compatible-with-nuna-pipa?page=2",
+   "n": "Källan är en amerikansk återförsäljare. Nuna anger Pipa Next och Pipa Lite för Mixx Next, kontrollera med Nuna"
+  },
+  {
+   "v": "Nuna Demi Next",
+   "s": "Nuna Pipa Next",
+   "a": "Nuna ring adapter (följer med vagnen)",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Demi Next",
+   "u": "https://strolleria.com/collections/strollers-compatible-with-nuna-pipa?page=2",
+   "n": "Källan är en amerikansk återförsäljare. Nuna anger Pipa Next och Pipa Lite för Mixx Next, kontrollera med Nuna"
+  },
+  {
+   "v": "Nuna Demi Next",
+   "s": "Nuna Pipa Lite",
+   "a": "Nuna ring adapter (följer med vagnen)",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Demi Next",
+   "u": "https://strolleria.com/collections/strollers-compatible-with-nuna-pipa?page=2",
+   "n": "Källan är en amerikansk återförsäljare. Nuna anger Pipa Next och Pipa Lite för Mixx Next, kontrollera med Nuna"
+  },
+  {
+   "v": "Nuna Swiv",
+   "s": "Nuna Pipa Next",
+   "a": "Nuna ring adapter (följer med vagnen)",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Swiv",
+   "u": "https://strolleria.com/collections/strollers-compatible-with-nuna-pipa?page=2",
+   "n": "Källan är en amerikansk återförsäljare. Nuna anger Pipa Next och Pipa Lite för Mixx Next, kontrollera med Nuna"
+  },
+  {
+   "v": "Nuna Swiv",
+   "s": "Nuna Pipa Lite",
+   "a": "Nuna ring adapter (följer med vagnen)",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Swiv",
+   "u": "https://strolleria.com/collections/strollers-compatible-with-nuna-pipa?page=2",
+   "n": "Källan är en amerikansk återförsäljare. Nuna anger Pipa Next och Pipa Lite för Mixx Next, kontrollera med Nuna"
   }
  ]
 }

@@ -200,7 +200,7 @@ def bygg_par(v: str, s: str, r: dict) -> None:
     body = f"""<h1>{e(rubrik)}</h1>
 <div class="answer"><div class="mark">{BOCK}</div><div><h2>{svar}</h2><p>Med rätt adapter klickar ni fast {e(s)} direkt på {e(v)}.</p></div></div>
 <div class="box"><h3>Det här behöver ni</h3><div class="row"><b>{e(r['a'])}</b><span>{e(pris)}</span></div>
-<a class="btn" href="{e(r['u'])}" target="_blank" rel="noopener">Till produkten hos {e(butik(r['u']))} ↗</a>
+<a class="btn" href="{e(r['u'])}" target="_blank" rel="noopener">{'Se tillverkarens lista' if re.search(r"\.pdf|support\.|/faq|storyblok", r['u']) else 'Till produkten hos ' + e(butik(r['u']))} ↗</a>
 <p class="small">Gäller vagnmodellerna: {e(r['m'])}. Uppgiften kommer från: <span class="badge {kl}">{e(kt)}</span></p></div>
 {('<h2>Bra att veta</h2>' + notes) if notes else ''}
 {andra_html}
