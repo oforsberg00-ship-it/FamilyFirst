@@ -18,6 +18,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1160px;margin:0 auto}
+[hidden]{display:none!important}
 .page{display:none}.page.on{display:block}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 24px;border-radius:14px;border:0;background:var(--acc);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
 .btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
@@ -483,7 +484,7 @@ function renderSalj(){
  if(ls.sec!=='alla')rows=rows.filter(l=>l.section===ls.sec);
  rows.sort(ls.sort==='cheap'?(a,b)=>(a.price??1e9)-(b.price??1e9):ls.sort==='end'?(a,b)=>new Date(a.endDate||8e15)-new Date(b.endDate||8e15):(a,b)=>(b.id>a.id?1:-1));
  rows.sort((a,b)=>((fitOf(b)||[])[0]==='yes')-((fitOf(a)||[])[0]==='yes'));
- if(!L.length){$('grid').innerHTML='<div class="empty">Annonserna hämtas varje timme. Kom tillbaka om en stund.</div>';$('moreBtn').hidden=true;return}
+ if(!L.length){$('grid').innerHTML=location.protocol==='file:'?'<div class="empty">Annonserna visas bara på webbsidan, inte i en sparad fil. Öppna <a href="https://oforsberg00-ship-it.github.io/FamilyFirst/#salj">oforsberg00-ship-it.github.io/FamilyFirst</a>.</div>':'<div class="empty">Annonserna hämtas varje timme. Kom tillbaka om en stund.</div>';$('moreBtn').hidden=true;return}
  if(!rows.length){$('grid').innerHTML='<div class="empty">Inga annonser matchar just nu. Prova att ta bort filtret eller söka på något annat.</div>';$('moreBtn').hidden=true;return}
  $('grid').innerHTML=rows.slice(0,ls.n).map(l=>{const f=fitOf(l);return `<a class="ad" href="${esc(l.url)}" target="_blank" rel="noopener"><div class="img">${l.image?`<img src="${esc(l.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'Ingen bild'}</div><div class="b">${f?`<span class="fit ${f[0]}">${esc(f[1])}</span>`:''}<h3>${esc(l.title)}</h3><span class="pr">${esc(kr(l.price))}</span><span class="meta">${l.buyNow?'Köp nu':'Auktion'+(l.bids?' · '+l.bids+' bud':'')}${l.endDate?' · '+esc(left(l.endDate)):''}</span><span class="go">${l.source==='Tradera'?'Till annonsen på Tradera':'Till butiken '+esc(l.source)} ↗</span></div></a>`}).join('');
  $('moreBtn').hidden=rows.length<=ls.n;
