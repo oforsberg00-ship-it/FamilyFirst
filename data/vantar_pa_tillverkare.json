@@ -1,0 +1,105 @@
+{
+ "varfor": "Borttagna ur guiden 15 dec 2026: tillverkaren publicerar ingen lista över babyskydd som passar. Läggs tillbaka i site/compat.json när tillverkaren bekräftat.",
+ "rader": [
+  {
+   "v": "Mutsy Nexo",
+   "s": "Maxi-Cosi Pebble",
+   "a": "Mutsy Nexo adapter för Maxi-Cosi och Cybex",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Nexo",
+   "u": "https://www.babyhuys.com/en/mutsy-nexo-adapter-maxi-cosi",
+   "n": ""
+  },
+  {
+   "v": "Mutsy Nexo",
+   "s": "Maxi-Cosi Cabriofix",
+   "a": "Mutsy Nexo adapter för Maxi-Cosi och Cybex",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Nexo",
+   "u": "https://www.babyhuys.com/en/mutsy-nexo-adapter-maxi-cosi",
+   "n": ""
+  },
+  {
+   "v": "Mutsy Nexo",
+   "s": "Maxi-Cosi Citi",
+   "a": "Mutsy Nexo adapter för Maxi-Cosi och Cybex",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Nexo",
+   "u": "https://www.babyhuys.com/en/mutsy-nexo-adapter-maxi-cosi",
+   "n": ""
+  },
+  {
+   "v": "Mutsy Nexo",
+   "s": "Cybex Aton",
+   "a": "Mutsy Nexo adapter för Maxi-Cosi och Cybex",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Nexo",
+   "u": "https://www.babyhuys.com/en/mutsy-nexo-adapter-maxi-cosi",
+   "n": ""
+  },
+  {
+   "v": "Mutsy Nexo",
+   "s": "Cybex Aton 4",
+   "a": "Mutsy Nexo adapter för Maxi-Cosi och Cybex",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Nexo",
+   "u": "https://www.babyhuys.com/en/mutsy-nexo-adapter-maxi-cosi",
+   "n": ""
+  },
+  {
+   "v": "Mutsy Nexo",
+   "s": "Cybex Aton Q",
+   "a": "Mutsy Nexo adapter för Maxi-Cosi och Cybex",
+   "p": null,
+   "st": "Återförsäljare – verifiera",
+   "m": "Nexo",
+   "u": "https://www.babyhuys.com/en/mutsy-nexo-adapter-maxi-cosi",
+   "n": ""
+  },
+  {
+   "v": "Mutsy Evo",
+   "s": "Modeller från Maxi-Cosi, Cybex och Joie",
+   "a": "Mutsy Maxi-Cosi / Joie / Cybex adapter för Evo (DIVEVOMC)",
+   "p": null,
+   "st": "Bara märke – verifiera modell",
+   "m": "Evo",
+   "u": "https://www.babyartikel.de/en/prod/mutsy-maxi-cosi-adapter-fuer-evo",
+   "n": "Butiken anger bara märken"
+  },
+  {
+   "v": "Easywalker Harvey / Jimmey",
+   "s": "Modeller från Maxi-Cosi, Cybex, BeSafe och Kiddy",
+   "a": "Easywalker adapterset för babyskydd, Harvey och Jimmey",
+   "p": null,
+   "st": "Bara märke – verifiera modell",
+   "m": "Harvey, Harvey², Harvey³, Harvey⁵, Harvey NXT, Jimmey",
+   "u": "https://www.mypram.com/en/easywalker-harvey-jimmey-maxi-cosi-adapter.html",
+   "n": "Max 13 kg i babyskyddet på vagnen. Easywalker har en egen lista per modell"
+  },
+  {
+   "v": "Mutsy Nio",
+   "s": "Modeller från Maxi-Cosi, Cybex, BeSafe och Kiddy",
+   "a": "Mutsy Nio Car Seat Adapters",
+   "p": null,
+   "st": "Bara märke – verifiera modell",
+   "m": "Nio",
+   "u": "https://babyhuys.com/en/mutsy-nio-autostoeladapters",
+   "n": "Butiken anger bara märken"
+  },
+  {
+   "v": "Mutsy iGo",
+   "s": "Modeller från Maxi-Cosi",
+   "a": "Mutsy iGo Maxi-Cosi Adapter",
+   "p": null,
+   "st": "Bara märke – verifiera modell",
+   "m": "iGo",
+   "u": "https://www.desertcart.com.cy/products/68915741",
+   "n": "Butiken anger bara märket Maxi-Cosi"
+  }
+ ]
+}
