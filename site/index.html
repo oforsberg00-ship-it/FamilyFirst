@@ -349,6 +349,7 @@ details.also summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48
 <section class="page" id="p-salj">
 <div class="tool-head band"><div class="wrap"><h1>Köp och sälj</h1><p>Begagnade vagnar, babyskydd och adaptrar, med märkning av vad som passar er. Köpet sker hos säljaren på Tradera, Blocket eller Marketplace.</p></div></div>
 <div class="band" style="padding-top:0"><div class="wrap">
+<div class="mine" id="mine"></div>
 <!-- FLER-KALLOR start: flik för Blocket och Marketplace. Ta bort allt mellan start och slut (här, i stilen och i skriptet) för att plocka bort den. -->
 <div class="modesw" id="srcSw" role="group" aria-label="Var vill ni leta?" hidden><button data-src="tradera" aria-pressed="true">Annonser från Tradera</button><button data-src="fler" aria-pressed="false">Blocket och Marketplace</button></div>
 <div id="srcFler" hidden>
@@ -359,7 +360,6 @@ details.also summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48
 </div>
 <!-- FLER-KALLOR slut -->
 <div id="srcTradera">
-<div class="mine" id="mine"></div>
 <div class="filters">
 <input id="q" type="search" placeholder="Sök, till exempel Pebble eller Fox-adapter" aria-label="Sök bland annonserna">
 <select id="sort" aria-label="Sortera"><option value="new">Nyast först</option><option value="cheap">Lägst pris</option><option value="dear">Högst pris</option><option value="end">Slutar snart</option></select>
@@ -404,7 +404,9 @@ blockquote{margin:22px 0;padding:18px 22px;border-left:4px solid var(--acc);back
 /* FLER-KALLOR */
 #srcFler .vrow .acts{flex-direction:row}
 #srcFler .vrow .acts a.buy.fb{background:#1b4fa0}
+#p-salj.fler #mine .switch{display:none}
 #srcFler .ok{color:var(--band);font-weight:700}
+.linkbtn{background:none;border:0;padding:4px 0;color:var(--accd);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:inherit}
 </style>
 <section class="page" id="p-om">
 <div class="pagehead band"><div class="wrap"><p class="kicker">Om oss</p><h1>Två kollegor som tyckte att det borde vara enklare</h1></div></div>
@@ -587,7 +589,7 @@ function begagnat(f){const ls=((LD&&LD.listings)||[]).filter(f);const pr=ls.map(
 // Viktiga anmärkningar: [vagn-regex, babyskydd-regex, text]. Läses även av scripts/bygg_sidor.py.
 const NOTES=/*NOTES*/[["", "Baby-Safe 5Z", "Britax Römer har frivilligt återkallat alla Baby-Safe 5Z och vissa 5Z2 tillverkade före 21 oktober 2023, eftersom bärhandtaget kan lossna. Kontrollera tillverkningsdatum."], ["YOYO", "YOYO", "Bara den Babyzen-märkta versionen passar YOYO. Den vanliga BeSafe-versionen har en annan anslutning."], ["Urban Glide 3 Double", "", "Adaptern är godkänd för barn upp till 9 kg. Höger sufflett ska tas av."], ["^Thule Urban Glide 3$", "", "Adaptern är godkänd för barn upp till 9 kg."], ["^Thule Urban Glide 3$", "Mico (30|NXT)", "Med det här babyskyddet måste vagnens sufflett tas av."], ["Donkey|Bee ", "", "Adaptern är godkänd för barn upp till 13 kg."], ["Donkey", "", "Gäller Mono och Duo. Donkey Twin behöver en annan adapter."], ["^Bugaboo Donkey 5$", "Otter", "Bugaboo listar Otter bara för Donkey 5 i Duo-läge."], ["Bee [356]", "", "Samma adapter passar alla Bee-generationer, men vilka babyskydd som passar skiljer sig mellan dem."], ["^Thule Sleek$", "", "Vi visar bara babyskydd som Thule listar för både första Sleek och Sleek 2. Adaptern sitter i huvudpositionen."], ["^Cybex Priam$", "", "Gäller Priam tillverkad före 2022. Priam 4 (2022 och senare) har en egen adapter för alla Cybex-babyskydd."], ["^Stokke Xplory X$", "", "Gäller Xplory X och äldre Xplory från serienummer 24770. Babyskydd från Stokke by BeSafe och Stokke by Nuna passar utan adapter."], ["Litetrax", "i-Snug", "Joie listar i-Snug 2, men en kund uppger att den inte passade. Prova gärna innan ni köper."], ["Litetrax", "", "Gäller Trax-vagnar från 2023."], ["UPPAbaby", "", "Listan gäller europeiska babyskydd och kommer från en återförsäljare. Gäller Vista och Cruz från 2015, inte äldre."], ["^Nuna Mixx Next$", "", "Ringadaptern följer med Mixx Next. Äldre Mixx2 hade en annan adapter."], ["Easywalker", "", "Easywalker anger max 13 kg i babyskyddet när det sitter på vagnen."], ["Charm", "", "Adaptern är godkänd för barn upp till 13 kg."], ["Butterfly", "", "Gäller första Butterfly (2022). Butterfly 2 behöver en annan adapter."], ["Day5", "", "Gäller Day5. Day+, Day3 och äldre behöver en annan adapter."], ["Emmaljunga", "", "Passar bara Sento, NXT 3.0-serien, ALU S och ALU S AIR. Inte Edge, Mondial De Luxe, Duo S, Super Viking eller Viking."]]/*/NOTES*/.map(([vr,sr,t])=>[(v,s)=>(!vr||new RegExp(vr).test(v))&&(!sr||new RegExp(sr).test(s||'')),t]);
 let st={mode:'vagn',k:1,step:3,vb:'Bugaboo',v:'Bugaboo Fox',sb:'Maxi-Cosi',s:'Maxi-Cosi Pebble Plus'};
-try{Object.assign(st,JSON.parse(localStorage.getItem('passar-det-2')||'{}'))}catch(e){}
+let harValt=false;try{harValt=!!localStorage.getItem('passar-det-2');Object.assign(st,JSON.parse(localStorage.getItem('passar-det-2')||'{}'))}catch(e){}
 if(!V.includes(st.v)){st.v=null;st.step=1}
 if(!S.includes(st.s)){st.s=null;if(st.step===3)st.step=st.v?2:1}
 if(st.mode!=='skydd')st.mode='vagn';if(!st.s)st.k=1;st.annons=false;
@@ -747,8 +749,8 @@ $('p-kolla').addEventListener('click',e=>{
   else if(d.sb){st.sb=d.sb}
   else if(d.s){st.s=d.s;st.sb=sb(d.s);st.k=2;st.annons=false;st.allv=false}
   else if(d.visa){st.mode='vagn';st.v=d.visa;st.vb=vb(d.visa);st.step=3;st.all=false}
-  else if(d.salj){ls.q=d.salj;ls.sec='alla';ls.only=false;ls.n=48;$('q').value=ls.q;visaKalla('tradera');location.hash='salj';return}
-  else if(d.paket){ls.q='';ls.sec=SECS.some(x=>x.id==='vagnar')?'vagnar':'alla';ls.only=false;ls.n=48;$('q').value='';visaKalla('tradera');location.hash='salj';return}
+  else if(d.salj){ls.q=d.salj;ls.sec='alla';ls.only=false;ls.match=true;ls.n=48;$('q').value=ls.q;visaKalla('tradera');location.hash='salj';return}
+  else if(d.paket){ls.q='';ls.sec=SECS.some(x=>x.id==='vagnar')?'vagnar':'alla';ls.only=false;ls.match=true;ls.n=48;$('q').value='';visaKalla('tradera');location.hash='salj';return}
   else if(d.annons){st.annons=!st.annons;renderTool();$('opt2').scrollIntoView({block:'start'});return}
   else if(d.allv){st.allv=!st.allv;renderTool();return}
   else if(d.jump){$(d.jump).scrollIntoView({behavior:'smooth',block:'start'});return}
@@ -782,30 +784,31 @@ $('traps').innerHTML=TRAPS.map(([t,p,x,u])=>`<div class="li"><div><span class="t
 
 const L=(LD&&LD.listings)||[];
 const SECS=(LD&&LD.sections)||[];
-let ls={sec:'alla',q:'',sort:'new',only:false,n:48};
+let ls={sec:'alla',q:'',sort:'new',only:false,match:false,n:48};
 try{Object.assign(ls,JSON.parse(localStorage.getItem('passar-det-salj')||'{}'));ls.n=48}catch(e){}
 const kr=v=>v==null?'':Math.round(v).toLocaleString('sv-SE')+' kr';
 function fitOf(l){
+ const M=ls.match;
  if(l.section==='adaptrar'&&l.vagn){
-  if(st.v&&l.vagn===st.v)return['yes','Passar din '+st.v];
+  if(M&&st.v&&l.vagn===st.v)return['yes','Passar din '+st.v];
   return['maybe','Adapter för '+l.vagn];
  }
  if(l.section==='babyskydd'&&l.skydd){
-  if(st.v&&match(st.v,l.skydd))return['yes','Passar din '+st.v];
+  if(M&&st.v&&match(st.v,l.skydd))return['yes','Passar din '+st.v];
   return['maybe','Trolig modell: '+l.skydd];
  }
  if(l.section==='vagnar'&&l.vagn){
-  if(st.s&&match(l.vagn,st.s))return['yes','Passar ditt '+st.s];
+  if(M&&st.s&&match(l.vagn,st.s))return['yes','Passar ditt '+st.s];
   return['maybe','Trolig modell: '+l.vagn];
  }
  return null;
 }
 function left(d){if(!d)return'';const ms=new Date(d)-Date.now();if(ms<=0)return'Avslutad';const h=Math.floor(ms/36e5);return h<24?'Slutar om '+h+' tim':(Math.floor(h/24)===1?'Slutar om 1 dag':'Slutar om '+Math.floor(h/24)+' dagar')}
 function renderSalj(){
- try{localStorage.setItem('passar-det-salj',JSON.stringify({sec:ls.sec,q:ls.q,sort:ls.sort,only:ls.only}))}catch(e){}
- $('mine').innerHTML=st.v?`<span>Er utrustning: <b>${esc(st.v)}</b>${st.s?' och <b>'+esc(st.s)+'</b>':''}</span><a href="#kolla">Ändra</a><label class="switch"><input type="checkbox" id="only" ${ls.only?'checked':''}>Visa bara det som passar</label>`:`<span>Välj er vagn och ert babyskydd så ser ni vad som passar.</span><a href="#kolla">Välj utrustning</a>`;
+ try{localStorage.setItem('passar-det-salj',JSON.stringify({sec:ls.sec,q:ls.q,sort:ls.sort,only:ls.only,match:ls.match}))}catch(e){}
+ $('mine').innerHTML=ls.match&&st.v?`<span>Matchar mot: <b>${esc(st.v)}</b>${st.s?' och <b>'+esc(st.s)+'</b>':''}</span><a href="#kolla">Ändra</a><label class="switch"><input type="checkbox" id="only" ${ls.only?'checked':''}>Visa bara det som passar</label><button class="linkbtn" data-match="0">Sluta matcha</button>`:`<span>Bläddra fritt bland allt. Har ni redan en vagn eller ett babyskydd?</span><button class="linkbtn" data-match="1">Visa vad som passar det ni har</button>`;
  const q=ls.q.toLowerCase().trim();
- let rows=L.filter(l=>(!q||l.title.toLowerCase().includes(q))&&(!ls.only||(fitOf(l)||[])[0]==='yes'));
+ let rows=L.filter(l=>(!q||l.title.toLowerCase().includes(q))&&(!(ls.match&&ls.only)||(fitOf(l)||[])[0]==='yes'));
  const counts={};rows.forEach(l=>counts[l.section]=(counts[l.section]||0)+1);
  $('tabs').innerHTML=[['alla','Allt',rows.length],...SECS.map(s=>[s.id,s.name,counts[s.id]||0]).filter(x=>x[2]||x[0]===ls.sec)].map(([id,n,c])=>`<button data-sec="${esc(id)}" aria-pressed="${id===ls.sec}">${esc(n)}<small>${c}</small></button>`).join('');
  if(ls.sec!=='alla')rows=rows.filter(l=>l.section===ls.sec);
@@ -816,7 +819,7 @@ function renderSalj(){
  $('grid').innerHTML=rows.slice(0,ls.n).map(l=>{const f=fitOf(l);return `<a class="ad" href="${esc(l.url)}" target="_blank" rel="noopener"><div class="img">${l.image?`<img src="${esc(l.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'Ingen bild'}</div><div class="b">${f?`<span class="fit ${f[0]}">${esc(f[1])}</span>`:''}<h3>${esc(l.title)}</h3><span class="pr">${esc(kr(l.price))}</span><span class="meta">${l.buyNow?'Köp nu':'Auktion'+(l.bids?' · '+l.bids+' bud':'')}${l.endDate?' · '+esc(left(l.endDate)):''}</span><span class="go">${l.source==='Tradera'?'Till annonsen på Tradera':'Till butiken '+esc(l.source)} ↗</span></div></a>`}).join('');
  $('moreBtn').hidden=rows.length<=ls.n;
 }
-$('p-salj').addEventListener('click',e=>{const b=e.target.closest('button[data-sec]');if(b){ls.sec=b.dataset.sec;ls.n=48;renderSalj()}});
+$('p-salj').addEventListener('click',e=>{const m=e.target.closest('button[data-match]');if(m){ls.match=m.dataset.match==='1';if(ls.match&&(!st.v||!harValt)){renderSalj();location.hash='kolla';return}if(!ls.match)ls.only=false;renderSalj();if(typeof renderFler==='function'&&!$('srcFler').hidden)renderFler();return}const b=e.target.closest('button[data-sec]');if(b){ls.sec=b.dataset.sec;ls.n=48;renderSalj()}});
 $('p-salj').addEventListener('change',e=>{if(e.target.id==='only'){ls.only=e.target.checked;renderSalj()}if(e.target.id==='sort'){ls.sort=e.target.value;renderSalj()}});
 $('q').addEventListener('input',e=>{ls.q=e.target.value;ls.n=48;renderSalj()});
 $('moreBtn').addEventListener('click',()=>{ls.n+=48;renderSalj()});
@@ -826,18 +829,23 @@ if(LD&&LD.updated)$('srcNote').textContent=`Annonserna kommer från Tradera och 
 // FLER-KALLOR start: länkar till sökningen hos Blocket och Marketplace. Sätt till false för att dölja fliken.
 const FLER_KALLOR=true;
 let src='tradera';try{src=localStorage.getItem('passar-det-kalla')||'tradera'}catch(e){}
-const sokord=n=>n.replace(/^Stokke \/ Babyzen /,'Babyzen ').replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim();
+const sokord=n=>n.replace(/^Stokke \/ Babyzen /,'Babyzen ').replace(/ \/ .*$/,'').replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim();
 const blocketUrl=n=>'https://www.blocket.se/recommerce/forsale/search?q='+encodeURIComponent(sokord(n));
 const fbUrl=n=>'https://www.facebook.com/marketplace/search/?query='+encodeURIComponent(sokord(n));
-function flerRad(n,meta){return `<div class="vrow"><b>${esc(n)}</b><span class="meta">${meta}</span><span class="acts"><a class="buy" href="${esc(blocketUrl(n))}" target="_blank" rel="noopener nofollow">Blocket ↗</a><a class="buy fb" href="${esc(fbUrl(n))}" target="_blank" rel="noopener nofollow">Marketplace ↗</a></span></div>`}
+let allf=0;
+const KAT=[['Barnvagnar','barnvagn'],['Syskonvagnar','syskonvagn'],['Sittvagnar och sulkys','sittvagn'],['Babyskydd','babyskydd'],['Bilbarnstolar','bilbarnstol'],['Adaptrar till babyskydd','babyskydd adapter'],['Åkpåsar','åkpåse'],['Babysitters','babysitter'],['Spjälsängar','spjälsäng'],['Bärselar','bärsele']];
+function flerRad(n,meta,q){q=q||n;return `<div class="vrow"><b>${esc(n)}</b><span class="meta">${meta}</span><span class="acts"><a class="buy" href="${esc(blocketUrl(q))}" target="_blank" rel="noopener nofollow">Blocket ↗</a><a class="buy fb" href="${esc(fbUrl(q))}" target="_blank" rel="noopener nofollow">Marketplace ↗</a></span></div>`}
 function renderFler(){
  const q=norm($('flerQ').value);let h='';
- const tag=(n,typ)=>{if(typ==='v'&&st.s&&n!==st.v)return match(n,st.s)?'Barnvagn · <span class="ok">passar ert '+esc(st.s)+'</span>':'Barnvagn';if(typ==='s'&&st.v&&n!==st.s)return match(st.v,n)?'Babyskydd · <span class="ok">passar er '+esc(st.v)+'</span>':'Babyskydd';return typ==='v'?'Barnvagn':'Babyskydd'};
+ const tag=(n,typ)=>{if(!ls.match)return typ==='v'?'Barnvagn':'Babyskydd';if(typ==='v'&&st.s&&n!==st.v)return match(n,st.s)?'Barnvagn · <span class="ok">passar ert '+esc(st.s)+'</span>':'Barnvagn';if(typ==='s'&&st.v&&n!==st.s)return match(st.v,n)?'Babyskydd · <span class="ok">passar er '+esc(st.v)+'</span>':'Babyskydd';return typ==='v'?'Barnvagn':'Babyskydd'};
  if(q){
   const hv=V.filter(v=>norm(v).includes(q)),hs=S.filter(s=>norm(s).includes(q));
   const all=[...hv.map(v=>[v,'v']),...hs.map(s=>[s,'s'])].sort((a,b)=>/passar/.test(tag(...b))-/passar/.test(tag(...a))).slice(0,30);
   h+=all.map(([n,t])=>flerRad(n,tag(n,t))).join('');
   h+=flerRad($('flerQ').value.trim(),'Er egen sökning');
+ }else if(!ls.match){
+  h+='<h4>Bläddra efter kategori</h4>'+KAT.map(([n,s])=>flerRad(n,'Kategori',s)).join('');
+  h+=`<h4>Barnvagnar vi har koll på</h4>`+V.slice(0,allf?V.length:12).map(v=>flerRad(v,'Barnvagn')).join('')+(allf?'':`<div class="actions"><button class="btn ghost" data-allf="1">Visa alla ${V.length} vagnar</button></div>`);
  }else if(st.s&&st.mode==='skydd'||st.s&&!st.v){
   h+=`<h4>Vagnar som passar ert ${esc(st.s)}</h4>`+vagnarFor(st.s).map(v=>flerRad(v,'Barnvagn · <span class="ok">passar</span>')).join('');
  }else if(st.v){
@@ -849,12 +857,13 @@ function renderFler(){
 }
 function visaKalla(k){
  if(!FLER_KALLOR)k='tradera';src=k;try{localStorage.setItem('passar-det-kalla',k)}catch(e){}
- $('srcSw').hidden=!FLER_KALLOR;$('srcTradera').hidden=k!=='tradera';$('srcFler').hidden=k!=='fler';
+ $('srcSw').hidden=!FLER_KALLOR;$('p-salj').classList.toggle('fler',k==='fler');$('srcTradera').hidden=k!=='tradera';$('srcFler').hidden=k!=='fler';
  $('srcSw').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.src===k));
  if(k==='fler')renderFler();
 }
 $('srcSw').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(b)visaKalla(b.dataset.src)});
 $('flerQ').addEventListener('input',renderFler);
+$('flerList').addEventListener('click',e=>{if(e.target.closest('[data-allf]')){allf=1;renderFler()}});
 visaKalla(src);
 // FLER-KALLOR slut
 function saljForm(){
