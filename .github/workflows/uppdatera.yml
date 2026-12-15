@@ -8,7 +8,7 @@ on:
     branches: [main]          # publicera direkt när ny kod laddas upp
 
 permissions:
-  contents: read
+  contents: write   # för att spara historiken på grenen historik
   pages: write
   id-token: write
 
@@ -32,6 +32,27 @@ jobs:
           TRADERA_APP_ID: ${{ secrets.TRADERA_APP_ID }}
           TRADERA_APP_KEY: ${{ secrets.TRADERA_APP_KEY }}
         run: python scripts/fetch_tradera.py
+      - name: Hämta historiken (grenen historik)
+        run: |
+          if git ls-remote --exit-code --heads origin historik >/dev/null; then
+            git fetch -q --depth=1 origin historik
+            git worktree add -q historik FETCH_HEAD
+            git -C historik checkout -q -B historik
+          else
+            git worktree add -q --detach historik
+            git -C historik checkout -q --orphan historik
+            git -C historik rm -rq --cached . && find historik -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          fi
+      - name: Uppdatera statistiken över annonserna
+        run: python scripts/historik.py
+      - name: Spara historiken
+        run: |
+          cd historik
+          git config user.name "familyfirst-statistik"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Historik $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          git push -q origin historik || (git pull -q --rebase origin historik && git push -q origin historik)
       - name: Hämta nya produkter från butikernas flöden
         env:
           FEEDS: ${{ secrets.FEEDS }}

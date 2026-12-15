@@ -134,7 +134,20 @@ def to_listing(item: dict, cats: dict[int, list[str]]) -> dict:
         "adapterFor": matchning.adapter_for_marke(title) if sektion == "adaptrar" else None,
         "source": "Tradera",
         "kind": "begagnat",
+        "start": item.get("startDate"),
+        "ort": ort(item),
     }
+
+
+def ort(item: dict) -> str | None:
+    """Säljarens ort om API:et anger den (för statistik per region; inga säljarnamn sparas)."""
+    for k in ("sellerCity", "city", "itemCity", "location", "itemLocation", "sellerLocation"):
+        v = item.get(k)
+        if isinstance(v, dict):
+            v = v.get("city") or v.get("name")
+        if isinstance(v, str) and v.strip():
+            return v.strip()
+    return None
 
 
 def fetch_category(category_id: int, cats: dict[int, list[str]]) -> list[dict]:
@@ -147,6 +160,9 @@ def fetch_category(category_id: int, cats: dict[int, list[str]]) -> list[dict]:
             "onlyItemsWithThumbnail": True,
         })
         items = (result or {}).get("items") or []
+        if items and page == 1 and not getattr(fetch_category, "_visat", False):
+            fetch_category._visat = True
+            print("  Fält i Traderas svar:", ", ".join(sorted(items[0].keys())))
         listings += [to_listing(i, cats) for i in items if not i.get("isEnded")]
         total_pages = (result or {}).get("totalNumberOfPages") or 1
         print(f"  sida {page}/{total_pages}: {len(items)} annonser")
