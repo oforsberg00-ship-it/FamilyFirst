@@ -354,6 +354,8 @@ details.also summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48
 <div class="modesw" id="srcSw" role="group" aria-label="Var vill ni leta?" hidden><button data-src="tradera" aria-pressed="true">Annonser från Tradera</button><button data-src="fler" aria-pressed="false">Blocket och Marketplace</button></div>
 <div id="srcFler" hidden>
 <p class="hint" style="max-width:42em">Här visar vi inga annonser. Knapparna öppnar sökningen hos Blocket eller Facebook Marketplace. Kolla passformen här och läs säkerhetsråden innan ni köper.</p>
+<div class="filters ortrad"><label class="ortlbl">Var vill ni leta?<select id="flerOrt" aria-label="Välj län"></select></label><button class="btn ghost" id="flerNara" type="button">Närmast mig</button></div>
+<p class="hint" id="flerOrtInfo"></p>
 <div class="filters"><input id="flerQ" type="search" placeholder="Sök modell, till exempel Bugaboo Fox eller Cloud T" aria-label="Sök modell"></div>
 <div class="vlist" id="flerList"></div>
 <p class="src-note">Köpet sker direkt mellan er och säljaren. Vi har inget samarbete med Blocket eller Meta och ser inte vad ni gör där. <a href="#sakerhet">Så köper ni begagnat tryggt</a>.</p>
@@ -405,6 +407,10 @@ blockquote{margin:22px 0;padding:18px 22px;border-left:4px solid var(--acc);back
 #srcFler .vrow .acts{flex-direction:row}
 #srcFler .vrow .acts a.buy.fb{background:#1b4fa0}
 #p-salj.fler #mine .switch{display:none}
+#srcFler .ortrad{align-items:end}
+#srcFler .ortlbl{display:grid;gap:4px;font-weight:700;font-size:14px;flex:1 1 220px}
+#srcFler .ortlbl select{min-height:48px}
+#srcFler #flerNara{min-height:48px}
 #srcFler .ok{color:var(--band);font-weight:700}
 .linkbtn{background:none;border:0;padding:4px 0;color:var(--accd);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:inherit}
 </style>
@@ -446,7 +452,7 @@ blockquote{margin:22px 0;padding:18px 22px;border-left:4px solid var(--acc);back
 <p>Sajten har inga konton, inga formulär och ingen statistik eller annonsspårning. Vi använder inga kakor.</p>
 <p>Dina val i guiden och filtren under Köp och sälj sparas bara i din egen webbläsare, så att de finns kvar nästa gång. Vi kan inte se dem. Du tar bort dem genom att rensa webbplatsdata i webbläsaren.</p>
 <h2>Andra tjänster</h2>
-<p>Sajten ligger hos GitHub Pages. GitHub tar emot din IP-adress när sidan laddas, som alla webbservrar gör. Bilderna i annonserna under Köp och sälj hämtas direkt från Tradera, och när du klickar på en annons hamnar du hos Tradera. Då gäller deras villkor. Samma sak gäller länkarna till Blocket och Facebook Marketplace.</p>
+<p>Sajten ligger hos GitHub Pages. GitHub tar emot din IP-adress när sidan laddas, som alla webbservrar gör. Bilderna i annonserna under Köp och sälj hämtas direkt från Tradera, och när du klickar på en annons hamnar du hos Tradera. Då gäller deras villkor. Samma sak gäller länkarna till Blocket och Facebook Marketplace. Om du trycker på Närmast mig frågar webbläsaren om din plats. Den används bara i din webbläsare för att välja närmaste län och skickas inte till oss eller någon annan. Länet du väljer sparas i din webbläsare.</p>
 <h2>Om du mejlar oss</h2>
 <p>Skickar du ett tips om en vagn som saknas använder vi bara mejlet för att svara och lägga in vagnen. Vi sparar det inte längre än vi behöver.</p>
 <h2>Om det ändras</h2>
@@ -829,13 +835,17 @@ if(LD&&LD.updated)$('srcNote').textContent=`Annonserna kommer från Tradera och 
 // FLER-KALLOR start: länkar till sökningen hos Blocket och Marketplace. Sätt till false för att dölja fliken.
 const FLER_KALLOR=true;
 let src='tradera';try{src=localStorage.getItem('passar-det-kalla')||'tradera'}catch(e){}
+const ORTER=[['Hela Sverige','',0,0,''],['Blekinge','0.300010',56.16,15.59,''],['Dalarna','0.300020',60.61,15.63,''],['Gotland','0.300009',57.64,18.29,''],['Gävleborg','0.300021',60.67,17.14,''],['Halland','0.300013',56.67,12.86,''],['Jämtland','0.300023',63.18,14.64,''],['Jönköping','0.300006',57.78,14.16,'jonkoping'],['Kalmar','0.300008',56.66,16.36,'kalmar'],['Kronoberg','0.300007',56.88,14.81,''],['Norrbotten','0.300025',65.58,22.15,''],['Skåne','0.300012',55.60,13.00,''],['Stockholm','0.300001',59.33,18.07,'stockholm'],['Södermanland','0.300004',59.37,16.51,''],['Uppsala','0.300003',59.86,17.64,'uppsala'],['Värmland','0.300017',59.40,13.51,''],['Västerbotten','0.300024',63.83,20.26,''],['Västernorrland','0.300022',62.39,17.31,''],['Västmanland','0.300019',59.61,16.55,''],['Västra Götaland','0.300014',57.71,11.97,'gothenburg'],['Örebro','0.300018',59.27,15.21,'orebro'],['Östergötland','0.300005',58.41,15.62,'']];
+let ort=0;try{ort=+localStorage.getItem('passar-det-ort')||0}catch(e){}
+const O=()=>ORTER[ort]||ORTER[0];
 const sokord=n=>n.replace(/^Stokke \/ Babyzen /,'Babyzen ').replace(/ \/ .*$/,'').replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim();
-const blocketUrl=n=>'https://www.blocket.se/recommerce/forsale/search?q='+encodeURIComponent(sokord(n));
-const fbUrl=n=>'https://www.facebook.com/marketplace/search/?query='+encodeURIComponent(sokord(n));
+const blocketUrl=n=>'https://www.blocket.se/recommerce/forsale/search?q='+encodeURIComponent(sokord(n))+(O()[1]?'&location='+O()[1]:'');
+const fbUrl=n=>'https://www.facebook.com/marketplace/'+(O()[4]?O()[4]+'/':'')+'search/?query='+encodeURIComponent(sokord(n))+(O()[4]?'&radius=60':'');
 let allf=0;
 const KAT=[['Barnvagnar','barnvagn'],['Syskonvagnar','syskonvagn'],['Sittvagnar och sulkys','sittvagn'],['Babyskydd','babyskydd'],['Bilbarnstolar','bilbarnstol'],['Adaptrar till babyskydd','babyskydd adapter'],['Åkpåsar','åkpåse'],['Babysitters','babysitter'],['Spjälsängar','spjälsäng'],['Bärselar','bärsele']];
 function flerRad(n,meta,q){q=q||n;return `<div class="vrow"><b>${esc(n)}</b><span class="meta">${meta}</span><span class="acts"><a class="buy" href="${esc(blocketUrl(q))}" target="_blank" rel="noopener nofollow">Blocket ↗</a><a class="buy fb" href="${esc(fbUrl(q))}" target="_blank" rel="noopener nofollow">Marketplace ↗</a></span></div>`}
 function renderFler(){
+ const o=O();$('flerOrt').value=ort;$('flerOrtInfo').textContent=!ort?'Sök i hela Sverige, eller välj län så ser ni annonser i närheten. Då kan ni hämta själva och titta på grejerna innan ni köper.':`Blocket visar annonser i ${o[0]}. `+(o[4]?`Marketplace visar annonser inom 6 mil från ${o[0]==='Västra Götaland'?'Göteborg':o[0]}.`:'Marketplace använder orten som är inställd i ert Facebook-konto.')+' I Blocket kan ni även sortera på Närmaste eller visa annonserna på en karta.';
  const q=norm($('flerQ').value);let h='';
  const tag=(n,typ)=>{if(!ls.match)return typ==='v'?'Barnvagn':'Babyskydd';if(typ==='v'&&st.s&&n!==st.v)return match(n,st.s)?'Barnvagn · <span class="ok">passar ert '+esc(st.s)+'</span>':'Barnvagn';if(typ==='s'&&st.v&&n!==st.s)return match(st.v,n)?'Babyskydd · <span class="ok">passar er '+esc(st.v)+'</span>':'Babyskydd';return typ==='v'?'Barnvagn':'Babyskydd'};
  if(q){
@@ -863,6 +873,10 @@ function visaKalla(k){
 }
 $('srcSw').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(b)visaKalla(b.dataset.src)});
 $('flerQ').addEventListener('input',renderFler);
+$('flerOrt').innerHTML=ORTER.map((o,i)=>`<option value="${i}">${esc(o[0])}</option>`).join('');
+$('flerOrt').addEventListener('change',e=>{ort=+e.target.value;try{localStorage.setItem('passar-det-ort',ort)}catch(_){}renderFler()});
+// Närmast mig: positionen används bara i webbläsaren för att välja närmaste län och skickas aldrig någonstans.
+$('flerNara').addEventListener('click',()=>{const b=$('flerNara');if(!navigator.geolocation){b.textContent='Går inte i den här webbläsaren';return}b.textContent='Letar…';navigator.geolocation.getCurrentPosition(p=>{const{latitude:a,longitude:g}=p.coords;let best=1,bd=1e9;ORTER.forEach((o,i)=>{if(!i)return;const d=(o[2]-a)**2+((o[3]-g)*Math.cos(a*Math.PI/180))**2;if(d<bd){bd=d;best=i}});ort=best;try{localStorage.setItem('passar-det-ort',ort)}catch(_){}b.textContent='Närmast mig';renderFler()},()=>{b.textContent='Fick ingen plats, välj län';},{timeout:8000,maximumAge:6e5})});
 $('flerList').addEventListener('click',e=>{if(e.target.closest('[data-allf]')){allf=1;renderFler()}});
 visaKalla(src);
 // FLER-KALLOR slut
