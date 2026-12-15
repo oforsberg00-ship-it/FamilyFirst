@@ -17,7 +17,11 @@ import shutil
 import unicodedata
 from collections import OrderedDict
 from datetime import date
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import guide_innehall as G  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -119,6 +123,13 @@ main{padding:28px max(5vw,16px) 56px}
 .grid a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;min-height:48px}
 .grid a:hover{border-color:var(--acc)}
 .grid small{display:block;color:var(--soft);font-size:14px}
+.src{font-size:14px;color:var(--soft);margin:-4px 0 14px}.src a{color:var(--soft)}
+.ingress{font-size:20px;color:var(--soft)}
+ul.punkter{padding-left:22px}ul.punkter li{margin:8px 0}
+.kort{display:block;padding:18px;border:1px solid var(--line);border-radius:16px;text-decoration:none;margin:12px 0}
+.kort:hover{border-color:var(--acc)}.kort b{font:800 20px Nunito,sans-serif;display:block;margin-bottom:4px}
+.kort span{color:var(--soft)}
+.faq h3{font-size:19px;margin:26px 0 6px}.faq p{margin:0 0 6px}
 footer{background:var(--alt);padding:24px max(5vw,16px);font-size:15px;color:var(--soft)}
 """
 LOGO = ('<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#ff6b4a"/>'
@@ -152,7 +163,7 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 {'<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' if ld else ''}
 </head>
 <body>
-<header><div class="w"><a class="logo" href="{up}">{LOGO}{NAMN}</a><nav><a href="{up}#kolla">Kolla passform</a><a href="{up}passar/">Alla vagnar</a></nav></div></header>
+<header><div class="w"><a class="logo" href="{up}">{LOGO}{NAMN}</a><nav><a href="{up}#kolla">Kolla passform</a><a href="{up}guide/">Guide</a><a href="{up}passar/">Alla vagnar</a></nav></div></header>
 <main><div class="w">
 <div class="crumbs">{c}</div>
 {body}
@@ -274,8 +285,78 @@ def bygg_oversikt() -> None:
          body, [("Start", ""), ("Alla vagnar", None)])
 
 
+def kallor_html(nycklar: list[str]) -> str:
+    if not nycklar:
+        return ""
+    return '<p class="src">Källor: ' + " · ".join(
+        f'<a href="{e(G.KALLOR[k][1])}" target="_blank" rel="noopener">{e(G.KALLOR[k][0])}</a>' for k in nycklar) + "</p>"
+
+
+def faq_html(faq: list[tuple]) -> str:
+    return '<div class="faq">' + "".join(
+        f"<h3>{e(q)}</h3><p>{e(a)}</p>{kallor_html(k)}" for q, a, k in faq) + "</div>"
+
+
+def faq_ld(faq: list[tuple]) -> dict:
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a, _ in faq]}
+
+
+def bygg_guide() -> None:
+    alla_faq: list[tuple] = []
+    for a in G.ARTIKLAR:
+        andra = [x for x in G.ARTIKLAR if x is not a]
+        delar = []
+        for rubrik, stycken, k in a["avsnitt"]:
+            h = f"<h2>{e(rubrik)}</h2>"
+            for st in stycken:
+                if isinstance(st, list):
+                    h += '<ul class="punkter">' + "".join(f"<li>{e(x)}</li>" for x in st) + "</ul>"
+                else:
+                    h += f"<p>{e(st)}</p>"
+            delar.append(h + kallor_html(k))
+        mer = "".join(f'<a class="kort" href="../{x["slug"]}/"><b>{e(x["titel"])}</b><span>{e(x["kort"])}</span></a>' for x in andra)
+        body = f"""<h1>{e(a['titel'])}</h1>
+<p class="ingress">{e(a['ingress'])}</p>
+{''.join(delar)}
+<h2>Vanliga frågor</h2>
+{faq_html(a['faq'])}
+<h2>Kolla om ert babyskydd passar vagnen</h2>
+<p>Välj vagn och babyskydd, så ser du vilken adapter ni behöver och var uppgiften kommer ifrån.</p>
+<a class="btn" href="../../#kolla">Kolla passform</a>
+<h2>Läs mer</h2>{mer}
+<p class="small">Uppdaterad {G.UPPDATERAD}. Allmän information som ersätter inte tillverkarens bruksanvisning eller råd från barnavårdscentralen.</p>"""
+        ld = [{"@context": "https://schema.org", "@type": "Article", "headline": a["titel"], "description": a["desc"],
+               "inLanguage": "sv", "dateModified": date.today().isoformat(),
+               "publisher": {"@type": "Organization", "name": NAMN}}, faq_ld(a["faq"])]
+        sida(f"guide/{a['slug']}/", f"{a['titel']} – {NAMN}", a["desc"], body,
+             [("Start", ""), ("Guide", "guide/"), (a["titel"], None)], ld)
+        alla_faq += a["faq"]
+    alla_faq += G.EXTRA_FAQ
+    kort = "".join(f'<a class="kort" href="{a["slug"]}/"><b>{e(a["titel"])}</b><span>{e(a["kort"])}</span></a>' for a in G.ARTIKLAR)
+    body = f"""<h1>Guide: babyskydd, barnvagn och säkerhet</h1>
+<p class="ingress">Svar på det man undrar när man ska köpa babyskydd och barnvagn, med källor så att du kan kontrollera själv.</p>
+<h2>Det här bör du tänka på</h2>
+<ul class="punkter">
+<li>Passar babyskyddet vagnen? Det avgörs av exakt modell och adapter, inte av märket.</li>
+<li>Köper du begagnat? Ett krockat babyskydd ska bytas, och ett skydd har en livslängd.</li>
+<li>Barnet ska sitta bakåtvänt minst fyra år, och krockkudden måste vara avstängd.</li>
+<li>Kontrollera om modellen är återkallad innan du köper.</li>
+</ul>
+<h2>Läs guiderna</h2>
+{kort}
+<h2>Vanliga frågor</h2>
+{faq_html(alla_faq)}
+<h2>Redo att kolla?</h2>
+<a class="btn" href="../#kolla">Kolla om det passar</a> <a class="btn ghost" href="../passar/">Se alla vagnar</a>
+<p class="small">Uppdaterad {G.UPPDATERAD}. Allmän information som ersätter inte tillverkarens bruksanvisning.</p>"""
+    sida("guide/", f"Guide: babyskydd, barnvagn och säkerhet – {NAMN}",
+         "Svar på vanliga frågor om babyskydd och barnvagn: passform och adapter, köpa begagnat, bakåtvänt i bilen och i-Size. Med källor.",
+         body, [("Start", ""), ("Guide", None)], faq_ld(alla_faq))
+
+
 def main() -> None:
-    for d in ("passar", "babyskydd"):
+    for d in ("passar", "babyskydd", "guide"):
         shutil.rmtree(SITE / d, ignore_errors=True)
     URLS.append(BASE)
     bygg_oversikt()
@@ -285,6 +366,7 @@ def main() -> None:
         bygg_par(v, s, r)
     for s in SKYDD_MED_PAR:
         bygg_skydd(s)
+    bygg_guide()
     idag = date.today().isoformat()
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
