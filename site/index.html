@@ -78,10 +78,10 @@ h2.sec{font-size:clamp(26px,3vw,36px);margin-bottom:24px}
 <div class="hero band"><div class="wrap">
 <div>
 <p class="kicker">För dig som ska köpa vagn, babyskydd eller adapter</p>
-<h1>Passar babyskyddet på er vagn?</h1>
+<h1>Passar babyskydd och vagn ihop?</h1>
 <p>Svar på några sekunder, med vilken adapter som behövs och var uppgiften kommer ifrån. Inga långa forumtrådar.</p>
-<a class="btn" href="#kolla">Kolla om det passar</a>
-<p class="hero-alt" style="margin:14px 0 0"><a href="#hittavagn" style="color:inherit;font-weight:700">Har ni redan ett babyskydd? Se vilka vagnar som passar</a></p>
+<p class="pick-q">Vad har ni redan?</p>
+<div class="pick"><a href="#hittaskydd"><b>Vi har en vagn</b><span>Se vilka babyskydd som passar</span></a><a href="#hittavagn"><b>Vi har ett babyskydd</b><span>Se vilka vagnar som passar</span></a></div>
 <div class="trust"><div><b id="tV"></b>vagnmodeller</div><div><b id="tS"></b>babyskydd</div><div><b id="tR"></b>kontrollerade kombinationer</div></div>
 </div>
 <svg class="art" viewBox="0 0 420 340" role="img" aria-label="Barnvagn med liggdel och sufflett och en grön bock">
@@ -173,6 +173,14 @@ h2.sec{font-size:clamp(26px,3vw,36px);margin-bottom:24px}
 .models button{min-height:52px;padding:10px 16px;border-radius:12px;border:2px solid var(--line);background:var(--alt);text-align:left;font-weight:500}
 .models button:hover{border-color:var(--acc)}
 .models button small{display:block;color:var(--soft);font-size:13px}
+.pick-q{font-weight:700;margin:26px 0 10px!important;font-size:17px!important;color:inherit!important}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:560px}
+.pick a{display:block;text-decoration:none;color:#fff;background:#ff6b4a;border-radius:16px;padding:16px 18px;border:2px solid #ff6b4a}
+.pick a+a{background:transparent;border-color:#cfe3de}
+.pick a:hover{filter:brightness(1.06)}.pick a+a:hover{background:rgba(255,255,255,.08)}
+.pick b{display:block;font:800 19px Nunito,sans-serif}
+.pick span{display:block;font-size:14px;opacity:.9;margin-top:2px}
+@media(max-width:420px){.pick{grid-template-columns:1fr}}
 .modesw{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .modesw button{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);font-weight:700}
 .modesw button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
@@ -633,6 +641,7 @@ if(LD&&LD.updated)$('srcNote').textContent=`Annonserna kommer från Tradera och 
 const PAGES=['hem','kolla','sakerhet','salj','om','integritet'];
 function route(){
  if(location.hash==='#hittavagn'){st.mode='skydd';st.k=1;save();location.replace('#kolla');return}
+ if(location.hash==='#hittaskydd'){st.mode='vagn';st.step=1;save();location.replace('#kolla');return}
  const id=PAGES.includes(location.hash.slice(1))?location.hash.slice(1):'hem';
  PAGES.forEach(p=>$('p-'+p).classList.toggle('on',p===id));
  document.querySelectorAll('header nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+id?'page':'false'));
