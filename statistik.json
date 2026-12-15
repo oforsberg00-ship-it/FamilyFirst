@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-15T20:29:22+00:00",
- "aktiva_totalt": 1529,
- "avslutade_totalt": 2,
+ "uppdaterad": "2026-12-15T20:40:05+00:00",
+ "aktiva_totalt": 1525,
+ "avslutade_totalt": 6,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -268,12 +268,12 @@
    "median_dagar_till_salj": null
   },
   "kategori:vagnar": {
-   "aktiva_nu": 655,
+   "aktiva_nu": 651,
    "median_pris_aktiva": 349,
-   "avslutade": 1,
-   "salda": 1,
-   "andel_salda": 1.0,
-   "median_slutpris": 470,
+   "avslutade": 5,
+   "salda": 2,
+   "andel_salda": 0.4,
+   "median_slutpris": 1985,
    "slutpriser_som_ar_minstvarden": 0,
    "median_utropspris": 470,
    "median_dagar_till_salj": 0.0
@@ -356,14 +356,14 @@
    "median_dagar_till_salj": null
   },
   "vagn:Bugaboo Donkey 3": {
-   "aktiva_nu": 7,
-   "median_pris_aktiva": 3000,
-   "avslutade": 0,
+   "aktiva_nu": 6,
+   "median_pris_aktiva": 2050,
+   "avslutade": 1,
    "salda": 0,
-   "andel_salda": null,
+   "andel_salda": 0.0,
    "median_slutpris": null,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": null,
+   "median_utropspris": 5670,
    "median_dagar_till_salj": null
   },
   "vagn:Bugaboo Donkey 5": {
@@ -422,15 +422,15 @@
    "median_dagar_till_salj": null
   },
   "vagn:Cybex Gazelle S": {
-   "aktiva_nu": 3,
-   "median_pris_aktiva": 449,
-   "avslutade": 0,
-   "salda": 0,
-   "andel_salda": null,
-   "median_slutpris": null,
+   "aktiva_nu": 2,
+   "median_pris_aktiva": 320,
+   "avslutade": 1,
+   "salda": 1,
+   "andel_salda": 1.0,
+   "median_slutpris": 3500,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": null,
-   "median_dagar_till_salj": null
+   "median_utropspris": 3500,
+   "median_dagar_till_salj": 0.0
   },
   "vagn:Cybex Mios": {
    "aktiva_nu": 1,
