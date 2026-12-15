@@ -347,8 +347,18 @@ details.also summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48
 .src-note{color:var(--soft);font-size:14px;margin-top:20px}
 </style>
 <section class="page" id="p-salj">
-<div class="tool-head band"><div class="wrap"><h1>Köp och sälj</h1><p>Begagnade vagnar, babyskydd och adaptrar från Tradera, uppdaterade flera gånger per dygn. Köpet sker hos Tradera.</p></div></div>
+<div class="tool-head band"><div class="wrap"><h1>Köp och sälj</h1><p>Begagnade vagnar, babyskydd och adaptrar, med märkning av vad som passar er. Köpet sker hos säljaren på Tradera, Blocket eller Marketplace.</p></div></div>
 <div class="band" style="padding-top:0"><div class="wrap">
+<!-- FLER-KALLOR start: flik för Blocket och Marketplace. Ta bort allt mellan start och slut (här, i stilen och i skriptet) för att plocka bort den. -->
+<div class="modesw" id="srcSw" role="group" aria-label="Var vill ni leta?" hidden><button data-src="tradera" aria-pressed="true">Annonser från Tradera</button><button data-src="fler" aria-pressed="false">Blocket och Marketplace</button></div>
+<div id="srcFler" hidden>
+<p class="hint" style="max-width:42em">Här visar vi inga annonser. Knapparna öppnar sökningen hos Blocket eller Facebook Marketplace. Kolla passformen här och läs säkerhetsråden innan ni köper.</p>
+<div class="filters"><input id="flerQ" type="search" placeholder="Sök modell, till exempel Bugaboo Fox eller Cloud T" aria-label="Sök modell"></div>
+<div class="vlist" id="flerList"></div>
+<p class="src-note">Köpet sker direkt mellan er och säljaren. Vi har inget samarbete med Blocket eller Meta och ser inte vad ni gör där. <a href="#sakerhet">Så köper ni begagnat tryggt</a>.</p>
+</div>
+<!-- FLER-KALLOR slut -->
+<div id="srcTradera">
 <div class="mine" id="mine"></div>
 <div class="filters">
 <input id="q" type="search" placeholder="Sök, till exempel Pebble eller Fox-adapter" aria-label="Sök bland annonserna">
@@ -358,16 +368,17 @@ details.also summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48
 <div class="grid" id="grid"></div>
 <div class="more"><button class="btn ghost" id="moreBtn" hidden>Visa fler</button></div>
 <p class="src-note" id="srcNote"></p>
+</div>
 </div></div>
 <div class="band" style="background:var(--alt)"><div class="wrap">
 <h2 class="sec" id="salj-sjalv">Sälj er vagn eller ert babyskydd</h2>
-<p class="hint" style="max-width:40em">Välj vad ni säljer, så skriver vi annonsen. Den talar om vad det passar ihop med, och det är det köparna letar efter. Kopiera texten och lägg upp annonsen på Tradera.</p>
+<p class="hint" style="max-width:40em">Välj vad ni säljer, så skriver vi annonsen. Den talar om vad det passar ihop med, och det är det köparna letar efter. Kopiera texten och lägg upp annonsen på Tradera, Blocket eller där ni vill.</p>
 <div class="sellform">
 <label>Det här säljer vi<select id="sellTyp"><option value="vagn">Barnvagn</option><option value="skydd">Babyskydd</option></select></label>
 <label>Modell<select id="sellModell"></select></label>
 </div>
 <textarea class="annons" id="sellText" aria-label="Annonstext"></textarea>
-<div class="actions"><button class="btn" id="sellCopy">Kopiera texten</button><a class="btn ghost" href="https://www.tradera.com/" target="_blank" rel="noopener">Till Tradera</a></div>
+<div class="actions"><button class="btn" id="sellCopy">Kopiera texten</button><a class="btn ghost" href="https://www.tradera.com/" target="_blank" rel="noopener">Till Tradera</a><a class="btn ghost" href="https://www.blocket.se/" target="_blank" rel="noopener nofollow">Till Blocket</a></div>
 <p class="hint" id="sellNote">Fyll i det som står inom hakparentes innan ni publicerar.</p>
 </div></div>
 </section>
@@ -390,6 +401,10 @@ blockquote{margin:22px 0;padding:18px 22px;border-left:4px solid var(--acc);back
 .promise b{display:block;font:800 19px Nunito,sans-serif;margin-bottom:4px}
 .promise p{margin:0;color:var(--soft)}
 .legend{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+/* FLER-KALLOR */
+#srcFler .vrow .acts{flex-direction:row}
+#srcFler .vrow .acts a.buy.fb{background:#1b4fa0}
+#srcFler .ok{color:var(--band);font-weight:700}
 </style>
 <section class="page" id="p-om">
 <div class="pagehead band"><div class="wrap"><p class="kicker">Om oss</p><h1>Två kollegor som tyckte att det borde vara enklare</h1></div></div>
@@ -429,7 +444,7 @@ blockquote{margin:22px 0;padding:18px 22px;border-left:4px solid var(--acc);back
 <p>Sajten har inga konton, inga formulär och ingen statistik eller annonsspårning. Vi använder inga kakor.</p>
 <p>Dina val i guiden och filtren under Köp och sälj sparas bara i din egen webbläsare, så att de finns kvar nästa gång. Vi kan inte se dem. Du tar bort dem genom att rensa webbplatsdata i webbläsaren.</p>
 <h2>Andra tjänster</h2>
-<p>Sajten ligger hos GitHub Pages. GitHub tar emot din IP-adress när sidan laddas, som alla webbservrar gör. Bilderna i annonserna under Köp och sälj hämtas direkt från Tradera, och när du klickar på en annons hamnar du hos Tradera. Då gäller deras villkor.</p>
+<p>Sajten ligger hos GitHub Pages. GitHub tar emot din IP-adress när sidan laddas, som alla webbservrar gör. Bilderna i annonserna under Köp och sälj hämtas direkt från Tradera, och när du klickar på en annons hamnar du hos Tradera. Då gäller deras villkor. Samma sak gäller länkarna till Blocket och Facebook Marketplace.</p>
 <h2>Om du mejlar oss</h2>
 <p>Skickar du ett tips om en vagn som saknas använder vi bara mejlet för att svara och lägga in vagnen. Vi sparar det inte längre än vi behöver.</p>
 <h2>Om det ändras</h2>
@@ -732,8 +747,8 @@ $('p-kolla').addEventListener('click',e=>{
   else if(d.sb){st.sb=d.sb}
   else if(d.s){st.s=d.s;st.sb=sb(d.s);st.k=2;st.annons=false;st.allv=false}
   else if(d.visa){st.mode='vagn';st.v=d.visa;st.vb=vb(d.visa);st.step=3;st.all=false}
-  else if(d.salj){ls.q=d.salj;ls.sec='alla';ls.only=false;ls.n=48;$('q').value=ls.q;location.hash='salj';return}
-  else if(d.paket){ls.q='';ls.sec=SECS.some(x=>x.id==='vagnar')?'vagnar':'alla';ls.only=false;ls.n=48;$('q').value='';location.hash='salj';return}
+  else if(d.salj){ls.q=d.salj;ls.sec='alla';ls.only=false;ls.n=48;$('q').value=ls.q;visaKalla('tradera');location.hash='salj';return}
+  else if(d.paket){ls.q='';ls.sec=SECS.some(x=>x.id==='vagnar')?'vagnar':'alla';ls.only=false;ls.n=48;$('q').value='';visaKalla('tradera');location.hash='salj';return}
   else if(d.annons){st.annons=!st.annons;renderTool();$('opt2').scrollIntoView({block:'start'});return}
   else if(d.allv){st.allv=!st.allv;renderTool();return}
   else if(d.jump){$(d.jump).scrollIntoView({behavior:'smooth',block:'start'});return}
@@ -808,6 +823,40 @@ $('moreBtn').addEventListener('click',()=>{ls.n+=48;renderSalj()});
 $('q').value=ls.q;$('sort').value=ls.sort;
 if(LD&&LD.updated)$('srcNote').textContent=`Annonserna kommer från Tradera och uppdaterades ${new Date(LD.updated).toLocaleString('sv-SE',{dateStyle:'short',timeStyle:'short'})}. Märkningen ”passar” bygger på annonsens rubrik, så kontrollera alltid modellen med säljaren.`;
 // Sälj: färdig annonstext för vagn eller babyskydd
+// FLER-KALLOR start: länkar till sökningen hos Blocket och Marketplace. Sätt till false för att dölja fliken.
+const FLER_KALLOR=true;
+let src='tradera';try{src=localStorage.getItem('passar-det-kalla')||'tradera'}catch(e){}
+const sokord=n=>n.replace(/^Stokke \/ Babyzen /,'Babyzen ').replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim();
+const blocketUrl=n=>'https://www.blocket.se/recommerce/forsale/search?q='+encodeURIComponent(sokord(n));
+const fbUrl=n=>'https://www.facebook.com/marketplace/search/?query='+encodeURIComponent(sokord(n));
+function flerRad(n,meta){return `<div class="vrow"><b>${esc(n)}</b><span class="meta">${meta}</span><span class="acts"><a class="buy" href="${esc(blocketUrl(n))}" target="_blank" rel="noopener nofollow">Blocket ↗</a><a class="buy fb" href="${esc(fbUrl(n))}" target="_blank" rel="noopener nofollow">Marketplace ↗</a></span></div>`}
+function renderFler(){
+ const q=norm($('flerQ').value);let h='';
+ const tag=(n,typ)=>{if(typ==='v'&&st.s&&n!==st.v)return match(n,st.s)?'Barnvagn · <span class="ok">passar ert '+esc(st.s)+'</span>':'Barnvagn';if(typ==='s'&&st.v&&n!==st.s)return match(st.v,n)?'Babyskydd · <span class="ok">passar er '+esc(st.v)+'</span>':'Babyskydd';return typ==='v'?'Barnvagn':'Babyskydd'};
+ if(q){
+  const hv=V.filter(v=>norm(v).includes(q)),hs=S.filter(s=>norm(s).includes(q));
+  const all=[...hv.map(v=>[v,'v']),...hs.map(s=>[s,'s'])].sort((a,b)=>/passar/.test(tag(...b))-/passar/.test(tag(...a))).slice(0,30);
+  h+=all.map(([n,t])=>flerRad(n,tag(n,t))).join('');
+  h+=flerRad($('flerQ').value.trim(),'Er egen sökning');
+ }else if(st.s&&st.mode==='skydd'||st.s&&!st.v){
+  h+=`<h4>Vagnar som passar ert ${esc(st.s)}</h4>`+vagnarFor(st.s).map(v=>flerRad(v,'Barnvagn · <span class="ok">passar</span>')).join('');
+ }else if(st.v){
+  h+=`<h4>Babyskydd som passar er ${esc(st.v)}</h4>`+fits(st.v).map(s=>flerRad(s,'Babyskydd · <span class="ok">passar</span>')).join('');
+ }else{
+  h+='<h4>Börja med en sökning, eller välj er utrustning under <a href="#kolla">Kolla passform</a> så visar vi bara det som passar.</h4>'+flerRad('barnvagn','Alla barnvagnar')+flerRad('babyskydd','Alla babyskydd')+flerRad('bilbarnstol adapter','Adaptrar');
+ }
+ $('flerList').innerHTML=h;
+}
+function visaKalla(k){
+ if(!FLER_KALLOR)k='tradera';src=k;try{localStorage.setItem('passar-det-kalla',k)}catch(e){}
+ $('srcSw').hidden=!FLER_KALLOR;$('srcTradera').hidden=k!=='tradera';$('srcFler').hidden=k!=='fler';
+ $('srcSw').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.src===k));
+ if(k==='fler')renderFler();
+}
+$('srcSw').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(b)visaKalla(b.dataset.src)});
+$('flerQ').addEventListener('input',renderFler);
+visaKalla(src);
+// FLER-KALLOR slut
 function saljForm(){
  const typ=$('sellTyp').value,ms=$('sellModell');
  const lista=typ==='vagn'?V:S;
