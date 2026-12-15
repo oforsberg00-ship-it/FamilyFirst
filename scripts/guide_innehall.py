@@ -60,7 +60,7 @@ ARTIKLAR = [
                 "Adapterns exakta namn. Samma vagn kan ha flera adaptrar, och bara en av dem passar ditt babyskydd.",
             ]], []),
             ("Vem säger att det passar?", [
-                "Hos oss står källan på varje kombination. Tillverkarens egen lista är starkast. Ibland har bara återförsäljaren uppgiften, och då står det att du bör kontrollera med tillverkaren. Ibland anger tillverkaren bara märken, till exempel Maxi-Cosi, och då behöver du själv se att din modell finns med.",
+                "Hos oss kommer varje svar från vagnstillverkarens egen lista över godkända babyskydd, och källan står vid svaret. Finns babyskyddet inte på listan svarar vi nej och länkar till listan. Tillverkaren av babyskyddet kan ibland ha godkänt fler vagnar än vagnens tillverkare listar. Saknas ert babyskydd, fråga även dem.",
             ], []),
             ("Köp adaptern samtidigt", [
                 "Adaptrar kan sluta säljas. Stokke har till exempel slutat sälja sin adapter Multi till flera vagnar. Köper du begagnad vagn, kolla att adaptern går att få tag på innan du bestämmer dig.",
@@ -72,10 +72,10 @@ ARTIKLAR = [
         "faq": [
             ("Passar alla babyskydd på alla barnvagnar?",
              "Nej. Det beror på vagnens modell, babyskyddets modell och vilken adapter som finns. Använd vår guide eller tillverkarens egen kompatibilitetslista.", []),
-            ("Kan jag använda ett babyskydd från ett annat märke än vagnen?",
-             "Ofta ja, med rätt adapter. Det gäller bara om tillverkaren eller återförsäljaren anger att kombinationen passar. Gissa inte på en kombination.", []),
-            ("Vad betyder Återförsäljare – verifiera?",
-             "Uppgiften kommer från en butik, inte från tillverkaren. Den stämmer oftast, men kontrollera med tillverkaren innan du köper.", []),
+            ("Går det att kombinera babyskydd och barnvagn av olika märken?",
+             "Ofta ja, med rätt adapter. Många vagnar har adaptrar med samma fäste som Maxi-Cosi, och då passar ofta babyskydd från Maxi-Cosi, BeSafe, Cybex och fler. Men samma fäste betyder inte att kombinationen är godkänd. Den ska finnas på tillverkarens lista. Kolla er kombination i vår guide, där varje svar har källan.", []),
+            ("Varför står det Inte godkänt när babyskyddet har samma fäste?",
+             "Vagnens tillverkare har en lista över babyskydd som får användas med adaptern, och just ert babyskydd finns inte med. Det kan bero på vikt, form eller att kombinationen inte är testad. Använd den inte förrän vagnens eller babyskyddets tillverkare har godkänt den.", []),
         ],
     },
     {
