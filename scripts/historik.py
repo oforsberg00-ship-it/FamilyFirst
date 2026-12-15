@@ -64,7 +64,7 @@ def median(v):
 def sammanstall(alla_avslutade, aktiva, nu):
     def grupp():
         return {"aktiva": 0, "aktiva_pris": [], "avslutade": 0, "salda": 0, "slutpris": [], "dagar_till_salj": [],
-                "utrop": []}
+                "utrop": [], "minst": 0}
     per = defaultdict(grupp)
     for a in aktiva.values():
         for nyckel in nycklar(a):
@@ -79,6 +79,8 @@ def sammanstall(alla_avslutade, aktiva, nu):
             if a["utgang"] in ("såld_auktion", "såld_köp_nu"):
                 g["salda"] += 1
                 g["slutpris"].append(a.get("slutpris"))
+                if a.get("slutpris_minst"):
+                    g["minst"] += 1
                 start, slut = tid(a.get("forst_sedd")), tid(a.get("borta"))
                 if start and slut:
                     g["dagar_till_salj"].append((slut - start).total_seconds() / 86400)
@@ -91,6 +93,7 @@ def sammanstall(alla_avslutade, aktiva, nu):
             "salda": g["salda"],
             "andel_salda": round(g["salda"] / g["avslutade"], 2) if g["avslutade"] else None,
             "median_slutpris": median(g["slutpris"]),
+            "slutpriser_som_ar_minstvarden": g["minst"],
             "median_utropspris": median(g["utrop"]),
             "median_dagar_till_salj": round(st.median(g["dagar_till_salj"]), 1) if g["dagar_till_salj"] else None,
         }
@@ -146,7 +149,12 @@ def main():
             senast = tid(a.get("senast_sedd")) or nu
             borta = senast + (nu - senast) / 2
             utg, slutpris = utgang(a, borta)
-            nya_avslutade.append({**a, "borta": iso(borta), "utgang": utg, "slutpris": slutpris})
+            post = {**a, "borta": iso(borta), "utgang": utg, "slutpris": slutpris}
+            slut = tid(a.get("slut"))
+            if utg == "såld_auktion" and slut and senast < slut - timedelta(hours=1):
+                # Vi såg inte auktionen den sista timmen: det riktiga slutpriset är troligen högre.
+                post["slutpris_minst"] = True
+            nya_avslutade.append(post)
 
     for a in nya_avslutade:
         fil = HIST / "avslutade" / f"{a['borta'][:7]}.jsonl"

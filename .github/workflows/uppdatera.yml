@@ -2,7 +2,11 @@ name: Uppdatera annonser och publicera
 
 on:
   schedule:
-    - cron: "17 * * * *"     # varje timme
+    # GitHub hoppar ofta över schemalagda körningar i små repon. Flera försök per dygn ger i praktiken
+    # minst en till två körningar om dagen. Gratis för öppna repon, och inga Claude-krediter används.
+    - cron: "17 * * * *"     # försök varje timme
+    - cron: "43 4 * * *"     # extra försök tidig morgon (svensk tid 05.43)
+    - cron: "43 20 * * *"    # extra försök kväll (svensk tid 21.43), när många auktioner har slutat
   workflow_dispatch:          # gör att du kan köra den manuellt från GitHub
   push:
     branches: [main]          # publicera direkt när ny kod laddas upp
@@ -14,14 +18,14 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false   # en körning avbryts aldrig mitt i, nästa väntar i kö
 
 jobs:
   bygg:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -64,4 +68,11 @@ jobs:
         with:
           path: site
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Vänta och försök publicera igen om GitHub krånglade
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+      - id: deploy2
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
