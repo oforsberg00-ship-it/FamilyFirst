@@ -1,11 +1,12 @@
 {
- "uppdaterad": "2026-12-16T08:52:39+00:00",
- "aktiva_totalt": 1543,
+ "uppdaterad": "2026-12-16T08:53:18+00:00",
+ "aktiva_totalt": 1544,
  "avslutade_totalt": 24,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 499,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -17,6 +18,7 @@
   "babyskydd:BeSafe iZi Go": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 4455,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -28,6 +30,7 @@
   "babyskydd:BeSafe iZi Go Modular i-Size": {
    "aktiva_nu": 1,
    "median_pris_aktiva": null,
+   "antal_priser_aktiva": 0,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -39,6 +42,7 @@
   "babyskydd:BeSafe iZi Go X1": {
    "aktiva_nu": 2,
    "median_pris_aktiva": 800,
+   "antal_priser_aktiva": 2,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -50,6 +54,7 @@
   "babyskydd:Britax Römer Baby-Safe 3 i-Size": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 700,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -61,6 +66,7 @@
   "babyskydd:Britax Römer Baby-Safe i-Size": {
    "aktiva_nu": 3,
    "median_pris_aktiva": 750,
+   "antal_priser_aktiva": 2,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -72,6 +78,7 @@
   "babyskydd:Cybex Aton": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 735,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -83,6 +90,7 @@
   "babyskydd:Cybex Aton B2 i-Size": {
    "aktiva_nu": 2,
    "median_pris_aktiva": 925,
+   "antal_priser_aktiva": 2,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -94,6 +102,7 @@
   "babyskydd:Cybex Cloud T": {
    "aktiva_nu": 1,
    "median_pris_aktiva": null,
+   "antal_priser_aktiva": 0,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -105,6 +114,7 @@
   "babyskydd:Cybex Cloud Z": {
    "aktiva_nu": 2,
    "median_pris_aktiva": 3500,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -116,6 +126,7 @@
   "babyskydd:Maxi-Cosi Cabriofix": {
    "aktiva_nu": 2,
    "median_pris_aktiva": 575,
+   "antal_priser_aktiva": 2,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -127,6 +138,7 @@
   "babyskydd:Maxi-Cosi Pebble": {
    "aktiva_nu": 1,
    "median_pris_aktiva": null,
+   "antal_priser_aktiva": 0,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -138,6 +150,7 @@
   "babyskydd:Maxi-Cosi Pebble 360": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 5200,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -149,6 +162,7 @@
   "kategori:adaptrar": {
    "aktiva_nu": 63,
    "median_pris_aktiva": 300,
+   "antal_priser_aktiva": 63,
    "avslutade": 1,
    "salda": 0,
    "andel_salda": 0.0,
@@ -160,6 +174,7 @@
   "kategori:babyskydd": {
    "aktiva_nu": 274,
    "median_pris_aktiva": 500,
+   "antal_priser_aktiva": 274,
    "avslutade": 3,
    "salda": 1,
    "andel_salda": 0.33,
@@ -169,8 +184,9 @@
    "median_dagar_till_salj": 0.5
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 541,
+   "aktiva_nu": 542,
    "median_pris_aktiva": 199,
+   "antal_priser_aktiva": 542,
    "avslutade": 9,
    "salda": 1,
    "andel_salda": 0.11,
@@ -182,6 +198,7 @@
   "kategori:vagnar": {
    "aktiva_nu": 665,
    "median_pris_aktiva": 349,
+   "antal_priser_aktiva": 665,
    "avslutade": 11,
    "salda": 4,
    "andel_salda": 0.36,
@@ -193,6 +210,7 @@
   "tillbehor_babyskydd:BeSafe iZi Go": {
    "aktiva_nu": 2,
    "median_pris_aktiva": 1100,
+   "antal_priser_aktiva": 2,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -204,6 +222,7 @@
   "tillbehor_babyskydd:BeSafe iZi Go Modular X1": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 700,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -215,6 +234,7 @@
   "tillbehor_babyskydd:Britax Römer Baby-Safe i-Size": {
    "aktiva_nu": 2,
    "median_pris_aktiva": 425,
+   "antal_priser_aktiva": 2,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -226,6 +246,7 @@
   "tillbehor_babyskydd:Bugaboo Turtle Air by Nuna": {
    "aktiva_nu": 2,
    "median_pris_aktiva": 1470,
+   "antal_priser_aktiva": 2,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -237,6 +258,7 @@
   "tillbehor_babyskydd:Cybex Aton 5": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 800,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -248,6 +270,7 @@
   "tillbehor_babyskydd:Cybex Aton M": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 800,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -259,6 +282,7 @@
   "tillbehor_babyskydd:Cybex Cloud G": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 3600,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -270,6 +294,7 @@
   "tillbehor_babyskydd:Cybex Cloud T": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 3001,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -281,6 +306,7 @@
   "tillbehor_babyskydd:Cybex Cloud Z2 i-Size": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 1995,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -292,6 +318,7 @@
   "tillbehor_babyskydd:Maxi-Cosi Pebble Plus": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 720,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -303,6 +330,7 @@
   "tillbehor_babyskydd:Maxi-Cosi Rock": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 550,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -314,6 +342,7 @@
   "tillbehor_vagn:Britax Römer B-Agile M / R": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 175,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -325,6 +354,7 @@
   "tillbehor_vagn:Britax Römer Smile III / 4 / 5Z": {
    "aktiva_nu": 10,
    "median_pris_aktiva": 170,
+   "antal_priser_aktiva": 10,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -336,6 +366,7 @@
   "tillbehor_vagn:Bugaboo Bee 5": {
    "aktiva_nu": 2,
    "median_pris_aktiva": 374,
+   "antal_priser_aktiva": 2,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -347,6 +378,7 @@
   "tillbehor_vagn:Bugaboo Donkey 2": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 200,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -358,6 +390,7 @@
   "tillbehor_vagn:Bugaboo Donkey 3": {
    "aktiva_nu": 3,
    "median_pris_aktiva": 850,
+   "antal_priser_aktiva": 3,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -369,6 +402,7 @@
   "tillbehor_vagn:Bugaboo Donkey 5": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 1500,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -380,6 +414,7 @@
   "tillbehor_vagn:Bugaboo Dragonfly": {
    "aktiva_nu": 6,
    "median_pris_aktiva": 699,
+   "antal_priser_aktiva": 6,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -391,6 +426,7 @@
   "tillbehor_vagn:Bugaboo Fox": {
    "aktiva_nu": 22,
    "median_pris_aktiva": 339,
+   "antal_priser_aktiva": 22,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -402,6 +438,7 @@
   "tillbehor_vagn:Cybex Eezy S": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 299,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -413,6 +450,7 @@
   "tillbehor_vagn:Cybex Gazelle S": {
    "aktiva_nu": 2,
    "median_pris_aktiva": 320,
+   "antal_priser_aktiva": 2,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -424,6 +462,7 @@
   "tillbehor_vagn:Cybex Priam": {
    "aktiva_nu": 10,
    "median_pris_aktiva": 150,
+   "antal_priser_aktiva": 10,
    "avslutade": 2,
    "salda": 0,
    "andel_salda": 0.0,
@@ -435,6 +474,7 @@
   "tillbehor_vagn:Emmaljunga NXT 3.0 / Sento": {
    "aktiva_nu": 4,
    "median_pris_aktiva": 1245,
+   "antal_priser_aktiva": 4,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -446,6 +486,7 @@
   "tillbehor_vagn:Joolz Geo 3": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 203,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -457,6 +498,7 @@
   "tillbehor_vagn:Stokke / Babyzen YOYO": {
    "aktiva_nu": 4,
    "median_pris_aktiva": 630,
+   "antal_priser_aktiva": 4,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -468,6 +510,7 @@
   "tillbehor_vagn:Stokke Xplory X": {
    "aktiva_nu": 2,
    "median_pris_aktiva": 2328,
+   "antal_priser_aktiva": 2,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -479,6 +522,7 @@
   "tillbehor_vagn:Thule Sleek": {
    "aktiva_nu": 2,
    "median_pris_aktiva": 850,
+   "antal_priser_aktiva": 2,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -490,6 +534,7 @@
   "tillbehor_vagn:UPPAbaby Vista / Cruz": {
    "aktiva_nu": 4,
    "median_pris_aktiva": 150,
+   "antal_priser_aktiva": 4,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -501,6 +546,7 @@
   "vagn:Britax Römer Affinity 2 / Smile 2 / B-Ready": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 1200,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -512,6 +558,7 @@
   "vagn:Britax Römer B-Agile Double": {
    "aktiva_nu": 1,
    "median_pris_aktiva": null,
+   "antal_priser_aktiva": 0,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -523,6 +570,7 @@
   "vagn:Britax Römer Smile III / 4 / 5Z": {
    "aktiva_nu": 6,
    "median_pris_aktiva": 1980,
+   "antal_priser_aktiva": 6,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -534,6 +582,7 @@
   "vagn:Bugaboo Bee 5": {
    "aktiva_nu": 1,
    "median_pris_aktiva": null,
+   "antal_priser_aktiva": 0,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -545,6 +594,7 @@
   "vagn:Bugaboo Butterfly (första generationen)": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 4999,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -556,6 +606,7 @@
   "vagn:Bugaboo Donkey 2": {
    "aktiva_nu": 3,
    "median_pris_aktiva": 4300,
+   "antal_priser_aktiva": 3,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -567,6 +618,7 @@
   "vagn:Bugaboo Donkey 3": {
    "aktiva_nu": 4,
    "median_pris_aktiva": 1100,
+   "antal_priser_aktiva": 1,
    "avslutade": 1,
    "salda": 0,
    "andel_salda": 0.0,
@@ -578,6 +630,7 @@
   "vagn:Bugaboo Donkey 5": {
    "aktiva_nu": 4,
    "median_pris_aktiva": 9381,
+   "antal_priser_aktiva": 4,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -589,6 +642,7 @@
   "vagn:Bugaboo Dragonfly": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 4800,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -600,6 +654,7 @@
   "vagn:Bugaboo Fox": {
    "aktiva_nu": 3,
    "median_pris_aktiva": 3950,
+   "antal_priser_aktiva": 2,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -611,6 +666,7 @@
   "vagn:Cybex Balios S / Talos S": {
    "aktiva_nu": 2,
    "median_pris_aktiva": 8500,
+   "antal_priser_aktiva": 2,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -622,6 +678,7 @@
   "vagn:Cybex Gazelle S": {
    "aktiva_nu": 0,
    "median_pris_aktiva": null,
+   "antal_priser_aktiva": 0,
    "avslutade": 1,
    "salda": 1,
    "andel_salda": 1.0,
@@ -633,6 +690,7 @@
   "vagn:Cybex Mios": {
    "aktiva_nu": 1,
    "median_pris_aktiva": null,
+   "antal_priser_aktiva": 0,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -644,6 +702,7 @@
   "vagn:Cybex Priam": {
    "aktiva_nu": 5,
    "median_pris_aktiva": 4500,
+   "antal_priser_aktiva": 3,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -655,6 +714,7 @@
   "vagn:Mutsy Evo": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 1814,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -666,6 +726,7 @@
   "vagn:Nuna Demi Next": {
    "aktiva_nu": 1,
    "median_pris_aktiva": null,
+   "antal_priser_aktiva": 0,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -677,6 +738,7 @@
   "vagn:Stokke / Babyzen YOYO": {
    "aktiva_nu": 7,
    "median_pris_aktiva": 1800,
+   "antal_priser_aktiva": 5,
    "avslutade": 1,
    "salda": 1,
    "andel_salda": 1.0,
@@ -688,6 +750,7 @@
   "vagn:Stokke Trailz": {
    "aktiva_nu": 3,
    "median_pris_aktiva": 3500,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -699,6 +762,7 @@
   "vagn:Stokke Xplory X": {
    "aktiva_nu": 4,
    "median_pris_aktiva": 3000,
+   "antal_priser_aktiva": 2,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -710,6 +774,7 @@
   "vagn:UPPAbaby Vista / Cruz": {
    "aktiva_nu": 1,
    "median_pris_aktiva": null,
+   "antal_priser_aktiva": 0,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
