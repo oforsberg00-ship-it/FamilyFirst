@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-16T19:40:33+00:00",
- "aktiva_totalt": 1524,
- "avslutade_totalt": 86,
+ "uppdaterad": "2026-12-16T19:51:42+00:00",
+ "aktiva_totalt": 1522,
+ "avslutade_totalt": 89,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -172,15 +172,15 @@
    "median_dagar_till_salj": null
   },
   "kategori:adaptrar": {
-   "aktiva_nu": 61,
-   "median_pris_aktiva": 299,
-   "antal_priser_aktiva": 61,
-   "avslutade": 4,
+   "aktiva_nu": 60,
+   "median_pris_aktiva": 287,
+   "antal_priser_aktiva": 60,
+   "avslutade": 5,
    "salda": 1,
-   "andel_salda": 0.25,
+   "andel_salda": 0.2,
    "median_slutpris": 1,
    "slutpriser_som_ar_minstvarden": 1,
-   "median_utropspris": 420,
+   "median_utropspris": 399,
    "median_dagar_till_salj": 0.9
   },
   "kategori:babyskydd": {
@@ -196,27 +196,27 @@
    "median_dagar_till_salj": 0.6
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 541,
+   "aktiva_nu": 540,
    "median_pris_aktiva": 199,
-   "antal_priser_aktiva": 541,
-   "avslutade": 29,
-   "salda": 4,
-   "andel_salda": 0.14,
-   "median_slutpris": 164,
+   "antal_priser_aktiva": 540,
+   "avslutade": 30,
+   "salda": 5,
+   "andel_salda": 0.17,
+   "median_slutpris": 135,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": 249,
-   "median_dagar_till_salj": 0.7
+   "median_utropspris": 239,
+   "median_dagar_till_salj": 0.9
   },
   "kategori:vagnar": {
    "aktiva_nu": 648,
    "median_pris_aktiva": 350,
    "antal_priser_aktiva": 648,
-   "avslutade": 38,
+   "avslutade": 39,
    "salda": 11,
-   "andel_salda": 0.29,
+   "andel_salda": 0.28,
    "median_slutpris": 299,
    "slutpriser_som_ar_minstvarden": 1,
-   "median_utropspris": 414,
+   "median_utropspris": 449,
    "median_dagar_till_salj": 0.9
   },
   "tillbehor_babyskydd:BeSafe iZi Go": {
@@ -376,15 +376,15 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Bugaboo Bee 5": {
-   "aktiva_nu": 2,
-   "median_pris_aktiva": 374,
-   "antal_priser_aktiva": 2,
-   "avslutade": 0,
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 350,
+   "antal_priser_aktiva": 1,
+   "avslutade": 1,
    "salda": 0,
-   "andel_salda": null,
+   "andel_salda": 0.0,
    "median_slutpris": null,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": null,
+   "median_utropspris": 399,
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Bugaboo Donkey 2": {
