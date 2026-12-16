@@ -41,7 +41,8 @@ nav a[aria-current=page]{background:#fff;color:var(--band);font-weight:700}
 </style>
 <header><div class="wrap">
 <a class="logo" href="#hem"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#ff6b4a"/><path d="M8.5 15.5l4.2 4.2 8.8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Passar det</a>
-<nav aria-label="Huvudmeny"><a href="#hem">Start</a><a href="#kolla">Kolla passform</a><a href="guide/">Guide</a><a href="#sakerhet">Säkerhet</a><a href="#salj">Köp och sälj</a><a href="#om">Om oss</a></nav>
+<button type="button" class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="huvudmeny"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Meny</span></button>
+<nav aria-label="Huvudmeny" id="huvudmeny"><a href="#hem">Start</a><a href="#kolla">Kolla passform</a><a href="guide/">Guide</a><a href="#sakerhet">Säkerhet</a><a href="#salj">Köp och sälj</a><a href="#present">Köpa present</a><a href="#om">Om oss</a></nav>
 </div></header>
 
 <main>
@@ -73,6 +74,25 @@ nav a[aria-current=page]{background:#fff;color:var(--band);font-weight:700}
 h2.sec{font-size:clamp(26px,3vw,36px);margin-bottom:24px}
 .trust{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px;color:#cfe3de;font-size:15px}
 .trust b{color:#fff;font:800 26px Nunito,sans-serif;display:block}
+.lita{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:36px;padding:22px;border-radius:20px;background:var(--alt)}
+.lita div{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:start}
+.lita svg{grid-row:span 2;margin-top:2px}
+.lita b{font-size:17.5px}.lita span{color:var(--soft);font-size:16px}
+.hsok{margin-top:22px;max-width:560px}
+.hsok label{display:block;font-weight:700;margin-bottom:8px;color:#fff}
+.hsok .search{background:#fff;border-color:#fff}
+.hsok .search input{color:#12201e}
+.hsok .search svg{color:#4d5e5b}
+#hemRes{display:grid;gap:6px;margin-top:8px}
+#hemRes:empty{display:none}
+#hemRes button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;min-height:54px;padding:10px 16px;border-radius:12px;border:0;background:#fff;color:#12201e;font-weight:700;font-size:17px}
+#hemRes button small{font-weight:500;color:#4d5e5b;font-size:15px;white-space:nowrap}
+#hemRes button:hover,#hemRes button:focus-visible{background:#e3f4ea}
+#hemRes p{color:#cfe3de;margin:4px 0 0;font-size:16px}
+.pick3{margin-top:12px;max-width:560px}
+.pick3 a{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:#fff;border:2px dashed #cfe3de88;border-radius:16px;padding:14px 18px;min-height:60px}
+.pick3 a:hover{border-color:#fff;background:#ffffff0f}
+.pick3 b{font:800 18px Nunito,sans-serif;display:block}.pick3 span{font-size:15.5px;color:#cfe3de}
 </style>
 <section class="page" id="p-hem">
 <div class="hero band"><div class="wrap">
@@ -82,6 +102,8 @@ h2.sec{font-size:clamp(26px,3vw,36px);margin-bottom:24px}
 <p>Svar på några sekunder, med vilken adapter som behövs och var uppgiften kommer ifrån. Inga långa forumtrådar.</p>
 <p class="pick-q">Vad har ni redan?</p>
 <div class="pick"><a href="#hittaskydd"><b>Vi har en vagn</b><span>Se vilka babyskydd som passar</span></a><a href="#hittavagn"><b>Vi har ett babyskydd</b><span>Se vilka vagnar som passar</span></a></div>
+<div class="pick3"><a href="#present"><span><b>Jag köper till någon annan</b><span>Till barnbarn, syskon eller vänner. Vi hjälper er fråga rätt.</span></span><span aria-hidden="true" style="font-size:22px">→</span></a></div>
+<div class="hsok"><label for="hemSok">Eller sök direkt på modellen</label><div class="search"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="hemSok" type="search" placeholder="Till exempel Bugaboo Fox eller Pebble" autocomplete="off"></div><div id="hemRes" aria-live="polite"></div></div>
 <div class="trust"><div><b id="tV"></b>vagnmodeller</div><div><b id="tS"></b>babyskydd</div><div><b id="tR"></b>kontrollerade kombinationer</div></div>
 </div>
 <svg class="art" viewBox="0 0 420 340" role="img" aria-label="Barnvagn med liggdel och sufflett och en grön bock">
@@ -111,11 +133,11 @@ h2.sec{font-size:clamp(26px,3vw,36px);margin-bottom:24px}
 <a class="path" href="#sakerhet"><span class="ico"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3l10 4v7c0 7-4.5 11-10 13C9.5 25 5 21 5 14V7z" fill="#12403c"/><path d="M10 15l4 4 6-7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></span><h3>Köpa begagnat tryggt</h3><p>Tre saker att kolla innan du betalar, och kända återkallelser.</p><span class="go">Läs råden →</span></a>
 <a class="path" href="#salj"><span class="ico"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 14L15 4h9v9L13 24z" fill="#12403c"/><circle cx="19.5" cy="8.5" r="2.2" fill="#ff6b4a"/></svg></span><h3>Hitta begagnat</h3><p>Vagnar, babyskydd och adaptrar från Tradera, och vad som passar er.</p><span class="go">Se annonserna →</span></a>
 </div>
-<h3 style="font-size:20px;margin:40px 0 14px">Fler kategorier är på väg</h3>
-<div class="soon">
-<div><b>Babyskydd i bilen</b><span>Passar babyskyddet och basen i er bilmodell?</span></div>
-<div><b>Vagn i bagageutrymmet</b><span>Får vagnen plats när den är hopfälld?</span></div>
-<div><b>Bilbarnstol efter babyskyddet</b><span>Vilken bakåtvänd stol passar er bil?</span></div>
+<div class="lita">
+<div><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2l9 4v6c0 6-4 10-9 12C8 22 4 18 4 12V6z" fill="#12403c"/><path d="M9 13l3 3 5-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><b>Bara tillverkarnas egna listor</b><span>Vi gissar aldrig. Finns ingen lista från tillverkaren säger vi det.</span></div>
+<div><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="4" y="3" width="18" height="20" rx="3" fill="#12403c"/><path d="M8 9h10M8 13h10M8 17h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><b>Källan står vid varje svar</b><span>Ni kan alltid klicka er till tillverkarens egen sida och kontrollera.</span></div>
+<div><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="#12403c"/><path d="M13 8v6l4 2" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><b>Länkarna kontrolleras varje dag</b><span>Går en produktsida sönder ersätts länken automatiskt.</span></div>
+</div>
 </div>
 </div></div>
 <div class="band" style="background:var(--alt)"><div class="wrap">
@@ -179,7 +201,7 @@ h2.sec{font-size:clamp(26px,3vw,36px);margin-bottom:24px}
 .pick a+a{background:transparent;border-color:#cfe3de}
 .pick a:hover{filter:brightness(1.06)}.pick a+a:hover{background:rgba(255,255,255,.08)}
 .pick b{display:block;font:800 19px Nunito,sans-serif}
-.pick span{display:block;font-size:14px;opacity:.9;margin-top:2px}
+.pick span{display:block;font-size:15.5px;opacity:.95;margin-top:2px}
 @media(max-width:420px){.pick{grid-template-columns:1fr}}
 .backbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 18px 8px 12px;border-radius:999px;border:2px solid var(--band);background:var(--bg);color:var(--band);font-weight:700;font-size:16px;margin-bottom:16px;cursor:pointer}
 .backbtn:hover{background:var(--band);color:#fff}
@@ -391,16 +413,56 @@ details.also summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48
 <label class="full">Annonstext<textarea class="annons" id="sellText"></textarea></label>
 <div class="actions"><button class="btn" id="sellCopy">Kopiera texten</button><button class="btn ghost" id="sellCopyRubrik">Kopiera rubriken</button></div>
 <p class="hint" id="sellNote">Ni kan ändra i texten innan ni kopierar den.</p>
-<div class="hososs">
-<button class="btn stor" id="saljHosOss">Sälj hos oss <small>Gratis</small></button>
-<p>Öppnar snart. Då visas annonsen för föräldrar som letar efter just er modell, med märkning om vad den passar ihop med, och köparna kan filtrera på vad som passar deras vagn eller babyskydd. Det kan ingen annan sajt.</p>
-<div class="hososs-info" id="hosOssInfo" hidden role="status"></div>
-</div>
-<div class="pub-andra"><span>Eller lägg ut annonsen på:</span>
+<div class="pub-andra"><span>Lägg ut annonsen nu på:</span>
 <button class="lank" data-pub="https://www.tradera.com/selling/new">Tradera ↗</button>
 <button class="lank" data-pub="https://www.blocket.se/create-item/start">Blocket ↗</button>
 <button class="lank" data-pub="https://www.facebook.com/marketplace/create/item">Facebook Marketplace ↗</button>
-<small>Texten kopieras när ni klickar. Klistra in den och lägg till bilder.</small></div>
+<small>Rubrik och text kopieras när ni klickar. Klistra in dem på sajten som öppnas och lägg till bilder.</small></div>
+<div class="hososs">
+<p class="snart">Kommer snart</p><h3 class="hosrub">Sälj hos oss, gratis</h3>
+<p>Vi öppnar snart. Då visas annonsen för föräldrar som letar efter just er modell, med märkning om vad den passar ihop med, och köparna kan filtrera på vad som passar deras vagn eller babyskydd. Det kan ingen annan sajt.</p>
+<button class="btn ghost" id="saljHosOss" type="button">Spara min annons tills det öppnar</button>
+<div class="hososs-info" id="hosOssInfo" hidden role="status"></div>
+</div>
+</div></div>
+</section>
+
+<!-- PRESENT -->
+<style>
+.pres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.pcard{border:1.5px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,30px);background:var(--panel);display:grid;gap:12px;align-content:start}
+.pcard.a{border:2px solid var(--band)}
+.pcard h2{font-size:clamp(23px,2.6vw,28px)}
+.pcard p{margin:0}
+.pcard .n{font:800 15px 'DM Sans',sans-serif;color:var(--accd);text-transform:uppercase;letter-spacing:.05em}
+.pcard label{font-weight:700;display:grid;gap:6px}
+.pcard input{font:inherit;min-height:54px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.plist>div{border-radius:20px;padding:22px}
+.plist .g{background:var(--okbg)}.plist .y{background:var(--warnbg)}
+.plist h3{font-size:21px;margin-bottom:10px}
+.plist ul{margin:0;padding-left:22px;display:grid;gap:8px}
+.plist .y h3{color:var(--warn)}.plist .g h3{color:var(--ok)}
+#fragaKlar{margin-top:4px}
+.fragabanner{background:var(--okbg);border:2px solid var(--ok);border-radius:18px;padding:18px 20px;margin-bottom:22px}
+.fragabanner b{font:800 20px Nunito,sans-serif;display:block;margin-bottom:4px;color:var(--ok)}
+</style>
+<section class="page" id="p-present">
+<div class="pagehead band"><div class="wrap"><p class="kicker">Köpa present</p><h1>Ska ni köpa något till ett barnbarn eller en vän?</h1><p>Många saker måste passa just den vagn eller det babyskydd familjen redan har. Här är det enklaste sättet att köpa rätt, utan att förstöra överraskningen i onödan.</p></div></div>
+<div class="band"><div class="wrap">
+<div class="pres">
+<div class="pcard a"><span class="n">Enklast</span><h2>Låt föräldrarna välja åt er</h2><p>Skicka en länk till föräldrarna. De väljer sin vagn och sitt babyskydd med några klick, och skickar tillbaka svaret till er. Då ser ni precis vad som passar.</p>
+<label>Ert namn, så de vet vem som frågar<input id="presNamn" maxlength="30" placeholder="Till exempel Mormor Anna"></label>
+<button class="btn" id="presDela" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v10M5 6l4-4 4 4M3 10v5h12v-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Skicka frågan till föräldrarna</button>
+<p class="hint" id="fragaKlar">På mobilen öppnas delningen direkt, till exempel sms eller Messenger. På datorn kopieras länken så att ni kan klistra in den i ett mejl.</p></div>
+<div class="pcard"><span class="n">Vet ni vilken vagn de har?</span><h2>Kolla själv</h2><p>Står märket och modellen på vagnen eller på kvittot? Då kan ni kolla direkt vilket babyskydd och vilken adapter som passar.</p><a class="btn ghost" href="#kolla">Kolla vad som passar</a></div>
+</div>
+<h2 class="sec" style="margin-top:56px">Vad kan man köpa utan att fråga?</h2>
+<div class="plist">
+<div class="g"><h3>Brukar passa de flesta vagnar</h3><ul><li>Filt och vagnshänge</li><li>Mugghållare med klämfäste</li><li>Åkpåse med öppningar för vagnens bälte</li><li>Skötväska som hängs på handtaget</li></ul></div>
+<div class="y"><h3>Fråga först, måste passa modellen</h3><ul><li>Adapter för babyskydd</li><li>Babyskydd</li><li>Regnskydd, sufflett och myggnät</li><li>Liggdel, sittdel och syskonsits</li></ul></div>
+</div>
+<p class="src-note">Köper ni ett begagnat babyskydd? <a href="#sakerhet">Läs våra tre säkerhetsråd först</a>. Ett babyskydd som har varit med i en krock ska inte användas, även om det ser helt ut.</p>
 </div></div>
 </section>
 
@@ -431,7 +493,7 @@ blockquote{margin:22px 0;padding:18px 22px;border-left:4px solid var(--acc);back
 #srcFler .ortlbl select{min-height:48px}
 #srcFler #flerNara{min-height:48px}
 #srcFler .ok{color:var(--band);font-weight:700}
-.linkbtn{background:none;border:0;padding:4px 0;color:var(--accd);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:inherit}
+.linkbtn{background:none;border:0;padding:4px 0;min-height:44px;color:var(--accd);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:inherit}
 .fitbox{background:var(--okbg);border-radius:18px;padding:18px 20px;margin:20px 0 6px}
 .fitbox h3{margin:0 0 12px;font:800 19px/1.3 Nunito,sans-serif;color:var(--ok)}
 .fitbox .models{margin:0}.fitbox .or{margin-top:4px}
@@ -442,8 +504,8 @@ details.others .tiles button[aria-pressed=true]{background:var(--band);border-co
 details.others .tiles button[aria-pressed=true] small{color:#cfe3df}
 .prods .prow{display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
 .prods .prow:first-of-type{border-top:0}
-.prods .prow small{display:block;color:var(--soft);font-size:13px}.prods .prow b{display:block}
-.prods .prow .hint{display:block;margin:2px 0 0;font-size:13px}
+.prods .prow small{display:block;color:var(--soft);font-size:15px}.prods .prow b{display:block}
+.prods .prow .hint{display:block;margin:2px 0 0;font-size:15px}
 .prods .pacts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.prods .pacts .btn,.prods .pacts .btn.prod{margin:0;width:auto;display:inline-flex}
 .vrow .acts a.buy.alt{background:var(--alt);color:var(--ink);border:1px solid var(--line)}
 .sellform{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
@@ -452,6 +514,7 @@ label.full{display:grid;gap:6px;font-weight:700;margin-top:14px}
 fieldset.ingar{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:14px 0}
 fieldset.ingar legend{font-weight:700;padding:0 6px}
 fieldset.ingar div{display:flex;flex-wrap:wrap;gap:8px 18px}
+fieldset.ingar label{display:inline-flex;align-items:center;gap:8px;min-height:44px}fieldset.ingar input{width:22px;height:22px;accent-color:var(--band)}
 label.chk{display:flex;gap:8px;align-items:center;font-weight:500;min-height:36px}
 .trygg{background:var(--okbg);border-radius:14px;padding:14px 16px;margin:14px 0}
 .trygg.varn{background:var(--warnbg)}
@@ -468,14 +531,16 @@ label.chk{display:flex;gap:8px;align-items:center;font-weight:500;min-height:36p
 .msok-lista li:hover,.msok-lista li.akt{background:var(--alt)}
 .msok-lista li small{display:block;color:var(--soft);font-size:12px}
 .msok-lista li.tom{color:var(--soft);cursor:default}
-.hososs{margin:24px 0 10px;padding:18px 20px;border-radius:18px;background:var(--panel);border:2px solid var(--band)}
-.btn.stor{font-size:20px;padding:16px 28px;min-height:60px;background:var(--band);color:#fff;gap:10px}
-.btn.stor small{font-size:13px;font-weight:700;background:#ffffff26;padding:3px 10px;border-radius:99px}
-.hososs p{margin:12px 0 0;color:var(--soft);max-width:44em}
+.hososs{margin:28px 0 10px;padding:18px 20px;border-radius:18px;background:var(--alt);border:1.5px dashed var(--line)}
+.hososs .snart{display:inline-block;margin:0 0 6px;font-size:14.5px;font-weight:700;color:var(--accd);background:light-dark(#ffe5dd,#3d2019);padding:3px 12px;border-radius:99px}
+.hososs .hosrub{font-size:21px;margin:0}
+.hososs p{margin:8px 0 12px;color:var(--soft);max-width:44em}
 .hososs-info{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--okbg)}
-.pub-andra{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0 4px;font-size:15px;color:var(--soft)}
-.pub-andra .lank{background:none;border:0;padding:6px 0;font:inherit;font-weight:700;color:var(--accd);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.pub-andra small{flex-basis:100%;font-size:13px}
+.pub-andra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 4px;padding:20px;border-radius:18px;background:var(--panel);border:2px solid var(--band)}
+.pub-andra>span{flex-basis:100%;font:800 20px Nunito,sans-serif;color:var(--ink)}
+.pub-andra .lank{display:inline-flex;align-items:center;min-height:52px;padding:0 20px;border-radius:12px;border:0;background:var(--band);color:#fff;font:700 17px 'DM Sans',sans-serif;cursor:pointer}
+.pub-andra .lank:hover{filter:brightness(1.15)}
+.pub-andra small{flex-basis:100%;font-size:15.5px;color:var(--soft)}
 @media(max-width:640px){.btn.stor{width:100%;justify-content:center}}
 </style>
 <section class="page" id="p-om">
@@ -531,12 +596,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer nav{display:flex;flex-wrap:wrap;gap:2px 4px;margin-left:-10px}
 footer nav a{color:#cfe3de;padding:6px 10px;min-height:auto;display:inline-block;white-space:nowrap}
 </style>
-<footer><div class="wrap"><span>Passar det är ett arbetsnamn. Första versionen, december 2026.</span><nav aria-label="Sidfot"><a href="#kolla">Kolla passform</a><a href="guide/">Guide</a><a href="passar/">Alla vagnar och babyskydd</a><a href="#sakerhet">Säkerhet</a><a href="#om">Om oss</a><a href="#integritet">Integritet</a></nav></div></footer>
+<footer><div class="wrap"><span>Passar det är ett arbetsnamn. Första versionen, december 2026.</span><nav aria-label="Sidfot"><a href="#kolla">Kolla passform</a><a href="guide/">Guide</a><a href="passar/">Alla vagnar och babyskydd</a><a href="#sakerhet">Säkerhet</a><a href="#present">Köpa present</a><a href="#om">Om oss</a><a href="#integritet">Integritet</a></nav></div></footer>
 
 
 <style id="design">
 /* ===== Gemensamt ===== */
-body{font-size:16.5px;-webkit-font-smoothing:antialiased}
+body{font-size:17.5px;-webkit-font-smoothing:antialiased}
 h1,h2,h3{letter-spacing:-.01em}
 .btn{border-radius:12px;min-height:50px;transition:filter .15s,transform .15s,background .15s}
 .btn:hover{filter:brightness(1.05)}
@@ -547,7 +612,21 @@ header{box-shadow:0 1px 0 #ffffff14}
 .band{padding-block:clamp(36px,5vw,80px)}
 h2.sec{letter-spacing:-.015em}
 
-@media(max-width:640px){header .wrap{flex-wrap:nowrap;gap:6px}header{position:static;padding:10px 16px 6px}.logo{font-size:20px}nav a{padding:8px 12px;min-height:40px;font-size:15px;flex:none}nav{scrollbar-width:none;mask-image:linear-gradient(90deg,#000 85%,transparent)}nav::-webkit-scrollbar{display:none}.sub{scroll-margin-top:16px}}
+/* Mobilmeny: tydlig knapp med ordet Meny, stora rader */
+.menubtn{display:none}
+@media(max-width:900px){
+ header{position:sticky;top:0;padding:10px 16px}
+ header .wrap{flex-direction:row!important;flex-wrap:nowrap;align-items:center!important;gap:10px}
+ .logo{font-size:21px}
+ .menubtn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;border:1.5px solid #ffffff59;background:#ffffff14;color:#fff;font-weight:700;font-size:17px}
+ .menubtn[aria-expanded=true]{background:#fff;color:var(--band)}
+ header nav#huvudmeny{display:none;position:absolute;left:0;right:0;top:100%;background:var(--band);flex-direction:column;gap:0;padding:6px 16px 18px;box-shadow:0 18px 30px #0004;margin:0;overflow:visible}
+ header nav#huvudmeny.open{display:flex}
+ header nav#huvudmeny a{font-size:19px;min-height:56px;padding:0 14px;border-radius:12px;color:#fff;border-bottom:1px solid #ffffff1f}
+ header nav#huvudmeny a[aria-current=page]{background:#ffffff1f;color:#fff}
+ header nav#huvudmeny a[aria-current=page]::after{content:"Du är här";margin-left:auto;font-size:14px;font-weight:600;color:#ffb4a2}
+ .sub{scroll-margin-top:90px}
+}
 /* ===== Passformsguiden ===== */
 .tool-head{padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(84px,9vw,116px)}
 .tool-head h1{font-size:clamp(30px,4vw,42px)}
@@ -572,7 +651,7 @@ h2.sec{letter-spacing:-.015em}
 .modesw button[aria-pressed=true]{background:var(--panel);color:var(--ink);border:0;box-shadow:0 1px 3px #00000022}
 
 .q{font-size:clamp(24px,2.8vw,32px);margin-bottom:6px}
-.hint{font-size:15.5px}
+.hint{font-size:16.5px}
 .search{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;background:var(--bg);max-width:560px;transition:border-color .15s,box-shadow .15s}
 .search:focus-within{border-color:var(--band);box-shadow:0 0 0 4px light-dark(#12403c1f,#5fd19b2a)}
 .search svg{color:var(--soft);flex:none}
@@ -613,6 +692,22 @@ h2.sec{letter-spacing:-.015em}
 .jump button{border:1.5px solid var(--line);background:var(--bg)}
 .jump button:hover{border-color:var(--band)}
 .vrow .acts a.buy{border-radius:10px}
+/* ===== Läsbarhet: inget under 15 px, stora klickytor ===== */
+.steps small,.tiles button small,.models button small,.jump button small{font-size:15px}
+.tag,.fit,.opt .tagline,.badge{font-size:14.5px}
+.src-note,.need small,.vrow .meta,.ad .meta,.facts small,.sharebar span,.tipnote{font-size:15.5px}
+.share{font-size:16.5px}
+.share a,.need small a,.mine a{display:inline-block;padding-block:8px;font-weight:600;text-underline-offset:3px}
+.src-note a,.li a{font-weight:600;text-underline-offset:3px;padding-block:6px}
+.ad .go{font-size:15.5px}
+.ad h3{font-size:17px}
+footer{font-size:16.5px}
+footer nav a{min-height:44px!important;display:inline-flex!important;align-items:center;padding:6px 12px!important}
+.vrow .acts a.buy,.vrow .acts button{min-height:44px;font-size:15px}
+:root{--accd:light-dark(#b23a17,#ff8c70)}
+/* Stegen i guiden: alltid med namn */
+@media(max-width:600px){.steps button:not(.cur) span{display:inline!important}.steps button{padding-right:12px!important;min-height:44px}.steps{flex-wrap:wrap}.toolbar{flex-direction:column;align-items:flex-start}}
+.steps i::before{content:""}
 </style>
 <script>
 (async()=>{
@@ -791,7 +886,10 @@ function body(){
 }
 // Historik över stegen i guiden, så att Tillbaka går till exakt där man var innan.
 const hist=[];
-function renderTool(){stepsBar();body();save();if($('calcRes'))raknaKalkyl();const t=$('backTxt');if(t)t.textContent=hist.length?'Tillbaka':'Till startsidan'}
+let fragaFran=null;try{fragaFran=new URLSearchParams(location.search).get('fran');if(fragaFran)sessionStorage.setItem('passar-det-fran',fragaFran);else fragaFran=sessionStorage.getItem('passar-det-fran')}catch(e){}
+function fragaBanner(){if(!fragaFran)return;const n=esc(fragaFran.slice(0,30));const klar=st.mode==='vagn'&&st.step===3&&st.v&&st.s;
+ $('stepbody').insertAdjacentHTML('afterbegin',`<div class="fragabanner"><b>${n} vill köpa något till er</b>${klar?`Tryck på <b style="display:inline;font:inherit;color:inherit">Dela svaret</b> här nedanför och skicka det till ${n}. Då ser ${n} vilken adapter och vilka babyskydd som passar.`:`Välj er vagn och ert babyskydd, så får ni ett svar som ni kan skicka tillbaka till ${n}.`}</div>`)}
+function renderTool(){stepsBar();body();fragaBanner();save();if($('calcRes'))raknaKalkyl();const t=$('backTxt');if(t)t.textContent=hist.length?'Tillbaka':'Till startsidan'}
 const norm=t=>String(t).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9+]+/g,' ').trim();
 function sok(q,kind){
  const el=$('searchRes');if(!el)return;const ord=norm(q).split(' ').filter(Boolean);
@@ -877,7 +975,7 @@ $('traps').innerHTML=TRAPS.map(([t,p,x,u])=>`<div class="li"><div><span class="t
 
 const L=(LD&&LD.listings)||[];
 const SECS=(LD&&LD.sections)||[];
-let ls={sec:'alla',q:'',sort:'new',only:false,match:false,n:48};
+let ls={sec:'stora',q:'',sort:'new',only:false,match:false,n:48};
 try{Object.assign(ls,JSON.parse(localStorage.getItem('passar-det-salj')||'{}'));ls.n=48}catch(e){}
 const kr=v=>v==null?'':Math.round(v).toLocaleString('sv-SE')+' kr';
 function fitOf(l){
@@ -903,8 +1001,11 @@ function renderSalj(){
  const q=ls.q.toLowerCase().trim();
  let rows=L.filter(l=>(!q||l.title.toLowerCase().includes(q))&&(!(ls.match&&ls.only)||(fitOf(l)||[])[0]==='yes'));
  const counts={};rows.forEach(l=>counts[l.section]=(counts[l.section]||0)+1);
- $('tabs').innerHTML=[['alla','Allt',rows.length],...SECS.map(s=>[s.id,s.name,counts[s.id]||0]).filter(x=>x[2]||x[0]===ls.sec)].map(([id,n,c])=>`<button data-sec="${esc(id)}" aria-pressed="${id===ls.sec}">${esc(n)}<small>${c}</small></button>`).join('');
- if(ls.sec!=='alla')rows=rows.filter(l=>l.section===ls.sec);
+ const STORA=['vagnar','babyskydd','adaptrar'],nStora=rows.filter(l=>STORA.includes(l.section)).length;
+ if(q&&ls.sec!=='alla'&&!(ls.sec==='stora'?nStora:counts[ls.sec]))ls.sec='alla';
+ const ordn=[...SECS].sort((a,b)=>(a.id==='tillbehor')-(b.id==='tillbehor'));
+ $('tabs').innerHTML=[['stora','Vagnar, babyskydd och adaptrar',nStora],...ordn.map(s=>[s.id,s.name,counts[s.id]||0]).filter(x=>x[2]||x[0]===ls.sec),['alla','Allt',rows.length]].map(([id,n,c])=>`<button data-sec="${esc(id)}" aria-pressed="${id===ls.sec}">${esc(n)}<small>${c}</small></button>`).join('');
+ if(ls.sec==='stora')rows=rows.filter(l=>STORA.includes(l.section));else if(ls.sec!=='alla')rows=rows.filter(l=>l.section===ls.sec);
  rows.sort(ls.sort==='cheap'?(a,b)=>(a.price??1e9)-(b.price??1e9):ls.sort==='dear'?(a,b)=>(b.price??-1)-(a.price??-1):ls.sort==='end'?(a,b)=>new Date(a.endDate||8e15)-new Date(b.endDate||8e15):(a,b)=>(b.id>a.id?1:-1));
  rows.sort((a,b)=>((fitOf(b)||[])[0]==='yes')-((fitOf(a)||[])[0]==='yes'));
  if(!L.length){$('grid').innerHTML=location.protocol==='file:'?'<div class="empty">Annonserna visas bara på webbsidan, inte i en sparad fil. Öppna <a href="https://oforsberg00-ship-it.github.io/FamilyFirst/#salj">oforsberg00-ship-it.github.io/FamilyFirst</a>.</div>':'<div class="empty">Annonserna hämtas flera gånger per dygn. Kom tillbaka om en stund.</div>';$('moreBtn').hidden=true;return}
@@ -1068,8 +1169,32 @@ saljForm();sellModel=$('sellModell').value;$('sellModellSok').value=sellModel;
  $('sellNote').textContent='Vi har fyllt i annonsen ni sparade senast.'})(lasUtkast());
 $('saljHosOss').addEventListener('click',()=>{sparaUtkast();const i=$('hosOssInfo');i.hidden=false;
  i.innerHTML='<b>Försäljning hos oss öppnar snart.</b> Er annons är sparad i den här webbläsaren, så ni behöver inte fylla i den igen. Under tiden kan ni lägga ut den på Tradera, Blocket eller Marketplace med länkarna nedan.'});
-const PAGES=['hem','kolla','sakerhet','salj','om','integritet'];
+const PAGES=['hem','kolla','sakerhet','salj','present','om','integritet'];
+// Mobilmenyn
+const mb=$('menuBtn'),hm=$('huvudmeny');
+const stangMeny=()=>{hm.classList.remove('open');mb.setAttribute('aria-expanded','false')};
+mb.addEventListener('click',()=>{const o=!hm.classList.contains('open');hm.classList.toggle('open',o);mb.setAttribute('aria-expanded',String(o));if(o)hm.querySelector('a').focus()});
+hm.addEventListener('click',e=>{if(e.target.closest('a'))stangMeny()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hm.classList.contains('open')){stangMeny();mb.focus()}});
+document.addEventListener('click',e=>{if(hm.classList.contains('open')&&!e.target.closest('header'))stangMeny()});
+// Sök på startsidan
+const hemTraff=q=>{const ord=norm(q).split(' ').filter(Boolean);if(!ord.length)return[];
+ const t=[...V.map(x=>['v',x]),...S.map(x=>['s',x])].filter(([,x])=>{const n=norm(x);return ord.every(o=>n.includes(o))});
+ return t.slice(0,8)};
+$('hemSok').addEventListener('input',e=>{const q=e.target.value,el=$('hemRes');if(!norm(q)){el.innerHTML='';return}
+ const t=hemTraff(q);
+ el.innerHTML=t.length?t.map(([k,x])=>{const n=k==='v'?fits(x).length:vagnarFor(x).length;return `<button type="button" data-hv="${k}" data-x="${esc(x)}"><span>${esc(x)}</span><small>${k==='v'?'Barnvagn · '+n+' babyskydd passar':'Babyskydd · passar '+n+(n===1?' vagn':' vagnar')}</small></button>`}).join(''):'<p>Vi hittar ingen modell med det namnet. Prova ett kortare ord, till exempel bara märket.</p>'});
+$('hemRes').addEventListener('click',e=>{const b=e.target.closest('button[data-hv]');if(!b)return;const x=b.dataset.x;hist.length=0;
+ if(b.dataset.hv==='v'){st.mode='vagn';st.vb=vb(x);st.v=x;st.s=null;st.step=2}else{st.mode='skydd';st.sb=sb(x);st.s=x;st.k=2}
+ save();location.hash='kolla'});
+// Presentsidan: fråga föräldrarna
+$('presDela').addEventListener('click',()=>{const n=$('presNamn').value.trim();const url=BAS+(n?'?fran='+encodeURIComponent(n):'')+'#fraga';
+ const text=(n?n+' vill':'Jag vill')+' köpa något till er och undrar vad som passar er vagn och ert babyskydd. Välj det ni har här, och skicka svaret tillbaka:';
+ if(navigator.share){navigator.share({title:'Vad passar er vagn?',text,url}).catch(()=>{});return}
+ (navigator.clipboard?navigator.clipboard.writeText(text+'\n'+url):Promise.reject()).then(()=>{$('fragaKlar').innerHTML='<b>Länken är kopierad.</b> Klistra in den i ett mejl eller sms till föräldrarna.'},()=>prompt('Kopiera länken och skicka den till föräldrarna:',url))});
 function route(){
+ stangMeny();
+ if(location.hash==='#fraga'){st.mode='vagn';st.step=1;st.v=null;st.s=null;hist.length=0;save();location.replace('#kolla');return}
  if(location.hash==='#hittavagn'){st.mode='skydd';st.k=1;save();location.replace('#kolla');return}
  if(location.hash==='#hittaskydd'){st.mode='vagn';st.step=1;save();location.replace('#kolla');return}
  const id=PAGES.includes(location.hash.slice(1))?location.hash.slice(1):'hem';
