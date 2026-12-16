@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-15T21:43:47+00:00",
- "aktiva_totalt": 1526,
- "avslutade_totalt": 15,
+ "uppdaterad": "2026-12-16T00:24:59+00:00",
+ "aktiva_totalt": 1530,
+ "avslutade_totalt": 19,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -236,7 +236,7 @@
   },
   "kategori:adaptrar": {
    "aktiva_nu": 62,
-   "median_pris_aktiva": 274,
+   "median_pris_aktiva": 300,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -248,34 +248,34 @@
   "kategori:babyskydd": {
    "aktiva_nu": 271,
    "median_pris_aktiva": 500,
-   "avslutade": 0,
+   "avslutade": 2,
    "salda": 0,
-   "andel_salda": null,
+   "andel_salda": 0.0,
    "median_slutpris": null,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": null,
+   "median_utropspris": 125,
    "median_dagar_till_salj": null
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 539,
+   "aktiva_nu": 538,
    "median_pris_aktiva": 199,
-   "avslutade": 6,
+   "avslutade": 7,
    "salda": 1,
-   "andel_salda": 0.17,
+   "andel_salda": 0.14,
    "median_slutpris": 85,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": 276,
+   "median_utropspris": 202,
    "median_dagar_till_salj": 0.0
   },
   "kategori:vagnar": {
-   "aktiva_nu": 654,
-   "median_pris_aktiva": 332,
-   "avslutade": 9,
+   "aktiva_nu": 659,
+   "median_pris_aktiva": 349,
+   "avslutade": 10,
    "salda": 3,
-   "andel_salda": 0.33,
+   "andel_salda": 0.3,
    "median_slutpris": 470,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": 380,
+   "median_utropspris": 370,
    "median_dagar_till_salj": 0.0
   },
   "vagn:Britax Römer Affinity 2 / Smile 2 / B-Ready": {
@@ -356,8 +356,8 @@
    "median_dagar_till_salj": null
   },
   "vagn:Bugaboo Donkey 3": {
-   "aktiva_nu": 6,
-   "median_pris_aktiva": 2050,
+   "aktiva_nu": 7,
+   "median_pris_aktiva": 3000,
    "avslutade": 1,
    "salda": 0,
    "andel_salda": 0.0,
@@ -444,14 +444,14 @@
    "median_dagar_till_salj": null
   },
   "vagn:Cybex Priam": {
-   "aktiva_nu": 14,
+   "aktiva_nu": 13,
    "median_pris_aktiva": 150,
-   "avslutade": 1,
+   "avslutade": 2,
    "salda": 0,
    "andel_salda": 0.0,
    "median_slutpris": null,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": 119,
+   "median_utropspris": 129,
    "median_dagar_till_salj": null
   },
   "vagn:Emmaljunga NXT 3.0 / Sento": {
