@@ -419,6 +419,8 @@ blockquote{margin:22px 0;padding:18px 22px;border-left:4px solid var(--acc);back
 details.others{margin:18px 0 6px;border:1px dashed var(--line);border-radius:16px;padding:6px 18px}
 details.others summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--ink)}
 details.others .tiles button small{color:var(--soft)}
+details.others .tiles button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff;opacity:1}
+details.others .tiles button[aria-pressed=true] small{color:#cfe3df}
 </style>
 <section class="page" id="p-om">
 <div class="pagehead band"><div class="wrap"><p class="kicker">Om oss</p><h1>Två kollegor som tyckte att det borde vara enklare</h1></div></div>
@@ -682,9 +684,10 @@ function body(){
   else if(F.length)h+=`<p class="or">Välj märke</p>`+tiles(ja,st.sb,'sb',b=>{const n=F.filter(s=>sb(s)===b).length;return n+' passar'});
   h+=`</div>`;
   if(st.sb&&ja.includes(st.sb)&&F.length>8){h+=`<div class="sub"><h3>Vilken ${esc(st.sb)}-modell?</h3><div class="models">${S.filter(s=>sb(s)===st.sb).sort((a,b)=>!!match(st.v,b)-!!match(st.v,a)).map(s=>`<button data-s="${esc(s)}" class="${match(st.v,s)?'ok':'no'}">${esc(sm(s))}<small>${match(st.v,s)?YES+'Passar er vagn':NO+notOn(st.v)}</small></button>`).join('')}</div></div>`;}
-  if(nej.length){const open=st.sb&&nej.includes(st.sb);
-   h+=`<details class="others"${open?' open':''}><summary>Har ni ett babyskydd från ett annat märke?</summary><p class="hint">${vbn} har inte godkänt några babyskydd från ${nej.length===1?'det här märket':'de här märkena'} för ${esc(vm(st.v))}. Välj ändå så ser ni svaret för er modell och vad ni kan göra.</p>${tiles(nej,st.sb,'sb',()=>'visa modeller')}`;
-   if(open)h+=`<div class="sub"><h3>Vilken ${esc(st.sb)}-modell?</h3><div class="models">${S.filter(s=>sb(s)===st.sb).map(s=>`<button data-s="${esc(s)}" class="no">${esc(sm(s))}<small>${NO+notOn(st.v)}</small></button>`).join('')}</div></div>`;
+  const fler=F.length>8?nej:SB;
+  if(fler.length){const open=st.sb&&fler.includes(st.sb);
+   h+=`<details class="others"${open?' open':''}><summary>${F.length>8?'Har ni ett babyskydd från ett annat märke?':'Har ni ett annat babyskydd?'}</summary><p class="hint">${F.length>8?`${vbn} har inte godkänt några babyskydd från ${nej.length===1?'det här märket':'de här märkena'} för ${esc(vm(st.v))}. Välj ändå så ser ni svaret för er modell och vad ni kan göra.`:`Välj märke så ser ni svaret för just er modell. Alla modeller som inte står i den gröna rutan är inte godkända av ${vbn} för ${esc(vm(st.v))}.`}</p>${tiles(fler,st.sb,'sb',b=>{const n=F.filter(s=>sb(s)===b).length;return n?n+' passar':'inte godkänt'})}`;
+   if(open)h+=`<div class="sub"><h3>Vilken ${esc(st.sb)}-modell?</h3><div class="models">${S.filter(s=>sb(s)===st.sb).sort((a,b)=>!!match(st.v,b)-!!match(st.v,a)).map(s=>`<button data-s="${esc(s)}" class="${match(st.v,s)?'ok':'no'}">${esc(sm(s))}<small>${match(st.v,s)?YES+'Passar er vagn':NO+notOn(st.v)}</small></button>`).join('')}</div></div>`;
    h+=`</details>`;}
   if(F.length>8)h+=`<div class="actions"><button class="btn ghost" data-all="1">Visa alla babyskydd som passar ${esc(st.v)}</button></div>`;
   h+=tipBox('babyskydd');
