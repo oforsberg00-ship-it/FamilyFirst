@@ -1,0 +1,898 @@
+{
+ "https://www.bugaboo.com/sv-se/tillbehor/adaptrar/bugaboo-fox-adapter-for-maxi-cosi-babyskydd-MI000962.html": {
+  "typ": "köp adapter",
+  "namn": "Bugaboo Fox adapter för Maxi-Cosi-babyskydd",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": "2026-12-16T07:26+00:00"
+ },
+ "https://www.bugaboo.com/sv-se/tillbehor/adaptrar/bugaboo-dragonfly-adaptrar-for-babyskydd-100434MI.html": {
+  "typ": "köp adapter",
+  "namn": "Bugaboo Dragonfly-adaptrar för babyskydd",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": "2026-12-16T07:26+00:00"
+ },
+ "https://www.bugaboo.com/sv-se/tillbehor/adaptrar/bugaboo-dragonfly-adaptrar-for-maxi-cosi-babyskydd-400003MI.html": {
+  "typ": "källa",
+  "namn": "källa för Bugaboo Dragonfly",
+  "status": "fel",
+  "orsak": "skickas vidare till https://www.bugaboo.com/sv-se/tillbehor/adaptrar/bugaboo-dragonfly-adaptrar-for-babyskydd-100434MI.html",
+  "fel_i_rad": 1,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": null
+ },
+ "https://www.bugaboo.com/sv-se/tillbehor/adaptrar/babyskyddsadapter-for-bugaboo-butterfly-100045MI.html": {
+  "typ": "köp adapter",
+  "namn": "Babyskyddsadapter för Bugaboo Butterfly",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": "2026-12-16T07:26+00:00"
+ },
+ "https://www.thule.com/sv-se/strollers/strollers-accessories/thule-urban-glide-3-car-seat-adapter-for-maxi-cosi-_-20110763": {
+  "typ": "köp adapter",
+  "namn": "Thule Urban Glide 3 car seat adapter double – Maxi-Cosi (20110763)",
+  "status": "okänd",
+  "orsak": "HTTP 403 (butiken spärrar troligen robotar)",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": null
+ },
+ "https://www.stokke.com/SWE/sv-se/tillbehor/yoyo-barnvagnstillbehor/6555.html": {
+  "typ": "köp adapter",
+  "namn": "YOYO car seat adapters",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": "2026-12-16T07:26+00:00"
+ },
+ "https://www.stokke.com/EUR/en-ee/accessories/yoyo-stroller-accessories/6555.html": {
+  "typ": "källa",
+  "namn": "källa för Stokke / Babyzen YOYO",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": "2026-12-16T07:26+00:00"
+ },
+ "https://emmaljunga.com/sv-se/products/carseat-adapter": {
+  "typ": "köp adapter",
+  "namn": "Emmaljunga Carseat Adapter",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": "2026-12-16T07:26+00:00"
+ },
+ "https://emmaljunga.com/products/carseat-adapter": {
+  "typ": "källa",
+  "namn": "källa för Emmaljunga NXT 3.0 / Sento",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": "2026-12-16T07:26+00:00"
+ },
+ "https://www.cybex-online.com/sv/se/p/ac-go-adapter-cs-gazelle-s.html": {
+  "typ": "köp adapter",
+  "namn": "Bilstolsadapter Gazelle S",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": "2026-12-16T07:26+00:00"
+ },
+ "https://www.cybex-online.com/sv/se/p/ac-go-adapter-cs-balios-s-talos-s-line.html": {
+  "typ": "köp adapter",
+  "namn": "Bilstolsadapter Balios S/Talos S Line",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": "2026-12-16T07:26+00:00"
+ },
+ "https://www.cybex-online.com/sv/se/p/ac-go-adapter-cs-eezy-s-line.html": {
+  "typ": "köp adapter",
+  "namn": "Bilstolsadapter Eezy S Line",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": "2026-12-16T07:26+00:00"
+ },
+ "https://www.cybex-online.com/sv/se/p/ac-go-adapter-cs-melio-line.html": {
+  "typ": "köp adapter",
+  "namn": "Bilstolsadapter Melio Line",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": "2026-12-16T07:26+00:00"
+ },
+ "https://www.cybex-online.com/sv/se/p/ac-go-adapter-cs-orfeo-libelle.html": {
+  "typ": "köp adapter",
+  "namn": "Orfeo/Libelle bilstolsadapter",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": "2026-12-16T07:26+00:00"
+ },
+ "https://www.cybex-online.com/sv/se/p/ac-go-adapter-cs-avi.html": {
+  "typ": "köp adapter",
+  "namn": "Avi/Avi Spin bilstolsadapter",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": "2026-12-16T07:26+00:00"
+ },
+ "https://www.cybex-online.com/sv/se/p/ac-go-adapter-cs-beezy.html": {
+  "typ": "köp adapter",
+  "namn": "Bilstolsadapter Beezy",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": "2026-12-16T07:26+00:00"
+ },
+ "https://www.cybex-online.com/sv/se/p/ac-go-adapter-cs-eos-lux.html": {
+  "typ": "köp adapter",
+  "namn": "Eos Lux bilstolsadapter",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": "2026-12-16T07:26+00:00"
+ },
+ "https://www.cybex-online.com/sv/se/p/ac-pl-adapter-cs-coya.html": {
+  "typ": "köp adapter",
+  "namn": "Coya bilstolsadapter",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": "2026-12-16T07:26+00:00"
+ },
+ "https://www.tradera.com/search?q=cybex%20mios%20adapter": {
+  "typ": "köp adapter",
+  "namn": "Mios car seat adapter",
+  "status": "ok",
+  "orsak": "sökning",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": "2026-12-16T07:26+00:00"
+ },
+ "https://www.cybex-online.com/en/us/p/10088120.html": {
+  "typ": "källa",
+  "namn": "källa för Cybex Mios",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": "2026-12-16T07:26+00:00"
+ },
+ "https://www.bugaboo.com/sv-se/tillbehor/adaptrar/adapter-for-bugaboo-donkey-singel-och-syskon-for-maxi-cosi-babyskydd-MI000615.html": {
+  "typ": "köp adapter",
+  "namn": "Adapter för Bugaboo Donkey singel och syskon för Maxi-Cosi-babyskydd",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": "2026-12-16T07:26+00:00"
+ },
+ "https://www.bugaboo.com/sv-se/outlet/bugaboo-bee-adapters-maxi-cosi-car-seat-85510MC01.html": {
+  "typ": "köp adapter",
+  "namn": "Bugaboo Bee adapter för Maxi-Cosi-babyskydd",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": "2026-12-16T07:26+00:00"
+ },
+ "https://www.bugaboo.com/sv-se/bugaboo-bee-babyskydd-adapter/": {
+  "typ": "källa",
+  "namn": "källa för Bugaboo Bee 6",
+  "status": "fel",
+  "orsak": "skickas vidare till https://www.bugaboo.com/sv-se/outlet/bugaboo-bee-adapters-maxi-cosi-car-seat-85510MC01.html",
+  "fel_i_rad": 1,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": null
+ },
+ "https://www.thule.com/sv-se/strollers/strollers-accessories/thule-urban-glide-3-car-seat-adapter-single-maxi-cosi-_-20110761": {
+  "typ": "köp adapter",
+  "namn": "Thule Urban Glide 3 car seat adapter för enkelvagn – Maxi-Cosi (20110761)",
+  "status": "okänd",
+  "orsak": "HTTP 403 (butiken spärrar troligen robotar)",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": null
+ },
+ "https://www.thule.com/sv-se/strollers/strollers-accessories/thule-sleek-car-seat-adapter-for-maxi-cosi-_-11000300": {
+  "typ": "köp adapter",
+  "namn": "Thule Sleek car seat adapter för Maxi-Cosi, huvudposition (11000300)",
+  "status": "okänd",
+  "orsak": "HTTP 403 (butiken spärrar troligen robotar)",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": null
+ },
+ "https://www.thule.com/-/s/approved/std.lang.all/07/21/1380721.pdf?rev=1.1": {
+  "typ": "källa",
+  "namn": "källa för Thule Sleek",
+  "status": "okänd",
+  "orsak": "HTTP 403 (butiken spärrar troligen robotar)",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": null
+ },
+ "https://www.tradera.com/search?q=stokke%20car%20seat%20adapter": {
+  "typ": "köp adapter",
+  "namn": "Stokke Stroller Car Seat Adaptor Multi",
+  "status": "ok",
+  "orsak": "sökning",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": "2026-12-16T07:26+00:00"
+ },
+ "https://www.stokke.com/en-ba/customer-service/faq/faq-xplory-x/faq-xplory-x-q-13.html": {
+  "typ": "källa",
+  "namn": "källa för Stokke Xplory X",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": "2026-12-16T07:26+00:00"
+ },
+ "https://silvercrossbaby.com/products/dunereef-universal-car-seat-adaptors": {
+  "typ": "köp adapter",
+  "namn": "Silver Cross Dune/Reef Universal Car Seat Adaptors",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": "2026-12-16T07:26+00:00"
+ },
+ "https://joiebaby.com/eu/carseats/accessories/trax-adapters": {
+  "typ": "köp adapter",
+  "namn": "Joie Trax-adaptrar",
+  "status": "okänd",
+  "orsak": "HTTP 403 (butiken spärrar troligen robotar)",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": null
+ },
+ "https://uppababy.com/vista-cruz-maxi-cosi-adapter/": {
+  "typ": "köp adapter",
+  "namn": "UPPAbaby Vista & Cruz Car Seat Adaptors (Maxi-Cosi, Cybex, BeSafe)",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:26+00:00",
+  "senast_ok": "2026-12-16T07:26+00:00"
+ },
+ "https://support.uppababy.com/hc/en-gb/articles/115009714928-What-infant-car-seat-adapters-are-available-for-the-Vista": {
+  "typ": "källa",
+  "namn": "källa för UPPAbaby Vista / Cruz",
+  "status": "okänd",
+  "orsak": "HTTP 403 (butiken spärrar troligen robotar)",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": null
+ },
+ "https://nunababy.eu/en/mixx-ring-adaptor": {
+  "typ": "köp adapter",
+  "namn": "Nuna MIXX ring adaptor (följer med vagnen)",
+  "status": "okänd",
+  "orsak": "HTTP 403 (butiken spärrar troligen robotar)",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": null
+ },
+ "https://www.britax-romer.se/tillbehor/barnvagnstillbehor/click-and-go-adaptrar-till-babyskydd-%E2%80%93-b-agile-m%2Fr/ACCSFCC192.html": {
+  "typ": "köp adapter",
+  "namn": "Britax CLICK & GO adaptrar – B-Agile M/R",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://www.britax-romer.se/tillbehor/barnvagnstillbehor/click-and-go-adaptrar-till-babyskydd-%E2%80%93-b-agile-double/ACCSFCC199.html": {
+  "typ": "köp adapter",
+  "namn": "Britax CLICK & GO adaptrar – B-Agile Double",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://www.stokke.com/SWE/sv-se/yoyo-barnvagnar/7175.html": {
+  "typ": "köp adapter",
+  "namn": "Stokke YOYO5 Car Seat Adapters",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://www.stokke.com/GBR/en-gb/yoyo-prams-pushchairs/7175.html": {
+  "typ": "källa",
+  "namn": "källa för Stokke YOYO 5",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://www.joolz.com/se/sv/tillbeh%C3%B6r/309900-M.html": {
+  "typ": "köp adapter",
+  "namn": "Joolz Aer Car Seat Adapters",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://a.storyblok.com/f/137473/x/af7c868d0b/joolz-pos-car-seat-compatibility-overview-int.pdf": {
+  "typ": "källa",
+  "namn": "källa för Joolz Aer",
+  "status": "ok",
+  "orsak": "pdf",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://www.tradera.com/search?q=joolz%20day%20adapter": {
+  "typ": "köp adapter",
+  "namn": "Joolz Day+ car seat adapter",
+  "status": "ok",
+  "orsak": "sökning",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://www.joolz.com/se/sv/tillbeh%C3%B6r/560026-M.html": {
+  "typ": "köp adapter",
+  "namn": "Joolz Day5 car seat adapter",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://www.joolz.com/se/sv/tillbeh%C3%B6r/074034-M.html": {
+  "typ": "köp adapter",
+  "namn": "Joolz Geo3 Car Seat Adapter Set (2024)",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://www.tradera.com/search?q=joolz%20hub%20adapter": {
+  "typ": "köp adapter",
+  "namn": "Joolz Hub/Hub+ Universal Car Seat Adapters",
+  "status": "ok",
+  "orsak": "sökning",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://www.tradera.com/search?q=thule%20shine%20adapter": {
+  "typ": "köp adapter",
+  "namn": "Thule Shine Car Seat Adapter",
+  "status": "ok",
+  "orsak": "sökning",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://www.thule.com/-/s/approved/std.lang.all/51/49/1205149.pdf?rev=2.1": {
+  "typ": "källa",
+  "namn": "källa för Thule Shine",
+  "status": "okänd",
+  "orsak": "HTTP 403 (butiken spärrar troligen robotar)",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": null
+ },
+ "https://www.stokke.com/SWE/sv-se/customer-service/faq/faq-xplory-x/faq-xplory-x-q-13.html": {
+  "typ": "källa",
+  "namn": "källa för Stokke Beat",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://uppababy.com/product/minu-maxi-cosi-adapter": {
+  "typ": "köp adapter",
+  "namn": "UPPAbaby Car Seat Adapters för Minu (Maxi-Cosi, Nuna, Cybex, BeSafe)",
+  "status": "fel",
+  "orsak": "HTTP 404",
+  "fel_i_rad": 1,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": null
+ },
+ "https://support.uppababy.com/hc/en-us/articles/360002755994-What-infant-car-seat-adapters-are-available-for-the-Minu": {
+  "typ": "källa",
+  "namn": "källa för UPPAbaby Minu",
+  "status": "okänd",
+  "orsak": "HTTP 403 (butiken spärrar troligen robotar)",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": null
+ },
+ "https://www.silvercrossbaby.com/products/tide-car-seat-adaptors": {
+  "typ": "köp adapter",
+  "namn": "Silver Cross Tide Universal Car Seat Adaptors",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://www.britax-romer.se/tillbehor/barnvagnstillbehor/adaptrar/adapter-for-babyskydd-%E2%80%93-smile-%2F-venna/SPSFCC425.html": {
+  "typ": "köp adapter",
+  "namn": "Britax adapter för babyskydd – SMILE / VENNA",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-fox-5-renew/bugaboo-fox-5-renew-2-i-1-vagn-PM007563.html": {
+  "typ": "köp vagn",
+  "namn": "Bugaboo Fox",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-dragonfly-plus-2-in-1/bugaboo-dragonfly-plus-2-i-1-vagn-PM007950.html": {
+  "typ": "köp vagn",
+  "namn": "Bugaboo Dragonfly",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://www.cybex-online.com/sv/se/p/st-go-gazelle-s-2.html": {
+  "typ": "köp vagn",
+  "namn": "Cybex Gazelle S",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://www.cybex-online.com/sv/se/p/st-go-talos-s-lux-4.html": {
+  "typ": "köp vagn",
+  "namn": "Cybex Balios S / Talos S",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://www.cybex-online.com/sv/se/p/st-go-eezy-s-twist-plus-2-4.html": {
+  "typ": "köp vagn",
+  "namn": "Cybex Eezy S",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://www.cybex-online.com/sv/se/p/st-go-melio-carbon-6.html": {
+  "typ": "köp vagn",
+  "namn": "Cybex Melio",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://www.cybex-online.com/sv/se/p/st-go-libelle-6.html": {
+  "typ": "köp vagn",
+  "namn": "Cybex Libelle / Orfeo",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://www.cybex-online.com/sv/se/p/st-go-avi-spin.html": {
+  "typ": "köp vagn",
+  "namn": "Cybex Avi / Avi Spin",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://www.cybex-online.com/sv/se/p/st-go-beezy-5.html": {
+  "typ": "köp vagn",
+  "namn": "Cybex Beezy",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://www.cybex-online.com/sv/se/p/st-go-eos-lux.html": {
+  "typ": "köp vagn",
+  "namn": "Cybex Eos Lux",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://www.cybex-online.com/sv/se/p/st-pl-coya.html": {
+  "typ": "köp vagn",
+  "namn": "Cybex Coya",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://www.cybex-online.com/sv/se/p/set-st-pl-mios-3.html": {
+  "typ": "köp vagn",
+  "namn": "Cybex Mios",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://emmaljunga.com/sv-se/products/sento-ergo-24": {
+  "typ": "köp vagn",
+  "namn": "Emmaljunga NXT 3.0 / Sento",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://joiebaby.com/eu/litetrax-stroller": {
+  "typ": "köp vagn",
+  "namn": "Joie Litetrax / Mytrax Pro",
+  "status": "okänd",
+  "orsak": "HTTP 403 (butiken spärrar troligen robotar)",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": null
+ },
+ "https://www.joolz.com/se/sv/barnvagn/joolz-day/540000-M.html": {
+  "typ": "köp vagn",
+  "namn": "Joolz Day5",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://nunababy.eu/en/mixx-next-magnetic-buckle": {
+  "typ": "köp vagn",
+  "namn": "Nuna Mixx Next",
+  "status": "okänd",
+  "orsak": "HTTP 403 (butiken spärrar troligen robotar)",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": null
+ },
+ "https://www.stokke.com/SWE/sv-se/barnvagnar/yoyo-barnvagnar/yoyo5-stroller.html": {
+  "typ": "köp vagn",
+  "namn": "Stokke YOYO 5",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:27+00:00",
+  "senast_ok": "2026-12-16T07:27+00:00"
+ },
+ "https://www.thule.com/sv-se/strollers/jogging-strollers/thule-urban-glide-3-_-10101991": {
+  "typ": "köp vagn",
+  "namn": "Thule Urban Glide 3",
+  "status": "okänd",
+  "orsak": "HTTP 403 (butiken spärrar troligen robotar)",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:28+00:00",
+  "senast_ok": null
+ },
+ "https://www.thule.com/sv-se/strollers/double-jogging-strollers/thule-urban-glide-3-double-_-10101998": {
+  "typ": "köp vagn",
+  "namn": "Thule Urban Glide 3 Double",
+  "status": "okänd",
+  "orsak": "HTTP 403 (butiken spärrar troligen robotar)",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:28+00:00",
+  "senast_ok": null
+ },
+ "https://www.britax-romer.se/barnvagnar/duovagnar-and-kombivagnar/smile-5z-%E2%80%93-essential-set/set-4382-3.html": {
+  "typ": "köp vagn",
+  "namn": "Britax Römer Smile III / 4 / 5Z",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:28+00:00",
+  "senast_ok": "2026-12-16T07:28+00:00"
+ },
+ "https://www.britax-romer.se/barnvagnar/sittvagnar/b-agile-r/3063.html": {
+  "typ": "köp vagn",
+  "namn": "Britax Römer B-Agile M / R",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:28+00:00",
+  "senast_ok": "2026-12-16T07:28+00:00"
+ },
+ "https://www.bugaboo.com/sv-se/babyskydd/bugaboo-otter-by-nuna/bugaboo-otter-by-nuna-babyskydd-400020MI.html": {
+  "typ": "köp babyskydd",
+  "namn": "Bugaboo Otter by Nuna",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:28+00:00",
+  "senast_ok": "2026-12-16T07:28+00:00"
+ },
+ "https://www.cybex-online.com/sv/se/p/cs-cx-aton-b2-i-size.html": {
+  "typ": "köp babyskydd",
+  "namn": "Cybex Aton B2 i-Size",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:28+00:00",
+  "senast_ok": "2026-12-16T07:28+00:00"
+ },
+ "https://www.cybex-online.com/sv/se/p/cs-pl-cloud-t-i-size.html": {
+  "typ": "köp babyskydd",
+  "namn": "Cybex Cloud T",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:28+00:00",
+  "senast_ok": "2026-12-16T07:28+00:00"
+ },
+ "https://www.joolz.com/se/sv/babyskydd/300211-M.html": {
+  "typ": "köp babyskydd",
+  "namn": "Joolz Pebble 360 Pro2",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:28+00:00",
+  "senast_ok": "2026-12-16T07:28+00:00"
+ },
+ "https://www.maxi-cosi.com/international/car-seats/pebble-360": {
+  "typ": "köp babyskydd",
+  "namn": "Maxi-Cosi Pebble 360",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:28+00:00",
+  "senast_ok": "2026-12-16T07:28+00:00"
+ },
+ "https://www.maxi-cosi.com/international/car-seats/coral-360": {
+  "typ": "köp babyskydd",
+  "namn": "Maxi-Cosi Coral 360",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:28+00:00",
+  "senast_ok": "2026-12-16T07:28+00:00"
+ },
+ "https://www.maxi-cosi.com/international/car-seats/cabriofix-i-size": {
+  "typ": "köp babyskydd",
+  "namn": "Maxi-Cosi Cabriofix i-Size",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:28+00:00",
+  "senast_ok": "2026-12-16T07:28+00:00"
+ },
+ "https://www.maxi-cosi.com/international/car-seats/pebble-pro-i-size": {
+  "typ": "köp babyskydd",
+  "namn": "Maxi-Cosi Pebble Pro",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:28+00:00",
+  "senast_ok": "2026-12-16T07:28+00:00"
+ },
+ "https://www.maxi-cosi.com/international/car-seats/pebble-slide-pro": {
+  "typ": "köp babyskydd",
+  "namn": "Maxi-Cosi Pebble Slide Pro",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:28+00:00",
+  "senast_ok": "2026-12-16T07:28+00:00"
+ },
+ "https://www.maxi-cosi.com/international/car-seats/pebble-360-pro2": {
+  "typ": "köp babyskydd",
+  "namn": "Maxi-Cosi Pebble 360 Pro2",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:28+00:00",
+  "senast_ok": "2026-12-16T07:28+00:00"
+ },
+ "https://nunababy.eu/en/pipa-urbn-baseless-infant-car-seat": {
+  "typ": "köp babyskydd",
+  "namn": "Nuna Pipa urbn",
+  "status": "okänd",
+  "orsak": "HTTP 403 (butiken spärrar troligen robotar)",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:28+00:00",
+  "senast_ok": null
+ },
+ "https://nunababy.eu/en/pipa-next-infant-car-seat-next-system": {
+  "typ": "köp babyskydd",
+  "namn": "Nuna Pipa Next",
+  "status": "okänd",
+  "orsak": "HTTP 403 (butiken spärrar troligen robotar)",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:28+00:00",
+  "senast_ok": null
+ },
+ "https://nunababy.eu/en/pipa-lite-infant-car-seat": {
+  "typ": "köp babyskydd",
+  "namn": "Nuna Pipa Lite",
+  "status": "okänd",
+  "orsak": "HTTP 403 (butiken spärrar troligen robotar)",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:28+00:00",
+  "senast_ok": null
+ },
+ "https://nunababy.eu/en/arra-flex-infant-car-seat": {
+  "typ": "köp babyskydd",
+  "namn": "Nuna Arra Flex",
+  "status": "okänd",
+  "orsak": "HTTP 403 (butiken spärrar troligen robotar)",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:28+00:00",
+  "senast_ok": null
+ },
+ "https://nunababy.eu/en/arra-next-infant-car-seat": {
+  "typ": "köp babyskydd",
+  "namn": "Nuna Arra Next",
+  "status": "okänd",
+  "orsak": "HTTP 403 (butiken spärrar troligen robotar)",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:28+00:00",
+  "senast_ok": null
+ },
+ "https://joiebaby.com/eu/i-snug-2-baby-car-seat": {
+  "typ": "köp babyskydd",
+  "namn": "Joie i-Snug2",
+  "status": "okänd",
+  "orsak": "HTTP 403 (butiken spärrar troligen robotar)",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:28+00:00",
+  "senast_ok": null
+ },
+ "https://www.britax-romer.se/bilbarnstolar/baby/baby-safe-pro/2073.html": {
+  "typ": "köp babyskydd",
+  "namn": "Britax Römer Baby-Safe Pro",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:28+00:00",
+  "senast_ok": "2026-12-16T07:28+00:00"
+ },
+ "https://www.britax-romer.se/bilbarnstolar/baby/baby-safe-core/2071.html": {
+  "typ": "köp babyskydd",
+  "namn": "Britax Römer Baby-Safe Core",
+  "status": "ok",
+  "orsak": "",
+  "fel_i_rad": 0,
+  "trasig": false,
+  "kollad": "2026-12-16T07:28+00:00",
+  "senast_ok": "2026-12-16T07:28+00:00"
+ },
+ "_meta": {
+  "senast": "2026-12-16T07:28+00:00",
+  "antal": 89,
+  "fel": 3,
+  "okanda": 19
+ }
+}
