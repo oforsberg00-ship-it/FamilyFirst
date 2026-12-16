@@ -692,6 +692,31 @@ h2.sec{letter-spacing:-.015em}
 .jump button{border:1.5px solid var(--line);background:var(--bg)}
 .jump button:hover{border-color:var(--band)}
 .vrow .acts a.buy{border-radius:10px}
+/* ===== Köplistan på svaret ===== */
+.kop{margin-top:16px;border:2px solid var(--band);border-radius:20px;padding:clamp(18px,3vw,28px);background:var(--panel)}
+.kop h3{font:800 clamp(21px,2.4vw,26px) Nunito,sans-serif;margin:0 0 6px;color:var(--ink)}
+.krad{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.krad:first-of-type{border-top:0}
+.knr{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--band);color:#fff;font:800 18px Nunito,sans-serif;align-self:start}
+.knr.ok{background:var(--ok)}
+.kinfo{display:grid;gap:2px}
+.kinfo small,.harred small{color:var(--soft);font-size:15px}
+.kinfo b{font:800 clamp(19px,2.2vw,23px)/1.25 Nunito,sans-serif}
+.kmeta{color:var(--soft);font-size:16px}
+.kpris{font:800 20px Nunito,sans-serif;color:var(--accd)}
+.kacts{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.kacts .btn{justify-content:center;white-space:nowrap}
+.kacts .btn.ghost{min-height:50px}
+@media(max-width:700px){.krad{grid-template-columns:auto minmax(0,1fr)}.kacts{grid-column:1/-1}.kacts .btn{width:100%;white-space:normal;text-align:center}}
+.harred{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px;padding:14px 18px;border-radius:16px;background:var(--okbg)}
+.harred>div{flex:1 1 200px;display:grid}
+.harred b{font-size:18px}
+.harred .knr{width:34px;height:34px;font-size:16px;align-self:center}
+#harKop{margin-top:10px;padding:14px 18px;border:1.5px solid var(--line);border-radius:16px}
+#harKop .hint{margin:0 0 10px}
+#harKop .kacts{flex-direction:row;flex-wrap:wrap}
+.kalla{margin:12px 0 0;color:var(--soft);font-size:15.5px}
+.kalla a{font-weight:600;color:var(--ink)}
 /* ===== Läsbarhet: inget under 15 px, stora klickytor ===== */
 .steps small,.tiles button small,.models button small,.jump button small{font-size:15px}
 .tag,.fit,.opt .tagline,.badge{font-size:14.5px}
@@ -754,6 +779,28 @@ const buyUrl=r=>{const u=r.k||r.u;return TRASIG[u]?'https://www.tradera.com/sear
 const lik=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');
 function prodRad(typ,n){const p=nyProd(typ,n);const t=typ==='vagn'?'Barnvagn':'Babyskydd';
  return `<div class="prow"><div><small>${t}</small><b>${esc(n)}</b>${p&&lik(p.n)!==lik(n)?`<span class="hint">Säljs ny som ${esc(p.n)}</span>`:p?'':'<span class="hint">Säljs inte längre ny av tillverkaren</span>'}</div><div class="pacts">${p?`<a class="btn prod" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(shop(p.u).replace('Till produkten hos','Köp ny hos'))} ↗</a>`:''}<a class="btn ghost" href="${esc(begUrl(n))}" target="_blank" rel="noopener">Begagnad på Tradera ↗</a></div></div>`}
+const PIL='<svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3H3v12h12v-4M10 3h5v5M15 3L8 10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+// Köplistan på svaret: det ni har redan, och det ni behöver köpa (babyskydd eller vagn, och adaptern).
+function kopLista(r){
+ const harSkydd=st.har==='skydd';
+ const kop=harSkydd?['vagn',st.v,'Vagnen']:['skydd',st.s,'Babyskyddet'];
+ const har=harSkydd?['skydd',st.s,'babyskyddet']:['vagn',st.v,'vagnen'];
+ const p=nyProd(kop[0],kop[1]);
+ const bg=begagnat(l=>kop[0]==='vagn'?l.vagn===kop[1]:l.skydd===kop[1]);
+ const ph=nyProd(har[0],har[1]);
+ let n=1,h=`<div class="kop"><h3>Det här behöver ni köpa</h3>`;
+ h+=`<div class="krad"><span class="knr">${n++}</span><div class="kinfo"><small>${esc(kop[2])}</small><b>${esc(kop[1])}</b>${p?(lik(p.n)!==lik(kop[1])?`<span class="kmeta">Säljs ny som ${esc(p.n)}</span>`:''):'<span class="kmeta">Säljs inte längre ny av tillverkaren. Köp begagnat.</span>'}${bg.n?`<span class="kmeta">${bg.n} begagnade på Tradera just nu${bg.min?', från '+kronor(bg.min):''}</span>`:''}</div>
+ <div class="kacts">${p?`<a class="btn" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(shop(p.u).replace('Till produkten hos','Köp ny hos'))} ${PIL}</a>`:''}<a class="btn ${p?'ghost':''}" href="${esc(begUrl(kop[1]))}" target="_blank" rel="noopener">${p?'Begagnad på Tradera':'Se begagnade på Tradera'} ${PIL}</a></div></div>`;
+ if(!noAd(r)){
+  h+=`<div class="krad"><span class="knr">${n++}</span><div class="kinfo"><small>Adaptern, som behövs för att babyskyddet ska sitta på vagnen</small><b>${esc(r.a)}</b>${r.p?`<span class="kpris">${esc(r.p)} kr</span>`:''}${r.n?`<span class="kmeta">${esc(r.n)}</span>`:''}</div>
+  <div class="kacts"><a class="btn" href="${esc(buyUrl(r))}" target="_blank" rel="noopener">${esc(buyLbl(r))} ${PIL}</a></div></div>`;
+ }else{
+  h+=`<div class="krad"><span class="knr ok">✓</span><div class="kinfo"><small>Adapter</small><b>Behövs inte</b><span class="kmeta">Babyskyddet klickas fast direkt på vagnen.</span></div></div>`;
+ }
+ h+=`</div><div class="harred"><span class="knr ok" aria-hidden="true">✓</span><div><small>Det här har ni redan</small><b>${esc(har[1])}</b></div><button type="button" class="linkbtn" data-byt="${harSkydd?'1':'0'}">Har ni inte ${esc(har[2])} heller?</button></div>
+ <div class="hidden-har" id="harKop" hidden><p class="hint">Köp ${esc(har[2])} också:</p><div class="kacts">${ph?`<a class="btn ghost" href="${esc(ph.u)}" target="_blank" rel="noopener">${esc(shop(ph.u).replace('Till produkten hos','Köp ny hos'))} ${PIL}</a>`:''}<a class="btn ghost" href="${esc(begUrl(har[1]))}" target="_blank" rel="noopener">Begagnad på Tradera ${PIL}</a></div></div>`;
+ return h;
+}
 const prodBox=(v,s)=>`<div class="need prods"><h3>Vagnen och babyskyddet</h3>${prodRad('vagn',v)}${prodRad('skydd',s)}</div>`;
 const buyLbl=r=>/tradera\.com\/search/.test(buyUrl(r))?'Se begagnade adaptrar på Tradera':shop(buyUrl(r)).replace('Till produkten hos','Köp adaptern hos').replace('Se tillverkarens lista','Se adaptern');
 const YES='<i class="fy" aria-hidden="true">✓</i>',NO='<i class="fn" aria-hidden="true">✕</i>';
@@ -862,11 +909,8 @@ function body(){
    const notes=NOTES.filter(([f])=>f(st.v,st.s)).map(([,n])=>`<div class="warn">${esc(n)}</div>`).join('');
    h=`<div class="answer ok"><div class="mark"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 21l7 7 14-15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
    <div><p class="pair">${pair}</p><h2>${generic(r.s)?'Ja, märket passar':'Ja, det passar'}</h2><p>${noAd(r)?'Babyskyddet klickas fast direkt på vagnen, utan adapter.':'Med rätt adapter klickar ni fast babyskyddet direkt på vagnen.'}</p></div></div>
-   <div class="need"><h3>${noAd(r)?'Det här behöver ni':'Adaptern ni behöver'}</h3><div class="needrow"><b>${esc(r.a)}</b><span>${noAd(r)?'':r.p?esc(r.p+' kr'):''}</span></div>
-   ${noAd(r)?'':`<a class="btn prod" href="${esc(buyUrl(r))}" target="_blank" rel="noopener">${esc(buyLbl(r))} <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3H3v12h12v-4M10 3h5v5M15 3L8 10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></a>`}
-   ${r.n?`<p class="hint" style="margin:10px 0 0">${esc(r.n)}</p>`:''}
-   <small>Uppgiften kommer från: <span class="badge ${c}">${esc(t)}</span> · <a href="${esc(r.u)}" target="_blank" rel="noopener">${r.k?'Se '+esc(vb(st.v))+'s lista':'Se källan'}</a></small></div>
-   ${prodBox(st.v,st.s)}
+   ${kopLista(r)}
+   <p class="kalla">Uppgiften om att det passar kommer från: <span class="badge ${c}">${esc(t)}</span> · <a href="${esc(r.u)}" target="_blank" rel="noopener">${r.k?'Se '+esc(vb(st.v))+'s lista':'Se källan'}</a></p>
    <div class="sharebar"><button class="btn sharebtn" data-share="passar/${slug(st.v)}/${slug(st.s)}/" data-sharetext="${esc(`Ja, ${st.s} passar på ${st.v}${noAd(r)?' utan adapter':' med '+r.a}. Här är källan:`)}">${SHARE_IC} Dela svaret</button><span>Skicka till partnern eller den som ska köpa. Sidan visar svaret, adaptern och källan.</span></div>
    ${location.protocol!=='file:'?`<p class="share"><a href="passar/${slug(st.v)}/${slug(st.s)}/">Öppna svaret som egen sida</a> · <a href="passar/${slug(st.v)}/">Alla babyskydd som passar ${esc(st.v)}</a></p>`:''}
    ${notes?`<div class="know"><h3>Bra att veta</h3>${notes}</div>`:''}`;
@@ -932,6 +976,7 @@ $('p-kolla').addEventListener('input',e=>{if(e.target.id==='toolSearch'){sok(e.t
 $('p-kolla').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  if(d.back){goBack();return}
+ if('byt' in d){const x=$('harKop');if(x){x.hidden=!x.hidden;b.setAttribute('aria-expanded',String(!x.hidden))}return}
  if(d.share){dela(d.share,d.sharetext||'',b);return}
  if(['go','vb','v','sb','s','all','pick','mode','k','visa','allv'].some(k=>k in d)){const snap=JSON.stringify(st);if(hist[hist.length-1]!==snap){hist.push(snap);if(hist.length>40)hist.shift()}}
  if(d.mode){st.mode=d.mode;if(d.mode==='skydd')st.k=1;else st.step=st.v?(st.step||1):1;st.annons=false;renderTool();return}
@@ -939,7 +984,7 @@ $('p-kolla').addEventListener('click',e=>{
   if(d.k){st.k=+d.k;st.annons=false}
   else if(d.sb){st.sb=d.sb}
   else if(d.s){st.s=d.s;st.sb=sb(d.s);st.k=2;st.annons=false;st.allv=false}
-  else if(d.visa){st.mode='vagn';st.v=d.visa;st.vb=vb(d.visa);st.step=3;st.all=false}
+  else if(d.visa){st.mode='vagn';st.v=d.visa;st.vb=vb(d.visa);st.step=3;st.all=false;st.har='skydd'}
   else if(d.salj){ls.q=d.salj;ls.sec='alla';ls.only=false;ls.match=true;ls.n=48;$('q').value=ls.q;visaKalla('tradera');location.hash='salj';return}
   else if(d.paket){ls.q='';ls.sec=SECS.some(x=>x.id==='vagnar')?'vagnar':'alla';ls.only=false;ls.match=true;ls.n=48;$('q').value='';visaKalla('tradera');location.hash='salj';return}
   else if(d.annons){st.annons=!st.annons;renderTool();$('opt2').scrollIntoView({block:'start'});return}
@@ -952,7 +997,7 @@ $('p-kolla').addEventListener('click',e=>{
  }
  if(d.go){st.step=+d.go;st.all=false}
  else if(d.vb){st.vb=d.vb}
- else if(d.v){st.v=d.v;st.vb=vb(d.v);st.step=2;st.sb=null;st.all=false}
+ else if(d.v){st.v=d.v;st.vb=vb(d.v);st.step=2;st.sb=null;st.all=false;st.har='vagn'}
  else if(d.sb){st.sb=d.sb}
  else if(d.s){st.s=d.s;st.sb=sb(d.s);st.step=3}
  else if(d.all){st.all=true;st.step=3;if(!st.s||!match(st.v,st.s))st.s=fits(st.v)[0]||st.s;renderTool();window.scrollTo({top:0,behavior:'instant'});return}
@@ -1185,7 +1230,7 @@ $('hemSok').addEventListener('input',e=>{const q=e.target.value,el=$('hemRes');i
  const t=hemTraff(q);
  el.innerHTML=t.length?t.map(([k,x])=>{const n=k==='v'?fits(x).length:vagnarFor(x).length;return `<button type="button" data-hv="${k}" data-x="${esc(x)}"><span>${esc(x)}</span><small>${k==='v'?'Barnvagn · '+n+' babyskydd passar':'Babyskydd · passar '+n+(n===1?' vagn':' vagnar')}</small></button>`}).join(''):'<p>Vi hittar ingen modell med det namnet. Prova ett kortare ord, till exempel bara märket.</p>'});
 $('hemRes').addEventListener('click',e=>{const b=e.target.closest('button[data-hv]');if(!b)return;const x=b.dataset.x;hist.length=0;
- if(b.dataset.hv==='v'){st.mode='vagn';st.vb=vb(x);st.v=x;st.s=null;st.step=2}else{st.mode='skydd';st.sb=sb(x);st.s=x;st.k=2}
+ if(b.dataset.hv==='v'){st.mode='vagn';st.vb=vb(x);st.v=x;st.s=null;st.step=2;st.har='vagn'}else{st.mode='skydd';st.sb=sb(x);st.s=x;st.k=2}
  save();location.hash='kolla'});
 // Presentsidan: fråga föräldrarna
 $('presDela').addEventListener('click',()=>{const n=$('presNamn').value.trim();const url=BAS+(n?'?fran='+encodeURIComponent(n):'')+'#fraga';
