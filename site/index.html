@@ -1026,7 +1026,14 @@ $('sellModellSok').addEventListener('keydown',e=>{const li=[...$('sellModellList
  else if(e.key==='Enter'){e.preventDefault();const x=li[msVal>=0?msVal:0];if(x)x.dispatchEvent(new MouseEvent('mousedown',{bubbles:true}))}
  else if(e.key==='Escape'){msStang();$('sellModellSok').value=sellModel}});
 $('sellModellLista').addEventListener('mousedown',e=>{const li=e.target.closest('li[role=option]');if(!li)return;e.preventDefault();msValj(li.dataset.egen?$('sellModellSok').value.trim():msTraffar[+li.dataset.i])});
-$('sellModellSok').addEventListener('blur',()=>setTimeout(()=>{msStang();if($('sellModellSok').value.trim()!==sellModel)$('sellModellSok').value=sellModel},150));
+// När man lämnar fältet används det man skrivit: en modell i listan om namnet stämmer, annars som egen modell.
+$('sellModellSok').addEventListener('blur',()=>setTimeout(()=>{if($('sellModellLista').hidden)return;const t=$('sellModellSok').value.trim();
+ if(!t){msStang();$('sellModellSok').value=sellModel;return}
+ const L=$('sellTyp').value==='vagn'?V:S,exakt=L.find(x=>msNorm(x)===msNorm(t));
+ if(exakt)return msValj(exakt);
+ if(msTraffar.length===1)return msValj(msTraffar[0]);   // bara en modell kvar i listan
+ if(!msTraffar.length)return msValj(t);                 // finns inte hos oss: används som egen modell
+ msStang();$('sellModellSok').value=sellModel},150));     // flera träffar: inget val gjordes
 ['sellAr','sellPris','sellOrt'].forEach(id=>$(id).addEventListener('input',saljForm));
 $('sellIngar').addEventListener('change',saljForm);
 const kopiera=(txt,msg)=>(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{$('sellNote').textContent=msg},()=>{$('sellText').select();$('sellNote').textContent='Markera texten och kopiera den med Ctrl+C eller ⌘+C.'});
