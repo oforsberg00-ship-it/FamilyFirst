@@ -976,7 +976,7 @@ $('traps').innerHTML=TRAPS.map(([t,p,x,u])=>`<div class="li"><div><span class="t
 const L=(LD&&LD.listings)||[];
 const SECS=(LD&&LD.sections)||[];
 let ls={sec:'stora',q:'',sort:'new',only:false,match:false,n:48};
-try{Object.assign(ls,JSON.parse(localStorage.getItem('passar-det-salj')||'{}'));ls.n=48}catch(e){}
+try{Object.assign(ls,JSON.parse(localStorage.getItem('passar-det-salj2')||'{}'));ls.n=48}catch(e){}
 const kr=v=>v==null?'':Math.round(v).toLocaleString('sv-SE')+' kr';
 function fitOf(l){
  const M=ls.match;
@@ -996,7 +996,7 @@ function fitOf(l){
 }
 function left(d){if(!d)return'';const ms=new Date(d)-Date.now();if(ms<=0)return'Avslutad';const h=Math.floor(ms/36e5);return h<24?'Slutar om '+h+' tim':(Math.floor(h/24)===1?'Slutar om 1 dag':'Slutar om '+Math.floor(h/24)+' dagar')}
 function renderSalj(){
- try{localStorage.setItem('passar-det-salj',JSON.stringify({sec:ls.sec,q:ls.q,sort:ls.sort,only:ls.only,match:ls.match}))}catch(e){}
+ try{localStorage.setItem('passar-det-salj2',JSON.stringify({sec:ls.sec,q:ls.q,sort:ls.sort,only:ls.only,match:ls.match}))}catch(e){}
  $('mine').innerHTML=ls.match&&st.v?`<span>Matchar mot: <b>${esc(st.v)}</b>${st.s?' och <b>'+esc(st.s)+'</b>':''}</span><a href="#kolla">Ändra</a><label class="switch"><input type="checkbox" id="only" ${ls.only?'checked':''}>Visa bara det som passar</label><button class="linkbtn" data-match="0">Sluta matcha</button>`:`<span>Bläddra fritt bland allt. Har ni redan en vagn eller ett babyskydd?</span><button class="linkbtn" data-match="1">Visa vad som passar det ni har</button>`;
  const q=ls.q.toLowerCase().trim();
  let rows=L.filter(l=>(!q||l.title.toLowerCase().includes(q))&&(!(ls.match&&ls.only)||(fitOf(l)||[])[0]==='yes'));
