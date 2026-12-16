@@ -53,6 +53,50 @@ def nycklar(u: str) -> list[str]:
     return [k for k in [sista, *ids] if k]
 
 
+_SITEMAPS: dict[str, set[str] | None] = {}
+
+
+def sitemap_adresser(u: str) -> set[str] | None:
+    """Alla adresser i butikens sitemap (den för rätt språk om det finns flera). None om den inte går att läsa."""
+    p = urlparse(u)
+    lokal = next((d for d in p.path.lower().split("/") if re.fullmatch(r"[a-z]{2}(-[a-z]{2})?", d)), "")
+    nyckel = f"{p.netloc}|{lokal}"
+    if nyckel in _SITEMAPS:
+        return _SITEMAPS[nyckel]
+    ut: set[str] = set()
+    try:
+        robots = requests.get(f"{p.scheme}://{p.netloc}/robots.txt", headers=HEADERS, timeout=20).text
+        kandidater = re.findall(r"(?im)^sitemap:\s*(\S+)", robots) or [f"{p.scheme}://{p.netloc}/sitemap.xml"]
+        att_lasa, sedda = list(kandidater), 0
+        while att_lasa and sedda < 12:
+            sm = att_lasa.pop(0)
+            r = requests.get(sm, headers=HEADERS, timeout=30)
+            sedda += 1
+            if r.status_code != 200:
+                continue
+            locs = re.findall(r"<loc>\s*([^<\s]+)", r.text)
+            if "<sitemapindex" in r.text:
+                barn = [x for x in locs if lokal and lokal in x.lower()] or locs[:5]
+                att_lasa.extend(barn[:6])
+            else:
+                ut.update(unquote(x).lower().rstrip("/") for x in locs)
+    except requests.RequestException:
+        pass
+    _SITEMAPS[nyckel] = ut or None
+    return _SITEMAPS[nyckel]
+
+
+def i_sitemap(u: str) -> bool | None:
+    adresser = sitemap_adresser(u)
+    if adresser is None:
+        return None
+    ren = unquote(u.split("?")[0]).lower().rstrip("/")
+    if ren in adresser:
+        return True
+    ids = [i.lower() for i in re.findall(r"_-[a-z0-9]+|\d{5,}[a-z0-9\-]*", ren)]
+    return any(i in a for i in ids for a in adresser) if ids else False
+
+
 def kolla(u: str) -> tuple[str, str]:
     if "tradera.com/search" in u or "blocket.se" in u:
         return "ok", "sökning"
@@ -62,6 +106,11 @@ def kolla(u: str) -> tuple[str, str]:
         return "okänd", f"nätverksfel: {type(ex).__name__}"
     kod = r.status_code
     if kod in (401, 403, 429) or kod >= 500:
+        finns = i_sitemap(u)
+        if finns:
+            return "ok", f"HTTP {kod}, men adressen finns i butikens sitemap"
+        if finns is False:
+            return "fel", f"HTTP {kod} och adressen finns inte i butikens sitemap"
         return "okänd", f"HTTP {kod} (butiken spärrar troligen robotar)"
     if kod >= 400:
         return "fel", f"HTTP {kod}"

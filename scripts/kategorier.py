@@ -51,8 +51,30 @@ UNDER = {
         ("Åkpåsar", r"åkpåse|vinterpåse|fotsack", None),
         ("Regn- och myggskydd", r"regn|mygg|insekt|solskydd|parasoll", None),
         ("Väskor", r"väska|organizer", None),
+        ("Delar och reservdelar", r"chassi|hjul|däck|fälg|ram|sufflett|liggdel|sittdel|tyg|klädsel|överdrag|handtag|sele|del", None),
     ],
 }
+
+# Annonser i vagn- och babyskyddskategorin som egentligen är delar eller tillbehör (hjul, tyg, sufflett …).
+# De flyttas till Vagnstillbehör så att de inte märks som en hel vagn eller ett helt babyskydd.
+DEL = re.compile(r"\bdelar\b|\bdel\b|hjul|däck|fälg|chassi|\bram\b|sufflett|solskydd|solsk|bricka|tray|\bsele|selar|"
+                 r"remmar|clips|navkaps|handtag|grepp|fotstöd|liggdel|sittdel|tyg|stoff|vegg|överdrag|klädsel|"
+                 r"regnskydd|myggnät|åkpåse|kapell|madrass|insats|textil|reservdel|spare|parts|cover|canopy|wheel|"
+                 r"bumper|bygel|korg|varukorg|mugghållare|parasoll|vantar|vante|muff|fotsack|organiser|nackstöd|"
+                 r"spänne|buckle|axelskydd|sittdyna|sitsdyna|mobil|hänge|åkpås|handvärm|tossor|flask", re.I)
+HEL = re.compile(r"komplett (barn)?vagn|full set|\bmed (liggdel|sittdel|babylift|babyskydd|bas|adapter|tillbehör)|"
+                 r"\binkl|paket|\bduo\b|kombi|syskonvagn|sittvagn|stroller\b(?! (tray|bricka|clips))|"
+                 r"(ligg|sitt)(del)?\s*(och|&|\+|/)\s*(ligg|sitt)|duovagn|kombivagn|barnvagn (och|med|\+|inkl)|"
+                 r"\b(mono|duo|twin)\b.*\(", re.I)
+TILL_VAGN = re.compile(r"\bför (barn)?vagn|till (barn)?vagn|\bför babyskydd|till babyskydd", re.I)
+
+
+def ar_del(rubrik: str) -> bool:
+    """True om rubriken ser ut att gälla en del eller ett tillbehör, inte en hel vagn eller ett helt babyskydd."""
+    if TILL_VAGN.search(rubrik):
+        return True
+    return bool(DEL.search(rubrik)) and not HEL.search(rubrik)
+
 
 _C = lambda p: re.compile(p, re.I) if p else None
 _FRAN_TRADERA = [(s, _C(p)) for s, p in FRAN_TRADERA]
@@ -72,6 +94,10 @@ def huvudkategori(tradera_grupp: str, rubrik: str) -> str:
 
 def kategorisera(tradera_grupp: str, rubrik: str) -> tuple[str, str]:
     sektion = huvudkategori(tradera_grupp, rubrik)
+    if sektion == "vagnar" and ar_del(rubrik):
+        sektion = "tillbehor"
+    if sektion == "babyskydd" and ar_del(rubrik) and not re.search(r"\bbas\b|base\b|isofix", rubrik, re.I):
+        sektion = "tillbehor"
     for namn, regex, undantag in _UNDER.get(sektion, []):
         if regex.search(rubrik) and not (undantag and undantag.search(rubrik)):
             return sektion, namn

@@ -2,10 +2,6 @@
  "om": "Tillverkarens produktsida för modeller som säljs nya. Saknas modellen här, eller är länken trasig enligt lankstatus.json, visar sajten en sökning på Tradera i stället. Kontrolleras automatiskt varje dygn av scripts/kolla_lankar.py.",
  "kontrollerad": "2026-12-16",
  "vagn": {
-  "Bugaboo Fox": {
-   "u": "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-fox-5-renew/bugaboo-fox-5-renew-2-i-1-vagn-PM007563.html",
-   "n": "Bugaboo Fox 5 Renew"
-  },
   "Bugaboo Dragonfly": {
    "u": "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-dragonfly-plus-2-in-1/bugaboo-dragonfly-plus-2-i-1-vagn-PM007950.html",
    "n": "Bugaboo Dragonfly Plus"
@@ -85,6 +81,34 @@
   "Britax Römer B-Agile M / R": {
    "u": "https://www.britax-romer.se/barnvagnar/sittvagnar/b-agile-r/3063.html",
    "n": "Britax Römer B-Agile R"
+  },
+  "Bugaboo Fox 5 / Fox 5 Renew": {
+   "u": "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-fox-5-renew/bugaboo-fox-5-renew-2-i-1-vagn-PM007563.html",
+   "n": "Bugaboo Fox 5 Renew"
+  },
+  "Bugaboo Donkey 6": {
+   "u": "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-donkey-6-single/bugaboo-donkey-6-2-i-1-vagn-PM007804.html",
+   "n": "Bugaboo Donkey 6"
+  },
+  "Bugaboo Butterfly 2": {
+   "u": "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-butterfly-2/bugaboo-butterfly-2-resvagn-PM007650.html",
+   "n": "Bugaboo Butterfly 2"
+  },
+  "Thule Sleek 2": {
+   "u": "https://www.thule.com/sv-se/strollers/full-size-strollers/thule-sleek-2-_-11000037",
+   "n": "Thule Sleek 2"
+  },
+  "Joolz Aer2": {
+   "u": "https://www.joolz.com/se/sv/barnvagn/320000-M.html",
+   "n": "Joolz Aer2"
+  },
+  "Joolz Hub2": {
+   "u": "https://www.joolz.com/se/sv/barnvagn/100001-M.html",
+   "n": "Joolz Hub2"
+  },
+  "Joolz Geo 3 / Geo 5": {
+   "u": "https://www.joolz.com/se/sv/barnvagn/072000-M.html",
+   "n": "Joolz Geo5"
   }
  },
  "skydd": {

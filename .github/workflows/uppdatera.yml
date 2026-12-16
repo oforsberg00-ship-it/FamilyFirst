@@ -54,7 +54,7 @@ jobs:
         continue-on-error: true   # en krånglande butik får aldrig stoppa publiceringen
         env:
           GH_TOKEN: ${{ github.token }}
-          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          FORCE: ${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'push') && '1' || '' }}
         run: |
           pip install -q requests
           python scripts/kolla_lankar.py
