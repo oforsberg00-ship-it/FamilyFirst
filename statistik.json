@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-16T08:47:30+00:00",
+ "uppdaterad": "2026-12-16T08:52:39+00:00",
  "aktiva_totalt": 1543,
  "avslutade_totalt": 24,
  "per_grupp": {
@@ -15,19 +15,8 @@
    "median_dagar_till_salj": null
   },
   "babyskydd:BeSafe iZi Go": {
-   "aktiva_nu": 2,
-   "median_pris_aktiva": 2628,
-   "avslutade": 0,
-   "salda": 0,
-   "andel_salda": null,
-   "median_slutpris": null,
-   "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": null,
-   "median_dagar_till_salj": null
-  },
-  "babyskydd:BeSafe iZi Go Modular X1": {
    "aktiva_nu": 1,
-   "median_pris_aktiva": 700,
+   "median_pris_aktiva": 4455,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -38,7 +27,7 @@
   },
   "babyskydd:BeSafe iZi Go Modular i-Size": {
    "aktiva_nu": 1,
-   "median_pris_aktiva": 100,
+   "median_pris_aktiva": null,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -70,19 +59,8 @@
    "median_dagar_till_salj": null
   },
   "babyskydd:Britax Römer Baby-Safe i-Size": {
-   "aktiva_nu": 5,
-   "median_pris_aktiva": 550,
-   "avslutade": 0,
-   "salda": 0,
-   "andel_salda": null,
-   "median_slutpris": null,
-   "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": null,
-   "median_dagar_till_salj": null
-  },
-  "babyskydd:Bugaboo Turtle Air by Nuna": {
-   "aktiva_nu": 1,
-   "median_pris_aktiva": 950,
+   "aktiva_nu": 3,
+   "median_pris_aktiva": 750,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -113,31 +91,9 @@
    "median_utropspris": null,
    "median_dagar_till_salj": null
   },
-  "babyskydd:Cybex Aton M": {
-   "aktiva_nu": 1,
-   "median_pris_aktiva": 800,
-   "avslutade": 0,
-   "salda": 0,
-   "andel_salda": null,
-   "median_slutpris": null,
-   "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": null,
-   "median_dagar_till_salj": null
-  },
-  "babyskydd:Cybex Cloud G": {
-   "aktiva_nu": 1,
-   "median_pris_aktiva": 3600,
-   "avslutade": 0,
-   "salda": 0,
-   "andel_salda": null,
-   "median_slutpris": null,
-   "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": null,
-   "median_dagar_till_salj": null
-  },
   "babyskydd:Cybex Cloud T": {
-   "aktiva_nu": 2,
-   "median_pris_aktiva": 2148,
+   "aktiva_nu": 1,
+   "median_pris_aktiva": null,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -148,18 +104,7 @@
   },
   "babyskydd:Cybex Cloud Z": {
    "aktiva_nu": 2,
-   "median_pris_aktiva": 2500,
-   "avslutade": 0,
-   "salda": 0,
-   "andel_salda": null,
-   "median_slutpris": null,
-   "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": null,
-   "median_dagar_till_salj": null
-  },
-  "babyskydd:Cybex Cloud Z2 i-Size": {
-   "aktiva_nu": 1,
-   "median_pris_aktiva": 1995,
+   "median_pris_aktiva": 3500,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -181,7 +126,7 @@
   },
   "babyskydd:Maxi-Cosi Pebble": {
    "aktiva_nu": 1,
-   "median_pris_aktiva": 400,
+   "median_pris_aktiva": null,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -193,28 +138,6 @@
   "babyskydd:Maxi-Cosi Pebble 360": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 5200,
-   "avslutade": 0,
-   "salda": 0,
-   "andel_salda": null,
-   "median_slutpris": null,
-   "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": null,
-   "median_dagar_till_salj": null
-  },
-  "babyskydd:Maxi-Cosi Pebble Plus": {
-   "aktiva_nu": 1,
-   "median_pris_aktiva": 720,
-   "avslutade": 0,
-   "salda": 0,
-   "andel_salda": null,
-   "median_slutpris": null,
-   "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": null,
-   "median_dagar_till_salj": null
-  },
-  "babyskydd:Maxi-Cosi Rock": {
-   "aktiva_nu": 1,
-   "median_pris_aktiva": 550,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -268,8 +191,30 @@
    "median_dagar_till_salj": 0.0
   },
   "tillbehor_babyskydd:BeSafe iZi Go": {
+   "aktiva_nu": 2,
+   "median_pris_aktiva": 1100,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
+   "median_dagar_till_salj": null
+  },
+  "tillbehor_babyskydd:BeSafe iZi Go Modular X1": {
    "aktiva_nu": 1,
-   "median_pris_aktiva": 1400,
+   "median_pris_aktiva": 700,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
+   "median_dagar_till_salj": null
+  },
+  "tillbehor_babyskydd:Britax Römer Baby-Safe i-Size": {
+   "aktiva_nu": 2,
+   "median_pris_aktiva": 425,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -279,8 +224,8 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_babyskydd:Bugaboo Turtle Air by Nuna": {
-   "aktiva_nu": 1,
-   "median_pris_aktiva": 1990,
+   "aktiva_nu": 2,
+   "median_pris_aktiva": 1470,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -292,6 +237,72 @@
   "tillbehor_babyskydd:Cybex Aton 5": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 800,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
+   "median_dagar_till_salj": null
+  },
+  "tillbehor_babyskydd:Cybex Aton M": {
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 800,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
+   "median_dagar_till_salj": null
+  },
+  "tillbehor_babyskydd:Cybex Cloud G": {
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 3600,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
+   "median_dagar_till_salj": null
+  },
+  "tillbehor_babyskydd:Cybex Cloud T": {
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 3001,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
+   "median_dagar_till_salj": null
+  },
+  "tillbehor_babyskydd:Cybex Cloud Z2 i-Size": {
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 1995,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
+   "median_dagar_till_salj": null
+  },
+  "tillbehor_babyskydd:Maxi-Cosi Pebble Plus": {
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 720,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
+   "median_dagar_till_salj": null
+  },
+  "tillbehor_babyskydd:Maxi-Cosi Rock": {
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 550,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -312,8 +323,8 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Britax Römer Smile III / 4 / 5Z": {
-   "aktiva_nu": 8,
-   "median_pris_aktiva": 162,
+   "aktiva_nu": 10,
+   "median_pris_aktiva": 170,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -323,8 +334,19 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Bugaboo Bee 5": {
+   "aktiva_nu": 2,
+   "median_pris_aktiva": 374,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
+   "median_dagar_till_salj": null
+  },
+  "tillbehor_vagn:Bugaboo Donkey 2": {
    "aktiva_nu": 1,
-   "median_pris_aktiva": 399,
+   "median_pris_aktiva": 200,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -334,8 +356,30 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Bugaboo Donkey 3": {
+   "aktiva_nu": 3,
+   "median_pris_aktiva": 850,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
+   "median_dagar_till_salj": null
+  },
+  "tillbehor_vagn:Bugaboo Donkey 5": {
    "aktiva_nu": 1,
-   "median_pris_aktiva": 180,
+   "median_pris_aktiva": 1500,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
+   "median_dagar_till_salj": null
+  },
+  "tillbehor_vagn:Bugaboo Dragonfly": {
+   "aktiva_nu": 6,
+   "median_pris_aktiva": 699,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -345,8 +389,8 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Bugaboo Fox": {
-   "aktiva_nu": 4,
-   "median_pris_aktiva": 174,
+   "aktiva_nu": 22,
+   "median_pris_aktiva": 339,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -378,7 +422,7 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Cybex Priam": {
-   "aktiva_nu": 9,
+   "aktiva_nu": 10,
    "median_pris_aktiva": 150,
    "avslutade": 2,
    "salda": 0,
@@ -389,8 +433,8 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Emmaljunga NXT 3.0 / Sento": {
-   "aktiva_nu": 1,
-   "median_pris_aktiva": 990,
+   "aktiva_nu": 4,
+   "median_pris_aktiva": 1245,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -411,8 +455,8 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Stokke / Babyzen YOYO": {
-   "aktiva_nu": 2,
-   "median_pris_aktiva": 950,
+   "aktiva_nu": 4,
+   "median_pris_aktiva": 630,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -422,8 +466,8 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Stokke Xplory X": {
-   "aktiva_nu": 1,
-   "median_pris_aktiva": 4455,
+   "aktiva_nu": 2,
+   "median_pris_aktiva": 2328,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -467,7 +511,7 @@
   },
   "vagn:Britax Römer B-Agile Double": {
    "aktiva_nu": 1,
-   "median_pris_aktiva": 210,
+   "median_pris_aktiva": null,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -477,8 +521,8 @@
    "median_dagar_till_salj": null
   },
   "vagn:Britax Römer Smile III / 4 / 5Z": {
-   "aktiva_nu": 8,
-   "median_pris_aktiva": 1850,
+   "aktiva_nu": 6,
+   "median_pris_aktiva": 1980,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -488,8 +532,8 @@
    "median_dagar_till_salj": null
   },
   "vagn:Bugaboo Bee 5": {
-   "aktiva_nu": 2,
-   "median_pris_aktiva": 176,
+   "aktiva_nu": 1,
+   "median_pris_aktiva": null,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -510,7 +554,7 @@
    "median_dagar_till_salj": null
   },
   "vagn:Bugaboo Donkey 2": {
-   "aktiva_nu": 4,
+   "aktiva_nu": 3,
    "median_pris_aktiva": 4300,
    "avslutade": 0,
    "salda": 0,
@@ -521,8 +565,8 @@
    "median_dagar_till_salj": null
   },
   "vagn:Bugaboo Donkey 3": {
-   "aktiva_nu": 6,
-   "median_pris_aktiva": 3075,
+   "aktiva_nu": 4,
+   "median_pris_aktiva": 1100,
    "avslutade": 1,
    "salda": 0,
    "andel_salda": 0.0,
@@ -532,8 +576,8 @@
    "median_dagar_till_salj": null
   },
   "vagn:Bugaboo Donkey 5": {
-   "aktiva_nu": 5,
-   "median_pris_aktiva": 8262,
+   "aktiva_nu": 4,
+   "median_pris_aktiva": 9381,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -543,8 +587,8 @@
    "median_dagar_till_salj": null
   },
   "vagn:Bugaboo Dragonfly": {
-   "aktiva_nu": 7,
-   "median_pris_aktiva": 699,
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 4800,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -554,8 +598,8 @@
    "median_dagar_till_salj": null
   },
   "vagn:Bugaboo Fox": {
-   "aktiva_nu": 21,
-   "median_pris_aktiva": 800,
+   "aktiva_nu": 3,
+   "median_pris_aktiva": 3950,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -588,7 +632,7 @@
   },
   "vagn:Cybex Mios": {
    "aktiva_nu": 1,
-   "median_pris_aktiva": 4500,
+   "median_pris_aktiva": null,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -598,19 +642,8 @@
    "median_dagar_till_salj": null
   },
   "vagn:Cybex Priam": {
-   "aktiva_nu": 6,
-   "median_pris_aktiva": 3600,
-   "avslutade": 0,
-   "salda": 0,
-   "andel_salda": null,
-   "median_slutpris": null,
-   "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": null,
-   "median_dagar_till_salj": null
-  },
-  "vagn:Emmaljunga NXT 3.0 / Sento": {
-   "aktiva_nu": 3,
-   "median_pris_aktiva": 1500,
+   "aktiva_nu": 5,
+   "median_pris_aktiva": 4500,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -632,7 +665,7 @@
   },
   "vagn:Nuna Demi Next": {
    "aktiva_nu": 1,
-   "median_pris_aktiva": 5000,
+   "median_pris_aktiva": null,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -642,8 +675,8 @@
    "median_dagar_till_salj": null
   },
   "vagn:Stokke / Babyzen YOYO": {
-   "aktiva_nu": 9,
-   "median_pris_aktiva": 1140,
+   "aktiva_nu": 7,
+   "median_pris_aktiva": 1800,
    "avslutade": 1,
    "salda": 1,
    "andel_salda": 1.0,
@@ -664,8 +697,8 @@
    "median_dagar_till_salj": null
   },
   "vagn:Stokke Xplory X": {
-   "aktiva_nu": 5,
-   "median_pris_aktiva": 499,
+   "aktiva_nu": 4,
+   "median_pris_aktiva": 3000,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -676,7 +709,7 @@
   },
   "vagn:UPPAbaby Vista / Cruz": {
    "aktiva_nu": 1,
-   "median_pris_aktiva": 4500,
+   "median_pris_aktiva": null,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
