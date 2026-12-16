@@ -1,6 +1,6 @@
 {
- "uppdaterad": "2026-12-16T07:03:42+00:00",
- "aktiva_totalt": 1536,
+ "uppdaterad": "2026-12-16T07:11:56+00:00",
+ "aktiva_totalt": 1539,
  "avslutade_totalt": 22,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
@@ -257,7 +257,7 @@
    "median_dagar_till_salj": null
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 538,
+   "aktiva_nu": 541,
    "median_pris_aktiva": 199,
    "avslutade": 8,
    "salda": 1,
@@ -444,7 +444,7 @@
    "median_dagar_till_salj": null
   },
   "vagn:Cybex Priam": {
-   "aktiva_nu": 13,
+   "aktiva_nu": 15,
    "median_pris_aktiva": 150,
    "avslutade": 2,
    "salda": 0,
