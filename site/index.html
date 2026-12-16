@@ -374,7 +374,7 @@ details.also summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48
 </div></div>
 <div class="band" style="background:var(--alt)"><div class="wrap">
 <h2 class="sec" id="salj-sjalv">Sälj er vagn eller ert babyskydd</h2>
-<p class="hint" style="max-width:44em">Fyll i några uppgifter, så skriver vi annonsen åt er. Den visar vad grejerna passar ihop med, vad som ingår och ett pris som bygger på riktiga annonser. Sedan lägger ni ut den på Tradera, Blocket och Marketplace på en gång.</p>
+<p class="hint" style="max-width:44em">Fyll i några uppgifter, så skriver vi annonsen åt er. Den visar vad grejerna passar ihop med, vad som ingår och ett pris som bygger på riktiga annonser. Sedan säljer ni den hos oss, eller lägger ut den på Tradera, Blocket och Marketplace.</p>
 <div class="sellform">
 <label>Det här säljer vi<select id="sellTyp"><option value="vagn">Barnvagn</option><option value="skydd">Babyskydd</option></select></label>
 <label class="msok">Modell<input id="sellModellSok" type="search" autocomplete="off" placeholder="Skriv t.ex. fox, yoyo eller pebble" role="combobox" aria-expanded="false" aria-controls="sellModellLista" aria-autocomplete="list"><select id="sellModell" hidden tabindex="-1" aria-hidden="true"></select><ul id="sellModellLista" class="msok-lista" role="listbox" hidden></ul></label>
@@ -391,10 +391,16 @@ details.also summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48
 <label class="full">Annonstext<textarea class="annons" id="sellText"></textarea></label>
 <div class="actions"><button class="btn" id="sellCopy">Kopiera texten</button><button class="btn ghost" id="sellCopyRubrik">Kopiera rubriken</button></div>
 <p class="hint" id="sellNote">Ni kan ändra i texten innan ni kopierar den.</p>
-<h3 class="pubh">Lägg ut annonsen</h3>
-<p class="hint">Texten kopieras när ni klickar. Klistra in den i annonsen och lägg till bilder.</p>
-<div class="pub"><button class="btn" data-pub="https://www.tradera.com/selling/new">Tradera ↗</button><button class="btn" data-pub="https://www.blocket.se/create-item/start">Blocket ↗</button><button class="btn" data-pub="https://www.facebook.com/marketplace/create/item">Facebook Marketplace ↗</button></div>
-<p class="hint">Snart kan ni också spara annonsen här hos oss, så att föräldrar som letar efter just det ni säljer hittar den direkt.</p>
+<div class="hososs">
+<button class="btn stor" id="saljHosOss">Sälj hos oss <small>Gratis</small></button>
+<p>Öppnar snart. Då visas annonsen för föräldrar som letar efter just er modell, med märkning om vad den passar ihop med, och köparna kan filtrera på vad som passar deras vagn eller babyskydd. Det kan ingen annan sajt.</p>
+<div class="hososs-info" id="hosOssInfo" hidden role="status"></div>
+</div>
+<div class="pub-andra"><span>Eller lägg ut annonsen på:</span>
+<button class="lank" data-pub="https://www.tradera.com/selling/new">Tradera ↗</button>
+<button class="lank" data-pub="https://www.blocket.se/create-item/start">Blocket ↗</button>
+<button class="lank" data-pub="https://www.facebook.com/marketplace/create/item">Facebook Marketplace ↗</button>
+<small>Texten kopieras när ni klickar. Klistra in den och lägg till bilder.</small></div>
 </div></div>
 </section>
 
@@ -462,6 +468,15 @@ label.chk{display:flex;gap:8px;align-items:center;font-weight:500;min-height:36p
 .msok-lista li:hover,.msok-lista li.akt{background:var(--alt)}
 .msok-lista li small{display:block;color:var(--soft);font-size:12px}
 .msok-lista li.tom{color:var(--soft);cursor:default}
+.hososs{margin:24px 0 10px;padding:18px 20px;border-radius:18px;background:var(--panel);border:2px solid var(--band)}
+.btn.stor{font-size:20px;padding:16px 28px;min-height:60px;background:var(--band);color:#fff;gap:10px}
+.btn.stor small{font-size:13px;font-weight:700;background:#ffffff26;padding:3px 10px;border-radius:99px}
+.hososs p{margin:12px 0 0;color:var(--soft);max-width:44em}
+.hososs-info{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--okbg)}
+.pub-andra{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0 4px;font-size:15px;color:var(--soft)}
+.pub-andra .lank{background:none;border:0;padding:6px 0;font:inherit;font-weight:700;color:var(--accd);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pub-andra small{flex-basis:100%;font-size:13px}
+@media(max-width:640px){.btn.stor{width:100%;justify-content:center}}
 </style>
 <section class="page" id="p-om">
 <div class="pagehead band"><div class="wrap"><p class="kicker">Om oss</p><h1>Två kollegor som tyckte att det borde vara enklare</h1></div></div>
@@ -499,7 +514,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-weight:500;min-height:36p
 <div class="band"><div class="wrap story"><div>
 <h2>Det här sparas</h2>
 <p>Sajten har inga konton, inga formulär och ingen statistik eller annonsspårning. Vi använder inga kakor.</p>
-<p>Dina val i guiden och filtren under Köp och sälj sparas bara i din egen webbläsare, så att de finns kvar nästa gång. Vi kan inte se dem. Du tar bort dem genom att rensa webbplatsdata i webbläsaren.</p>
+<p>Dina val i guiden, filtren under Köp och sälj och annonsen du skriver i säljverktyget sparas bara i din egen webbläsare, så att de finns kvar nästa gång. Vi kan inte se dem. Du tar bort dem genom att rensa webbplatsdata i webbläsaren.</p>
 <h2>Andra tjänster</h2>
 <p>Sajten ligger hos GitHub Pages. GitHub tar emot din IP-adress när sidan laddas, som alla webbservrar gör. Bilderna i annonserna under Köp och sälj hämtas direkt från Tradera, och när du klickar på en annons hamnar du hos Tradera. Då gäller deras villkor. Samma sak gäller länkarna till Blocket och Facebook Marketplace. Om du trycker på Närmast mig frågar webbläsaren om din plats. Den används bara i din webbläsare för att välja närmaste län och skickas inte till oss eller någon annan. Länet du väljer sparas i din webbläsare.</p>
 <h2>Om du mejlar oss</h2>
@@ -1039,8 +1054,19 @@ $('sellIngar').addEventListener('change',saljForm);
 const kopiera=(txt,msg)=>(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{$('sellNote').textContent=msg},()=>{$('sellText').select();$('sellNote').textContent='Markera texten och kopiera den med Ctrl+C eller ⌘+C.'});
 $('sellCopy').addEventListener('click',()=>kopiera($('sellText').value,'Texten är kopierad.'));
 $('sellCopyRubrik').addEventListener('click',()=>kopiera($('sellRubrik').value,'Rubriken är kopierad.'));
-document.querySelector('.pub').addEventListener('click',e=>{const b=e.target.closest('[data-pub]');if(!b)return;kopiera($('sellRubrik').value+'\n\n'+$('sellText').value,`Rubrik och text är kopierade. Klistra in dem i annonsen på ${b.textContent.replace(' ↗','')}.`);window.open(b.dataset.pub,'_blank','noopener')});
+document.querySelector('.pub-andra').addEventListener('click',e=>{const b=e.target.closest('[data-pub]');if(!b)return;kopiera($('sellRubrik').value+'\n\n'+$('sellText').value,`Rubrik och text är kopierade. Klistra in dem i annonsen på ${b.textContent.replace(' ↗','')}.`);window.open(b.dataset.pub,'_blank','noopener')});
+// Utkastet sparas bara i säljarens egen webbläsare tills försäljningen hos oss öppnar.
+const UTKAST='passar-det-annons';
+function sparaUtkast(){try{localStorage.setItem(UTKAST,JSON.stringify({typ:$('sellTyp').value,modell:sellModel,skick:$('sellSkick').value,ar:$('sellAr').value,pris:$('sellPris').value,ort:$('sellOrt').value,ingar:[...$('sellIngar').querySelectorAll('input:checked')].map(x=>x.value),krock:$('sellKrock').checked,sparad:new Date().toISOString()}))}catch(e){}}
+function lasUtkast(){try{return JSON.parse(localStorage.getItem(UTKAST)||'null')}catch(e){return null}}
 saljForm();sellModel=$('sellModell').value;$('sellModellSok').value=sellModel;
+(u=>{if(!u)return;$('sellTyp').value=u.typ;saljForm({target:$('sellTyp')});sellModel=u.modell||sellModel;
+ $('sellSkick').value=u.skick;$('sellAr').value=u.ar||'';$('sellOrt').value=u.ort||'';$('sellKrock').checked=!!u.krock;
+ $('sellIngar').querySelectorAll('input').forEach(x=>x.checked=(u.ingar||[]).includes(x.value));
+ saljForm({target:$('sellModell')});if(u.pris)$('sellPris').value=u.pris;saljForm({target:$('sellPris')});
+ $('sellNote').textContent='Vi har fyllt i annonsen ni sparade senast.'})(lasUtkast());
+$('saljHosOss').addEventListener('click',()=>{sparaUtkast();const i=$('hosOssInfo');i.hidden=false;
+ i.innerHTML='<b>Försäljning hos oss öppnar snart.</b> Er annons är sparad i den här webbläsaren, så ni behöver inte fylla i den igen. Under tiden kan ni lägga ut den på Tradera, Blocket eller Marketplace med länkarna nedan.'});
 const PAGES=['hem','kolla','sakerhet','salj','om','integritet'];
 function route(){
  if(location.hash==='#hittavagn'){st.mode='skydd';st.k=1;save();location.replace('#kolla');return}
