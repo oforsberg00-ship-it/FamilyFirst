@@ -109,6 +109,66 @@
   "Joolz Geo 3 / Geo 5": {
    "u": "https://www.joolz.com/se/sv/barnvagn/072000-M.html",
    "n": "Joolz Geo5"
+  },
+  "Emmaljunga Double SENTO": {
+   "u": "https://emmaljunga.com/sv-se/products/double-sento",
+   "n": "Emmaljunga"
+  },
+  "Elodie Mondo": {
+   "u": "https://www.elodiedetails.com/products/elodie-mondo-stroller-black",
+   "n": "Elodie MONDO Stroller"
+  },
+  "Maxi-Cosi Fame Cabin": {
+   "u": "https://www.maxi-cosi.se/barnvagnar/fame-cabin",
+   "n": "Maxi-Cosi Fame Cabin"
+  },
+  "Maxi-Cosi Oxford Cabin": {
+   "u": "https://www.maxi-cosi.se/barnvagnar/oxford-cabin",
+   "n": "Maxi-Cosi Oxford Cabin"
+  },
+  "Maxi-Cosi Lara Select": {
+   "u": "https://www.maxi-cosi.se/barnvagnar/lara-select",
+   "n": "Maxi-Cosi Lara Select"
+  },
+  "Maxi-Cosi Lara2": {
+   "u": "https://www.maxi-cosi.se/barnvagnar/lara2",
+   "n": "Maxi-Cosi Lara2"
+  },
+  "Maxi-Cosi Leona2": {
+   "u": "https://www.maxi-cosi.se/barnvagnar/leona2",
+   "n": "Maxi-Cosi Leona2"
+  },
+  "Maxi-Cosi Soho": {
+   "u": "https://www.maxi-cosi.se/barnvagnar/soho",
+   "n": "Maxi-Cosi Soho"
+  },
+  "Maxi-Cosi Eva3": {
+   "u": "https://www.maxi-cosi.se/barnvagnar/eva3",
+   "n": "Maxi-Cosi Eva3"
+  },
+  "Maxi-Cosi Fame": {
+   "u": "https://www.maxi-cosi.se/barnvagnar/fame-ny-generation",
+   "n": "Maxi-Cosi Fame"
+  },
+  "Maxi-Cosi Oxford / Oxford+ (2027 Edition)": {
+   "u": "https://www.maxi-cosi.se/barnvagnar/oxford-plus-ny-generation",
+   "n": "Maxi-Cosi Oxford / Oxford+ (2027 Edition)"
+  },
+  "Maxi-Cosi Oxford / Oxford+ (2025 Edition)": {
+   "u": "https://www.maxi-cosi.se/barnvagnar/oxford-plus",
+   "n": "Maxi-Cosi Oxford / Oxford+ (2025 Edition)"
+  },
+  "Maxi-Cosi Oxford Flex": {
+   "u": "https://www.maxi-cosi.se/barnvagnar/oxford-flex",
+   "n": "Maxi-Cosi Oxford Flex"
+  },
+  "Maxi-Cosi Zelia3": {
+   "u": "https://www.maxi-cosi.se/barnvagnar/zelia3",
+   "n": "Maxi-Cosi Zelia3"
+  },
+  "Maxi-Cosi Zelia Select / Zelia S Trio": {
+   "u": "https://www.maxi-cosi.se/barnvagnar/zelia-s-trio2",
+   "n": "Maxi-Cosi Zelia Select / Zelia S Trio"
   }
  },
  "skydd": {

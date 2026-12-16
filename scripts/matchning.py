@@ -17,6 +17,7 @@ MARKEN = {
     "Bébé Confort": r"b[ée]b[ée][\s\-]?confort",
     "Stokke": r"stokke|babyzen",
     "BeSafe": r"be[\s\-]?safe",
+    "Baby Jogger": r"baby\s?jogger",
 }
 
 # Vagnar: (namn i databasen, märke, modell, undantag). Modell och märke måste båda finnas i rubriken,
@@ -66,7 +67,8 @@ VAGNAR = [
     ("Mutsy Nio", r"mutsy", r"\bnio\b", None),
     ("Mutsy iGo", r"mutsy", r"\bi-?go\b", None),
     ("Thule Shine", r"thule", r"\bshine\b", None),
-    ("Emmaljunga NXT 3.0 / Sento", r"emmaljunga", r"sento|nxt\s?(90|60|310)?\s?3\.0|alu\s?s", r"edge|viking|mondial|duo s\b"),
+    ("Emmaljunga Double SENTO", r"emmaljunga", r"double\s?sento", None),
+    ("Emmaljunga NXT 3.0 / Sento", r"emmaljunga", r"sento|nxt\s?(90|60|310)?\s?3\.0|alu\s?s|super\s?sonic", r"edge|viking|mondial|duo s\b|double|twin"),
     ("Britax Römer Smile III / 4 / 5Z", MARKEN["Britax Römer"], r"smile\s?(5z|4|iii|3)", None),
     ("Britax Römer B-Agile Double", MARKEN["Britax Römer"], r"b[\s\-]?agile.*(double|dubbel|syskon)", None),
     ("Britax Römer B-Agile M / R", MARKEN["Britax Römer"], r"b[\s\-]?agile", r"double|dubbel|syskon|agile\s?[34]\b|plus"),
@@ -85,6 +87,28 @@ VAGNAR = [
     ("Nuna Mixx Next", r"nuna", r"\bmixx\b", r"mixx\s?2"),
     ("Mutsy Nexo", r"mutsy", r"\bnexo\b", None),
     ("Mutsy Evo", r"mutsy", r"\bevo\b", None),
+    ("Baby Jogger City Mini GT2 Double", r"baby\s?jogger|city\s?mini", r"city\s?mini\s?gt\s?2.*(double|duo|dubbel|syskon|tvilling)", None),
+    ("Baby Jogger City Mini GT2", r"baby\s?jogger|city\s?mini", r"city\s?mini\s?gt\s?2", r"double|duo|dubbel|syskon|tvilling"),
+    ("Baby Jogger City Mini GT (före 2019)", r"baby\s?jogger|city\s?mini", r"city\s?mini\s?gt\b(?!\s?[23])", r"double|duo|dubbel|syskon|tvilling"),
+    ("Baby Jogger City Mini (före 2019)", r"baby\s?jogger", r"city\s?mini\b(?!\s?(gt|2|3|air|zip))", r"double|duo|dubbel|syskon|tvilling"),
+    ("Baby Jogger City Elite 2", r"baby\s?jogger|city\s?elite", r"city\s?elite\s?2", None),
+    ("Baby Jogger City Select 2", r"baby\s?jogger|city\s?select", r"city\s?select\s?2", None),
+    ("Baby Jogger City Sights", r"baby\s?jogger|city\s?sights", r"city\s?sights", None),
+    ("Elodie Mondo", r"elodie", r"\bmondo\b", None),
+    ("Maxi-Cosi Fame Cabin", r"maxi[\s\-]?cosi", r"\bfame\s?cabin", None),
+    ("Maxi-Cosi Fame", r"maxi[\s\-]?cosi", r"\bfame\b", r"cabin"),
+    ("Maxi-Cosi Oxford Cabin", r"maxi[\s\-]?cosi", r"\boxford\s?cabin", None),
+    ("Maxi-Cosi Oxford Flex", r"maxi[\s\-]?cosi", r"\boxford\s?flex", None),
+    ("Maxi-Cosi Oxford / Oxford+ (2027 Edition)", r"maxi[\s\-]?cosi", r"\boxford\b.*2027", None),
+    ("Maxi-Cosi Oxford / Oxford+ (2025 Edition)", r"maxi[\s\-]?cosi", r"\boxford\b.*2025", None),
+    ("Maxi-Cosi Lara Select", r"maxi[\s\-]?cosi", r"\blara\s?select", None),
+    ("Maxi-Cosi Lara2", r"maxi[\s\-]?cosi", r"\blara\s?(2|²)", None),
+    ("Maxi-Cosi Leona2", r"maxi[\s\-]?cosi", r"\bleona\s?(2|²)", None),
+    ("Maxi-Cosi Soho", r"maxi[\s\-]?cosi", r"\bsoho\b", None),
+    ("Maxi-Cosi Eva3", r"maxi[\s\-]?cosi", r"\beva\s?(3|³)", None),
+    ("Maxi-Cosi Street / Street+", r"maxi[\s\-]?cosi", r"\bstreet\b", None),
+    ("Maxi-Cosi Zelia Select / Zelia S Trio", r"maxi[\s\-]?cosi", r"\bzelia\s?(select|s\s?trio)", None),
+    ("Maxi-Cosi Zelia3", r"maxi[\s\-]?cosi", r"\bzelia\s?(3|³)", None),
     ("Easywalker Harvey / Jimmey", r"easy\s?walker", r"harvey|jimmey", None),
 ]
 _VAGNAR = [(n, re.compile(m, re.I), re.compile(p, re.I), re.compile(x, re.I) if x else None) for n, m, p, x in VAGNAR]
@@ -108,6 +132,7 @@ def _skydd_regler():
             continue
         # "Pebble Plus" ska inte träffa "Pebble Pro": modellen måste sluta vid ett ordslut.
         mod = r"\b" + r"[\s\-]?".join(re.escape(w) for w in modell.split()) + r"(?![\w+])"
+        mod = re.sub(r"(?<=[A-Za-z])(\d)", r"[\\s\\-]?\1", mod)  # "i-Size2" ska även träffa "i-Size 2"
         regler.append((s, re.compile(mregex, re.I), re.compile(mod, re.I)))
     return regler
 

@@ -628,12 +628,13 @@ const nyProd=(typ,n)=>{const p=(PROD[typ]||{})[n];return p&&!TRASIG[p.u]?p:null}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ST={"Tillverkare":["b0","Tillverkare"],"Återförsäljare – verifiera":["b1","Återförsäljare, kontrollera"],"Bara märke – verifiera modell":["b2","Bara märke, kontrollera modell"]};
-const vb=v=>v.startsWith('Stokke')?'Stokke':v.startsWith('Britax')?'Britax Römer':v.startsWith('Silver Cross')?'Silver Cross':v.split(' ')[0];
+const FLERORD=['Bébé Confort','Silver Cross','Baby Jogger'];const brand=x=>x.startsWith('Britax')?'Britax Römer':FLERORD.find(b=>x.startsWith(b+' '))||x.split(' ')[0];
+const vb=v=>v.startsWith('Stokke')?'Stokke':brand(v);
 const vm=v=>v.startsWith('Stokke / Babyzen')?'YOYO':v.replace(vb(v),'').trim();
-const sb=s=>s.startsWith('Bébé Confort')?'Bébé Confort':s.startsWith('Silver Cross')?'Silver Cross':s.startsWith('Britax')?'Britax Römer':s.split(' ')[0];
+const sb=s=>brand(s);
 const sm=s=>s.replace(/^Britax( Römer)?/,'').replace(sb(s),'').trim()||s;
-const SHOPS={bugaboo:'Bugaboo',cybex:'Cybex',thule:'Thule',stokke:'Stokke',emmaljunga:'Emmaljunga',silvercross:'Silver Cross',joiebaby:'Joie',nunababy:'Nuna',uppababy:'UPPAbaby',britax:'Britax Römer',naturalbabyshower:'Natural Baby Shower',mypram:'MyPram',kindermaxx:'Kindermaxx',samueljohnston:'Samuel Johnston',myfavouritethingsshop:'My Favourite Things',joolz:'Joolz'};
-const shop=u=>{if(/\.pdf|support\.|\/faq|storyblok/.test(u))return 'Se tillverkarens lista';const h=(u.match(/\/\/([^/]+)/)||[])[1]||'';const k=Object.keys(SHOPS).find(k=>h.includes(k));return k?'Till produkten hos '+SHOPS[k]+(/\/en\/us\//.test(u)?' (USA)':''):'Till produkten hos återförsäljaren'};
+const SHOPS={bugaboo:'Bugaboo',cybex:'Cybex',thule:'Thule',stokke:'Stokke',emmaljunga:'Emmaljunga',silvercross:'Silver Cross',joiebaby:'Joie',nunababy:'Nuna',uppababy:'UPPAbaby',britax:'Britax Römer',naturalbabyshower:'Natural Baby Shower',mypram:'MyPram',kindermaxx:'Kindermaxx',samueljohnston:'Samuel Johnston',myfavouritethingsshop:'My Favourite Things',joolz:'Joolz',elodiedetails:'Elodie'};
+const shop=u=>{if(/\.pdf|scene7\.com|support\.|\/faq|storyblok/.test(u))return 'Se tillverkarens lista';const h=(u.match(/\/\/([^/]+)/)||[])[1]||'';const k=Object.keys(SHOPS).find(k=>h.includes(k));return k?'Till produkten hos '+SHOPS[k]+(/\/en\/us\//.test(u)?' (USA)':''):'Till produkten hos återförsäljaren'};
 const generic=s=>/^Alla |^Modeller från/.test(s);
 const slug=s=>s.replace(/\+/g,' plus ').replace(/&/g,' och ').normalize('NFKD').replace(/[^\x00-\x7f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const sv=(a,b)=>a.localeCompare(b,'sv');

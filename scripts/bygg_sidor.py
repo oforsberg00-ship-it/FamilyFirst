@@ -69,7 +69,7 @@ STATUS = {
 }
 BUTIKER = {"bugaboo": "Bugaboo", "cybex": "Cybex", "thule": "Thule", "stokke": "Stokke", "emmaljunga": "Emmaljunga",
            "silvercross": "Silver Cross", "joiebaby": "Joie",
-           "uppababy": "UPPAbaby", "britax": "Britax Römer", "nunababy": "Nuna", "naturalbabyshower": "Natural Baby Shower", "mypram": "MyPram", "kindermaxx": "Kindermaxx", "samueljohnston": "Samuel Johnston", "myfavouritethingsshop": "My Favourite Things", "joolz": "Joolz"}
+           "uppababy": "UPPAbaby", "britax": "Britax Römer", "nunababy": "Nuna", "naturalbabyshower": "Natural Baby Shower", "mypram": "MyPram", "kindermaxx": "Kindermaxx", "samueljohnston": "Samuel Johnston", "myfavouritethingsshop": "My Favourite Things", "joolz": "Joolz", "elodiedetails": "Elodie"}
 
 
 def slug(s: str) -> str:
@@ -79,7 +79,7 @@ def slug(s: str) -> str:
 
 
 def marke(s: str) -> str:
-    for m in ("Bébé Confort", "Silver Cross", "Britax Römer"):
+    for m in ("Bébé Confort", "Silver Cross", "Britax Römer", "Baby Jogger"):
         if s.startswith(m.split(" ")[0]):
             return m
     return s.split(" ")[0]
