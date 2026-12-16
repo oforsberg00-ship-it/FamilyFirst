@@ -16,6 +16,7 @@ Utgången för en annons som försvinner är en bedömning, eftersom sökningen 
   såld_köp_nu      försvann före sluttiden och hade Köp nu-pris: troligen köpt för det priset
   borttagen        försvann före sluttiden utan Köp nu-pris (såld utanför Tradera eller borttagen)
 """
+import re
 import json
 import os
 import statistics as st
@@ -70,7 +71,12 @@ def sammanstall(alla_avslutade, aktiva, nu):
         for nyckel in nycklar(a):
             g = per[nyckel]
             g["aktiva"] += 1
-            g["aktiva_pris"].append(a.get("pris"))
+            # För modellerna räknas bara fast pris (köp nu). Ett pågående auktionsbud säger lite om vad vagnen är värd.
+            modell = nyckel.startswith(("vagn:", "babyskydd:"))
+            pris = a.get("kop_nu") if modell else a.get("pris")
+            if modell and pris and pris < MINPRIS[nyckel.split(":")[0]]:
+                pris = None  # orimligt lågt för en hel vagn eller ett helt babyskydd
+            g["aktiva_pris"].append(pris)
     for a in alla_avslutade:
         for nyckel in nycklar(a):
             g = per[nyckel]
@@ -101,13 +107,32 @@ def sammanstall(alla_avslutade, aktiva, nu):
             "per_grupp": ut}
 
 
+DEL = re.compile(r"\bdelar\b|\bdel\b|hjul|däck|fälg|chassi|\bram\b|sufflett|solskydd|solsk|bricka|tray|\bsele|selar|"
+                 r"remmar|clips|navkaps|handtag|grepp|fotstöd|liggdel|sittdel|tyg|stoff|vegg|överdrag|klädsel|adapter|"
+                 r"regnskydd|myggnät|åkpåse|kapell|madrass|insats|\bbas\b|\bbase\b|textil|reservdel|spare|parts|"
+                 r"cover|canopy|wheel|bumper|bygel|korg|varukorg|mugghållare|parasoll|vantar|vante|muff|fotsack|organiser", re.I)
+HEL = re.compile(r"komplett (barn)?vagn|full set|\bmed (liggdel|sittdel|babylift|babyskydd|bas|adapter|tillbehör)|"
+                 r"\binkl|paket|\bduo\b|kombi|syskonvagn|sittvagn|stroller\b(?! (tray|bricka|clips))", re.I)
+MINPRIS = {"vagn": 400, "babyskydd": 150}
+
+
+def hel_produkt(a) -> bool:
+    """Grov koll av att annonsen gäller en hel vagn eller ett helt babyskydd, inte delar eller tillbehör."""
+    rubrik = a.get("rubrik") or ""
+    if (a.get("under") or "").lower() == "delar":
+        return False
+    if re.search(r"\bför (barn)?vagn|till (barn)?vagn", rubrik, re.I):
+        return False
+    return not DEL.search(rubrik) or bool(HEL.search(rubrik))
+
+
 def nycklar(a):
     k = [f"kategori:{a.get('sektion') or 'övrigt'}"]
     # Priser per modell räknas bara på hela vagnar och babyskydd, inte på delar och tillbehör till dem.
     if a.get("vagn"):
-        k.append(f"vagn:{a['vagn']}" if a.get("sektion") == "vagnar" else f"tillbehor_vagn:{a['vagn']}")
+        k.append(f"vagn:{a['vagn']}" if a.get("sektion") == "vagnar" and hel_produkt(a) else f"tillbehor_vagn:{a['vagn']}")
     if a.get("skydd"):
-        k.append(f"babyskydd:{a['skydd']}" if a.get("sektion") == "babyskydd" else f"tillbehor_babyskydd:{a['skydd']}")
+        k.append(f"babyskydd:{a['skydd']}" if a.get("sektion") == "babyskydd" and hel_produkt(a) else f"tillbehor_babyskydd:{a['skydd']}")
     return k
 
 
