@@ -30,6 +30,35 @@ NAMN = "Passar det"
 KONTROLLERAT = "december 2026"
 
 D = json.loads((SITE / "compat.json").read_text(encoding="utf-8"))
+PROD = json.loads((SITE / "produkter.json").read_text(encoding="utf-8"))
+_ls = SITE / "lankstatus.json"
+TRASIG = json.loads(_ls.read_text(encoding="utf-8")).get("trasiga", {}) if _ls.exists() else {}
+
+
+def modell_sok(n: str) -> str:
+    n = re.sub(r"^Stokke / Babyzen ", "Babyzen ", n)
+    n = re.sub(r" / .*$", "", n)
+    return re.sub(r"\s+", " ", re.sub(r"\([^)]*\)", " ", n)).strip()
+
+
+def beg_url(n: str) -> str:
+    from urllib.parse import quote
+    return "https://www.tradera.com/search?q=" + quote(modell_sok(n))
+
+
+def ny_prod(typ: str, n: str):
+    p = PROD.get(typ, {}).get(n)
+    return p if p and p["u"] not in TRASIG else None
+
+
+def prod_rad(typ: str, n: str) -> str:
+    p = ny_prod(typ, n)
+    t = "Barnvagn" if typ == "vagn" else "Babyskydd"
+    info = (f'<p class="small">Säljs ny som {e(p["n"])}</p>' if p and re.sub(r"[^a-z0-9]", "", p["n"].lower()) != re.sub(r"[^a-z0-9]", "", n.lower())
+            else "" if p else '<p class="small">Säljs inte längre ny av tillverkaren</p>')
+    ny = f'<a class="btn" href="{e(p["u"])}" target="_blank" rel="noopener">Köp ny hos {e(butik(p["u"]))} ↗</a> ' if p else ""
+    return (f'<div class="row"><b>{t}: {e(n)}</b></div>{info}<p>{ny}'
+            f'<a class="btn ghost" href="{e(beg_url(n))}" target="_blank" rel="noopener">Begagnad på Tradera ↗</a></p>')
 INDEX = (SITE / "index.html").read_text(encoding="utf-8")
 NOTES = json.loads(re.search(r"/\*NOTES\*/(.*?)/\*/NOTES\*/", INDEX, re.S).group(1))
 
@@ -191,6 +220,9 @@ def bygg_par(v: str, s: str, r: dict) -> None:
     pris = f'{r["p"]} kr' if r.get("p") else ""
     utan = r['a'].startswith('Ingen adapter')
     kop = r.get('k') or r['u']
+    if kop in TRASIG:
+        from urllib.parse import quote
+        kop = 'https://www.tradera.com/search?q=' + quote(modell_sok(v) + ' adapter')
     kopt = ('Se begagnade adaptrar på Tradera' if 'tradera.com/search' in kop
             else 'Se adaptern' if re.search(r"\.pdf|support\.|/faq|storyblok", kop)
             else 'Köp adaptern hos ' + butik(kop))
@@ -210,6 +242,7 @@ def bygg_par(v: str, s: str, r: dict) -> None:
 {'' if utan else f'<a class="btn" href="{e(kop)}" target="_blank" rel="noopener">{e(kopt)} ↗</a>'}
 {f'<p class="small">{e(r["n"])}</p>' if r.get('n') else ''}
 <p class="small">Gäller vagnmodellerna: {e(r['m'])}. Uppgiften kommer från: <span class="badge {kl}">{e(kt)}</span> · <a href="{e(r['u'])}" target="_blank" rel="noopener">{'Se tillverkarens lista' if r.get('k') else 'Se källan'}</a></p></div>
+<div class="box"><h3>Vagnen och babyskyddet</h3>{prod_rad('vagn', v)}{prod_rad('skydd', s)}</div>
 {('<h2>Bra att veta</h2>' + notes) if notes else ''}
 {andra_html}
 <h2>Har ni en annan vagn eller ett annat babyskydd?</h2>

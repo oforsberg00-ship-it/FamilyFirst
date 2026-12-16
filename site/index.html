@@ -421,6 +421,12 @@ details.others summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(-
 details.others .tiles button small{color:var(--soft)}
 details.others .tiles button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff;opacity:1}
 details.others .tiles button[aria-pressed=true] small{color:#cfe3df}
+.prods .prow{display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
+.prods .prow:first-of-type{border-top:0}
+.prods .prow small{display:block;color:var(--soft);font-size:13px}.prods .prow b{display:block}
+.prods .prow .hint{display:block;margin:2px 0 0;font-size:13px}
+.prods .pacts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.prods .pacts .btn,.prods .pacts .btn.prod{margin:0;width:auto;display:inline-flex}
+.vrow .acts a.buy.alt{background:var(--alt);color:var(--ink);border:1px solid var(--line)}
 </style>
 <section class="page" id="p-om">
 <div class="pagehead band"><div class="wrap"><p class="kicker">Om oss</p><h1>Två kollegor som tyckte att det borde vara enklare</h1></div></div>
@@ -562,6 +568,13 @@ h2.sec{letter-spacing:-.015em}
 (async()=>{
 const D=await fetch('compat.json').then(r=>r.json());
 const LD=await fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+const PROD=await fetch('produkter.json').then(r=>r.ok?r.json():{vagn:{},skydd:{}}).catch(()=>({vagn:{},skydd:{}}));
+const LST=await fetch('lankstatus.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+const TRASIG=(LST&&LST.trasiga)||{};
+// Modellnamn till sökord: "Stokke / Babyzen YOYO" -> "Babyzen YOYO", "(första generationen)" tas bort.
+const modellSok=n=>n.replace(/^Stokke \/ Babyzen /,'Babyzen ').replace(/ \/ .*$/,'').replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim();
+const begUrl=n=>'https://www.tradera.com/search?q='+encodeURIComponent(modellSok(n));
+const nyProd=(typ,n)=>{const p=(PROD[typ]||{})[n];return p&&!TRASIG[p.u]?p:null};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ST={"Tillverkare":["b0","Tillverkare"],"Återförsäljare – verifiera":["b1","Återförsäljare, kontrollera"],"Bara märke – verifiera modell":["b2","Bara märke, kontrollera modell"]};
@@ -591,7 +604,11 @@ function dela(path,text,btn){
  (navigator.clipboard?navigator.clipboard.writeText(text+'\n'+url):Promise.reject()).then(done,()=>{prompt('Kopiera länken:',url)});
 }
 const SHARE_IC='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v10M5 6l4-4 4 4M3 10v5h12v-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const buyUrl=r=>r.k||r.u;
+const buyUrl=r=>{const u=r.k||r.u;return TRASIG[u]?'https://www.tradera.com/search?q='+encodeURIComponent(modellSok(r.v)+' adapter'):u};
+const lik=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');
+function prodRad(typ,n){const p=nyProd(typ,n);const t=typ==='vagn'?'Barnvagn':'Babyskydd';
+ return `<div class="prow"><div><small>${t}</small><b>${esc(n)}</b>${p&&lik(p.n)!==lik(n)?`<span class="hint">Säljs ny som ${esc(p.n)}</span>`:p?'':'<span class="hint">Säljs inte längre ny av tillverkaren</span>'}</div><div class="pacts">${p?`<a class="btn prod" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(shop(p.u).replace('Till produkten hos','Köp ny hos'))} ↗</a>`:''}<a class="btn ghost" href="${esc(begUrl(n))}" target="_blank" rel="noopener">Begagnad på Tradera ↗</a></div></div>`}
+const prodBox=(v,s)=>`<div class="need prods"><h3>Vagnen och babyskyddet</h3>${prodRad('vagn',v)}${prodRad('skydd',s)}</div>`;
 const buyLbl=r=>/tradera\.com\/search/.test(buyUrl(r))?'Se begagnade adaptrar på Tradera':shop(buyUrl(r)).replace('Till produkten hos','Köp adaptern hos').replace('Se tillverkarens lista','Se adaptern');
 const YES='<i class="fy" aria-hidden="true">✓</i>',NO='<i class="fn" aria-hidden="true">✕</i>';
 // Vagnar där alla uppgifter kommer från tillverkaren: då betyder "inte på listan" att tillverkaren inte listar babyskyddet.
@@ -639,7 +656,7 @@ function bodySkydd(){
  h+=`<div class="sharebar"><button class="btn sharebtn" data-share="babyskydd/${slug(s)}/" data-sharetext="${esc(`Vagnarna som passar ${s}, enligt tillverkarna:`)}">${SHARE_IC} Dela listan med vagnar</button><span>Bra att skicka till den som ska köpa vagnen.</span></div>`;
  h+=`<div class="opt a" id="opt1"><span class="tagline">Väg 1</span><h3>Behåll babyskyddet</h3><p class="lead">${vs.length?`${vs.length} vagnar passar ${esc(s)} med rätt adapter. Ni köper bara vagn och adapter.`:'Vi har ingen bekräftad vagn för det här babyskyddet än.'}</p>`;
  if(vs.length){
-  h+=`<div class="vlist">${show.map(v=>{const r=match(v,s);const u=us[v];return `<div class="vrow"><b>${esc(v)}</b><span class="meta">${esc(r.a)}${r.p?' · '+esc(r.p)+' kr':''}${u.n?` · ${u.n} begagnade just nu${u.min?', från '+kronor(u.min):''}`:''}</span><span class="acts">${noAd(r)?'<span class="meta">Ingen adapter behövs</span>':`<a class="buy" href="${esc(buyUrl(r))}" target="_blank" rel="noopener">${/tradera/.test(buyUrl(r))?'Adapter begagnad':'Köp adaptern'} ↗</a>`}<button data-visa="${esc(v)}">Visa svaret</button>${u.n?`<button class="used" data-salj="${esc(v)}">Se begagnade</button>`:''}</span></div>`}).join('')}</div>${vs.length>8?`<div class="actions"><button class="btn ghost" data-allv="1">${st.allv?'Visa färre':'Visa alla '+vs.length+' vagnar'}</button></div>`:''}`;
+  h+=`<div class="vlist">${show.map(v=>{const r=match(v,s);const u=us[v];return `<div class="vrow"><b>${esc(v)}</b><span class="meta">${esc(r.a)}${r.p?' · '+esc(r.p)+' kr':''}${u.n?` · ${u.n} begagnade just nu${u.min?', från '+kronor(u.min):''}`:''}</span><span class="acts">${noAd(r)?'<span class="meta">Ingen adapter behövs</span>':`<a class="buy" href="${esc(buyUrl(r))}" target="_blank" rel="noopener">${/tradera/.test(buyUrl(r))?'Adapter begagnad':'Köp adaptern'} ↗</a>`}${(p=>`<a class="buy alt" href="${esc(p?p.u:begUrl(v))}" target="_blank" rel="noopener">${p?'Vagnen ny':'Vagnen begagnad'} ↗</a>`)(nyProd('vagn',v))}<button data-visa="${esc(v)}">Visa svaret</button>${u.n?`<button class="used" data-salj="${esc(v)}">Se begagnade</button>`:''}</span></div>`}).join('')}</div>${vs.length>8?`<div class="actions"><button class="btn ghost" data-allv="1">${st.allv?'Visa färre':'Visa alla '+vs.length+' vagnar'}</button></div>`:''}`;
  }
  h+=`</div>`;
  h+=`<div class="opt" id="opt2"><span class="tagline">Väg 2</span><h3>Sälj babyskyddet och köp ett paket</h3><p class="lead">Många säljer babyskyddet när de köper vagn och tar ett paket med vagn, babyskydd och adapter. Då kan ni få tillbaka en del av pengarna.</p>`;
@@ -703,6 +720,7 @@ function body(){
    ${noAd(r)?'':`<a class="btn prod" href="${esc(buyUrl(r))}" target="_blank" rel="noopener">${esc(buyLbl(r))} <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3H3v12h12v-4M10 3h5v5M15 3L8 10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></a>`}
    ${r.n?`<p class="hint" style="margin:10px 0 0">${esc(r.n)}</p>`:''}
    <small>Uppgiften kommer från: <span class="badge ${c}">${esc(t)}</span> · <a href="${esc(r.u)}" target="_blank" rel="noopener">${r.k?'Se '+esc(vb(st.v))+'s lista':'Se källan'}</a></small></div>
+   ${prodBox(st.v,st.s)}
    <div class="sharebar"><button class="btn sharebtn" data-share="passar/${slug(st.v)}/${slug(st.s)}/" data-sharetext="${esc(`Ja, ${st.s} passar på ${st.v}${noAd(r)?' utan adapter':' med '+r.a}. Här är källan:`)}">${SHARE_IC} Dela svaret</button><span>Skicka till partnern eller den som ska köpa. Sidan visar svaret, adaptern och källan.</span></div>
    ${location.protocol!=='file:'?`<p class="share"><a href="passar/${slug(st.v)}/${slug(st.s)}/">Öppna svaret som egen sida</a> · <a href="passar/${slug(st.v)}/">Alla babyskydd som passar ${esc(st.v)}</a></p>`:''}
    ${notes?`<div class="know"><h3>Bra att veta</h3>${notes}</div>`:''}`;

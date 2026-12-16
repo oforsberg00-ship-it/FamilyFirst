@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write   # för att spara historiken på grenen historik
+  issues: write     # länkkontrollen öppnar ett ärende om något är trasigt
   pages: write
   id-token: write
 
@@ -49,6 +50,14 @@ jobs:
           fi
       - name: Uppdatera statistiken över annonserna
         run: python scripts/historik.py
+      - name: Kontrollera alla länkar (en gång per dygn)
+        continue-on-error: true   # en krånglande butik får aldrig stoppa publiceringen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+        run: |
+          pip install -q requests
+          python scripts/kolla_lankar.py
       - name: Spara historiken
         run: |
           cd historik
