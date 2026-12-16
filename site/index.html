@@ -374,14 +374,27 @@ details.also summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48
 </div></div>
 <div class="band" style="background:var(--alt)"><div class="wrap">
 <h2 class="sec" id="salj-sjalv">Sälj er vagn eller ert babyskydd</h2>
-<p class="hint" style="max-width:40em">Välj vad ni säljer, så skriver vi annonsen. Den talar om vad det passar ihop med, och det är det köparna letar efter. Kopiera texten och lägg upp annonsen på Tradera, Blocket eller där ni vill.</p>
+<p class="hint" style="max-width:44em">Fyll i några uppgifter, så skriver vi annonsen åt er. Den visar vad grejerna passar ihop med, vad som ingår och ett pris som bygger på riktiga annonser. Sedan lägger ni ut den på Tradera, Blocket och Marketplace på en gång.</p>
 <div class="sellform">
 <label>Det här säljer vi<select id="sellTyp"><option value="vagn">Barnvagn</option><option value="skydd">Babyskydd</option></select></label>
 <label>Modell<select id="sellModell"></select></label>
+<label>Skick<select id="sellSkick"><option>Som ny</option><option selected>Mycket bra</option><option>Bra</option><option>Använd men hel</option></select></label>
+<label><span id="sellArLbl">Köpt år</span><input id="sellAr" inputmode="numeric" maxlength="4" placeholder="t.ex. 2023"></label>
+<label>Pris i kronor<input id="sellPris" inputmode="numeric" maxlength="6"></label>
+<label>Ort<input id="sellOrt" maxlength="40" placeholder="t.ex. Göteborg"></label>
 </div>
-<textarea class="annons" id="sellText" aria-label="Annonstext"></textarea>
-<div class="actions"><button class="btn" id="sellCopy">Kopiera texten</button><a class="btn ghost" href="https://www.tradera.com/" target="_blank" rel="noopener">Till Tradera</a><a class="btn ghost" href="https://www.blocket.se/" target="_blank" rel="noopener nofollow">Till Blocket</a></div>
-<p class="hint" id="sellNote">Fyll i det som står inom hakparentes innan ni publicerar.</p>
+<p class="hint" id="sellPrisInfo"></p>
+<fieldset class="ingar"><legend>Det här ingår</legend><div id="sellIngar"></div></fieldset>
+<label class="switch" id="sellKrockRad" hidden><input type="checkbox" id="sellKrock">Babyskyddet har aldrig varit med i en krock</label>
+<div id="sellTrygg"></div>
+<label class="full">Rubrik<input id="sellRubrik"></label>
+<label class="full">Annonstext<textarea class="annons" id="sellText"></textarea></label>
+<div class="actions"><button class="btn" id="sellCopy">Kopiera texten</button><button class="btn ghost" id="sellCopyRubrik">Kopiera rubriken</button></div>
+<p class="hint" id="sellNote">Ni kan ändra i texten innan ni kopierar den.</p>
+<h3 class="pubh">Lägg ut annonsen</h3>
+<p class="hint">Texten kopieras när ni klickar. Klistra in den i annonsen och lägg till bilder.</p>
+<div class="pub"><button class="btn" data-pub="https://www.tradera.com/selling/new">Tradera ↗</button><button class="btn" data-pub="https://www.blocket.se/create-item/start">Blocket ↗</button><button class="btn" data-pub="https://www.facebook.com/marketplace/create/item">Facebook Marketplace ↗</button></div>
+<p class="hint">Snart kan ni också spara annonsen här hos oss, så att föräldrar som letar efter just det ni säljer hittar den direkt.</p>
 </div></div>
 </section>
 
@@ -427,6 +440,22 @@ details.others .tiles button[aria-pressed=true] small{color:#cfe3df}
 .prods .prow .hint{display:block;margin:2px 0 0;font-size:13px}
 .prods .pacts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.prods .pacts .btn,.prods .pacts .btn.prod{margin:0;width:auto;display:inline-flex}
 .vrow .acts a.buy.alt{background:var(--alt);color:var(--ink);border:1px solid var(--line)}
+.sellform{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.sellform input,.sellform select,label.full input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;background:var(--panel);color:var(--ink)}
+label.full{display:grid;gap:6px;font-weight:700;margin-top:14px}
+fieldset.ingar{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:14px 0}
+fieldset.ingar legend{font-weight:700;padding:0 6px}
+fieldset.ingar div{display:flex;flex-wrap:wrap;gap:8px 18px}
+label.chk{display:flex;gap:8px;align-items:center;font-weight:500;min-height:36px}
+.trygg{background:var(--okbg);border-radius:14px;padding:14px 16px;margin:14px 0}
+.trygg.varn{background:var(--warnbg)}
+.trygg ul{list-style:none;padding:0;margin:8px 0}.trygg li{display:flex;gap:8px;align-items:center;margin:4px 0}
+.trygg small{color:var(--soft)}
+.trygg .tk{flex:none;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;background:var(--ok);color:#fff;font-size:13px;font-weight:800}
+.trygg .tk.n{background:#c4421f}
+.annons{font-weight:400}
+.pubh{margin:22px 0 4px}
+.pub{display:flex;gap:10px;flex-wrap:wrap}
 </style>
 <section class="page" id="p-om">
 <div class="pagehead band"><div class="wrap"><p class="kicker">Om oss</p><h1>Två kollegor som tyckte att det borde vara enklare</h1></div></div>
@@ -916,24 +945,68 @@ $('flerNara').addEventListener('click',()=>{const b=$('flerNara');if(!navigator.
 $('flerList').addEventListener('click',e=>{if(e.target.closest('[data-allf]')){allf=1;renderFler()}});
 visaKalla(src);
 // FLER-KALLOR slut
-function saljForm(){
- const typ=$('sellTyp').value,ms=$('sellModell');
- const lista=typ==='vagn'?V:S;
- if(ms.dataset.typ!==typ){ms.innerHTML=lista.map(x=>`<option>${esc(x)}</option>`).join('');ms.dataset.typ=typ;
-  const pre=typ==='vagn'?st.v:st.s;if(pre&&lista.includes(pre))ms.value=pre}
- const m=ms.value;let t;
- if(typ==='vagn'){
-  const f=fits(m),ads=[...new Set(f.map(x=>match(m,x).a))],r=f.length&&ads.length===1?match(m,f[0]):null,top=f.slice(0,6).join(', ')+(f.length>6?` och ${f.length-6} till`:'');
-  t=`Säljer ${m} i [skick].\n\n${f.length?`Passar bland annat babyskydden ${top}${r&&!noAd(r)?` med ${r.a}`:''}. Adapter ingår: [ja/nej].\n\n`:''}Ingår: [liggdel, sittdel, regnskydd …]\nÅrsmodell: [år]\n\nHämtas i [ort].`;
- }else{
-  const vs=vagnarFor(m),top=vs.slice(0,6).join(', ')+(vs.length>6?` och ${vs.length-6} till`:'');
-  t=`Säljer ${m} i [skick].\n\n${vs.length?`Passar bland annat ${top} med rätt adapter.\n\n`:''}Tillverkningsdatum: [står på etiketten under skalet]\nHar aldrig varit med i en krock.\nBas ingår: [ja/nej]\n\nHämtas i [ort].`;
- }
- $('sellText').value=t;
- $('sellNote').textContent=typ==='skydd'?'Fyll i det som står inom hakparentes. Skriv bara att babyskyddet aldrig varit med i en krock om det stämmer.':'Fyll i det som står inom hakparentes innan ni publicerar.';
+const INGAR={vagn:['Liggdel','Sittdel','Sufflett','Regnskydd','Myggnät','Åkpåse','Mugghållare','Adapter till babyskydd'],skydd:['ISOFIX-bas','Nyföddinsats','Solskydd','Regnskydd','Bruksanvisning']};
+const STAT=await fetch('statistik.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+const sajt=()=>location.origin+location.pathname.replace(/index\.html$/,'');
+const aterkallad=(typ,m)=>NOTES.filter(([f,n])=>/återkall/i.test(n)&&(typ==='vagn'?f(m,''):f('',m)));
+const lista=(xs,n=6)=>xs.slice(0,n).join(', ')+(xs.length>n?` och ${xs.length-n} till`:'');
+function prisInfo(typ,m){
+ const g=STAT&&STAT.per_grupp&&STAT.per_grupp[(typ==='vagn'?'vagn:':'babyskydd:')+m];
+ if(g&&g.salda>=3&&g.median_slutpris)return{p:g.median_slutpris,t:`Sålda på Tradera: mittenpris ${kronor(g.median_slutpris)} (${g.salda} sålda).`};
+ const b=begagnat(l=>typ==='vagn'?l.vagn===m&&l.section==='vagnar':l.skydd===m&&l.section==='babyskydd');
+ if(g&&g.aktiva_nu>=2&&g.median_pris_aktiva)return{p:g.median_pris_aktiva,t:`Just nu begär andra säljare omkring ${kronor(g.median_pris_aktiva)} (${g.aktiva_nu} annonser på Tradera). Sätt gärna lite under om ni vill sälja snabbt.`};
+ if(b.n>=2&&b.med)return{p:b.med,t:`Just nu begär andra säljare omkring ${kronor(b.med)} (${b.n} annonser på Tradera).`};
+ return{p:null,t:'Vi har för få annonser för den här modellen för att föreslå ett pris. Kolla gärna liknande annonser under Köp och sälj.'};
 }
-$('sellTyp').addEventListener('change',saljForm);$('sellModell').addEventListener('change',saljForm);
-$('sellCopy').addEventListener('click',()=>{const t=$('sellText');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>{$('sellNote').textContent='Texten är kopierad. Klistra in den i annonsen på Tradera.'},()=>{document.execCommand&&document.execCommand('copy')})});
+let sellIngarTyp='';
+function saljForm(e){
+ const typ=$('sellTyp').value,ms=$('sellModell');
+ const L=typ==='vagn'?V:S;
+ if(ms.dataset.typ!==typ){ms.innerHTML=L.map(x=>`<option>${esc(x)}</option>`).join('');ms.dataset.typ=typ;
+  const pre=typ==='vagn'?st.v:st.s;if(pre&&L.includes(pre))ms.value=pre}
+ if(sellIngarTyp!==typ){sellIngarTyp=typ;$('sellIngar').innerHTML=INGAR[typ].map((x,i)=>`<label class="chk"><input type="checkbox" value="${esc(x)}"${i<(typ==='vagn'?2:0)?' checked':''}>${esc(x)}</label>`).join('')}
+ $('sellArLbl').textContent=typ==='vagn'?'Köpt år':'Tillverkad år';
+ $('sellKrockRad').hidden=typ!=='skydd';
+ const m=ms.value;
+ const nyModell=!e||e.target===ms||e.target===$('sellTyp');
+ const pi=prisInfo(typ,m);$('sellPrisInfo').textContent=pi.t;
+ if(e&&e.target===$('sellTyp'))$('sellAr').value='';
+ if(nyModell){$('sellPris').value=pi.p?Math.round(pi.p/50)*50:'';$('sellPris').placeholder=pi.p?'':'t.ex. 2500'}
+ const skick=$('sellSkick').value,ar=$('sellAr').value.trim(),pris=$('sellPris').value.trim(),ort=$('sellOrt').value.trim();
+ const ing=[...$('sellIngar').querySelectorAll('input:checked')].map(x=>x.value);
+ const rec=aterkallad(typ,m);
+ let rub,t,passar,lank,trygg;
+ if(typ==='vagn'){
+  const f=fits(m),ads=[...new Set(f.map(x=>match(m,x).a))],r=f.length&&ads.length===1?match(m,f[0]):null;
+  rub=`${m} – ${skick.toLowerCase()}`+(f.length?` – passar ${f.length} babyskydd`:'');
+  passar=f.length?`Passar ${f.length} babyskydd enligt ${vb(m)}s egen lista, bland annat ${lista(f)}.`+(r&&!noAd(r)?` Adapter som behövs: ${r.a}.`:'')+(ing.includes('Adapter till babyskydd')?' Adaptern ingår.':''):'';
+  lank=`${sajt()}passar/${slug(m)}/`;
+ }else{
+  const vs=vagnarFor(m);
+  rub=`${m} – ${skick.toLowerCase()}`+(vs.length?` – passar ${vs.length} vagnar`:'');
+  passar=vs.length?`Passar ${vs.length} barnvagnar enligt tillverkarnas listor, bland annat ${lista(vs)}.`:'';
+  lank=`${sajt()}babyskydd/${slug(m)}/`;
+ }
+ const rad=[];
+ rad.push(`Säljer ${m}${ar?(typ==='vagn'?`, köpt ${ar}`:`, tillverkad ${ar}`):''}. Skick: ${skick.toLowerCase()}.`);
+ if(ing.length)rad.push(`Ingår: ${ing.join(', ').toLowerCase().replace(/^./,c=>c.toUpperCase())}.`);
+ if(passar)rad.push(passar);
+ if(typ==='skydd'){const s2=[];if($('sellKrock').checked)s2.push('Har aldrig varit med i en krock.');if(!ar)s2.push('Tillverkningsdatum: [står på etiketten under skalet].');if(s2.length)rad.push(s2.join(' '))}
+ if(rec.length)rad.push('Obs: '+rec.map(x=>x[1]).join(' ')+(ar?` Det här exemplaret är tillverkat ${ar}.`:''));
+ rad.push(`Kontrollerat på Passar det: ${passar?'passformen bygger på tillverkarnas egna listor':'modellen finns i vår databas'}${rec.length?'':', och modellen finns inte bland återkallelserna vi bevakar'}. Se allt den passar ihop med: ${lank}`);
+ rad.push([pris?`Pris: ${Number(pris).toLocaleString('sv-SE')} kr.`:'',ort?`Hämtas i ${ort}.`:'Hämtas i [ort].'].filter(Boolean).join(' '));
+ t=rad.join('\n\n');
+ trygg=`<div class="trygg ${rec.length?'varn':''}"><b>${rec.length?'Kontrollera tillverkningsdatum':'Kontrollerat på Passar det'}</b><ul><li><span class="tk">✓</span>Modellen finns i vår databas</li>${passar?`<li><span class="tk">✓</span>Passform enligt tillverkarnas egna listor</li>`:''}<li>${rec.length?'<span class="tk n">!</span>Modellen har en återkallelse. Kontrollera tillverkningsdatum innan ni säljer.':'<span class="tk">✓</span>Ingen återkallelse bland dem vi bevakar'}</li></ul><small>Raden "Kontrollerat på Passar det" och länken finns med i texten, så köparen kan se själv.</small></div>`;
+ $('sellTrygg').innerHTML=trygg;
+ $('sellRubrik').value=rub;$('sellText').value=t;
+}
+['sellTyp','sellModell','sellSkick','sellKrock'].forEach(id=>$(id).addEventListener('change',saljForm));
+['sellAr','sellPris','sellOrt'].forEach(id=>$(id).addEventListener('input',saljForm));
+$('sellIngar').addEventListener('change',saljForm);
+const kopiera=(txt,msg)=>(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{$('sellNote').textContent=msg},()=>{$('sellText').select();$('sellNote').textContent='Markera texten och kopiera den med Ctrl+C eller ⌘+C.'});
+$('sellCopy').addEventListener('click',()=>kopiera($('sellText').value,'Texten är kopierad.'));
+$('sellCopyRubrik').addEventListener('click',()=>kopiera($('sellRubrik').value,'Rubriken är kopierad.'));
+document.querySelector('.pub').addEventListener('click',e=>{const b=e.target.closest('[data-pub]');if(!b)return;kopiera($('sellRubrik').value+'\n\n'+$('sellText').value,`Rubrik och text är kopierade. Klistra in dem i annonsen på ${b.textContent.replace(' ↗','')}.`);window.open(b.dataset.pub,'_blank','noopener')});
 saljForm();
 const PAGES=['hem','kolla','sakerhet','salj','om','integritet'];
 function route(){

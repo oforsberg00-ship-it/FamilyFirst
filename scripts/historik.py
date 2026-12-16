@@ -103,10 +103,11 @@ def sammanstall(alla_avslutade, aktiva, nu):
 
 def nycklar(a):
     k = [f"kategori:{a.get('sektion') or 'övrigt'}"]
+    # Priser per modell räknas bara på hela vagnar och babyskydd, inte på delar och tillbehör till dem.
     if a.get("vagn"):
-        k.append(f"vagn:{a['vagn']}")
+        k.append(f"vagn:{a['vagn']}" if a.get("sektion") == "vagnar" else f"tillbehor_vagn:{a['vagn']}")
     if a.get("skydd"):
-        k.append(f"babyskydd:{a['skydd']}")
+        k.append(f"babyskydd:{a['skydd']}" if a.get("sektion") == "babyskydd" else f"tillbehor_babyskydd:{a['skydd']}")
     return k
 
 

@@ -58,6 +58,8 @@ jobs:
         run: |
           pip install -q requests
           python scripts/kolla_lankar.py
+      - name: Prisstatistik till sajten (för säljverktygets prisförslag)
+        run: cp historik/statistik.json site/statistik.json || true
       - name: Spara historiken
         run: |
           cd historik
