@@ -953,7 +953,7 @@ const lista=(xs,n=6)=>xs.slice(0,n).join(', ')+(xs.length>n?` och ${xs.length-n}
 function prisInfo(typ,m){
  const g=STAT&&STAT.per_grupp&&STAT.per_grupp[(typ==='vagn'?'vagn:':'babyskydd:')+m];
  if(g&&g.salda>=3&&g.median_slutpris)return{p:g.median_slutpris,t:`Sålda på Tradera: mittenpris ${kronor(g.median_slutpris)} (${g.salda} sålda).`};
- if(g&&g.median_pris_aktiva)return{p:g.median_pris_aktiva,t:`Hela ${typ==='vagn'?'vagnar':'babyskydd'} av den här modellen med fast pris på Tradera kostar just nu omkring ${kronor(g.median_pris_aktiva)}. Sätt gärna lite under om ni vill sälja snabbt.`};
+ if(g&&g.median_pris_aktiva&&(g.antal_priser_aktiva||0)>=2)return{p:g.median_pris_aktiva,t:`Hela ${typ==='vagn'?'vagnar':'babyskydd'} av den här modellen med fast pris på Tradera kostar just nu omkring ${kronor(g.median_pris_aktiva)} (${g.antal_priser_aktiva} annonser). Sätt gärna lite under om ni vill sälja snabbt.`};
  return{p:null,t:'Vi har för få annonser för den här modellen för att föreslå ett pris. Kolla gärna liknande annonser under Köp och sälj.'};
 }
 let sellIngarTyp='';

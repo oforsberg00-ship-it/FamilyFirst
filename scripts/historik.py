@@ -95,6 +95,7 @@ def sammanstall(alla_avslutade, aktiva, nu):
         ut[nyckel] = {
             "aktiva_nu": g["aktiva"],
             "median_pris_aktiva": median(g["aktiva_pris"]),
+            "antal_priser_aktiva": sum(1 for x in g["aktiva_pris"] if isinstance(x, (int, float)) and x > 0),
             "avslutade": g["avslutade"],
             "salda": g["salda"],
             "andel_salda": round(g["salda"] / g["avslutade"], 2) if g["avslutade"] else None,
