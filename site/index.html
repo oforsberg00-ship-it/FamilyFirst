@@ -99,7 +99,7 @@ h2.sec{font-size:clamp(26px,3vw,36px);margin-bottom:24px}
 <div>
 <p class="kicker">För dig som ska köpa vagn, babyskydd eller adapter</p>
 <h1>Passar babyskydd och vagn ihop?</h1>
-<p>Svar på några sekunder, med vilken adapter som behövs och var uppgiften kommer ifrån. Inga långa forumtrådar.</p>
+<p>Svar på några sekunder, med vilken <button type="button" class="ordk" data-ord="adapter">adapter</button> som behövs och var uppgiften kommer ifrån. Inga långa forumtrådar.</p>
 <p class="pick-q">Vad har ni redan?</p>
 <div class="pick"><a href="#hittaskydd"><b>Vi har en vagn</b><span>Se vilka babyskydd som passar</span></a><a href="#hittavagn"><b>Vi har ett babyskydd</b><span>Se vilka vagnar som passar</span></a></div>
 <div class="pick3"><a href="#present"><span><b>Jag köper till någon annan</b><span>Till barnbarn, syskon eller vänner. Vi hjälper er fråga rätt.</span></span><span aria-hidden="true" style="font-size:22px">→</span></a></div>
@@ -145,8 +145,18 @@ h2.sec{font-size:clamp(26px,3vw,36px);margin-bottom:24px}
 <div class="how">
 <div><b>Börja med det ni har</b><p>En vagn eller ett babyskydd. Sök på modellen eller välj märke.</p></div>
 <div><b>Välj det andra</b><p>En grön bock visar direkt vilka modeller som passar.</p></div>
-<div><b>Få svaret och adaptern</b><p>Ja eller nej enligt tillverkaren, vilken adapter som behövs och var den köps.</p></div>
+<div><b>Få svaret och adaptern</b><p>Ja eller nej enligt tillverkaren, vilken <button type="button" class="ordk" data-ord="adapter">adapter</button> som behövs och var den köps. Sedan kan ni se begagnade annonser som passar.</p></div>
 </div>
+</div></div>
+<div class="band"><div class="wrap">
+<h2 class="sec">Ord som är bra att kunna</h2>
+<dl class="ordlista">
+<div><dt>Adapter</dt><dd>Två små fästen som sätts på vagnens ram. Babyskyddet klickas fast på dem, så att ni kan lyfta det direkt från bilen till vagnen. Olika vagnar och babyskydd behöver olika adaptrar.</dd></div>
+<div><dt>Babyskydd</dt><dd>Den första bilstolen, för nyfödda. Den går att bära och att klicka fast på vagnen. Räcker oftast till ungefär ett års ålder.</dd></div>
+<div><dt>Resesystem</dt><dd>En vagn och ett babyskydd som går att kombinera, så att barnet kan flyttas mellan bil och vagn utan att väckas.</dd></div>
+<div><dt>i-Size</dt><dd>EU:s nyare regler för bilbarnstolar. Stolen väljs efter barnets längd i stället för vikt, och kraven vid sidokrock är högre.</dd></div>
+<div><dt>ISOFIX och bas</dt><dd>ISOFIX är fästen i bilens säte. En bas sitter kvar i bilen och babyskyddet klickas fast på den, i stället för att spännas fast med bilbältet varje gång.</dd></div>
+</dl>
 </div></div>
 <div class="band"><div class="wrap">
 <h2 class="sec">Guide: det du behöver veta</h2>
@@ -369,7 +379,7 @@ details.also summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48
 .src-note{color:var(--soft);font-size:14px;margin-top:20px}
 </style>
 <section class="page" id="p-salj">
-<div class="tool-head band"><div class="wrap"><h1>Köp och sälj</h1><p>Begagnade vagnar, babyskydd och adaptrar, med märkning av vad som passar er. Köpet sker hos säljaren på Tradera, Blocket eller Marketplace.</p></div></div>
+<div class="tool-head band"><div class="wrap"><h1>Köp och sälj</h1><p>Begagnade vagnar, babyskydd och adaptrar. Har ni valt er vagn eller ert babyskydd under <a href="#kolla" style="color:#fff;font-weight:700">Kolla passform</a> märker vi annonserna som passar er med en grön bock. Köpet sker hos säljaren på Tradera, Blocket eller Marketplace.</p></div></div>
 <div class="band" style="padding-top:0"><div class="wrap">
 <div class="mine" id="mine"></div>
 <!-- FLER-KALLOR start: flik för Blocket och Marketplace. Ta bort allt mellan start och slut (här, i stilen och i skriptet) för att plocka bort den. -->
@@ -717,6 +727,18 @@ h2.sec{letter-spacing:-.015em}
 #harKop .kacts{flex-direction:row;flex-wrap:wrap}
 .kalla{margin:12px 0 0;color:var(--soft);font-size:15.5px}
 .kalla a{font-weight:600;color:var(--ink)}
+.ordk{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:4px;cursor:help}
+.ordk.liten{font-size:14.5px;font-weight:700;color:var(--accd);text-decoration:underline;margin-left:6px;min-height:32px}
+.ordbubbla{position:absolute;z-index:20;background:var(--panel);color:var(--ink);border:2px solid var(--band);border-radius:16px;padding:14px 16px;box-shadow:0 18px 40px #0003;font-size:16.5px}
+.ordbubbla p{margin:0 0 8px}
+.ordstang{background:none;border:0;font-weight:700;color:var(--accd);padding:6px 0;min-height:40px;text-decoration:underline}
+.ordlista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:0}
+.ordlista div{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px}
+.ordlista dt{font:800 19px Nunito,sans-serif;margin-bottom:4px}
+.ordlista dd{margin:0;color:var(--soft)}
+.tillannons{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:12px;padding:16px 18px;border-radius:16px;border:1.5px solid var(--line)}
+.tillannons>div{flex:1 1 260px;display:grid}
+.tillannons b{font-size:18px}.tillannons span{color:var(--soft);font-size:16px}
 /* ===== Läsbarhet: inget under 15 px, stora klickytor ===== */
 .steps small,.tiles button small,.models button small,.jump button small{font-size:15px}
 .tag,.fit,.opt .tagline,.badge{font-size:14.5px}
@@ -792,12 +814,13 @@ function kopLista(r){
  h+=`<div class="krad"><span class="knr">${n++}</span><div class="kinfo"><small>${esc(kop[2])}</small><b>${esc(kop[1])}</b>${p?(lik(p.n)!==lik(kop[1])?`<span class="kmeta">Säljs ny som ${esc(p.n)}</span>`:''):'<span class="kmeta">Säljs inte längre ny av tillverkaren. Köp begagnat.</span>'}${bg.n?`<span class="kmeta">${bg.n} begagnade på Tradera just nu${bg.min?', från '+kronor(bg.min):''}</span>`:''}</div>
  <div class="kacts">${p?`<a class="btn" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(shop(p.u).replace('Till produkten hos','Köp ny hos'))} ${PIL}</a>`:''}<a class="btn ${p?'ghost':''}" href="${esc(begUrl(kop[1]))}" target="_blank" rel="noopener">${p?'Begagnad på Tradera':'Se begagnade på Tradera'} ${PIL}</a></div></div>`;
  if(!noAd(r)){
-  h+=`<div class="krad"><span class="knr">${n++}</span><div class="kinfo"><small>Adaptern, som behövs för att babyskyddet ska sitta på vagnen</small><b>${esc(r.a)}</b>${r.p?`<span class="kpris">${esc(r.p)} kr</span>`:''}${r.n?`<span class="kmeta">${esc(r.n)}</span>`:''}</div>
+  h+=`<div class="krad"><span class="knr">${n++}</span><div class="kinfo"><small>${'Adaptern'} <button type="button" class="ordk liten" data-ord="adapter" aria-label="Vad är en adapter?">Vad är det?</button></small><b>${esc(r.a)}</b>${r.p?`<span class="kpris">${esc(r.p)} kr</span>`:''}${r.n?`<span class="kmeta">${esc(r.n)}</span>`:''}</div>
   <div class="kacts"><a class="btn" href="${esc(buyUrl(r))}" target="_blank" rel="noopener">${esc(buyLbl(r))} ${PIL}</a></div></div>`;
  }else{
   h+=`<div class="krad"><span class="knr ok">✓</span><div class="kinfo"><small>Adapter</small><b>Behövs inte</b><span class="kmeta">Babyskyddet klickas fast direkt på vagnen.</span></div></div>`;
  }
  h+=`</div><div class="harred"><span class="knr ok" aria-hidden="true">✓</span><div><small>Det här har ni redan</small><b>${esc(har[1])}</b></div><button type="button" class="linkbtn" data-byt="${harSkydd?'1':'0'}">Har ni inte ${esc(har[2])} heller?</button></div>
+ <div class="tillannons"><div><b>Vill ni köpa begagnat?</b><span>Vi visar annonserna från Tradera och märker de som passar er med en grön bock.</span></div><button type="button" class="btn ghost" data-tillsalj="1">Se annonser som passar er</button></div>
  <div class="hidden-har" id="harKop" hidden><p class="hint">Köp ${esc(har[2])} också:</p><div class="kacts">${ph?`<a class="btn ghost" href="${esc(ph.u)}" target="_blank" rel="noopener">${esc(shop(ph.u).replace('Till produkten hos','Köp ny hos'))} ${PIL}</a>`:''}<a class="btn ghost" href="${esc(begUrl(har[1]))}" target="_blank" rel="noopener">Begagnad på Tradera ${PIL}</a></div></div>`;
  return h;
 }
@@ -976,6 +999,7 @@ $('p-kolla').addEventListener('input',e=>{if(e.target.id==='toolSearch'){sok(e.t
 $('p-kolla').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  if(d.back){goBack();return}
+ if('tillsalj' in d){harValt=true;ls.match=true;ls.only=false;ls.sec='stora';ls.q='';ls.n=48;$('q').value='';visaKalla('tradera');location.hash='salj';return}
  if('byt' in d){const x=$('harKop');if(x){x.hidden=!x.hidden;b.setAttribute('aria-expanded',String(!x.hidden))}return}
  if(d.share){dela(d.share,d.sharetext||'',b);return}
  if(['go','vb','v','sb','s','all','pick','mode','k','visa','allv'].some(k=>k in d)){const snap=JSON.stringify(st);if(hist[hist.length-1]!==snap){hist.push(snap);if(hist.length>40)hist.shift()}}
@@ -1215,6 +1239,20 @@ saljForm();sellModel=$('sellModell').value;$('sellModellSok').value=sellModel;
 $('saljHosOss').addEventListener('click',()=>{sparaUtkast();const i=$('hosOssInfo');i.hidden=false;
  i.innerHTML='<b>Försäljning hos oss öppnar snart.</b> Er annons är sparad i den här webbläsaren, så ni behöver inte fylla i den igen. Under tiden kan ni lägga ut den på Tradera, Blocket eller Marketplace med länkarna nedan.'});
 const PAGES=['hem','kolla','sakerhet','salj','present','om','integritet'];
+// Förklaringar av ord, öppnas när man klickar på ett understruket ord
+const ORD={adapter:'En adapter är två små fästen som sätts på vagnens ram. Babyskyddet klickas fast på dem, så att ni kan lyfta det direkt från bilen till vagnen. Olika vagnar och babyskydd behöver olika adaptrar.',
+ resesystem:'En vagn och ett babyskydd som går att kombinera, så att barnet kan flyttas mellan bil och vagn utan att väckas.',
+ isize:'EU:s nyare regler för bilbarnstolar. Stolen väljs efter barnets längd i stället för vikt, och kraven vid sidokrock är högre.'};
+const bubbla=document.createElement('div');bubbla.className='ordbubbla';bubbla.setAttribute('role','dialog');bubbla.hidden=true;document.body.appendChild(bubbla);
+let ordKnapp=null;
+const stangOrd=()=>{bubbla.hidden=true;if(ordKnapp)ordKnapp.setAttribute('aria-expanded','false');ordKnapp=null};
+document.addEventListener('click',e=>{const k=e.target.closest('.ordk');
+ if(k){e.preventDefault();e.stopPropagation();if(ordKnapp===k){stangOrd();return}stangOrd();ordKnapp=k;k.setAttribute('aria-expanded','true');
+  bubbla.innerHTML=`<p>${esc(ORD[k.dataset.ord]||'')}</p><button type="button" class="ordstang">Stäng</button>`;bubbla.hidden=false;
+  const r=k.getBoundingClientRect(),w=Math.min(340,innerWidth-24);bubbla.style.width=w+'px';
+  bubbla.style.left=Math.max(12,Math.min(r.left+scrollX,scrollX+innerWidth-w-12))+'px';bubbla.style.top=(r.bottom+scrollY+8)+'px';return}
+ if(!bubbla.hidden&&(e.target.closest('.ordstang')||!e.target.closest('.ordbubbla')))stangOrd()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!bubbla.hidden){const k=ordKnapp;stangOrd();if(k)k.focus()}});
 // Mobilmenyn
 const mb=$('menuBtn'),hm=$('huvudmeny');
 const stangMeny=()=>{hm.classList.remove('open');mb.setAttribute('aria-expanded','false')};
