@@ -93,22 +93,31 @@ def alla_lankar() -> dict[str, dict]:
     return ut
 
 
-def arende(trasiga: list[tuple[str, dict]]) -> None:
+def arende(trasiga: list[tuple[str, dict]], okanda: list[tuple[str, dict]]) -> None:
     """Öppnar, uppdaterar eller stänger ett ärende på GitHub. Hoppas över lokalt."""
-    if not os.environ.get("GH_TOKEN") or not shutil.which("gh"):
+    if not os.environ.get("GITHUB_ACTIONS") or not os.environ.get("GH_TOKEN") or not shutil.which("gh"):
         return
     titel = "Länkkontroll: trasiga länkar"
     sok = subprocess.run(["gh", "issue", "list", "--state", "open", "--search", f'in:title "{titel}"',
                           "--json", "number", "--jq", ".[0].number"], capture_output=True, text=True)
     nr = sok.stdout.strip()
-    if not trasiga:
+    if not trasiga and not okanda:
         if nr:
             subprocess.run(["gh", "issue", "close", nr, "--comment", "Alla länkar fungerar igen."])
         return
-    rader = "\n".join(f"- **{i['typ']}** – {i['namn']}: {u}\n  - {i['orsak']}" for u, i in trasiga)
-    text = (f"Länkkontrollen {nu():%Y-%m-%d} hittade {len(trasiga)} länkar som varit fel minst {GRANS} "
-            f"dagar i rad. Sajten visar en Tradera-sökning i stället tills länken är rättad.\n\n{rader}\n\n"
-            "Rätta länken i site/compat.json (fältet k) eller site/produkter.json.")
+    delar = [f"Länkkontrollen {nu():%Y-%m-%d}."]
+    if trasiga:
+        delar.append(f"{len(trasiga)} länkar har varit fel minst {GRANS} körningar i rad. Sajten visar en "
+                     "Tradera-sökning i stället tills länken är rättad. Rätta länken i site/compat.json "
+                     "(fältet k) eller site/produkter.json.\n\n"
+                     + "\n".join(f"- **{i['typ']}** – {i['namn']}: {u}\n  - {i['orsak']}" for u, i in trasiga))
+    else:
+        delar.append("Inga trasiga länkar.")
+    if okanda:
+        delar.append("### Kunde inte kontrolleras automatiskt\nDe här butikerna spärrar GitHubs servrar, så "
+                     "kontrollen har inte kunnat se sidorna på minst en vecka. Klicka igenom dem för hand ibland:\n\n"
+                     + "\n".join(f"- {i['typ']} – {i['namn']}: {u}" for u, i in okanda))
+    text = "\n\n".join(delar)
     if nr:
         subprocess.run(["gh", "issue", "edit", nr, "--body", text])
     else:
@@ -142,7 +151,13 @@ def main() -> None:
                        "okanda": sum(1 for k, v in ny.items() if k != "_meta" and v["status"] == "okänd")}
         STATUS_FIL.parent.mkdir(parents=True, exist_ok=True)
         STATUS_FIL.write_text(json.dumps(ny, ensure_ascii=False, indent=1), encoding="utf-8")
-        arende([(u, i) for u, i in ny.items() if u != "_meta" and i["trasig"]])
+        vecka = (nu() - timedelta(days=7)).isoformat(timespec="minutes")
+        forst = {u: (gammal.get(u, {}).get("forst_okand") or ny[u]["kollad"]) for u in ny if u != "_meta" and ny[u]["status"] == "okänd"}
+        for u, t in forst.items():
+            ny[u]["forst_okand"] = t if not ny[u].get("senast_ok") else None
+        arende([(u, i) for u, i in ny.items() if u != "_meta" and i["trasig"]],
+               [(u, i) for u, i in ny.items() if u != "_meta" and i["status"] == "okänd"
+                and not i.get("senast_ok") and (i.get("forst_okand") or "9") <= vecka])
         gammal = ny
         print("Klart:", ny["_meta"])
     # Sajten behöver bara veta vilka länkar som är trasiga.
