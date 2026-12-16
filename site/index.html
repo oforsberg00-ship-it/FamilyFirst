@@ -377,7 +377,7 @@ details.also summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48
 <p class="hint" style="max-width:44em">Fyll i några uppgifter, så skriver vi annonsen åt er. Den visar vad grejerna passar ihop med, vad som ingår och ett pris som bygger på riktiga annonser. Sedan lägger ni ut den på Tradera, Blocket och Marketplace på en gång.</p>
 <div class="sellform">
 <label>Det här säljer vi<select id="sellTyp"><option value="vagn">Barnvagn</option><option value="skydd">Babyskydd</option></select></label>
-<label>Modell<select id="sellModell"></select></label>
+<label class="msok">Modell<input id="sellModellSok" type="search" autocomplete="off" placeholder="Skriv t.ex. fox, yoyo eller pebble" role="combobox" aria-expanded="false" aria-controls="sellModellLista" aria-autocomplete="list"><select id="sellModell" hidden tabindex="-1" aria-hidden="true"></select><ul id="sellModellLista" class="msok-lista" role="listbox" hidden></ul></label>
 <label>Skick<select id="sellSkick"><option>Som ny</option><option selected>Mycket bra</option><option>Bra</option><option>Använd men hel</option></select></label>
 <label><span id="sellArLbl">Köpt år</span><input id="sellAr" inputmode="numeric" maxlength="4" placeholder="t.ex. 2023"></label>
 <label>Pris i kronor<input id="sellPris" inputmode="numeric" maxlength="6"></label>
@@ -456,6 +456,12 @@ label.chk{display:flex;gap:8px;align-items:center;font-weight:500;min-height:36p
 .annons{font-weight:400}
 .pubh{margin:22px 0 4px}
 .pub{display:flex;gap:10px;flex-wrap:wrap}
+.msok{position:relative}
+.msok-lista{position:absolute;z-index:30;left:0;right:0;top:100%;margin:4px 0 0;padding:6px;list-style:none;max-height:320px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.15);font-weight:500}
+.msok-lista li{padding:10px 12px;border-radius:8px;cursor:pointer}
+.msok-lista li:hover,.msok-lista li.akt{background:var(--alt)}
+.msok-lista li small{display:block;color:var(--soft);font-size:12px}
+.msok-lista li.tom{color:var(--soft);cursor:default}
 </style>
 <section class="page" id="p-om">
 <div class="pagehead band"><div class="wrap"><p class="kicker">Om oss</p><h1>Två kollegor som tyckte att det borde vara enklare</h1></div></div>
@@ -956,7 +962,20 @@ function prisInfo(typ,m){
  if(g&&g.median_pris_aktiva&&(g.antal_priser_aktiva||0)>=2)return{p:g.median_pris_aktiva,t:`Hela ${typ==='vagn'?'vagnar':'babyskydd'} av den här modellen med fast pris på Tradera kostar just nu omkring ${kronor(g.median_pris_aktiva)} (${g.antal_priser_aktiva} annonser). Sätt gärna lite under om ni vill sälja snabbt.`};
  return{p:null,t:'Vi har för få annonser för den här modellen för att föreslå ett pris. Kolla gärna liknande annonser under Köp och sälj.'};
 }
-let sellIngarTyp='';
+let sellIngarTyp='',sellModel='';
+// Sökbar modellista: skriv några bokstäver, välj med klick, piltangenter eller Enter.
+const msNorm=x=>x.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+let msVal=-1,msTraffar=[];
+function msVisa(){
+ const typ=$('sellTyp').value,L=typ==='vagn'?V:S,q=msNorm($('sellModellSok').value),ord=q.split(' ').filter(Boolean);
+ msTraffar=(ord.length?L.filter(x=>{const n=msNorm(x);return ord.every(o=>n.includes(o))}):L).slice(0,40);
+ const egen=q.length>=3&&msTraffar.length<3&&!L.some(x=>msNorm(x)===q)?$('sellModellSok').value.trim():'';
+ const ul=$('sellModellLista');msVal=-1;
+ ul.innerHTML=msTraffar.map((x,i)=>`<li role="option" data-i="${i}">${esc(x)}</li>`).join('')+(egen?`<li role="option" data-egen="1" class="egen">Annan modell: <b>${esc(egen)}</b><small>Vi kan inte visa vad den passar ihop med</small></li>`:'')+(!msTraffar.length&&!egen?'<li class="tom">Inga träffar</li>':'');
+ ul.hidden=false;$('sellModellSok').setAttribute('aria-expanded','true');
+}
+function msValj(namn){sellModel=namn;$('sellModellSok').value=namn;const ms=$('sellModell');if([...ms.options].some(o=>o.value===namn))ms.value=namn;msStang();saljForm({target:ms})}
+function msStang(){$('sellModellLista').hidden=true;$('sellModellSok').setAttribute('aria-expanded','false')}
 function saljForm(e){
  const typ=$('sellTyp').value,ms=$('sellModell');
  const L=typ==='vagn'?V:S;
@@ -965,14 +984,14 @@ function saljForm(e){
  if(sellIngarTyp!==typ){sellIngarTyp=typ;$('sellIngar').innerHTML=INGAR[typ].map((x,i)=>`<label class="chk"><input type="checkbox" value="${esc(x)}"${i<(typ==='vagn'?2:0)?' checked':''}>${esc(x)}</label>`).join('')}
  $('sellArLbl').textContent=typ==='vagn'?'Köpt år':'Tillverkad år';
  $('sellKrockRad').hidden=typ!=='skydd';
- const m=ms.value;
+ const m=sellModel||ms.value;if(document.activeElement!==$('sellModellSok'))$('sellModellSok').value=m;
  const nyModell=!e||e.target===ms||e.target===$('sellTyp');
  const pi=prisInfo(typ,m);$('sellPrisInfo').textContent=pi.t;
  if(e&&e.target===$('sellTyp'))$('sellAr').value='';
  if(nyModell){$('sellPris').value=pi.p?Math.round(pi.p/50)*50:'';$('sellPris').placeholder=pi.p?'':'t.ex. 2500'}
  const skick=$('sellSkick').value,ar=$('sellAr').value.trim(),pris=$('sellPris').value.trim(),ort=$('sellOrt').value.trim();
  const ing=[...$('sellIngar').querySelectorAll('input:checked')].map(x=>x.value);
- const rec=aterkallad(typ,m);
+ const rec=aterkallad(typ,m),kand=L.includes(m);
  let rub,t,passar,lank,trygg;
  if(typ==='vagn'){
   const f=fits(m),ads=[...new Set(f.map(x=>match(m,x).a))],r=f.length&&ads.length===1?match(m,f[0]):null;
@@ -991,21 +1010,30 @@ function saljForm(e){
  if(passar)rad.push(passar);
  if(typ==='skydd'){const s2=[];if($('sellKrock').checked)s2.push('Har aldrig varit med i en krock.');if(!ar)s2.push('Tillverkningsdatum: [står på etiketten under skalet].');if(s2.length)rad.push(s2.join(' '))}
  if(rec.length)rad.push('Obs: '+rec.map(x=>x[1]).join(' ')+(ar?` Det här exemplaret är tillverkat ${ar}.`:''));
- rad.push(`Kontrollerat på Passar det: ${passar?'passformen bygger på tillverkarnas egna listor':'modellen finns i vår databas'}${rec.length?'':', och modellen finns inte bland återkallelserna vi bevakar'}. Se allt den passar ihop med: ${lank}`);
+ if(kand)rad.push(`Kontrollerat på Passar det: ${passar?'passformen bygger på tillverkarnas egna listor':'modellen finns i vår databas'}${rec.length?'':', och modellen finns inte bland återkallelserna vi bevakar'}. Se allt den passar ihop med: ${lank}`);
  rad.push([pris?`Pris: ${Number(pris).toLocaleString('sv-SE')} kr.`:'',ort?`Hämtas i ${ort}.`:'Hämtas i [ort].'].filter(Boolean).join(' '));
  t=rad.join('\n\n');
- trygg=`<div class="trygg ${rec.length?'varn':''}"><b>${rec.length?'Kontrollera tillverkningsdatum':'Kontrollerat på Passar det'}</b><ul><li><span class="tk">✓</span>Modellen finns i vår databas</li>${passar?`<li><span class="tk">✓</span>Passform enligt tillverkarnas egna listor</li>`:''}<li>${rec.length?'<span class="tk n">!</span>Modellen har en återkallelse. Kontrollera tillverkningsdatum innan ni säljer.':'<span class="tk">✓</span>Ingen återkallelse bland dem vi bevakar'}</li></ul><small>Raden "Kontrollerat på Passar det" och länken finns med i texten, så köparen kan se själv.</small></div>`;
+ trygg=!kand?`<div class="trygg varn"><b>Modellen finns inte i vår databas än</b><p class="hint" style="margin:6px 0 0">Vi kan inte visa vad den passar ihop med, så annonsen får ingen märkning. Tipsa oss gärna om modellen under Kolla passform.</p></div>`:`<div class="trygg ${rec.length?'varn':''}"><b>${rec.length?'Kontrollera tillverkningsdatum':'Kontrollerat på Passar det'}</b><ul><li><span class="tk">✓</span>Modellen finns i vår databas</li>${passar?`<li><span class="tk">✓</span>Passform enligt tillverkarnas egna listor</li>`:''}<li>${rec.length?'<span class="tk n">!</span>Modellen har en återkallelse. Kontrollera tillverkningsdatum innan ni säljer.':'<span class="tk">✓</span>Ingen återkallelse bland dem vi bevakar'}</li></ul><small>Raden "Kontrollerat på Passar det" och länken finns med i texten, så köparen kan se själv.</small></div>`;
  $('sellTrygg').innerHTML=trygg;
  $('sellRubrik').value=rub;$('sellText').value=t;
 }
-['sellTyp','sellModell','sellSkick','sellKrock'].forEach(id=>$(id).addEventListener('change',saljForm));
+['sellSkick','sellKrock'].forEach(id=>$(id).addEventListener('change',saljForm));
+$('sellTyp').addEventListener('change',e=>{sellModel='';saljForm(e);sellModel=$('sellModell').value;$('sellModellSok').value=sellModel});
+['focus','click'].forEach(ev=>$('sellModellSok').addEventListener(ev,()=>{if($('sellModellLista').hidden){$('sellModellSok').select();msVisa()}}));
+$('sellModellSok').addEventListener('input',msVisa);
+$('sellModellSok').addEventListener('keydown',e=>{const li=[...$('sellModellLista').querySelectorAll('li[role=option]')];
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if($('sellModellLista').hidden)msVisa();msVal=Math.max(0,Math.min(li.length-1,msVal+(e.key==='ArrowDown'?1:-1)));li.forEach((x,i)=>x.classList.toggle('akt',i===msVal));li[msVal]&&li[msVal].scrollIntoView({block:'nearest'})}
+ else if(e.key==='Enter'){e.preventDefault();const x=li[msVal>=0?msVal:0];if(x)x.dispatchEvent(new MouseEvent('mousedown',{bubbles:true}))}
+ else if(e.key==='Escape'){msStang();$('sellModellSok').value=sellModel}});
+$('sellModellLista').addEventListener('mousedown',e=>{const li=e.target.closest('li[role=option]');if(!li)return;e.preventDefault();msValj(li.dataset.egen?$('sellModellSok').value.trim():msTraffar[+li.dataset.i])});
+$('sellModellSok').addEventListener('blur',()=>setTimeout(()=>{msStang();if($('sellModellSok').value.trim()!==sellModel)$('sellModellSok').value=sellModel},150));
 ['sellAr','sellPris','sellOrt'].forEach(id=>$(id).addEventListener('input',saljForm));
 $('sellIngar').addEventListener('change',saljForm);
 const kopiera=(txt,msg)=>(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{$('sellNote').textContent=msg},()=>{$('sellText').select();$('sellNote').textContent='Markera texten och kopiera den med Ctrl+C eller ⌘+C.'});
 $('sellCopy').addEventListener('click',()=>kopiera($('sellText').value,'Texten är kopierad.'));
 $('sellCopyRubrik').addEventListener('click',()=>kopiera($('sellRubrik').value,'Rubriken är kopierad.'));
 document.querySelector('.pub').addEventListener('click',e=>{const b=e.target.closest('[data-pub]');if(!b)return;kopiera($('sellRubrik').value+'\n\n'+$('sellText').value,`Rubrik och text är kopierade. Klistra in dem i annonsen på ${b.textContent.replace(' ↗','')}.`);window.open(b.dataset.pub,'_blank','noopener')});
-saljForm();
+saljForm();sellModel=$('sellModell').value;$('sellModellSok').value=sellModel;
 const PAGES=['hem','kolla','sakerhet','salj','om','integritet'];
 function route(){
  if(location.hash==='#hittavagn'){st.mode='skydd';st.k=1;save();location.replace('#kolla');return}
