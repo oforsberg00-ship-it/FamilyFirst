@@ -1,6 +1,6 @@
 {
- "om": "Tillverkarens produktsida för modeller som säljs nya. Saknas modellen här, eller är länken trasig enligt lankstatus.json, visar sajten en sökning på Tradera i stället. Kontrolleras automatiskt varje dygn av scripts/kolla_lankar.py.",
- "kontrollerad": "2026-12-16",
+ "om": "Länk till en sida där modellen går att köpa ny i Sverige: tillverkarens webbutik eller en svensk butik. Varje länk är kontrollerad i webbläsaren: sidan har en köpknapp och varan fanns i lager vid kontrollen. Saknas modellen här visar sajten begagnade på Tradera i stället.",
+ "kontrollerad": "2026-12-17",
  "vagn": {
   "Bugaboo Dragonfly": {
    "u": "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-dragonfly-plus-2-in-1/bugaboo-dragonfly-plus-2-i-1-vagn-PM007950.html",
@@ -39,8 +39,8 @@
    "n": "Cybex Eos Lux"
   },
   "Cybex Coya": {
-   "u": "https://www.cybex-online.com/sv/se/p/st-pl-coya.html",
-   "n": "Cybex Coya (2025)"
+   "u": "https://www.babyv.se/sv/articles/2.4.21684/cybex-coya-sulky-matt-blackcozy-beige",
+   "n": "Cybex Coya"
   },
   "Cybex Mios": {
    "u": "https://www.cybex-online.com/sv/se/p/set-st-pl-mios-3.html",
@@ -50,16 +50,12 @@
    "u": "https://emmaljunga.com/sv-se/products/sento-ergo-24",
    "n": "Emmaljunga SENTO ERGO+"
   },
-  "Joie Litetrax / Mytrax Pro": {
-   "u": "https://joiebaby.com/eu/litetrax-stroller",
-   "n": "Joie Litetrax"
-  },
   "Joolz Day5": {
    "u": "https://www.joolz.com/se/sv/barnvagn/joolz-day/540000-M.html",
    "n": "Joolz Day5"
   },
   "Nuna Mixx Next": {
-   "u": "https://nunababy.eu/en/mixx-next-magnetic-buckle",
+   "u": "https://www.babyv.se/sv/articles/2.58.23272/nuna-mixx-next-duovagn",
    "n": "Nuna Mixx Next"
   },
   "Stokke YOYO 5": {
@@ -75,20 +71,16 @@
    "n": "Thule Urban Glide 3 Double"
   },
   "Britax Römer Smile III / 4 / 5Z": {
-   "u": "https://www.britax-romer.se/barnvagnar/duovagnar-and-kombivagnar/smile-5z-%E2%80%93-essential-set/set-4382-3.html",
+   "u": "https://www.babyv.se/sv/articles/2.167.23347/britax-smile-5z-sittvagn-linen-grey-lux",
    "n": "Britax Römer Smile 5Z"
   },
   "Britax Römer B-Agile M / R": {
-   "u": "https://www.britax-romer.se/barnvagnar/sittvagnar/b-agile-r/3063.html",
+   "u": "https://www.babyv.se/sv/articles/2.171.25037/britax-b-agile-r-carbon-black",
    "n": "Britax Römer B-Agile R"
   },
   "Bugaboo Fox 5 / Fox 5 Renew": {
    "u": "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-fox-5-renew/bugaboo-fox-5-renew-2-i-1-vagn-PM007563.html",
    "n": "Bugaboo Fox 5 Renew"
-  },
-  "Bugaboo Donkey 6": {
-   "u": "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-donkey-6-single/bugaboo-donkey-6-2-i-1-vagn-PM007804.html",
-   "n": "Bugaboo Donkey 6"
   },
   "Bugaboo Butterfly 2": {
    "u": "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-butterfly-2/bugaboo-butterfly-2-resvagn-PM007650.html",
@@ -113,10 +105,6 @@
   "Emmaljunga Double SENTO": {
    "u": "https://emmaljunga.com/sv-se/products/double-sento",
    "n": "Emmaljunga"
-  },
-  "Elodie Mondo": {
-   "u": "https://www.elodiedetails.com/products/elodie-mondo-stroller-black",
-   "n": "Elodie MONDO Stroller"
   },
   "Maxi-Cosi Fame Cabin": {
    "u": "https://www.maxi-cosi.se/barnvagnar/fame-cabin",
@@ -166,28 +154,12 @@
    "u": "https://www.maxi-cosi.se/barnvagnar/zelia3",
    "n": "Maxi-Cosi Zelia3"
   },
-  "Maxi-Cosi Zelia Select / Zelia S Trio": {
-   "u": "https://www.maxi-cosi.se/barnvagnar/zelia-s-trio2",
-   "n": "Maxi-Cosi Zelia Select / Zelia S Trio"
-  },
-  "Nuna Swiv": {
-   "u": "https://nunababy.com/en/swiv-pushchair",
-   "n": "Nuna SWIV"
-  },
   "Thule Charm": {
    "u": "https://www.thule.com/sv-se/strollers/full-size-strollers/thule-charm-bundle-_-11500506",
    "n": "Thule Charm"
   }
  },
  "skydd": {
-  "Bugaboo Otter by Nuna": {
-   "u": "https://www.bugaboo.com/sv-se/babyskydd/bugaboo-otter-by-nuna/bugaboo-otter-by-nuna-babyskydd-400020MI.html",
-   "n": "Bugaboo Otter by Nuna"
-  },
-  "Cybex Aton B2 i-Size": {
-   "u": "https://www.cybex-online.com/sv/se/p/cs-cx-aton-b2-i-size.html",
-   "n": "Cybex Aton B2 i-Size"
-  },
   "Cybex Cloud T": {
    "u": "https://www.cybex-online.com/sv/se/p/cs-pl-cloud-t-i-size.html",
    "n": "Cybex Cloud T i-Size"
@@ -197,60 +169,44 @@
    "n": "Joolz x Maxi-Cosi Pebble 360 Pro²"
   },
   "Maxi-Cosi Pebble 360": {
-   "u": "https://www.maxi-cosi.com/international/car-seats/pebble-360",
+   "u": "https://www.maxi-cosi.se/bilstolar/pebble-360",
    "n": "Maxi-Cosi Pebble 360"
   },
   "Maxi-Cosi Coral 360": {
-   "u": "https://www.maxi-cosi.com/international/car-seats/coral-360",
-   "n": "Maxi-Cosi Coral 360"
-  },
-  "Maxi-Cosi Cabriofix i-Size": {
-   "u": "https://www.maxi-cosi.com/international/car-seats/cabriofix-i-size",
-   "n": "Maxi-Cosi CabrioFix i-Size"
+   "u": "https://www.babyv.se/sv/articles/2.61.16978/maxi-cosi-coral-360-i-size-0-13-kg-essential-black",
+   "n": "Maxi-Cosi Coral 360 i-Size"
   },
   "Maxi-Cosi Pebble Pro": {
-   "u": "https://www.maxi-cosi.com/international/car-seats/pebble-pro-i-size",
+   "u": "https://www.maxi-cosi.se/bilstolar/pebble-pro-i-size",
    "n": "Maxi-Cosi Pebble Pro i-Size"
   },
   "Maxi-Cosi Pebble Slide Pro": {
-   "u": "https://www.maxi-cosi.com/international/car-seats/pebble-slide-pro",
+   "u": "https://www.maxi-cosi.se/bilstolar/pebble-slide-pro",
    "n": "Maxi-Cosi Pebble Slide Pro"
   },
-  "Maxi-Cosi Pebble 360 Pro2": {
-   "u": "https://www.maxi-cosi.com/international/car-seats/pebble-360-pro2",
-   "n": "Maxi-Cosi Pebble 360 Pro²"
-  },
   "Nuna Pipa urbn": {
-   "u": "https://nunababy.eu/en/pipa-urbn-baseless-infant-car-seat",
+   "u": "https://www.babyv.se/sv/articles/2.61.19944/nuna-pipa-urbn-babyskydd-med-isofix-granite",
    "n": "Nuna PIPA urbn"
   },
-  "Nuna Pipa Next": {
-   "u": "https://nunababy.eu/en/pipa-next-infant-car-seat-next-system",
-   "n": "Nuna PIPA next"
-  },
-  "Nuna Pipa Lite": {
-   "u": "https://nunababy.eu/en/pipa-lite-infant-car-seat",
-   "n": "Nuna PIPA lite"
-  },
   "Nuna Arra Flex": {
-   "u": "https://nunababy.eu/en/arra-flex-infant-car-seat",
+   "u": "https://www.babyv.se/sv/articles/2.61.26233/nuna-arra-flex-lutningsbart-babyskydd-caviar",
    "n": "Nuna ARRA flex"
   },
   "Nuna Arra Next": {
-   "u": "https://nunababy.eu/en/arra-next-infant-car-seat",
+   "u": "https://www.babyv.se/sv/articles/2.7.24103/nuna-arra-next-lutningsbart-babyskydd-lagoon",
    "n": "Nuna ARRA next"
   },
   "Joie i-Snug2": {
-   "u": "https://joiebaby.com/eu/i-snug-2-baby-car-seat",
+   "u": "https://www.babyv.se/sv/articles/2.61.26605/joie-i-snug-2-r129-babyskydd-raven",
    "n": "Joie i-Snug 2"
   },
   "Britax Römer Baby-Safe Pro": {
-   "u": "https://www.britax-romer.se/bilbarnstolar/baby/baby-safe-pro/2073.html",
+   "u": "https://www.babyv.se/sv/articles/2.61.21652/britax-romer-baby-safe-pro-i-size",
    "n": "Britax Römer Baby-Safe Pro"
   },
   "Britax Römer Baby-Safe Core": {
-   "u": "https://www.britax-romer.se/bilbarnstolar/baby/baby-safe-core/2071.html",
-   "n": "Britax Römer Baby-Safe Core"
+   "u": "https://www.babyv.se/sv/articles/2.59.20745/britax-romer-baby-safe-core-babyskydd-med-baby-safe-core-bas",
+   "n": "Britax Römer Baby-Safe Core med bas"
   }
  }
 }

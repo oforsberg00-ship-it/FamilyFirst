@@ -55,7 +55,7 @@ def prod_rad(typ: str, n: str) -> str:
     p = ny_prod(typ, n)
     t = "Barnvagn" if typ == "vagn" else "Babyskydd"
     info = (f'<p class="small">Säljs ny som {e(p["n"])}</p>' if p and re.sub(r"[^a-z0-9]", "", p["n"].lower()) != re.sub(r"[^a-z0-9]", "", n.lower())
-            else "" if p else '<p class="small">Säljs inte längre ny av tillverkaren</p>')
+            else "" if p else '<p class="small">Går inte att köpa ny i Sverige just nu</p>')
     ny = f'<a class="btn" href="{e(p["u"])}" target="_blank" rel="noopener">Köp ny hos {e(butik(p["u"]))} ↗</a> ' if p else ""
     return (f'<div class="row"><b>{t}: {e(n)}</b></div>{info}<p>{ny}'
             f'<a class="btn ghost" href="{e(beg_url(n))}" target="_blank" rel="noopener">Begagnad på Tradera ↗</a></p>')
@@ -67,7 +67,7 @@ STATUS = {
     "Återförsäljare – verifiera": ("mid", "Återförsäljarens uppgift, kontrollera med tillverkaren"),
     "Bara märke – verifiera modell": ("mid", "Tillverkaren anger bara märket, kontrollera modellen"),
 }
-BUTIKER = {"bugaboo": "Bugaboo", "cybex": "Cybex", "thule": "Thule", "stokke": "Stokke", "emmaljunga": "Emmaljunga",
+BUTIKER = {"babyv": "BabyV", "maxi-cosi": "Maxi-Cosi", "bugaboo": "Bugaboo", "cybex": "Cybex", "thule": "Thule", "stokke": "Stokke", "emmaljunga": "Emmaljunga",
            "silvercross": "Silver Cross", "joiebaby": "Joie",
            "uppababy": "UPPAbaby", "britax": "Britax Römer", "nunababy": "Nuna", "naturalbabyshower": "Natural Baby Shower", "mypram": "MyPram", "kindermaxx": "Kindermaxx", "samueljohnston": "Samuel Johnston", "myfavouritethingsshop": "My Favourite Things", "joolz": "Joolz", "elodiedetails": "Elodie", "hauck": "Hauck"}
 
@@ -76,7 +76,7 @@ def kop_rad(nr: int, etikett: str, typ: str, n: str) -> str:
     """En rad i listan "Det här behövs": vagnen eller babyskyddet med köpknappar."""
     p = ny_prod(typ, n)
     info = (f'<span class="kmeta">Säljs ny som {e(p["n"])}</span>' if p and re.sub(r"[^a-z0-9]", "", p["n"].lower()) != re.sub(r"[^a-z0-9]", "", n.lower())
-            else "" if p else '<span class="kmeta">Säljs inte längre ny av tillverkaren. Köp begagnat.</span>')
+            else "" if p else '<span class="kmeta">Går inte att köpa ny i Sverige just nu. Köp begagnat.</span>')
     ny = f'<a class="btn" href="{e(p["u"])}" target="_blank" rel="noopener">Köp ny hos {e(butik(p["u"]))} ↗</a>' if p else ""
     beg = f'<a class="btn{" ghost" if p else ""}" href="{e(beg_url(n))}" target="_blank" rel="noopener">{"Begagnad på Tradera" if p else "Se begagnade på Tradera"} ↗</a>'
     return (f'<div class="krad"><span class="knr">{nr}</span><div class="kinfo"><small>{etikett}</small><b>{e(n)}</b>{info}</div>'
@@ -250,7 +250,7 @@ def bygg_par(v: str, s: str, r: dict) -> None:
     utan = r['a'].startswith('Ingen adapter')
     medf = bool(re.match(r'(?i)medföljande', r['a'])) or 'följer med' in r['a'].lower()
     kop = r.get('k') or r['u']
-    if kop in TRASIG or re.search(r"\.pdf|scene7\.com|support\.|/faq|storyblok|googleapis\.com", kop):
+    if r.get('ingen_ny') or kop in TRASIG or re.search(r"\.pdf|scene7\.com|support\.|/faq|storyblok|googleapis\.com", kop):
         from urllib.parse import quote
         kop = 'https://www.tradera.com/search?q=' + quote(modell_sok(v) + ' adapter')
     kopt = ('Sök adaptern begagnad på Tradera' if 'tradera.com/search' in kop
@@ -271,7 +271,7 @@ def bygg_par(v: str, s: str, r: dict) -> None:
 <div class="kop"><h3>Det här behövs</h3><p class="small" style="margin:0 0 4px">Har ni redan vagnen eller babyskyddet? Hoppa över den raden.</p>
 {kop_rad(1, 'Barnvagnen', 'vagn', v)}
 {kop_rad(2, 'Babyskyddet', 'skydd', s)}
-<div class="krad"><span class="knr{' ok' if utan else ''}">{'✓' if utan else '3'}</span><div class="kinfo"><small>{'Adapter' if utan else 'Adaptern, som behövs för att babyskyddet ska sitta på vagnen'}</small><b>{'Behövs inte' if utan else e(r['a'])}</b>{f'<span class="kpris">{e(pris)}</span>' if pris and not utan else ''}{f'<span class="kmeta">{e(r["n"])}</span>' if r.get('n') else ''}</div>
+<div class="krad"><span class="knr{' ok' if utan else ''}">{'✓' if utan else '3'}</span><div class="kinfo"><small>{'Adapter' if utan else 'Adaptern, som behövs för att babyskyddet ska sitta på vagnen'}</small><b>{'Behövs inte' if utan else e(r['a'])}</b>{f'<span class="kpris">{e(pris)}</span>' if pris and not utan and 'tradera.com' not in kop else ''}{'<span class="kmeta">Går inte att köpa ny i Sverige just nu. Sök en begagnad.</span>' if not utan and not medf and 'tradera.com' in kop else ''}{f'<span class="kmeta">{e(r["n"])}</span>' if r.get('n') else ''}</div>
 {'' if utan else '<div class="kacts"><span class="kmeta">Följer med vagnen, behöver inte köpas</span></div>' if medf else f'<div class="kacts"><a class="btn" href="{e(kop)}" target="_blank" rel="noopener">{e(kopt)} ↗</a></div>'}</div>
 {'' if utan else ORD_ADAPTER}
 </div>
