@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-17T14:39:52+00:00",
+ "uppdaterad": "2026-12-17T14:52:47+00:00",
  "aktiva_totalt": 1499,
- "avslutade_totalt": 162,
+ "avslutade_totalt": 163,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -223,12 +223,12 @@
    "aktiva_nu": 623,
    "median_pris_aktiva": 360,
    "antal_priser_aktiva": 623,
-   "avslutade": 77,
-   "salda": 16,
-   "andel_salda": 0.21,
-   "median_slutpris": 1250,
+   "avslutade": 78,
+   "salda": 17,
+   "andel_salda": 0.22,
+   "median_slutpris": 1260,
    "slutpriser_som_ar_minstvarden": 1,
-   "median_utropspris": 229,
+   "median_utropspris": 264,
    "median_dagar_till_salj": 0.9
   },
   "tillbehor_babyskydd:BeSafe iZi Go": {
@@ -784,16 +784,16 @@
    "median_dagar_till_salj": null
   },
   "vagn:Stokke / Babyzen YOYO": {
-   "aktiva_nu": 6,
-   "median_pris_aktiva": 1599,
-   "antal_priser_aktiva": 5,
-   "avslutade": 3,
-   "salda": 3,
+   "aktiva_nu": 5,
+   "median_pris_aktiva": 1650,
+   "antal_priser_aktiva": 4,
+   "avslutade": 4,
+   "salda": 4,
    "andel_salda": 1.0,
-   "median_slutpris": 1240,
+   "median_slutpris": 1250,
    "slutpriser_som_ar_minstvarden": 1,
-   "median_utropspris": 1080,
-   "median_dagar_till_salj": 0.9
+   "median_utropspris": 1090,
+   "median_dagar_till_salj": 1.0
   },
   "vagn:Stokke Trailz": {
    "aktiva_nu": 3,
