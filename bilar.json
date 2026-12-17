@@ -1,0 +1,544 @@
+{
+ "om": "Officiella bilistor från tillverkarna. Plats 1 = framsätet bredvid föraren, 2 = bak vänster, 3 = bak mitten, 4 = bak höger (enligt tillverkarens bild i listan).",
+ "hamtad": "2026-12-17",
+ "baser": {
+  "Joie i-Base Encore": {
+   "marke": "Joie",
+   "kalla": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Base-Encore/Joie-carseat-i-base-encore-fitting-list.pdf",
+   "bilar": [
+    {
+     "marke": "Cadillac",
+     "modell": "C-Crosser",
+     "fran": 2007,
+     "till": 2012,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Cadillac C-Crosser (2007 - 2012) x • x • - - -"
+    },
+    {
+     "marke": "Abarth",
+     "modell": "Grande Punto",
+     "fran": 2008,
+     "till": 2011,
+     "platser": [
+      2,
+      4,
+      10,
+      12
+     ],
+     "rad": "Abarth Grande Punto (2008 - 2011) x • x • - - - Civic (2006 - 2011) x • x • - - -"
+    },
+    {
+     "marke": "Ford",
+     "modell": "CR-V",
+     "fran": 2007,
+     "till": 2013,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Ford CR-V (2007 -2013) x • x • - - -"
+    },
+    {
+     "marke": "Infiniti",
+     "modell": "Rio",
+     "fran": 2012,
+     "till": 2016,
+     "platser": [],
+     "rad": "Infiniti Rio (2012 - 2016) x x x x - - -"
+    },
+    {
+     "marke": "Maserati",
+     "modell": "E-Class Coupe",
+     "fran": 2009,
+     "till": 2016,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Maserati E-Class Coupe (2009 - 2016) x • - • - - -"
+    },
+    {
+     "marke": "Mazda",
+     "modell": "GL Class",
+     "fran": 2006,
+     "till": 2012,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Mazda GL Class (2006 - 2012) x • x • x - x"
+    },
+    {
+     "marke": "Mitsubishi",
+     "modell": "Corsa 3 dr hatch",
+     "fran": 2006,
+     "till": 2015,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Mitsubishi Corsa 3 dr hatch (2006 - 2015) x • x • - - -"
+    },
+    {
+     "marke": "Nissan",
+     "modell": "Zafira",
+     "fran": 2005,
+     "till": 2014,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Nissan Zafira (2005 - 2014) x • x • - - -"
+    },
+    {
+     "marke": "Porsche",
+     "modell": "95",
+     "fran": 2011,
+     "till": 2012,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Porsche 95 (2011 -2012) x • x • - - -"
+    },
+    {
+     "marke": "SsangYong",
+     "modell": "Auris",
+     "fran": 2007,
+     "till": 2012,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Ssangyong Auris (2007 - 2012) x • x • - - -"
+    }
+   ]
+  },
+  "Joie i-Base 2": {
+   "marke": "Joie",
+   "kalla": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Base-2/Joie-carseat-i-base-2-fitting-list.pdf",
+   "bilar": [
+    {
+     "marke": "Jeep",
+     "modell": "Sportage",
+     "fran": 2011,
+     "till": 2015,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "rad": "Jeep Sportage (2011 - 2015) • • X • - - -"
+    },
+    {
+     "marke": "Range Rover",
+     "modell": "Evoque 3dr (2018>) • • X • - - - 2",
+     "fran": 2007,
+     "till": 2015,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "rad": "Range Rover Evoque 3dr (2018>) • • X • - - - 2 (2007 - 2015) • • X • - - -"
+    },
+    {
+     "marke": "Range Rover",
+     "modell": "Sport",
+     "fran": 2005,
+     "till": 2012,
+     "platser": [
+      1,
+      2,
+      4,
+      9,
+      10,
+      12
+     ],
+     "rad": "Range Rover Sport (2005 - 2012) • • X • - - - 3 Hatchback (2009 - 2013) • • X • - - -"
+    },
+    {
+     "marke": "Range Rover",
+     "modell": "Sport (2013>) • • X • - - - 3 Saloon",
+     "fran": 2009,
+     "till": 2013,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "rad": "Range Rover Sport (2013>) • • X • - - - 3 Saloon (2009 - 2013) • • X • - - -"
+    },
+    {
+     "marke": "Range Rover",
+     "modell": "Velar (2017) X • X • - - - 5",
+     "fran": 2005,
+     "till": 2010,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "rad": "Range Rover Velar (2017) X • X • - - - 5 (2005 - 2010) • • X • - - -"
+    },
+    {
+     "marke": "Range Rover",
+     "modell": "Vogue (2018>) • • X • - - - 6 Hatch",
+     "fran": 2007,
+     "till": 2012,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "rad": "Range Rover Vogue (2018>) • • X • - - - 6 Hatch (2007 - 2012) • • X • - - -"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Mondeo Hatchback",
+     "fran": 2007,
+     "till": 2015,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Ford Mondeo Hatchback (2007 - 2015) X • X • - - -"
+    },
+    {
+     "marke": "Jeep",
+     "modell": "Sportage",
+     "fran": 2011,
+     "till": 2015,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Jeep Sportage (2011 - 2015) X • X • - - -"
+    },
+    {
+     "marke": "Range Rover",
+     "modell": "Evoque 3dr (2018>) X • X • - - - 2",
+     "fran": 2007,
+     "till": 2015,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Range Rover Evoque 3dr (2018>) X • X • - - - 2 (2007 - 2015) X • X • - - -"
+    },
+    {
+     "marke": "Range Rover",
+     "modell": "Sport",
+     "fran": 2005,
+     "till": 2012,
+     "platser": [
+      2,
+      4,
+      10,
+      12
+     ],
+     "rad": "Range Rover Sport (2005 - 2012) X • X • - - - 3 Hatchback (2009 - 2013) X • X • - - -"
+    },
+    {
+     "marke": "Range Rover",
+     "modell": "Sport (2013>) X • X • - - - 3 Saloon",
+     "fran": 2009,
+     "till": 2013,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Range Rover Sport (2013>) X • X • - - - 3 Saloon (2009 - 2013) X • X • - - -"
+    },
+    {
+     "marke": "Range Rover",
+     "modell": "Velar (2017) X • X • - - - 5",
+     "fran": 2005,
+     "till": 2010,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Range Rover Velar (2017) X • X • - - - 5 (2005 - 2010) X • X • - - -"
+    },
+    {
+     "marke": "Range Rover",
+     "modell": "Vogue (2018>) X • X • - - - 6 Hatch",
+     "fran": 2007,
+     "till": 2012,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Range Rover Vogue (2018>) X • X • - - - 6 Hatch (2007 - 2012) X • X • - - -"
+    }
+   ]
+  },
+  "Joie i-Base LX 2": {
+   "marke": "Joie",
+   "kalla": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Base-lx-2/Joie-carseat-i-base-lx-2-fitting-list.pdf",
+   "bilar": [
+    {
+     "marke": "Genesis",
+     "modell": "Sedan (2016>) x • x • - - - X-Type",
+     "fran": 2001,
+     "till": 2010,
+     "platser": [],
+     "rad": "Genesis Sedan (2016>) x • x • - - - X-Type (2001 - 2010) x x x x - - -"
+    },
+    {
+     "marke": "Infiniti",
+     "modell": "Grand Cherokee",
+     "fran": 2010,
+     "till": 2013,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Infiniti Grand Cherokee (2010 - 2013) x • x • - - -"
+    },
+    {
+     "marke": "Lancia",
+     "modell": "LS430",
+     "fran": 1997,
+     "till": 2000,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Lancia LS430 (1997 - 2000) x • x • - - -"
+    },
+    {
+     "marke": "Mazda",
+     "modell": "C-Class Coupe",
+     "fran": 2011,
+     "till": 2013,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Mazda C-Class Coupe (2011 - 2013) x • - • - - -"
+    },
+    {
+     "marke": "MG",
+     "modell": "Shogun",
+     "fran": 2007,
+     "till": 2009,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "MG Shogun (2007 - 2009) x • x • - - -"
+    },
+    {
+     "marke": "Mini",
+     "modell": "Micra",
+     "fran": 1998,
+     "till": 2000,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "MINI Micra (1998 - 2000) x • x • - - -"
+    },
+    {
+     "marke": "Opel",
+     "modell": "206",
+     "fran": 1998,
+     "till": 2009,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Opel 206 (1998 - 2009) x • x • - - -"
+    },
+    {
+     "marke": "Porsche",
+     "modell": "Laguna Sport Tourer",
+     "fran": 2008,
+     "till": 2012,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Porsche Laguna Sport Tourer (2008 - 2012) x • x • - - -"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Fabia",
+     "fran": 2014,
+     "till": 2018,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "SEAT Fabia (2014 - 2018) x • x • - - -"
+    },
+    {
+     "marke": "SsangYong",
+     "modell": "Wagon R+",
+     "fran": 2000,
+     "till": 2003,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Ssangyong Wagon R+ (2000 - 2003) x • x • - - -"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Phaeton",
+     "fran": 2002,
+     "till": 2015,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "VW Phaeton (2002 - 2015) x • x • - - -"
+    }
+   ]
+  },
+  "Joie i-Base Advance": {
+   "marke": "Joie",
+   "kalla": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Base-Advance/Joie-carseat-i-base-advance-fittig-list.pdf",
+   "bilar": [
+    {
+     "marke": "Audi",
+     "modell": "A8/S8",
+     "fran": 2011,
+     "till": 2013,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Audi A8/S8 (2011 - 2013) x • x • - - -"
+    },
+    {
+     "marke": "Chevrolet",
+     "modell": "C1",
+     "fran": 2006,
+     "till": 2015,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Chevrolet C1 (2006 - 2015) x • - • - - -"
+    },
+    {
+     "marke": "Daihatsu",
+     "modell": "C-Max",
+     "fran": 2010,
+     "till": 2012,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "rad": "Daihatsu C-Max (2010 - 2012) x • • • - - -"
+    },
+    {
+     "marke": "Infiniti",
+     "modell": "Renegade",
+     "fran": 2014,
+     "till": 2018,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Infiniti Renegade (2014 - 2018) x • x • - - -"
+    },
+    {
+     "marke": "Mazda",
+     "modell": "C-Class Estate",
+     "fran": 2007,
+     "till": 2011,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Mazda C-Class Estate (2007 - 2011) x • x • - - -"
+    },
+    {
+     "marke": "Mercedes-Benz",
+     "modell": "S Class",
+     "fran": 2005,
+     "till": 2015,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Mercedes-Benz S Class (2005 - 2015) x • x • - - -"
+    },
+    {
+     "marke": "MG",
+     "modell": "Shogun",
+     "fran": 2007,
+     "till": 2009,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "MG Shogun (2007 - 2009) x • x • - - -"
+    },
+    {
+     "marke": "Mini",
+     "modell": "Micra",
+     "fran": 1998,
+     "till": 2000,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "MINI Micra (1998 - 2000) x • x • - - -"
+    },
+    {
+     "marke": "Mitsubishi",
+     "modell": "Qashqai",
+     "fran": 2013,
+     "till": 2018,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Mitsubishi Qashqai (2013 - 2018) x • x • - - -"
+    },
+    {
+     "marke": "Renault",
+     "modell": "Modus",
+     "fran": 2004,
+     "till": 2012,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Renault Modus (2004 - 2012) x • x • - - -"
+    },
+    {
+     "marke": "Suzuki",
+     "modell": "GT86",
+     "fran": 2012,
+     "till": 2016,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Suzuki GT86 (2012 - 2016) x • x • - - -"
+    },
+    {
+     "marke": "Tesla",
+     "modell": "Yaris",
+     "fran": 1999,
+     "till": 2005,
+     "platser": [
+      2,
+      4
+     ],
+     "rad": "Tesla Yaris (1999 - 2005) x • x • - - -"
+    }
+   ]
+  }
+ }
+}
