@@ -44,7 +44,7 @@ VAGNAR = [
     ("Bugaboo Bee 5", r"bugaboo", r"\bbee\s?5", None),
     ("Bugaboo Bee 3", r"bugaboo", r"\bbee\s?3", None),
     ("Cybex Priam", r"cybex", r"priam", r"priam\s?4|e-priam"),
-    ("Stokke Xplory X", r"stokke", r"xplory", None),
+    ("Stokke Xplory X", r"stokke", r"xplory\s?x\b", None),
     ("Silver Cross Reef", r"silver\s?cross", r"\b(reef|dune)\b", None),
     ("Joie Litetrax / Mytrax Pro", r"joie", r"litetrax|mytrax", None),
     ("Joolz Day5", r"joolz", r"day\s?5", None),
@@ -137,7 +137,7 @@ def _skydd_regler():
         if not modell:
             continue
         # "Pebble Plus" ska inte träffa "Pebble Pro": modellen måste sluta vid ett ordslut.
-        mod = r"\b" + r"[\s\-]?".join(re.escape(w) for w in modell.split()) + r"(?![\w+])"
+        mod = r"\b" + r"[\s\-]?".join(re.escape(w) for w in modell.split()) + r"(?![\w+])(?!\s(?:[a-z]\d|\d+\b|[mqstxz]\b(?!-)))"
         mod = re.sub(r"(?<=[A-Za-z])(\d)", r"[\\s\\-]?\1", mod)  # "i-Size2" ska även träffa "i-Size 2"
         regler.append((s, re.compile(mregex, re.I), re.compile(mod, re.I)))
     return regler
@@ -154,6 +154,9 @@ def vagn(rubrik: str) -> str | None:
 
 
 def skydd(rubrik: str) -> str | None:
+    # En annons för bara basen är inte ett babyskydd.
+    if re.search(r"\b(bas|base|isofixbas)\b", rubrik, re.I) and not re.search(r"babyskydd|bilbarnstol|barnstol|\+|\bmed\b|\boch\b|inkl|\b&\b", rubrik, re.I):
+        return None
     for namn, marke, modell in _SKYDD:
         if marke.search(rubrik) and modell.search(rubrik):
             return namn

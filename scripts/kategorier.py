@@ -92,7 +92,7 @@ UNDER = {
 
 # Annonser i vagn- och babyskyddskategorin som egentligen är delar eller tillbehör (hjul, tyg, sufflett …).
 # De flyttas till Vagnstillbehör så att de inte märks som en hel vagn eller ett helt babyskydd.
-DEL = re.compile(r"\bdelar\b|\bdel\b|\bhjul|däck|fälg|chassi|\bram\b|sufflett|solskydd|solsk|bricka|tray|\bsele|selar|"
+DEL = re.compile(r"\bdelar\b|\bdel\b|\bhjul|bakhjul|framhjul|hjulsskydd|newborn pack|0\+ ?pack|däck|fälg|chassi|\bram\b|sufflett|solskydd|solsk|bricka|tray|\bsele|selar|"
                  r"remmar|clips|navkaps|handtag|grepp|fotstöd|liggdel|sittdel|tyg|stoff|vegg|överdrag|klädsel|"
                  r"regnskydd|myggnät|åkpåse|kapell|madrass|insats|textil|reservdel|spare|parts|cover|canopy|wheel|"
                  r"bumper|bygel|korg|varukorg|mugghållare|parasoll|vantar|vante|muff|fotsack|organiser|nackstöd|"
@@ -128,7 +128,10 @@ _UNDER = {s: [(n, _C(p), _C(x)) for n, p, x in regler] for s, regler in UNDER.it
 
 
 def huvudkategori(tradera_grupp: str, rubrik: str) -> str:
-    if re.search(r"adapter|adaptrar|adaptor", rubrik, re.I):
+    inte_adapter = bool(re.search(
+        r"bassinet|liggdel|carrycot|height|höjd|mugg|cup ?holder|parasoll|ståbräda|board|usb|laddar|charger|ström|lampa|varukorg|säng|pram adapt", rubrik, re.I)
+        or re.search(r"\b(med|inkl\.?|och)\b[^,]{0,45}adapt|\+[^,]{0,25}adapt", rubrik, re.I))
+    if re.search(r"adapter|adaptrar|adaptor", rubrik, re.I) and not inte_adapter:
         return "adaptrar"
     o = _OVRIGT.search(rubrik)
     v = _VAGNORD.search(rubrik)
@@ -139,9 +142,13 @@ def huvudkategori(tradera_grupp: str, rubrik: str) -> str:
     if _PAKET.search(rubrik):
         return "vagnar"
     for sektion, regex in _GLOBALT:
+        if sektion == "adaptrar" and inte_adapter:
+            continue
         if regex.search(rubrik):
             return sektion
     for sektion, regex in _FRAN_TRADERA:
+        if sektion == "adaptrar" and inte_adapter:
+            continue
         if regex.search(tradera_grupp or ""):
             return sektion
     return "ovrigt"

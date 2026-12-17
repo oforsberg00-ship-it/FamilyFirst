@@ -809,12 +809,20 @@ function dela(path,text,btn){
  (navigator.clipboard?navigator.clipboard.writeText(text+'\n'+url):Promise.reject()).then(done,()=>{prompt('Kopiera länken:',url)});
 }
 const SHARE_IC='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v10M5 6l4-4 4 4M3 10v5h12v-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const SEKT={vagn:'vagnar',skydd:'babyskydd',adapter:'adaptrar'};
+const TYPNAMN={vagn:'barnvagnar',skydd:'babyskydd',adapter:'adaptrar till'};
+// Bara annonser där vi känt igen exakt den modellen, i rätt kategori. Inga fritextsökningar.
+const exakt=(t,n)=>((LD&&LD.listings)||[]).filter(l=>l.section===SEKT[t]&&(t==='skydd'?l.skydd===n:l.vagn===n));
+function begKnapp(t,n,prim){const L=exakt(t,n);if(!L.length)return '';const pr=L.map(l=>l.price).filter(x=>x>0).sort((a,b)=>a-b);
+ return `<button type="button" class="btn ${prim?'':'ghost'}" data-beg="${esc(t+'|'+n)}">${t==='adapter'?'Se begagnade adaptrar':'Se begagnade'} (${L.length}${pr.length?', från '+kronor(pr[0]):''})</button>`}
+function begText(t,n){const L=exakt(t,n);return L.length?'':`<span class="kmeta">Ingen begagnad ${t==='adapter'?'adapter till '+esc(n):esc(n)} till salu just nu.</span>`}
 const arLista=u=>/\.pdf|scene7\.com|support\.|\/faq|storyblok|googleapis\.com/.test(u);
 const medf=r=>/^Medföljande|följer med/i.test(r.a);
-const buyUrl=r=>{const u=r.k||r.u;return (r.ingen_ny||TRASIG[u]||arLista(u))?'https://www.tradera.com/search?q='+encodeURIComponent(modellSok(r.v)+' adapter'):u};
+const nyAdapter=r=>{const u=r.k||r.u;return !(r.ingen_ny||TRASIG[u]||arLista(u))};
+const buyUrl=r=>nyAdapter(r)?(r.k||r.u):'';
 const lik=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');
 function prodRad(typ,n){const p=nyProd(typ,n);const t=typ==='vagn'?'Barnvagn':'Babyskydd';
- return `<div class="prow"><div><small>${t}</small><b>${esc(n)}</b>${p&&lik(p.n)!==lik(n)?`<span class="hint">Säljs ny som ${esc(p.n)}</span>`:p?'':'<span class="hint">Går inte att köpa ny i Sverige just nu</span>'}</div><div class="pacts">${p?`<a class="btn prod" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(shop(p.u).replace('Till produkten hos','Köp ny hos'))} ↗</a>`:''}<a class="btn ghost" href="${esc(begUrl(n))}" target="_blank" rel="noopener">Begagnad på Tradera ↗</a></div></div>`}
+ return `<div class="prow"><div><small>${t}</small><b>${esc(n)}</b>${p&&lik(p.n)!==lik(n)?`<span class="hint">Säljs ny som ${esc(p.n)}</span>`:p?'':'<span class="hint">Går inte att köpa ny i Sverige just nu</span>'}</div><div class="pacts">${p?`<a class="btn prod" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(shop(p.u).replace('Till produkten hos','Köp ny hos'))} ↗</a>`:''}${begKnapp(typ,n,!p)}</div>${p?'':begText(typ,n)}</div>`}
 const PIL='<svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3H3v12h12v-4M10 3h5v5M15 3L8 10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 // Köplistan på svaret: det ni har redan, och det ni behöver köpa (babyskydd eller vagn, och adaptern).
 function kopLista(r){
@@ -822,22 +830,22 @@ function kopLista(r){
  const kop=harSkydd?['vagn',st.v,'Vagnen']:['skydd',st.s,'Babyskyddet'];
  const har=harSkydd?['skydd',st.s,'babyskyddet']:['vagn',st.v,'vagnen'];
  const p=nyProd(kop[0],kop[1]);
- const bg=begagnat(l=>kop[0]==='vagn'?l.vagn===kop[1]:l.skydd===kop[1]);
+ 
  const ph=nyProd(har[0],har[1]);
  let n=1,h=`<div class="kop"><h3>Det här behöver ni köpa</h3>`;
- h+=`<div class="krad"><span class="knr">${n++}</span><div class="kinfo"><small>${esc(kop[2])}</small><b>${esc(kop[1])}</b>${p?(lik(p.n)!==lik(kop[1])?`<span class="kmeta">Säljs ny som ${esc(p.n)}</span>`:''):'<span class="kmeta">Går inte att köpa ny i Sverige just nu. Köp begagnat.</span>'}${bg.n?`<span class="kmeta">${bg.n} begagnade på Tradera just nu${bg.min?', från '+kronor(bg.min):''}</span>`:''}</div>
- <div class="kacts">${p?`<a class="btn" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(shop(p.u).replace('Till produkten hos','Köp ny hos'))} ${PIL}</a>`:''}<a class="btn ${p?'ghost':''}" href="${esc(begUrl(kop[1]))}" target="_blank" rel="noopener">${p?'Begagnad på Tradera':'Se begagnade på Tradera'} ${PIL}</a></div></div>`;
+ h+=`<div class="krad"><span class="knr">${n++}</span><div class="kinfo"><small>${esc(kop[2])}</small><b>${esc(kop[1])}</b>${p?(lik(p.n)!==lik(kop[1])?`<span class="kmeta">Säljs ny som ${esc(p.n)}</span>`:''):'<span class="kmeta">Går inte att köpa ny i Sverige just nu. Köp begagnat.</span>'}${begText(kop[0],kop[1])}</div>
+ <div class="kacts">${p?`<a class="btn" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(shop(p.u).replace('Till produkten hos','Köp ny hos'))} ${PIL}</a>`:''}${begKnapp(kop[0],kop[1],!p)}</div></div>`;
  if(!noAd(r)&&medf(r)){
   h+=`<div class="krad"><span class="knr ok">✓</span><div class="kinfo"><small>Adaptern</small><b>Följer med vagnen</b><span class="kmeta">Ni behöver inte köpa någon adapter. Köper ni vagnen begagnad, fråga säljaren om adaptrarna finns med.</span></div></div>`;
  }else if(!noAd(r)){
-  h+=`<div class="krad"><span class="knr">${n++}</span><div class="kinfo"><small>${'Adaptern'} <button type="button" class="ordk liten" data-ord="adapter" aria-label="Vad är en adapter?">Vad är det?</button></small><b>${esc(r.a)}</b>${r.p&&!/tradera/.test(buyUrl(r))?`<span class="kpris">${esc(r.p)} kr</span>`:''}${/tradera/.test(buyUrl(r))?'<span class="kmeta">Går inte att köpa ny i Sverige just nu. Sök en begagnad.</span>':''}${r.n?`<span class="kmeta">${esc(r.n)}</span>`:''}</div>
-  <div class="kacts"><a class="btn" href="${esc(buyUrl(r))}" target="_blank" rel="noopener">${esc(buyLbl(r))} ${PIL}</a></div></div>`;
+  h+=`<div class="krad"><span class="knr">${n++}</span><div class="kinfo"><small>${'Adaptern'} <button type="button" class="ordk liten" data-ord="adapter" aria-label="Vad är en adapter?">Vad är det?</button></small><b>${esc(r.a)}</b>${r.p&&nyAdapter(r)?`<span class="kpris">${esc(r.p)} kr</span>`:''}${nyAdapter(r)?'':'<span class="kmeta">Går inte att köpa ny i Sverige just nu.</span>'+begText('adapter',st.v)}${r.n?`<span class="kmeta">${esc(r.n)}</span>`:''}</div>
+  <div class="kacts">${nyAdapter(r)?`<a class="btn" href="${esc(buyUrl(r))}" target="_blank" rel="noopener">${esc(buyLbl(r))} ${PIL}</a>`:begKnapp('adapter',st.v,true)}</div></div>`;
  }else{
   h+=`<div class="krad"><span class="knr ok">✓</span><div class="kinfo"><small>Adapter</small><b>Behövs inte</b><span class="kmeta">Babyskyddet klickas fast direkt på vagnen.</span></div></div>`;
  }
  h+=`</div><div class="harred"><span class="knr ok" aria-hidden="true">✓</span><div><small>Det här har ni redan</small><b>${esc(har[1])}</b></div><button type="button" class="linkbtn" data-byt="${harSkydd?'1':'0'}">Har ni inte ${esc(har[2])} heller?</button></div>
  <div class="tillannons"><div><b>Vill ni köpa begagnat?</b><span>Vi visar annonserna från Tradera och märker de som passar er med en grön bock.</span></div><button type="button" class="btn ghost" data-tillsalj="1">Se annonser som passar er</button></div>
- <div class="hidden-har" id="harKop" hidden><p class="hint">Köp ${esc(har[2])} också:</p><div class="kacts">${ph?`<a class="btn ghost" href="${esc(ph.u)}" target="_blank" rel="noopener">${esc(shop(ph.u).replace('Till produkten hos','Köp ny hos'))} ${PIL}</a>`:''}<a class="btn ghost" href="${esc(begUrl(har[1]))}" target="_blank" rel="noopener">Begagnad på Tradera ${PIL}</a></div></div>`;
+ <div class="hidden-har" id="harKop" hidden><p class="hint">Köp ${esc(har[2])} också:</p><div class="kacts">${ph?`<a class="btn ghost" href="${esc(ph.u)}" target="_blank" rel="noopener">${esc(shop(ph.u).replace('Till produkten hos','Köp ny hos'))} ${PIL}</a>`:''}${begKnapp(har[0],har[1],false)}</div>${begText(har[0],har[1])}</div>`;
  return h;
 }
 const prodBox=(v,s)=>`<div class="need prods"><h3>Vagnen och babyskyddet</h3>${prodRad('vagn',v)}${prodRad('skydd',s)}</div>`;
@@ -891,14 +899,14 @@ function bodySkydd(){
  }
  const s=st.s, vs=vagnarFor(s);
  const notes=NOTES.filter(([f])=>f('',s)).map(([,n])=>`<div class="warn">${esc(n)}</div>`).join('');
- const eg=begagnat(l=>l.skydd===s);
- const us=Object.fromEntries(vs.map(v=>[v,begagnat(l=>l.vagn===v)]));
+ const eg=begagnat(l=>l.section==='babyskydd'&&l.skydd===s);
+ const us=Object.fromEntries(vs.map(v=>{const L=exakt('vagn',v);const pr=L.map(l=>l.price).filter(x=>x>0).sort((a,b)=>a-b);return [v,{n:L.length,min:pr[0]}]}));
  const sorted=[...vs].sort((a,b)=>us[b].n-us[a].n||sv(a,b));
  const show=st.allv?sorted:sorted.slice(0,8);
  h=`<h2 class="q">${vs.length?`${vs.length} ${vs.length===1?'vagn passar':'vagnar passar'} ${esc(s)}`:`Vi hittar ingen vagn för ${esc(s)} än`}</h2><p class="hint">${vs.length?'Välj den vagn ni vill ha. I nästa steg ser ni allt som behöver köpas, adaptern också.':'Ingen tillverkare har listat det här babyskyddet för någon av vagnarna i guiden.'}</p>`;
  h+=`<div id="opt1">`;
  if(vs.length){
-  h+=`<div class="vkort-lista">${show.map(v=>{const r=match(v,s);const u=us[v];const p=nyProd('vagn',v);const adOk=!/tradera/.test(buyUrl(r));return `<button type="button" class="vkort" data-visa="${esc(v)}"><span class="vk-typ">Barnvagn</span><span class="vk-namn">${esc(v)}</span><span class="vk-kop"><span class="vk-rad"><b>Ny:</b> ${p?'finns hos '+esc(shop(p.u).replace(/^Köp hos |^Till produkten hos /,'')):'går inte att köpa ny i Sverige just nu'}</span><span class="vk-rad"><b>Begagnad:</b> ${u.n?`${u.n} annonser just nu${u.min?', från '+kronor(u.min):''}`:'inga annonser just nu'}</span></span><span class="vk-ad">${noAd(r)?'✓ Babyskyddet passar direkt, ingen adapter behövs':(medf(r)?'✓ Adaptern följer med vagnen':'+ Behöver en adapter'+(r.p&&adOk?' (cirka '+esc(r.p)+' kr)':''))}</span><span class="vk-go">Välj den här vagnen <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`}).join('')}</div>${vs.length>8?`<div class="actions"><button class="btn ghost" data-allv="1">${st.allv?'Visa färre':'Visa alla '+vs.length+' vagnar'}</button></div>`:''}`;
+  h+=`<div class="vkort-lista">${show.map(v=>{const r=match(v,s);const u=us[v];const p=nyProd('vagn',v);const adOk=nyAdapter(r);return `<button type="button" class="vkort" data-visa="${esc(v)}"><span class="vk-typ">Barnvagn</span><span class="vk-namn">${esc(v)}</span><span class="vk-kop"><span class="vk-rad"><b>Ny:</b> ${p?'finns hos '+esc(shop(p.u).replace(/^Köp hos |^Till produkten hos /,'')):'går inte att köpa ny i Sverige just nu'}</span><span class="vk-rad"><b>Begagnad:</b> ${u.n?`${u.n} annonser just nu${u.min?', från '+kronor(u.min):''}`:'inga annonser just nu'}</span></span><span class="vk-ad">${noAd(r)?'✓ Babyskyddet passar direkt, ingen adapter behövs':(medf(r)?'✓ Adaptern följer med vagnen':'+ Behöver en adapter'+(r.p&&adOk?' (cirka '+esc(r.p)+' kr)':''))}</span><span class="vk-go">Välj den här vagnen <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`}).join('')}</div>${vs.length>8?`<div class="actions"><button class="btn ghost" data-allv="1">${st.allv?'Visa färre':'Visa alla '+vs.length+' vagnar'}</button></div>`:''}`;
  }
  h+=`</div><div class="sharebar"><button class="btn sharebtn" data-share="babyskydd/${slug(s)}/" data-sharetext="${esc(`Vagnarna som passar ${s}, enligt tillverkarna:`)}">${SHARE_IC} Dela listan</button><span>Skicka listan till den som ska köpa vagnen.</span></div>`;
  h+=`<details class="opt" id="opt2"${st.annons||(st.calc&&(st.calc.vp||st.calc.pp))?' open':''}><summary><b>Funderar ni på att sälja babyskyddet i stället?</b><span>Många säljer babyskyddet och köper ett paket med vagn, babyskydd och adapter.</span></summary><h3>Sälj babyskyddet och köp ett paket</h3><p class="lead">Många säljer babyskyddet när de köper vagn och tar ett paket med vagn, babyskydd och adapter. Då kan ni få tillbaka en del av pengarna.</p>`;
@@ -1074,7 +1082,8 @@ $('traps').innerHTML=TRAPS.map(([t,p,x,u])=>`<div class="li"><div><span class="t
 
 const L=(LD&&LD.listings)||[];
 const SECS=(LD&&LD.sections)||[];
-let ls={sec:'stora',q:'',sort:'new',only:false,match:false,n:48};
+let ls={sec:'stora',q:'',sort:'new',only:false,match:false,n:48,modell:null};let modellNy=false;
+try{const b=new URLSearchParams(location.search).get('beg');if(b&&b.includes('|')){const[t,n]=b.split('|');if(SEKT[t]){ls.modell={t,n};modellNy=true}}}catch(e){}
 try{Object.assign(ls,JSON.parse(localStorage.getItem('passar-det-salj2')||'{}'));ls.n=48}catch(e){}
 const kr=v=>v==null?'':Math.round(v).toLocaleString('sv-SE')+' kr';
 function fitOf(l){
@@ -1097,6 +1106,13 @@ function left(d){if(!d)return'';const ms=new Date(d)-Date.now();if(ms<=0)return'
 function renderSalj(){
  try{localStorage.setItem('passar-det-salj2',JSON.stringify({sec:ls.sec,q:ls.q,sort:ls.sort,only:ls.only,match:ls.match}))}catch(e){}
  $('mine').innerHTML=ls.match&&st.v?`<span>Matchar mot: <b>${esc(st.v)}</b>${st.s?' och <b>'+esc(st.s)+'</b>':''}</span><a href="#kolla">Ändra</a><label class="switch"><input type="checkbox" id="only" ${ls.only?'checked':''}>Visa bara det som passar</label><button class="linkbtn" data-match="0">Sluta matcha</button>`:`<span>Bläddra fritt bland allt. Har ni redan en vagn eller ett babyskydd?</span><button class="linkbtn" data-match="1">Visa vad som passar det ni har</button>`;
+ if(ls.modell){const{t,n}=ls.modell;let rows=exakt(t,n);
+  $('mine').innerHTML=`<span>Visar bara begagnade <b>${t==='adapter'?'adaptrar till '+esc(n):esc(n)}</b>. Vi visar bara annonser där rubriken anger just den modellen.${(()=>{const m=t!=='skydd'&&(D.find(x=>x.v===n&&x.m)||{}).m;return m&&m.includes(',')?' Hit räknas '+esc(m)+', som tillverkaren listar tillsammans.':''})()}</span><button class="linkbtn" data-modellav="1">Visa alla annonser</button>`;
+  $('tabs').innerHTML='';
+  rows.sort(ls.sort==='cheap'?(a,b)=>(a.price??1e9)-(b.price??1e9):ls.sort==='dear'?(a,b)=>(b.price??-1)-(a.price??-1):(a,b)=>(b.id>a.id?1:-1));
+  if(!rows.length){$('grid').innerHTML=`<div class="empty">Ingen begagnad ${t==='adapter'?'adapter till '+esc(n):esc(n)} är till salu just nu. Vi hämtar nya annonser flera gånger per dygn.</div>`;$('moreBtn').hidden=true;return}
+  $('grid').innerHTML=rows.slice(0,ls.n).map(l=>`<a class="ad" href="${esc(l.url)}" target="_blank" rel="noopener"><div class="img">${l.image?`<img src="${esc(l.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'Ingen bild'}</div><div class="b"><span class="fit yes">Rätt modell</span><h3>${esc(l.title)}</h3><span class="pr">${l.price!=null?kronor(l.price):''}</span></div></a>`).join('');
+  $('moreBtn').hidden=rows.length<=ls.n;return}
  const q=ls.q.toLowerCase().trim();
  let rows=L.filter(l=>(!q||l.title.toLowerCase().includes(q))&&(!(ls.match&&ls.only)||(fitOf(l)||[])[0]==='yes'));
  const counts={};rows.forEach(l=>counts[l.section]=(counts[l.section]||0)+1);
@@ -1112,7 +1128,7 @@ function renderSalj(){
  $('grid').innerHTML=rows.slice(0,ls.n).map(l=>{const f=fitOf(l);return `<a class="ad" href="${esc(l.url)}" target="_blank" rel="noopener"><div class="img">${l.image?`<img src="${esc(l.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'Ingen bild'}</div><div class="b">${f?`<span class="fit ${f[0]}">${esc(f[1])}</span>`:''}<h3>${esc(l.title)}</h3><span class="pr">${esc(kr(l.price))}</span><span class="meta">${l.buyNow?'Köp nu':'Auktion'+(l.bids?' · '+l.bids+' bud':'')}${l.endDate?' · '+esc(left(l.endDate)):''}</span><span class="go">${l.source==='Tradera'?'Till annonsen på Tradera':'Till butiken '+esc(l.source)} ↗</span></div></a>`}).join('');
  $('moreBtn').hidden=rows.length<=ls.n;
 }
-$('p-salj').addEventListener('click',e=>{const m=e.target.closest('button[data-match]');if(m){ls.match=m.dataset.match==='1';if(ls.match&&(!st.v||!harValt)){renderSalj();location.hash='kolla';return}if(!ls.match)ls.only=false;renderSalj();if(typeof renderFler==='function'&&!$('srcFler').hidden)renderFler();return}const b=e.target.closest('button[data-sec]');if(b){ls.sec=b.dataset.sec;ls.n=48;renderSalj()}});
+$('p-salj').addEventListener('click',e=>{if(e.target.closest('[data-modellav]')){ls.modell=null;renderSalj();return}const m=e.target.closest('button[data-match]');if(m){ls.match=m.dataset.match==='1';if(ls.match&&(!st.v||!harValt)){renderSalj();location.hash='kolla';return}if(!ls.match)ls.only=false;renderSalj();if(typeof renderFler==='function'&&!$('srcFler').hidden)renderFler();return}const b=e.target.closest('button[data-sec]');if(b){ls.sec=b.dataset.sec;ls.n=48;renderSalj()}});
 $('p-salj').addEventListener('change',e=>{if(e.target.id==='only'){ls.only=e.target.checked;renderSalj()}if(e.target.id==='sort'){ls.sort=e.target.value;renderSalj()}});
 $('q').addEventListener('input',e=>{ls.q=e.target.value;ls.n=48;renderSalj()});
 $('moreBtn').addEventListener('click',()=>{ls.n+=48;renderSalj()});
@@ -1314,9 +1330,10 @@ function route(){
  PAGES.forEach(p=>$('p-'+p).classList.toggle('on',p===id));
  document.querySelectorAll('header nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+id?'page':'false'));
  if(id==='kolla')renderTool();
- if(id==='salj')renderSalj();
+ if(id==='salj'){if(!modellNy)ls.modell=null;modellNy=false;renderSalj()}
  window.scrollTo(0,0);
 }
+document.addEventListener('click',e=>{const b=e.target.closest('[data-beg]');if(!b)return;const[t,n]=b.dataset.beg.split('|');ls.modell={t,n};ls.n=48;modellNy=true;if(location.hash==='#salj')route();else location.hash='salj'});
 window.addEventListener('hashchange',route);
 route();
 })();
