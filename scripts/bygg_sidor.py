@@ -248,11 +248,12 @@ def bygg_par(v: str, s: str, r: dict) -> None:
     svar = "Ja, märket passar" if via_marke else "Ja, det passar"
     pris = f'{r["p"]} kr' if r.get("p") else ""
     utan = r['a'].startswith('Ingen adapter')
+    medf = bool(re.match(r'(?i)medföljande', r['a'])) or 'följer med' in r['a'].lower()
     kop = r.get('k') or r['u']
-    if kop in TRASIG:
+    if kop in TRASIG or re.search(r"\.pdf|scene7\.com|support\.|/faq|storyblok|googleapis\.com", kop):
         from urllib.parse import quote
         kop = 'https://www.tradera.com/search?q=' + quote(modell_sok(v) + ' adapter')
-    kopt = ('Se begagnade adaptrar på Tradera' if 'tradera.com/search' in kop
+    kopt = ('Sök adaptern begagnad på Tradera' if 'tradera.com/search' in kop
             else 'Se adaptern' if re.search(r"\.pdf|support\.|/faq|storyblok", kop)
             else 'Köp adaptern hos ' + butik(kop))
     notes = "".join(f'<div class="warn">{e(t)}</div>' for t in anm(v, s))
@@ -271,7 +272,7 @@ def bygg_par(v: str, s: str, r: dict) -> None:
 {kop_rad(1, 'Barnvagnen', 'vagn', v)}
 {kop_rad(2, 'Babyskyddet', 'skydd', s)}
 <div class="krad"><span class="knr{' ok' if utan else ''}">{'✓' if utan else '3'}</span><div class="kinfo"><small>{'Adapter' if utan else 'Adaptern, som behövs för att babyskyddet ska sitta på vagnen'}</small><b>{'Behövs inte' if utan else e(r['a'])}</b>{f'<span class="kpris">{e(pris)}</span>' if pris and not utan else ''}{f'<span class="kmeta">{e(r["n"])}</span>' if r.get('n') else ''}</div>
-{'' if utan else f'<div class="kacts"><a class="btn" href="{e(kop)}" target="_blank" rel="noopener">{e(kopt)} ↗</a></div>'}</div>
+{'' if utan else '<div class="kacts"><span class="kmeta">Följer med vagnen, behöver inte köpas</span></div>' if medf else f'<div class="kacts"><a class="btn" href="{e(kop)}" target="_blank" rel="noopener">{e(kopt)} ↗</a></div>'}</div>
 {'' if utan else ORD_ADAPTER}
 </div>
 <p class="small">Gäller vagnmodellerna: {e(r['m'])}. Uppgiften om att det passar kommer från: <span class="badge {kl}">{e(kt)}</span> · <a href="{e(r['u'])}" target="_blank" rel="noopener">{'Se tillverkarens lista' if r.get('k') else 'Se källan'}</a></p>
