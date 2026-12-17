@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-16T21:46:33+00:00",
+ "uppdaterad": "2026-12-17T01:37:19+00:00",
  "aktiva_totalt": 1511,
- "avslutade_totalt": 110,
+ "avslutade_totalt": 118,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -184,36 +184,36 @@
    "median_dagar_till_salj": 0.9
   },
   "kategori:babyskydd": {
-   "aktiva_nu": 271,
-   "median_pris_aktiva": 450,
-   "antal_priser_aktiva": 271,
-   "avslutade": 19,
-   "salda": 4,
-   "andel_salda": 0.21,
-   "median_slutpris": 725,
+   "aktiva_nu": 269,
+   "median_pris_aktiva": 495,
+   "antal_priser_aktiva": 269,
+   "avslutade": 22,
+   "salda": 5,
+   "andel_salda": 0.23,
+   "median_slutpris": 800,
    "slutpriser_som_ar_minstvarden": 0,
    "median_utropspris": 650,
    "median_dagar_till_salj": 0.6
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 537,
+   "aktiva_nu": 539,
    "median_pris_aktiva": 199,
-   "antal_priser_aktiva": 537,
-   "avslutade": 39,
+   "antal_priser_aktiva": 539,
+   "avslutade": 42,
    "salda": 7,
-   "andel_salda": 0.18,
+   "andel_salda": 0.17,
    "median_slutpris": 135,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": 202,
+   "median_utropspris": 201,
    "median_dagar_till_salj": 0.9
   },
   "kategori:vagnar": {
    "aktiva_nu": 643,
    "median_pris_aktiva": 350,
    "antal_priser_aktiva": 643,
-   "avslutade": 47,
+   "avslutade": 49,
    "salda": 14,
-   "andel_salda": 0.3,
+   "andel_salda": 0.29,
    "median_slutpris": 855,
    "slutpriser_som_ar_minstvarden": 1,
    "median_utropspris": 470,
@@ -568,9 +568,9 @@
    "median_dagar_till_salj": null
   },
   "vagn:Britax Römer Affinity 2 / Smile 2 / B-Ready": {
-   "aktiva_nu": 1,
-   "median_pris_aktiva": 1200,
-   "antal_priser_aktiva": 1,
+   "aktiva_nu": 2,
+   "median_pris_aktiva": 1550,
+   "antal_priser_aktiva": 2,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
