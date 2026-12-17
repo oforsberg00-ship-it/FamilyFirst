@@ -72,7 +72,8 @@ def marke_namn(t):
     t = t.strip()
     special = {"VW": "Volkswagen", "MERCEDES": "Mercedes-Benz", "OPEL / VAUXHALL": "Opel", "CITROEN": "Citroën",
                "DS Automobiles": "DS", "BMW": "BMW", "MG": "MG", "BYD": "BYD", "NIO": "NIO", "KIA": "Kia",
-               "SEAT": "Seat", "SKODA": "Skoda", "MINI": "Mini", "LYNK & CO": "Lynk & Co", "SAIC MAXUS": "Maxus"}
+               "SEAT": "Seat", "SKODA": "Skoda", "MINI": "Mini", "LYNK & CO": "Lynk & Co", "SAIC MAXUS": "Maxus", "SSANGYONG": "SsangYong",
+               "MERCEDES-MAYBACH": "Mercedes-Maybach", "ROLLS ROYCE": "Rolls-Royce"}
     return special.get(t, " ".join(w.capitalize() if len(w) > 2 else w for w in t.split()))
 
 
@@ -91,6 +92,8 @@ def main():
         sys.exit("hittade inga märken")
     bilar = []  # (märke, modelltext, typtext, typvärde, modellvärde, märkesvärde)
     for mv, mt in marken:
+        if not mv or mt.strip().lower() == "make":
+            continue
         try:
             modeller = alternativ(fraga(dwfrm_fitfinder_yourCar_getModels="get models", dwfrm_fitfinder_yourCar_brand=mv))
         except Exception as e:  # noqa: BLE001
@@ -117,7 +120,8 @@ def main():
                 print("resultat misslyckades", tv, e)
                 continue
             platser = sorted({int(s["seat"]) for s in d.get("seattests") or [] if str(s.get("seat", "")).isdigit()})
-            kommentar = "; ".join(sorted({str(s["comments"]).strip() for s in d.get("seattests") or [] if s.get("comments")}))
+            kommentar = "; ".join(sorted({str(t).strip() for s in d.get("seattests") or [] if s.get("comments")
+                                          for t in (s["comments"].values() if isinstance(s["comments"], dict) else [s["comments"]])}))
             fran, till = ar(tt)
             # "XC60, SUV" -> "XC60 SUV". Generationen väljs med årsmodellen.
             modell = re.sub(r"\s+", " ", modt.replace(",", " ")).strip()

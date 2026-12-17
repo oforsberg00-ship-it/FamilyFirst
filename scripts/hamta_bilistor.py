@@ -178,7 +178,23 @@ def main():
     # Britax hämtas av scripts/hamta_britax.py till britax.json (samma kompakta format).
     bx = UT / "britax.json"
     if bx.exists():
-        kompakt["baser"].update(json.loads(bx.read_text(encoding="utf-8"))["baser"])
+        import ast
+        fix = {"Make": None, "Ssangyong": "SsangYong", "Mercedes-maybach": "Mercedes-Maybach", "Rolls Royce": "Rolls-Royce"}
+        for bas, v in json.loads(bx.read_text(encoding="utf-8"))["baser"].items():
+            rader = []
+            for r in v["bilar"]:
+                r[0] = fix.get(r[0], r[0])
+                # Britax visar bara bilar de har testat basen i. Utan godkänd plats tar vi inte med bilen,
+                # så sajten säger "finns inte på listan" i stället för att påstå att den inte passar.
+                if not r[0] or not r[4]:
+                    continue
+                if len(r) > 6 and str(r[6]).startswith("{"):
+                    try:
+                        r[6] = "; ".join(sorted(set(ast.literal_eval(r[6]).values())))
+                    except Exception:  # noqa: BLE001
+                        r = r[:6]
+                rader.append(r)
+            kompakt["baser"][bas] = {**v, "bilar": rader}
     (UT / "site_bilar.json").write_text(json.dumps(kompakt, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
