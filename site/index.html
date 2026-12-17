@@ -787,7 +787,7 @@ const vb=v=>v.startsWith('Stokke')?'Stokke':brand(v);
 const vm=v=>v.startsWith('Stokke / Babyzen')?'YOYO':v.replace(vb(v),'').trim();
 const sb=s=>brand(s);
 const sm=s=>s.replace(/^Britax( Römer)?/,'').replace(sb(s),'').trim()||s;
-const SHOPS={jollyroom:'Jollyroom',babyv:'BabyV','maxi-cosi':'Maxi-Cosi',bugaboo:'Bugaboo',cybex:'Cybex',thule:'Thule',stokke:'Stokke',emmaljunga:'Emmaljunga',silvercross:'Silver Cross',joiebaby:'Joie',nunababy:'Nuna',uppababy:'UPPAbaby',britax:'Britax Römer',naturalbabyshower:'Natural Baby Shower',mypram:'MyPram',kindermaxx:'Kindermaxx',samueljohnston:'Samuel Johnston',myfavouritethingsshop:'My Favourite Things',joolz:'Joolz',elodiedetails:'Elodie',hauck:'Hauck'};
+const SHOPS={jollyroom:'Jollyroom',babyshop:'Babyshop',babyv:'BabyV','maxi-cosi':'Maxi-Cosi',bugaboo:'Bugaboo',cybex:'Cybex',thule:'Thule',stokke:'Stokke',emmaljunga:'Emmaljunga',silvercross:'Silver Cross',joiebaby:'Joie',nunababy:'Nuna',uppababy:'UPPAbaby',britax:'Britax Römer',naturalbabyshower:'Natural Baby Shower',mypram:'MyPram',kindermaxx:'Kindermaxx',samueljohnston:'Samuel Johnston',myfavouritethingsshop:'My Favourite Things',joolz:'Joolz',elodiedetails:'Elodie',hauck:'Hauck'};
 const shop=u=>{if(/\.pdf|scene7\.com|support\.|\/faq|storyblok/.test(u))return 'Se tillverkarens lista';const h=(u.match(/\/\/([^/]+)/)||[])[1]||'';const k=Object.keys(SHOPS).find(k=>h.includes(k));return k?'Till produkten hos '+SHOPS[k]+(/\/en\/us\//.test(u)?' (USA)':''):'Till produkten hos återförsäljaren'};
 const generic=s=>/^Alla |^Modeller från/.test(s);
 const slug=s=>s.replace(/\+/g,' plus ').replace(/&/g,' och ').normalize('NFKD').replace(/[^\x00-\x7f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
