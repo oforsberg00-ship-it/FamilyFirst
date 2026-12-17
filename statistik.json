@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-17T15:03:34+00:00",
- "aktiva_totalt": 1500,
- "avslutade_totalt": 163,
+ "uppdaterad": "2026-12-17T16:37:50+00:00",
+ "aktiva_totalt": 1501,
+ "avslutade_totalt": 171,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -184,12 +184,12 @@
    "median_dagar_till_salj": 1.3
   },
   "kategori:babyskydd": {
-   "aktiva_nu": 271,
-   "median_pris_aktiva": 495,
-   "antal_priser_aktiva": 271,
-   "avslutade": 27,
+   "aktiva_nu": 270,
+   "median_pris_aktiva": 497,
+   "antal_priser_aktiva": 270,
+   "avslutade": 28,
    "salda": 5,
-   "andel_salda": 0.19,
+   "andel_salda": 0.18,
    "median_slutpris": 800,
    "slutpriser_som_ar_minstvarden": 0,
    "median_utropspris": 650,
@@ -208,27 +208,27 @@
    "median_dagar_till_salj": null
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 544,
+   "aktiva_nu": 546,
    "median_pris_aktiva": 199,
-   "antal_priser_aktiva": 544,
-   "avslutade": 52,
-   "salda": 8,
-   "andel_salda": 0.15,
-   "median_slutpris": 182,
+   "antal_priser_aktiva": 546,
+   "avslutade": 57,
+   "salda": 9,
+   "andel_salda": 0.16,
+   "median_slutpris": 135,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": 201,
-   "median_dagar_till_salj": 0.9
+   "median_utropspris": 202,
+   "median_dagar_till_salj": 1.0
   },
   "kategori:vagnar": {
    "aktiva_nu": 624,
    "median_pris_aktiva": 360,
    "antal_priser_aktiva": 624,
-   "avslutade": 78,
+   "avslutade": 80,
    "salda": 17,
-   "andel_salda": 0.22,
+   "andel_salda": 0.21,
    "median_slutpris": 1260,
    "slutpriser_som_ar_minstvarden": 1,
-   "median_utropspris": 264,
+   "median_utropspris": 299,
    "median_dagar_till_salj": 0.9
   },
   "tillbehor_babyskydd:BeSafe iZi Go": {
@@ -412,15 +412,15 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Bugaboo Donkey 3": {
-   "aktiva_nu": 3,
-   "median_pris_aktiva": 850,
-   "antal_priser_aktiva": 3,
-   "avslutade": 0,
+   "aktiva_nu": 2,
+   "median_pris_aktiva": 1665,
+   "antal_priser_aktiva": 2,
+   "avslutade": 1,
    "salda": 0,
-   "andel_salda": null,
+   "andel_salda": 0.0,
    "median_slutpris": null,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": null,
+   "median_utropspris": 850,
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Bugaboo Donkey 5": {
