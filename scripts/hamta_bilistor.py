@@ -202,7 +202,9 @@ def main():
         d = json.loads(mx.read_text(encoding="utf-8"))
         kompakt["baser"].update(d.get("baser", {}))
         kompakt.setdefault("skydd", {}).update(d.get("skydd", {}))
-    (UT / "site_bilar.json").write_text(json.dumps(kompakt, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    from bilformat import packa
+    (UT / "site_bilar.json").write_text(json.dumps(packa(kompakt), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 if __name__ == "__main__":

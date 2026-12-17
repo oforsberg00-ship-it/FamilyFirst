@@ -218,7 +218,7 @@ details.ord{margin-top:8px;border-top:1px solid var(--line);padding-top:10px}
 details.ord summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 details.ord p{margin:4px 0 0;color:var(--soft)}
 header nav a{min-height:44px;display:inline-flex;align-items:center}
-.bilbas h3{margin:0 0 4px}.arlista{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.bilbas h3{margin:0 0 4px}details.bilbas{padding:12px 16px;margin:8px 0}details.bilbas summary{cursor:pointer}.arlista{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
 .arlista li{padding:10px 12px;border-radius:10px;border-left:4px solid #2e8b57;background:light-dark(#eef7f2,#12302a)}
 .arlista li.nej{border-left-color:#c0392b;background:light-dark(#fbefed,#33201e)}.arlista li b{display:block}
 """
@@ -463,7 +463,9 @@ def bygg_guide() -> None:
 
 # ---------- Sidor per bil: vilka babyskydd (och baser) tillverkarna har godkänt i bilen ----------
 _bj = SITE / "bilar.json"
-BILAR = json.loads(_bj.read_text(encoding="utf-8")) if _bj.exists() else {"baser": {}}
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bilformat import packa_upp  # noqa: E402
+BILAR = packa_upp(json.loads(_bj.read_text(encoding="utf-8"))) if _bj.exists() else {"baser": {}}
 BILBAS = json.loads(re.search(r"/\*BILBAS\*/(.*?)/\*/BILBAS\*/", INDEX, re.S).group(1))
 for _s, _bb in BILAR.get("skydd", {}).items():
     BILBAS.setdefault(_s, [])
@@ -558,7 +560,7 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
     ok = bil_godkand(sd)
     marken = sorted({marke(s) for s in ok}, key=sv_sort)
     delar = []
-    for bas in sorted(sd["baser"], key=sv_sort):
+    for bas in sorted(sd["baser"], key=lambda b: (sv_sort(marke(SKYDD_FOR_BAS[b][0])), sv_sort(b))):
         rader = sorted(sd["baser"][bas], key=lambda r: (r[2] or 0, r[1]))
         kalla = BILAR["baser"][bas].get("kalla", "")
         skydd = SKYDD_FOR_BAS[bas]
@@ -577,9 +579,11 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
             li.append(f'<li class="{"ja" if r[4] else "nej"}"><b>{e(ar_text(r[2], r[3]))}{(" · " + e(namn)) if namn else ""}</b>{e(txt + extra)}.</li>')
         lankar = ", ".join(
             (f'<a href="../../../babyskydd/{slug(x)}/">{e(x)}</a>' if x in SKYDD_MED_PAR else e(x)) for x in skydd)
-        delar.append(f'<div class="box bilbas"><h3>{e(bas)}</h3><p class="small">Basen används med: {lankar}</p>'
+        status = "godkänd" if any(r[4] for r in rader) else "inte godkänd"
+        delar.append((marke(skydd[0]), f'<details class="box bilbas"><summary><b>{e(bas)}</b> <span class="small">{status}</span></summary>'
+                     f'<p class="small">Används med: {lankar}</p>'
                      f'<ul class="arlista">{"".join(li)}</ul><p class="small">Källa: <a href="{e(kalla)}" target="_blank" rel="noopener">'
-                     f'{e(marke(skydd[0]))}s lista över bilar</a></p></div>')
+                     f'{e(marke(skydd[0]))}s lista över bilar</a></p></details>'))
     kop = []
     for s in ok:
         p = ny_prod("skydd", s)
@@ -588,6 +592,12 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
         kop.append(f'<div class="krad"><span class="knr ok">✓</span><div class="kinfo"><small>Babyskydd</small><b>{e(s)}</b>'
                    f'{"" if p else "<span class=kmeta>Går inte att köpa ny i Sverige just nu.</span>"}{beg_text("skydd", s)}</div>'
                    f'<div class="kacts">{knappar}</div></div>')
+    delar_html, forra = "", None
+    for m, d in delar:
+        if m != forra:
+            delar_html += f"<h3>{e(m)}</h3>"
+            forra = m
+        delar_html += d
     stolar = []
     for stol in sorted(sd["stolar"], key=sv_sort):
         li, sedda = [], set()
@@ -617,7 +627,7 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
     body = f"""<h1>{e(rubrik)}</h1>
 <p>{ingress}</p>
 {('<div class="kop"><h3>Babyskydd som är godkända i ' + e(bil) + '</h3>' + ''.join(kop) + '<p class="small">Basen köps oftast separat. Babyskyddet ska alltid sitta bakåtvänt, och aldrig framför en aktiverad krockkudde.</p></div>') if kop else ''}
-{('<h2>Baser och platser i ' + e(bil) + '</h2>' + ''.join(delar)) if delar else ''}
+{('<h2>Baser och platser i ' + e(bil) + '</h2><p class="small">Tryck på en bas för att se platser och årsmodeller.</p>' + delar_html) if delar else ''}
 {stol_html}
 <div class="warn">Hittar ni inte ert babyskydd här betyder det inte att det inte passar, bara att vi inte har tillverkarens lista för det. Kolla bilens instruktionsbok: står det att en plats är i-Size-godkänd fungerar en i-Size-bas där.</div>
 <h2>Ska babyskyddet sitta på en barnvagn också?</h2>

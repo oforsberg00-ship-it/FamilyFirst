@@ -7,7 +7,8 @@ on:
   push:
     branches: [main]
     paths:
-      - scripts/hamta_bilistor.py
+      - scripts/hamta_*.py
+      - scripts/bilformat.py
       - .github/workflows/bilistor.yml
 
 permissions:
