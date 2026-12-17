@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-17T09:01:04+00:00",
- "aktiva_totalt": 1514,
- "avslutade_totalt": 126,
+ "uppdaterad": "2026-12-17T09:54:55+00:00",
+ "aktiva_totalt": 1515,
+ "avslutade_totalt": 129,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -184,12 +184,12 @@
    "median_dagar_till_salj": 0.9
   },
   "kategori:babyskydd": {
-   "aktiva_nu": 270,
-   "median_pris_aktiva": 499,
-   "antal_priser_aktiva": 270,
-   "avslutade": 22,
+   "aktiva_nu": 271,
+   "median_pris_aktiva": 495,
+   "antal_priser_aktiva": 271,
+   "avslutade": 23,
    "salda": 5,
-   "andel_salda": 0.23,
+   "andel_salda": 0.22,
    "median_slutpris": 800,
    "slutpriser_som_ar_minstvarden": 0,
    "median_utropspris": 650,
@@ -208,9 +208,9 @@
    "median_dagar_till_salj": null
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 541,
+   "aktiva_nu": 543,
    "median_pris_aktiva": 199,
-   "antal_priser_aktiva": 541,
+   "antal_priser_aktiva": 543,
    "avslutade": 47,
    "salda": 7,
    "andel_salda": 0.15,
@@ -220,13 +220,13 @@
    "median_dagar_till_salj": 0.9
   },
   "kategori:vagnar": {
-   "aktiva_nu": 642,
+   "aktiva_nu": 640,
    "median_pris_aktiva": 350,
-   "antal_priser_aktiva": 642,
-   "avslutade": 52,
-   "salda": 15,
-   "andel_salda": 0.29,
-   "median_slutpris": 1240,
+   "antal_priser_aktiva": 640,
+   "avslutade": 54,
+   "salda": 16,
+   "andel_salda": 0.3,
+   "median_slutpris": 1250,
    "slutpriser_som_ar_minstvarden": 1,
    "median_utropspris": 483,
    "median_dagar_till_salj": 0.9
@@ -676,16 +676,16 @@
    "median_dagar_till_salj": null
   },
   "vagn:Bugaboo Dragonfly": {
-   "aktiva_nu": 1,
-   "median_pris_aktiva": 4800,
-   "antal_priser_aktiva": 1,
-   "avslutade": 0,
-   "salda": 0,
-   "andel_salda": null,
-   "median_slutpris": null,
+   "aktiva_nu": 0,
+   "median_pris_aktiva": null,
+   "antal_priser_aktiva": 0,
+   "avslutade": 1,
+   "salda": 1,
+   "andel_salda": 1.0,
+   "median_slutpris": 4800,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": null,
-   "median_dagar_till_salj": null
+   "median_utropspris": 4800,
+   "median_dagar_till_salj": 1.5
   },
   "vagn:Bugaboo Fox": {
    "aktiva_nu": 3,
