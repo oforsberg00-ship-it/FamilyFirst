@@ -739,6 +739,12 @@ h2.sec{letter-spacing:-.015em}
 .tillannons{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:12px;padding:16px 18px;border-radius:16px;border:1.5px solid var(--line)}
 .tillannons>div{flex:1 1 260px;display:grid}
 .tillannons b{font-size:18px}.tillannons span{color:var(--soft);font-size:16px}
+.vkort-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:8px}
+.vkort{display:grid;gap:4px;text-align:left;padding:18px 20px;border-radius:18px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.vkort:hover,.vkort:focus-visible{border-color:var(--band);box-shadow:0 8px 22px #12403c1f}
+.vk-namn{font:800 20px/1.25 Nunito,sans-serif}
+.vk-rad{color:var(--soft);font-size:15.5px}
+.vk-go{margin-top:8px;display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--accd)}
 /* ===== Läsbarhet: inget under 15 px, stora klickytor ===== */
 .steps small,.tiles button small,.models button small,.jump button small{font-size:15px}
 .tag,.fit,.opt .tagline,.badge{font-size:14.5px}
@@ -872,7 +878,7 @@ function bodySkydd(){
  h+=`<div class="sharebar"><button class="btn sharebtn" data-share="babyskydd/${slug(s)}/" data-sharetext="${esc(`Vagnarna som passar ${s}, enligt tillverkarna:`)}">${SHARE_IC} Dela listan med vagnar</button><span>Bra att skicka till den som ska köpa vagnen.</span></div>`;
  h+=`<div class="opt a" id="opt1"><span class="tagline">Väg 1</span><h3>Behåll babyskyddet</h3><p class="lead">${vs.length?`${vs.length} vagnar passar ${esc(s)} med rätt adapter. Ni köper bara vagn och adapter.`:'Vi har ingen bekräftad vagn för det här babyskyddet än.'}</p>`;
  if(vs.length){
-  h+=`<div class="vlist">${show.map(v=>{const r=match(v,s);const u=us[v];return `<div class="vrow"><b>${esc(v)}</b><span class="meta">${esc(r.a)}${r.p?' · '+esc(r.p)+' kr':''}${u.n?` · ${u.n} begagnade just nu${u.min?', från '+kronor(u.min):''}`:''}</span><span class="acts">${noAd(r)?'<span class="meta">Ingen adapter behövs</span>':`<a class="buy" href="${esc(buyUrl(r))}" target="_blank" rel="noopener">${/tradera/.test(buyUrl(r))?'Adapter begagnad':'Köp adaptern'} ↗</a>`}${(p=>`<a class="buy alt" href="${esc(p?p.u:begUrl(v))}" target="_blank" rel="noopener">${p?'Vagnen ny':'Vagnen begagnad'} ↗</a>`)(nyProd('vagn',v))}<button data-visa="${esc(v)}">Visa svaret</button>${u.n?`<button class="used" data-salj="${esc(v)}">Se begagnade</button>`:''}</span></div>`}).join('')}</div>${vs.length>8?`<div class="actions"><button class="btn ghost" data-allv="1">${st.allv?'Visa färre':'Visa alla '+vs.length+' vagnar'}</button></div>`:''}`;
+  h+=`<p class="hint">Tryck på en vagn så ser ni exakt vad ni behöver köpa: vagnen, och adaptern om den behövs.</p><div class="vkort-lista">${show.map(v=>{const r=match(v,s);const u=us[v];const p=nyProd('vagn',v);return `<button type="button" class="vkort" data-visa="${esc(v)}"><span class="vk-namn">${esc(v)}</span><span class="vk-rad">${noAd(r)?'Ingen adapter behövs':'Adapter: '+esc(r.a)+(r.p?' · '+esc(r.p)+' kr':'')}</span><span class="vk-rad">${p?'Säljs ny':'Säljs bara begagnad'}${u.n?` · ${u.n} begagnade just nu${u.min?', från '+kronor(u.min):''}`:''}</span><span class="vk-go">Visa vad ni behöver <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`}).join('')}</div>${vs.length>8?`<div class="actions"><button class="btn ghost" data-allv="1">${st.allv?'Visa färre':'Visa alla '+vs.length+' vagnar'}</button></div>`:''}`;
  }
  h+=`</div>`;
  h+=`<div class="opt" id="opt2"><span class="tagline">Väg 2</span><h3>Sälj babyskyddet och köp ett paket</h3><p class="lead">Många säljer babyskyddet när de köper vagn och tar ett paket med vagn, babyskydd och adapter. Då kan ni få tillbaka en del av pengarna.</p>`;
