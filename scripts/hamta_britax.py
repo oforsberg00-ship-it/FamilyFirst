@@ -17,7 +17,14 @@ UT.mkdir(parents=True, exist_ok=True)
 SAJT = "https://www.britax-romer.se"
 API = SAJT + "/on/demandware.store/Sites-Britax-EU-Site/sv_SE/FitFinder-SubmitForm"
 BASER = [{"bas": "Britax Römer Vario Base 5Z", "pid": "1087",
-          "kalla": SAJT + "/bilbarnstolar/baby/vario-base-5z/1087.html#fitfinder"}]
+          "kalla": SAJT + "/bilbarnstolar/baby/vario-base-5z/1087.html#fitfinder"},
+         # Bakåtvända bilbarnstolar för småbarn
+         {"bas": "Britax Römer Max-Safe Pro", "pid": "1754", "typ": "bilbarnstol",
+          "kalla": SAJT + "/bilbarnstolar/smabarn/max-safe-pro/1754.html#fitfinder"},
+         {"bas": "Britax Römer Dualfix Pro M", "pid": "1084", "typ": "bilbarnstol",
+          "kalla": SAJT + "/bilbarnstolar/smabarn/dualfix-pro-m/1084.html#fitfinder"},
+         {"bas": "Britax Römer Dualfix 5Z", "pid": "3047", "typ": "bilbarnstol",
+          "kalla": SAJT + "/bilbarnstolar/smabarn/dualfix-5z/3047.html#fitfinder"}]
 PAUS = 0.35
 HDR = {"User-Agent": "Mozilla/5.0 (passar-det bilistor; kontakt via github.com/oforsberg00-ship-it)",
        "X-Requested-With": "XMLHttpRequest", "Accept": "application/json, text/html"}
@@ -126,7 +133,8 @@ def main():
             # "XC60, SUV" -> "XC60 SUV". Generationen väljs med årsmodellen.
             modell = re.sub(r"\s+", " ", modt.replace(",", " ")).strip()
             rader.append([marke, modell, fran, till, platser, 0] + ([kommentar] if kommentar else []))
-        resultat["baser"][B["bas"]] = {"marke": "Britax Römer", "kalla": B["kalla"], "bilar": rader}
+        resultat["baser"][B["bas"]] = {"marke": "Britax Römer", "kalla": B["kalla"], "bilar": rader,
+                                      **({"typ": B["typ"]} if B.get("typ") else {})}
         print(B["bas"], len(rader), "bilar,", sum(1 for r in rader if r[4]), "med godkända platser")
     (UT / "britax.json").write_text(json.dumps(resultat, ensure_ascii=False), encoding="utf-8")
 
