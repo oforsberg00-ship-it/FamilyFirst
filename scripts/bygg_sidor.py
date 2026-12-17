@@ -218,6 +218,9 @@ details.ord{margin-top:8px;border-top:1px solid var(--line);padding-top:10px}
 details.ord summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 details.ord p{margin:4px 0 0;color:var(--soft)}
 header nav a{min-height:44px;display:inline-flex;align-items:center}
+.bilbas h3{margin:0 0 4px}.arlista{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.arlista li{padding:10px 12px;border-radius:10px;border-left:4px solid #2e8b57;background:light-dark(#eef7f2,#12302a)}
+.arlista li.nej{border-left-color:#c0392b;background:light-dark(#fbefed,#33201e)}.arlista li b{display:block}
 """
 LOGO = ('<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#ff6b4a"/>'
         '<path d="M8.5 15.5l4.2 4.2 8.8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" '
@@ -250,7 +253,7 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 {'<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' if ld else ''}
 </head>
 <body>
-<header><div class="w"><a class="logo" href="{up}">{LOGO}{NAMN}</a><nav><a href="{up}#kolla">Kolla passform</a><a href="{up}#salj">Köp och sälj</a><a href="{up}guide/">Guide</a></nav></div></header>
+<header><div class="w"><a class="logo" href="{up}">{LOGO}{NAMN}</a><nav><a href="{up}#kolla">Kolla passform</a><a href="{up}bil/">Bilar</a><a href="{up}#salj">Köp och sälj</a><a href="{up}guide/">Guide</a></nav></div></header>
 <main><div class="w">
 <div class="crumbs">{c}</div>
 {body}
@@ -458,8 +461,179 @@ def bygg_guide() -> None:
          body, [("Start", ""), ("Guide", None)], faq_ld(alla_faq))
 
 
+# ---------- Sidor per bil: vilka babyskydd (och baser) tillverkarna har godkänt i bilen ----------
+_bj = SITE / "bilar.json"
+BILAR = json.loads(_bj.read_text(encoding="utf-8")) if _bj.exists() else {"baser": {}}
+BILBAS = json.loads(re.search(r"/\*BILBAS\*/(.*?)/\*/BILBAS\*/", INDEX, re.S).group(1))
+KAROSS = r"suv|sedan|kombi|halvkombi|cabriolet|cabrio|coup[ée]|crossover/cuv|crossover|cuv|mpv|fastback|pickup|van|hatch|hatchback|estate|saloon|limousine|\d ?dr|mk ?\d+"
+
+
+def bil_stada(m: str) -> str:
+    """Modellnamn utan kaross och generation, så att samma bil från olika listor hamnar på samma sida."""
+    t = re.sub(r"\(.*?\)", " ", m)
+    t = re.sub(rf"(?i)\b({KAROSS})\b", " ", t)
+    t = re.sub(r"(?i)\bseries\b", "serie", t)
+    t = re.sub(r"(?i)cross[- ]count(r)?y", "Cross Country", t)
+    t = re.sub(r"(?i)\b(facelift|lci|fl|phase \d)\b", " ", t)
+    t = re.sub(r"(?i)\b([a-z]{3,})-class\b", r"\1", t)
+    ord_ = re.sub(r"\s+", " ", t.replace(" - ", " ")).strip(" ,-/").split(" ")
+    ut = ord_[:1]
+    for i, w in enumerate(ord_[1:], 1):
+        # Chassikoder (W 205, F30, X 247) och romerska generationer (Golf VII) slås ihop med modellen.
+        # Årsmodellerna på sidan skiljer generationerna åt.
+        if re.fullmatch(r"(?i)[a-z]{1,2}-?\d{2,3}", w) or re.fullmatch(r"(?i)[a-z](/[a-z0-9 ]+)+|\S*\d{3}/\S*", w):
+            continue
+        if w.lower() == "class" and len(ord_[i - 1]) >= 3:
+            continue
+        if re.fullmatch(r"\d{3}", w):
+            continue
+        if re.fullmatch(r"(?i)[a-z]{1,2}", w) and i + 1 < len(ord_) and re.fullmatch(r"\d{3}", ord_[i + 1]):
+            continue
+        if re.fullmatch(r"(?i)ii|iii|iv|vi|vii|viii|ix|v|i", w) and ord_[i - 1].lower() != "model":
+            continue
+        ut.append(w)
+    return re.sub(r"\s+", " ", " ".join(ut)).strip(" ,-/") or m
+
+
+def bil_nyckel(m: str) -> str:
+    return slug(bil_stada(m))
+
+
+def plats_text(p: list) -> str:
+    h = set(p).__contains__
+    t = []
+    if h(1):
+        t.append("framsätet")
+    if h(2) and h(4):
+        t.append("båda ytterplatserna i baksätet")
+    elif h(2) or h(4):
+        t.append("en av ytterplatserna i baksätet")
+    if h(3):
+        t.append("mittplatsen i baksätet")
+    if h(5) and h(7):
+        t.append("båda ytterplatserna i tredje raden")
+    elif h(5) or h(7):
+        t.append("en av ytterplatserna i tredje raden")
+    if h(6):
+        t.append("mittplatsen i tredje raden")
+    return (", ".join(t[:-1]) + " och " + t[-1]) if len(t) > 1 else (t[0] if t else "")
+
+
+def ar_text(f, t) -> str:
+    return f"{f}–{t}" if t else f"{f} och senare"
+
+
+# BIL_SIDOR[(märke, nyckel)] = {"namn": visningsnamn, "baser": {bas: [rader]}}
+BIL_SIDOR: "OrderedDict[tuple[str, str], dict]" = OrderedDict()
+SKYDD_FOR_BAS: dict[str, list[str]] = {}
+for _s, _bb in BILBAS.items():
+    for _b in _bb:
+        SKYDD_FOR_BAS.setdefault(_b, []).append(_s)
+for _bas, _v in BILAR.get("baser", {}).items():
+    if _bas not in SKYDD_FOR_BAS:
+        continue
+    for _r in _v.get("bilar", []):
+        _k = (_r[0], bil_nyckel(_r[1]))
+        if not _k[1]:
+            continue
+        _sd = BIL_SIDOR.setdefault(_k, {"namn": [], "baser": {}})
+        _sd["namn"].append(bil_stada(_r[1]))
+        _sd["baser"].setdefault(_bas, []).append(_r)
+for _sd in BIL_SIDOR.values():
+    # Kortaste vanliga stavningen blir sidans namn ("XC60" före "XC60 Recharge").
+    _sd["namn"] = sorted(_sd["namn"], key=lambda n: (-_sd["namn"].count(n), len(n)))[0]
+
+
+def bil_godkand(sd: dict) -> list[str]:
+    ok = [s for s, bb in BILBAS.items() if any(any(r[4] for r in sd["baser"].get(b, [])) for b in bb)]
+    return sorted(ok, key=lambda s: (ny_prod("skydd", s) is None, sv_sort(s)))
+
+
+def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
+    bil = f"{mk} {sd['namn']}"
+    ok = bil_godkand(sd)
+    marken = sorted({marke(s) for s in ok}, key=sv_sort)
+    delar = []
+    for bas in sorted(sd["baser"], key=sv_sort):
+        rader = sorted(sd["baser"][bas], key=lambda r: (r[2] or 0, r[1]))
+        kalla = BILAR["baser"][bas].get("kalla", "")
+        skydd = SKYDD_FOR_BAS[bas]
+        li = []
+        sedda = set()
+        for r in rader:
+            k = (bil_stada(r[1]), r[2], r[3], tuple(r[4]))
+            if k in sedda:
+                continue
+            sedda.add(k)
+            namn = r[1] if bil_stada(r[1]) != sd["namn"] else ""
+            txt = (f"Godkänd på {plats_text(r[4])}" if r[4] else "Inte godkänd i den här bilen")
+            extra = (". Har bilen förvaringsfack i golvet, fråga bilens tillverkare först" if len(r) > 5 and r[5] else "")
+            extra += (f". Tillverkarens anmärkning: {r[6]}" if len(r) > 6 and r[6] else "")
+            li.append(f'<li class="{"ja" if r[4] else "nej"}"><b>{e(ar_text(r[2], r[3]))}{(" · " + e(namn)) if namn else ""}</b>{e(txt + extra)}.</li>')
+        lankar = ", ".join(
+            (f'<a href="../../../babyskydd/{slug(x)}/">{e(x)}</a>' if x in SKYDD_MED_PAR else e(x)) for x in skydd)
+        delar.append(f'<div class="box bilbas"><h3>{e(bas)}</h3><p class="small">Basen används med: {lankar}</p>'
+                     f'<ul class="arlista">{"".join(li)}</ul><p class="small">Källa: <a href="{e(kalla)}" target="_blank" rel="noopener">'
+                     f'{e(marke(skydd[0]))}s lista över bilar</a></p></div>')
+    kop = []
+    for s in ok:
+        p = ny_prod("skydd", s)
+        knappar = (f'<a class="btn" href="{e(p["u"])}" target="_blank" rel="noopener">Köp ny hos {e(butik(p["u"]))} ↗</a>' if p else "")
+        knappar += beg_knapp("skydd", s, not p)
+        kop.append(f'<div class="krad"><span class="knr ok">✓</span><div class="kinfo"><small>Babyskydd</small><b>{e(s)}</b>'
+                   f'{"" if p else "<span class=kmeta>Går inte att köpa ny i Sverige just nu.</span>"}{beg_text("skydd", s)}</div>'
+                   f'<div class="kacts">{knappar}</div></div>')
+    rubrik = f"Vilka babyskydd passar i {bil}?"
+    if ok:
+        ingress = (f"Enligt tillverkarnas egna listor är {len(ok)} babyskydd från {(', '.join(marken[:-1]) + ' och ' + marken[-1]) if len(marken) > 1 else marken[0]} godkända i {e(bil)} "
+                   f"med rätt bas. Här ser ni vilken bas, vilka platser och vilka årsmodeller.")
+        desc = f"{len(ok)} babyskydd är godkända i {bil} enligt tillverkarna: " + ", ".join(ok[:5]) + ". Se bas, platser och årsmodeller."
+    else:
+        ingress = (f"{e(bil)} finns med på tillverkarnas listor, men ingen av baserna är godkänd i den. "
+                   "Kolla bilens instruktionsbok eller fråga tillverkaren av babyskyddet.")
+        desc = f"Tillverkarnas listor för babyskydd i {bil}: vilka baser som är godkända och vilka som inte är det."
+    body = f"""<h1>{e(rubrik)}</h1>
+<p>{ingress}</p>
+{('<div class="kop"><h3>Babyskydd som är godkända i ' + e(bil) + '</h3>' + ''.join(kop) + '<p class="small">Basen köps oftast separat. Babyskyddet ska alltid sitta bakåtvänt, och aldrig framför en aktiverad krockkudde.</p></div>') if kop else ''}
+<h2>Baser och platser i {e(bil)}</h2>
+{''.join(delar)}
+<div class="warn">Hittar ni inte ert babyskydd här betyder det inte att det inte passar, bara att vi inte har tillverkarens lista för det. Kolla bilens instruktionsbok: står det att en plats är i-Size-godkänd fungerar en i-Size-bas där.</div>
+<h2>Ska babyskyddet sitta på en barnvagn också?</h2>
+<p>Kolla vilken adapter som behövs för er vagn. <a href="../../../#kolla">Kolla passform med vagnen</a></p>
+<p><a href="../">Alla {e(mk)}-modeller</a> · <a href="../../">Alla bilmärken</a></p>"""
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{
+        "@type": "Question", "name": rubrik,
+        "acceptedAnswer": {"@type": "Answer", "text": (
+            f"Enligt tillverkarnas listor är bland annat {', '.join(ok[:6])} godkända i {bil} med rätt bas." if ok
+            else f"Ingen av baserna i tillverkarnas listor är godkänd i {bil}.")}}]}
+    sida(f"bil/{slug(mk)}/{nyckel}/", f"{rubrik} – {NAMN}", desc, body,
+         [("Start", ""), ("Bilar", "bil/"), (mk, f"bil/{slug(mk)}/"), (sd["namn"], None)], ld)
+
+
+def bygg_bilar() -> None:
+    marken = OrderedDict()
+    for (mk, k), sd in sorted(BIL_SIDOR.items(), key=lambda x: (sv_sort(x[0][0]), sv_sort(x[1]["namn"]))):
+        marken.setdefault(mk, []).append((k, sd))
+        bygg_bil(mk, k, sd)
+    for mk, mods in marken.items():
+        lista = "".join(f'<li><a href="{k}/">{e(sd["namn"])}<small>{len(bil_godkand(sd))} babyskydd godkända</small></a></li>' for k, sd in mods)
+        body = (f"<h1>Vilka babyskydd passar i {e(mk)}?</h1><p>Välj er {e(mk)}-modell. Vi visar vilka babyskydd och baser "
+                f"tillverkarna har godkänt i bilen, på vilka platser och för vilka årsmodeller.</p><ul class=\"grid\">{lista}</ul>"
+                f'<p><a href="../">Alla bilmärken</a></p>')
+        sida(f"bil/{slug(mk)}/", f"Babyskydd som passar i {mk} – {NAMN}",
+             f"Se vilka babyskydd som är godkända i {len(mods)} {mk}-modeller enligt tillverkarnas egna listor.",
+             body, [("Start", ""), ("Bilar", "bil/"), (mk, None)])
+    lista = "".join(f'<li><a href="{slug(mk)}/">{e(mk)}<small>{len(m)} modeller</small></a></li>' for mk, m in marken.items())
+    kallor = ", ".join(sorted({marke(SKYDD_FOR_BAS[b][0]) for b in BILAR.get("baser", {}) if b in SKYDD_FOR_BAS}, key=sv_sort))
+    body = (f"<h1>Vilket babyskydd passar i er bil?</h1><p>Välj bilmärke. Uppgifterna kommer från tillverkarnas egna listor "
+            f"över bilar ({e(kallor.rsplit(', ', 1)[0] + ' och ' + kallor.rsplit(', ', 1)[1] if ', ' in kallor else kallor)}) och uppdateras varje vecka. {len(BIL_SIDOR)} bilmodeller.</p><ul class=\"grid\">{lista}</ul>")
+    sida("bil/", f"Vilket babyskydd passar i er bil? – {NAMN}",
+         f"Se vilka babyskydd som är godkända i {len(BIL_SIDOR)} bilmodeller enligt tillverkarnas egna listor ({kallor}).",
+         body, [("Start", ""), ("Bilar", None)])
+
+
 def main() -> None:
-    for d in ("passar", "babyskydd", "guide"):
+    for d in ("passar", "babyskydd", "guide", "bil"):
         shutil.rmtree(SITE / d, ignore_errors=True)
     URLS.append(BASE)
     bygg_oversikt()
@@ -470,13 +644,14 @@ def main() -> None:
     for s in SKYDD_MED_PAR:
         bygg_skydd(s)
     bygg_guide()
+    bygg_bilar()
     idag = date.today().isoformat()
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{html.escape(u)}</loc><lastmod>{idag}</lastmod></url>\n" for u in URLS)
         + "</urlset>\n", encoding="utf-8")
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
-    print(f"{len(URLS)} sidor: {len(VAGNAR)} vagnar, {len(SKYDD_MED_PAR)} babyskydd, {len(PAR)} kombinationer")
+    print(f"{len(URLS)} sidor: {len(BIL_SIDOR)} bilar, {len(VAGNAR)} vagnar, {len(SKYDD_MED_PAR)} babyskydd, {len(PAR)} kombinationer")
 
 
 if __name__ == "__main__":
