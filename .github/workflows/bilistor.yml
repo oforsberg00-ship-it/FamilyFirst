@@ -20,6 +20,7 @@ concurrency:
 jobs:
   hamta:
     runs-on: ubuntu-latest
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -39,6 +40,10 @@ jobs:
             git -C bilistor checkout -q --orphan bilistor
             git -C bilistor rm -rq --cached . && find bilistor -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           fi
+      - name: Hämta Britax Fit Finder (tar en stund, behåller förra om det misslyckas)
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, 'britax')
+        continue-on-error: true
+        run: python scripts/hamta_britax.py /tmp/britax && cp /tmp/britax/britax.json bilistor/britax.json
       - name: Hämta och tolka listorna
         run: python scripts/hamta_bilistor.py bilistor
       - name: Spara på grenen bilistor

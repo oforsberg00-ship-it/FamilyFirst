@@ -28,6 +28,8 @@ LISTOR = [
      "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Base-lx-2/Joie-carseat-i-base-lx-2-fitting-list.pdf"},
     {"id": "joie-i-base-advance", "bas": "Joie i-Base Advance", "marke": "Joie", "format": "joie",
      "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Base-Advance/Joie-carseat-i-base-advance-fittig-list.pdf"},
+    {"id": "besafe-izi-modular-i-size-base", "bas": "BeSafe iZi Modular i-Size base", "marke": "BeSafe", "format": "besafe",
+     "url": "https://www.besafe.com/globalassets/inriverimages/commerce-besafe/besafe-izi-modular-i-size-base-car-list_2026-05-01-manual-603.pdf"},
 ]
 
 # Kända bilmärken, för att dela "Volkswagen Golf VII" i märke och modell. Längsta först.
@@ -117,6 +119,10 @@ def main():
         with pdfplumber.open(fil) as pdf:
             text = "\n".join((p.extract_text() or "") for p in pdf.pages)
             rader, okanda = tolka_joie_pdf(pdf) if L["format"] == "joie" else ([], [])
+            if L["format"] == "besafe":
+                # Spara tabellerna så att tolkningen kan skrivas mot verklig struktur.
+                (UT / "ra" / f"{L['id']}.tabeller.json").write_text(json.dumps(
+                    [t for p in pdf.pages[:6] for t in p.extract_tables()], ensure_ascii=False, indent=0), encoding="utf-8")
         (UT / "ra" / f"{L['id']}.txt").write_text(text, encoding="utf-8")
         resultat["baser"][L["bas"]] = {"marke": L["marke"], "kalla": L["url"], "bilar": rader}
         print(f"{L['id']}: {len(rader)} bilar, {len(okanda)} rader utan känt märke")
@@ -136,6 +142,10 @@ def main():
                 sedda.add(k)
                 rader.append(rad)
         kompakt["baser"][bas] = {"marke": v["marke"], "kalla": v["kalla"], "bilar": rader}
+    # Britax hämtas av scripts/hamta_britax.py till britax.json (samma kompakta format).
+    bx = UT / "britax.json"
+    if bx.exists():
+        kompakt["baser"].update(json.loads(bx.read_text(encoding="utf-8"))["baser"])
     (UT / "site_bilar.json").write_text(json.dumps(kompakt, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
