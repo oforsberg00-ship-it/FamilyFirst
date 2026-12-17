@@ -1,0 +1,13 @@
+{
+ "om": "Partnerlänkar. När ett konto finns: fyll i mallen för butiken. {url} byts mot produktsidans adress. Tom mall = vanlig länk utan provision.",
+ "exempel": {
+  "Adtraction": "https://go.adtraction.com/t/t?a=PROGRAM_ID&as=KANAL_ID&t=2&tk=1&url={url}",
+  "Awin": "https://www.awin1.com/cread.php?awinmid=ANNONSOR_ID&awinaffid=VART_ID&ued={url}"
+ },
+ "butiker": {
+  "jollyroom.se": {"natverk": "Adtraction", "mall": ""},
+  "babyshop.se": {"natverk": "Awin", "mall": ""},
+  "babyv.se": {"natverk": "", "mall": ""},
+  "maxi-cosi.se": {"natverk": "", "mall": ""}
+ }
+}

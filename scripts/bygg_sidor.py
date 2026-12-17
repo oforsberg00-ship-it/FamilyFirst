@@ -242,7 +242,7 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{e(url)}">
+<link rel="canonical" href="{e(url)}">{GOOGLE_META}
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
@@ -259,7 +259,8 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 {body}
 <p style="margin-top:28px"><button class="btn ghost" type="button" onclick="if(navigator.share){{navigator.share({{title:document.title,url:location.href}}).catch(function(){{}})}}else{{var b=this;navigator.clipboard.writeText(location.href).then(function(){{b.textContent='Länken är kopierad'}})}}">Dela sidan</button></p>
 </div></main>
-<footer><div class="w">{NAMN} är en guide och ersätter inte tillverkarens bruksanvisning. Följ alltid viktgränser och anvisningar för vagn, adapter och babyskydd. Uppgifterna kontrollerades {KONTROLLERAT}. <a href="{up}#integritet">Integritet</a></div></footer>
+<footer><div class="w">{NAMN} är en guide och ersätter inte tillverkarens bruksanvisning. Följ alltid viktgränser och anvisningar för vagn, adapter och babyskydd. Uppgifterna kontrollerades {KONTROLLERAT}. Länkar till butiker kan vara annonslänkar: köper ni något kan vi få en liten provision, det påverkar aldrig vad vi visar. <a href="{up}#integritet">Integritet</a></div></footer>
+<script src="{up}partner.js" defer></script>
 </body>
 </html>
 """
@@ -270,6 +271,9 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 
 
 URLS: list[str] = []
+_pj = SITE / "partner.json"
+_gv = json.loads(_pj.read_text(encoding="utf-8")).get("google_verifiering", "") if _pj.exists() else ""
+GOOGLE_META = f'\n<meta name="google-site-verification" content="{html.escape(_gv)}">' if _gv else ""
 
 
 def bygg_par(v: str, s: str, r: dict) -> None:
