@@ -389,7 +389,7 @@ details.also summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48
 <!-- FLER-KALLOR start: flik för Blocket och Marketplace. Ta bort allt mellan start och slut (här, i stilen och i skriptet) för att plocka bort den. -->
 <div class="modesw" id="srcSw" role="group" aria-label="Var vill ni leta?" hidden><button data-src="tradera" aria-pressed="true">Annonser från Tradera</button><button data-src="fler" aria-pressed="false">Blocket och Marketplace</button></div>
 <div id="srcFler" hidden>
-<p class="hint" style="max-width:42em">Här visar vi inga annonser. Knapparna öppnar sökningen hos Blocket eller Facebook Marketplace. Kolla passformen här och läs säkerhetsråden innan ni köper.</p>
+<div class="extern-info"><b>Det här är Blockets och Facebooks egen sökning</b><p>Knapparna nedan öppnar sökningen hos Blocket eller Facebook Marketplace. Vi kan inte se eller kontrollera deras annonser, så där kan även andra modeller och reservdelar komma upp. Läs rubriken noga och kontrollera att det är exakt rätt modell innan ni köper.</p><p>Vill ni bara se annonser för exakt rätt modell? Välj ”Annonser från Tradera”, där har vi gått igenom annonserna åt er.</p></div>
 <div class="filters ortrad"><label class="ortlbl">Var vill ni leta?<select id="flerOrt" aria-label="Välj län"></select></label><button class="btn ghost" id="flerNara" type="button">Närmast mig</button></div>
 <p class="hint" id="flerOrtInfo"></p>
 <div class="filters"><input id="flerQ" type="search" placeholder="Sök modell, till exempel Bugaboo Fox eller Cloud T" aria-label="Sök modell"></div>
@@ -1471,6 +1471,7 @@ footer{background:#0b2a27}
 .vk-kop .vk-rad b{color:var(--ink)}
 .vk-ad{margin-top:8px;padding-top:10px;border-top:1px solid var(--line);font-size:14.5px;color:var(--soft)}
 .vk-go{margin-top:6px}
+.extern-info{max-width:46em;margin:0 0 18px;padding:16px 20px;border-radius:16px;background:light-dark(#fff4e5,#3a2a12);border:1.5px solid light-dark(#f2c27b,#6b4a1a)}.extern-info b{display:block;font-size:17px;margin-bottom:4px}.extern-info p{margin:4px 0 0;font-size:15.5px}
 </style>
 </body>
 </html>
