@@ -1,6 +1,6 @@
 {
- "uppdaterad": "2026-12-17T14:19:19+00:00",
- "aktiva_totalt": 1495,
+ "uppdaterad": "2026-12-17T14:24:02+00:00",
+ "aktiva_totalt": 1496,
  "avslutade_totalt": 162,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
@@ -172,9 +172,9 @@
    "median_dagar_till_salj": null
   },
   "kategori:adaptrar": {
-   "aktiva_nu": 59,
-   "median_pris_aktiva": 299,
-   "antal_priser_aktiva": 59,
+   "aktiva_nu": 60,
+   "median_pris_aktiva": 274,
+   "antal_priser_aktiva": 60,
    "avslutade": 6,
    "salda": 2,
    "andel_salda": 0.33,
