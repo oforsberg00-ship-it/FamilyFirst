@@ -532,6 +532,13 @@ def ar_text(f, t) -> str:
     return f"{f}–{t}" if t else f"{f} och senare"
 
 
+# Stolar som klarat Plustestet enligt VTI:s egen lista (bara exakta namn, inga gissningar på varianter).
+PLUSTEST_KALLA = "https://www.vti.se/en/services/laboratory-and-testing/crash-safety-testing/child-restraint-systems/the-plus-test/plus-tested-models"
+PLUSTEST = {"Axkid ONE 2": "VTI-0037", "Axkid ONE+ 2": "VTI-0037", "Axkid ONE 3": "VTI-0037", "Axkid ONE+ 3": "VTI-0037",
+            "Axkid Minikid 3": "VTI-0041", "Axkid Minikid 4": "VTI-0041", "Axkid Minikid 2": "VTI-0008",
+            "Axkid Minikid 1": "VTI-0008", "Axkid Movekid": "VTI-0046", "Axkid Spinkid": "VTI-0049",
+            "Axkid Spinkid 2": "VTI-0049", "Axkid Wolmax": "VTI-0018", "Britax Römer Max-Safe Pro": "VTI-0044"}
+
 # BIL_SIDOR[(märke, nyckel)] = {"namn": visningsnamn, "baser": {bas: [rader]}}
 BIL_SIDOR: "OrderedDict[tuple[str, str], dict]" = OrderedDict()
 SKYDD_FOR_BAS: dict[str, list[str]] = {}
@@ -603,7 +610,7 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
             forra = m
         delar_html += d
     stolar = []
-    for stol in sorted(sd["stolar"], key=sv_sort):
+    for stol in sorted(sd["stolar"], key=lambda x: (x not in PLUSTEST, sv_sort(x))):
         li, sedda = [], set()
         for r in sorted(sd["stolar"][stol], key=lambda r: (r[2] or 0, r[1])):
             k = (r[2], r[3], tuple(r[4]))
@@ -612,9 +619,11 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
             sedda.add(k)
             li.append(f'<li class="ja"><b>{e(ar_text(r[2], r[3]))}</b>Godkänd på {e(plats_text(r[4]))}.</li>')
         kalla = BILAR["baser"][stol].get("kalla", "")
-        stolar.append(f'<div class="box bilbas"><h3>{e(stol)}</h3><ul class="arlista">{"".join(li)}</ul>'
+        pt = PLUSTEST.get(stol)
+        pt_html = (f' <a class="badge ok" href="{PLUSTEST_KALLA}" target="_blank" rel="noopener" title="Godkänd i VTI:s Plustest, nr {pt}">Plustestad</a>' if pt else "")
+        stolar.append(f'<div class="box bilbas"><h3>{e(stol)}{pt_html}</h3><ul class="arlista">{"".join(li)}</ul>'
                       f'<p class="small">Källa: <a href="{e(kalla)}" target="_blank" rel="noopener">{e(BILAR["baser"][stol].get("marke", ""))}s fordonslista</a></p></div>')
-    stol_html = (f'<h2>Bakåtvända bilbarnstolar i {e(bil)}</h2><p>För barn som har vuxit ur babyskyddet. '
+    stol_html = (f'<h2>Bakåtvända bilbarnstolar i {e(bil)}</h2><p>För barn som har vuxit ur babyskyddet. "Plustestad" betyder att stolen klarat Plustestet hos VTI, ett frivilligt svenskt krocktest med högre krav på skydd av barnets nacke än lagkravet. '
                  f'Enligt tillverkarens egen lista får de här stolarna sitta i {e(bil)}:</p>' + "".join(stolar)) if stolar else ""
     rubrik = f"Vilka babyskydd passar i {bil}?"
     if ok:
