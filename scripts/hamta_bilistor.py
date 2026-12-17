@@ -36,32 +36,69 @@ NORM_MARKE = {"VW": "Volkswagen", "Citroen": "Citroën", "Mercedes": "Mercedes-B
               "Škoda": "Skoda", "smart": "Smart", "DS Automobiles": "DS", "Vauxhall": "Opel"}
 
 AR = r"(?:19|20)\d\d"
-# "Volvo XC60 (2017 - 2022)" eller "(2017 -)" eller "(2017 - present)"
-RAD_JOIE = re.compile(rf"^(?P<bil>.+?)\s*\(\s*(?P<fran>{AR})\s*[-–]\s*(?P<till>{AR})?[^)]*\)\s*(?P<symb>.*)$")
-SYMB = re.compile(r"[•●xX✕✗\-–!]")
+# En rad i Joies lista: "SB! C4 Picasso (2014>) • ! X ! XXX" eller "Golf VII (2012 - 2020) • • X • - - -"
+RAD_JOIE = re.compile(r"^(?P<sb>SB!\s*)?(?P<modell>.+?)\s*\((?P<ar>[^()]*(?:19|20)\d\d[^()]*)\)+\s*(?P<symb>[•●xX✕!\-–\sSB]+)$")
+AVSNITT = {"belt fit": "balte", "isofix fit": "isofix"}
+MARKE_LC = {m.lower(): m for m in MARKEN}
 
 
-def dela(bil: str):
-    for m in MARKEN:
-        if bil.lower().startswith(m.lower() + " ") or bil.lower() == m.lower():
-            return NORM_MARKE.get(m, m), bil[len(m):].strip()
-    return None, bil
+def ar(text: str):
+    y = re.findall(AR, text)
+    if not y:
+        return None, None
+    fran = int(y[0])
+    till = int(y[1]) if len(y) > 1 else None
+    return fran, till
 
 
-def tolka_joie(text: str):
+def tolka_joie_rader(rader_text, marke=None, satt="isofix"):
     rader, okanda = [], []
-    for rad in text.splitlines():
+    for rad in rader_text:
         rad = rad.strip()
+        if not rad:
+            continue
+        if rad.lower() in MARKE_LC:
+            m = MARKE_LC[rad.lower()]
+            marke = NORM_MARKE.get(m, m)
+            continue
         m = RAD_JOIE.match(rad)
         if not m:
+            if re.search(r"\(\s*" + AR, rad):
+                okanda.append(rad)
             continue
-        marke, modell = dela(m["bil"].strip())
-        symboler = SYMB.findall(m["symb"])
-        platser = [i + 1 for i, s in enumerate(symboler) if s in "•●"]
-        post = {"marke": marke, "modell": modell, "fran": int(m["fran"]),
-                "till": int(m["till"]) if m["till"] else None, "platser": platser, "rad": rad[:140]}
-        (rader if marke else okanda).append(post)
-    return rader, okanda
+        fran, till = ar(m["ar"])
+        if fran is None:
+            okanda.append(rad)
+            continue
+        symb = [c for c in m["symb"].replace("SB", "") if c not in " \t"]
+        if len(symb) < 4:
+            okanda.append(rad)
+            continue
+        platser = [i + 1 for i, c in enumerate(symb[:7]) if c in "•●"]
+        modell = m["modell"].strip()
+        if not marke:
+            okanda.append(rad)
+            continue
+        rader.append({"marke": marke, "modell": modell, "fran": fran, "till": till, "platser": platser,
+                      "golvfack": bool(m["sb"]) or "!" in symb, "satt": satt})
+    return rader, okanda, marke
+
+
+def tolka_joie_pdf(pdf):
+    """Varje sida har två spalter. Läs vänster spalt, sedan höger, och följ märkesrubrikerna."""
+    alla, okanda, marke, satt = [], [], None, "isofix"
+    for sida in pdf.pages:
+        hela = (sida.extract_text() or "").lower()
+        for rubrik, s in AVSNITT.items():
+            if rubrik in hela:
+                satt = s
+        w = sida.width
+        for x0, x1 in ((0, w / 2), (w / 2, w)):
+            text = sida.crop((x0, 0, x1, sida.height)).extract_text() or ""
+            r, o, marke = tolka_joie_rader(text.splitlines(), marke, satt)
+            alla += r
+            okanda += o
+    return alla, okanda
 
 
 def main():
@@ -79,13 +116,27 @@ def main():
             continue
         with pdfplumber.open(fil) as pdf:
             text = "\n".join((p.extract_text() or "") for p in pdf.pages)
+            rader, okanda = tolka_joie_pdf(pdf) if L["format"] == "joie" else ([], [])
         (UT / "ra" / f"{L['id']}.txt").write_text(text, encoding="utf-8")
-        rader, okanda = tolka_joie(text) if L["format"] == "joie" else ([], [])
         resultat["baser"][L["bas"]] = {"marke": L["marke"], "kalla": L["url"], "bilar": rader}
         print(f"{L['id']}: {len(rader)} bilar, {len(okanda)} rader utan känt märke")
-        for o in okanda[:15]:
-            print("   okänt märke:", o["rad"])
+        for o in okanda[:25]:
+            print("   ej tolkad:", o)
     (UT / "bilar.json").write_text(json.dumps(resultat, ensure_ascii=False, indent=1), encoding="utf-8")
+    # Kompakt version till sajten: bara ISOFIX-basens rader. [märke, modell, från, till, platser, golvfack]
+    kompakt = {"hamtad": resultat["hamtad"], "baser": {}}
+    for bas, v in resultat["baser"].items():
+        sedda, rader = set(), []
+        for b in v["bilar"]:
+            if b.get("satt", "isofix") != "isofix":
+                continue
+            rad = [b["marke"], b["modell"], b["fran"], b["till"], b["platser"], 1 if b["golvfack"] else 0]
+            k = json.dumps(rad, ensure_ascii=False)
+            if k not in sedda:
+                sedda.add(k)
+                rader.append(rad)
+        kompakt["baser"][bas] = {"marke": v["marke"], "kalla": v["kalla"], "bilar": rader}
+    (UT / "site_bilar.json").write_text(json.dumps(kompakt, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 if __name__ == "__main__":

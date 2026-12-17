@@ -938,9 +938,55 @@ function bodySkydd(){
   h+=`<textarea class="annons" id="annonsText" aria-label="Annonstext">${esc(txt)}</textarea><div class="actions"><button class="btn" data-copy="1">Kopiera texten</button><a class="btn ghost" href="https://www.tradera.com/" target="_blank" rel="noopener">Till Tradera</a></div><p class="hint" id="copyNote">Fyll i det som står inom hakparentes. Skriv bara att babyskyddet aldrig varit med i en krock om det stämmer.</p>`;
  }
  h+=`</details>`;
+ h+=bilBox(s);
  if(notes)h+=`<div class="know"><h3>Bra att veta om ${esc(s)}</h3>${notes}</div>`;
  h+=`<div class="actions"><button class="btn ghost" data-k="1">Byt babyskydd</button></div>`;
  $('stepbody').innerHTML=h;
+}
+// Passar babyskyddet i bilen? Tillverkarens bilistor per bas (bilar.json hämtas av scripts/hamta_bilistor.py).
+// Bara babyskydd där tillverkaren själv anger vilka baser som hör till finns här.
+const JOIE4=['Joie i-Base 2','Joie i-Base Advance','Joie i-Base Encore','Joie i-Base LX 2'];
+const BILBAS={'Joie i-Snug2':JOIE4,'Joie i-Gemm 3':JOIE4,'Joie i-Jemini':['Joie i-Base 2','Joie i-Base Advance','Joie i-Base LX 2'],'Joie i-Level Recline':['Joie i-Base LX 2']};
+let BIL=null,bilLaddar=false;
+const PLATS={1:'framsätet',2:'baksätet, ytterplats',3:'baksätet, mittplats',4:'baksätet, ytterplats',5:'tredje raden, ytterplats',6:'tredje raden, mittplats',7:'tredje raden, ytterplats'};
+const arTxt=(f,t)=>t?`${f}–${t}`:`${f} och senare`;
+function platsTxt(p){const h=n=>p.includes(n),t=[];
+ if(h(1))t.push('framsätet');
+ if(h(2)&&h(4))t.push('båda ytterplatserna i baksätet');else if(h(2)||h(4))t.push('en av ytterplatserna i baksätet');
+ if(h(3))t.push('mittplatsen i baksätet');
+ if(h(5)&&h(7))t.push('båda ytterplatserna i tredje raden');else if(h(5)||h(7))t.push('en av ytterplatserna i tredje raden');
+ if(h(6))t.push('mittplatsen i tredje raden');
+ return t.length>1?t.slice(0,-1).join(', ')+' och '+t.at(-1):t[0]||''}
+function bilBox(s){
+ const baser=BILBAS[s];
+ if(!baser)return `<details class="opt bil"><summary><b>Passar ${esc(s)} i er bil?</b><span>Kolla tillverkarens lista över bilar.</span></summary><p>Vi har inte läst in ${esc(sb(s))}s lista över bilar än. Ni hittar den hos ${esc(sb(s))} eller i bruksanvisningen. Står er bil inte med, kolla bilens instruktionsbok.</p></details>`;
+ if(!BIL){if(!bilLaddar){bilLaddar=true;fetch('bilar.json').then(r=>r.ok?r.json():null).then(j=>{BIL=j||{baser:{}};renderTool()}).catch(()=>{BIL={baser:{}};renderTool()})}return `<div class="bil"><h3>Passar babyskyddet i er bil?</h3><p class="hint">Hämtar ${esc(sb(s))}s lista över bilar…</p></div>`}
+ const rader=baser.flatMap(b=>((BIL.baser[b]||{}).bilar||[]).map(r=>({b,r})));
+ if(!rader.length)return '';
+ const b0=st.bil||{};
+ const marken=[...new Set(rader.map(x=>x.r[0]))].sort(sv);
+ const m=marken.includes(b0.m)?b0.m:'';
+ let h=`<div class="bil" id="bilbox"><h3>Passar ${esc(s)} i er bil?</h3><p class="hint">Välj er bil. Svaret kommer från ${esc(sb(s))}s egen lista över bilar.</p><div class="bil-val"><label>Bilmärke<select data-bil="m"><option value="">Välj märke</option>${marken.map(x=>`<option ${x===m?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
+ if(m){
+  // Samma modell kan vara stavad lite olika i baslistorna. Slå ihop dem.
+  const nk=n=>n.toLowerCase().replace(/[-\s]+/g,' ').replace('county','country').trim();
+  const mod={};rader.filter(x=>x.r[0]===m).forEach(({r})=>{const k=nk(r[1]);(mod[k]??={n:r[1].replace('County','Country'),k,min:9999}).min=Math.min(mod[k].min,r[2])});
+  const lista=Object.values(mod).sort((a,b)=>sv(a.n,b.n));
+  const k=lista.some(x=>x.k===b0.k)?b0.k:'';
+  h+=`<label>Modell<select data-bil="k"><option value="">Välj modell</option>${lista.map(x=>`<option value="${esc(x.k)}" ${x.k===k?'selected':''}>${esc(x.n)}</option>`).join('')}<option value="saknas" ${b0.k==='saknas'?'selected':''}>Min modell finns inte med</option></select></label>`;
+  const nu=new Date().getFullYear();
+  if(k){const min=mod[k].min;const ar=b0.ar&&b0.ar>=min&&b0.ar<=nu?b0.ar:'';
+   h+=`<label>Årsmodell<select data-bil="ar"><option value="">Välj år</option>${Array.from({length:nu-min+1},(_,i)=>nu-i).map(y=>`<option ${y===ar?'selected':''}>${y}</option>`).join('')}</select></label></div>`;
+   if(ar){
+    const per=baser.map(b=>{const rs=((BIL.baser[b]||{}).bilar||[]).filter(r=>r[0]===m&&nk(r[1])===k&&r[2]<=ar&&(!r[3]||r[3]>=ar));return {b,rs,p:[...new Set(rs.flatMap(r=>r[4]))].sort(),fack:rs.some(r=>r[5]),kalla:(BIL.baser[b]||{}).kalla}}).filter(x=>x.rs.length);
+    const namn=esc(m+' '+mod[k].n+' '+ar),ok=per.filter(x=>x.p.length);
+    if(!per.length)h+=`<div class="bil-svar info"><b>${namn} finns inte på ${esc(sb(s))}s lista</b><p>Det betyder inte att den inte passar. Listan är äldre och nyare årsmodeller saknas ofta. ${esc(sb(s))} skriver att ni då ska kolla bilens instruktionsbok eller fråga tillverkaren. Står det att en plats är i-Size-godkänd fungerar en i-Size-bas där.</p></div>`;
+    else if(ok.length)h+=`<div class="bil-svar ok"><b>Ja, ${esc(s)} passar i ${namn} med ${ok.length===1?'den här basen':'någon av de här baserna'}</b><ul>${per.map(x=>`<li>${x.p.length?YES:NO}<span><b>${esc(x.b)}</b>${x.p.length?`Godkänd på ${esc(platsTxt(x.p))}${x.fack?'. Har bilen förvaringsfack i golvet, fråga bilens tillverkare först':''}.`:'Inte godkänd i den här bilen.'} <a href="${esc(x.kalla)}" target="_blank" rel="noopener">Se listan</a></span></li>`).join('')}</ul><p class="hint">Basen köps separat. Babyskyddet ska alltid sitta bakåtvänt, och aldrig framför en aktiverad krockkudde.</p></div>`;
+    else h+=`<div class="bil-svar no"><b>${esc(sb(s))} har inte godkänt någon av baserna i ${namn}</b><p>Det står i ${esc(sb(s))}s lista. Fråga butiken eller ${esc(sb(s))} innan ni köper.</p></div>`;
+   }
+  }else{h+=`</div>`;if(b0.k==='saknas')h+=`<div class="bil-svar info"><b>Er bil finns inte på ${esc(sb(s))}s lista</b><p>Det betyder inte att den inte passar. Listan är äldre och nyare bilar saknas ofta. ${esc(sb(s))} skriver att ni då ska kolla bilens instruktionsbok eller fråga tillverkaren. Står det att en plats är i-Size-godkänd fungerar en i-Size-bas där.</p></div>`;}
+ }else h+=`</div>`;
+ return h+`</div>`;
 }
 function body(){
  if(st.mode==='skydd')return bodySkydd();
@@ -976,6 +1022,7 @@ function body(){
    h=`<div class="answer ok"><div class="mark"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 21l7 7 14-15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
    <div><p class="pair">${pair}</p><h2>${generic(r.s)?'Ja, märket passar':'Ja, det passar'}</h2><p>${noAd(r)?'Babyskyddet klickas fast direkt på vagnen, utan adapter.':'Med rätt adapter klickar ni fast babyskyddet direkt på vagnen.'}</p></div></div>
    ${kopLista(r)}
+   ${bilBox(st.s)}
    <p class="kalla">Uppgiften om att det passar kommer från: <span class="badge ${c}">${esc(t)}</span> · <a href="${esc(r.u)}" target="_blank" rel="noopener">${r.k?'Se '+esc(vb(st.v))+'s lista':'Se källan'}</a></p>
    <div class="sharebar"><button class="btn sharebtn" data-share="passar/${slug(st.v)}/${slug(st.s)}/" data-sharetext="${esc(`Ja, ${st.s} passar på ${st.v}${noAd(r)?' utan adapter':' med '+r.a}. Här är källan:`)}">${SHARE_IC} Dela svaret</button><span>Skicka till partnern eller den som ska köpa. Sidan visar svaret, adaptern och källan.</span></div>
    ${location.protocol!=='file:'?`<p class="share"><a href="passar/${slug(st.v)}/${slug(st.s)}/">Öppna svaret som egen sida</a> · <a href="passar/${slug(st.v)}/">Alla babyskydd som passar ${esc(st.v)}</a></p>`:''}
@@ -1038,6 +1085,7 @@ function skickaTips(typ){
  location.href=`mailto:${TIPS_EPOST}?subject=${encodeURIComponent(amne)}&body=${encodeURIComponent(text)}`;
  svar.textContent='Tack! Om inget mejl öppnades kan du skicka tipset till '+TIPS_EPOST+'.';
 }
+$('p-kolla').addEventListener('change',e=>{const k=e.target.dataset.bil;if(!k)return;st.bil=st.bil||{};if(k==='m'){st.bil={m:e.target.value}}else if(k==='k'){st.bil={m:st.bil.m,k:e.target.value}}else st.bil.ar=+e.target.value||null;renderTool();const b=$('bilbox');if(b)b.scrollIntoView({block:'nearest'})});
 $('p-kolla').addEventListener('input',e=>{if(e.target.id==='toolSearch'){sok(e.target.value,e.target.dataset.search);return}const k=e.target.dataset.calc;if(!k)return;st.calc=st.calc||{};st.calc[k]=e.target.value;if(k==='v'){renderTool();return}save();raknaKalkyl()});
 $('p-kolla').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
@@ -1345,6 +1393,22 @@ route();
 })();
 </script>
 <style id="design2027">
+.bil{margin:20px 0;padding:20px;border-radius:20px;background:var(--panel);box-shadow:var(--sh1)}
+.bil h3{margin:0 0 4px}
+.bil-val{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.bil-val label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.bil-val select{min-height:48px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;font-size:17px;background:var(--bg);color:var(--ink)}
+.bil-svar{margin-top:16px;padding:16px;border-radius:14px;border:2px solid var(--line)}
+.bil-svar.ok{border-color:#2e8b57;background:rgba(46,139,87,.08)}
+.bil-svar.no{border-color:#c0392b;background:rgba(192,57,43,.06)}
+.bil-svar.info{border-color:#d4a017;background:rgba(212,160,23,.08)}
+.bil-svar>b{display:block;font-size:18px;margin-bottom:6px}
+.bil-svar ul{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
+.bil-svar li{display:flex;gap:10px;align-items:flex-start}
+.bil-svar li>i{flex:none;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;font-style:normal;font-size:14px;margin-top:2px}
+.bil-svar li span b{display:block}
+details.opt.bil{margin:20px 0}
+
 /* ================= Design 2027: modernare, lugnare, tydligare ================= */
 :root{--bg:light-dark(#f6f4ef,#0b1a18);--panel:light-dark(#ffffff,#122724);--alt:light-dark(#eef3f1,#15302c);--line:light-dark(#e3e6e1,#24403c);
  --band:#0f3b37;--band2:#16524b;--mint:#7fe0b8;--acc:#ff6b4a;--acc2:#ff8a5c;--ink:light-dark(#0f1f1d,#eaf2f0);--soft:light-dark(#566663,#a9bbb7);
