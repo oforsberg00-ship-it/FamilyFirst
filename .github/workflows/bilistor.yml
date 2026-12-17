@@ -1,0 +1,49 @@
+name: Hämta tillverkarnas bilistor
+
+on:
+  schedule:
+    - cron: "23 3 * * 1"    # en gång i veckan, måndag natt
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/hamta_bilistor.py
+      - .github/workflows/bilistor.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bilistor
+  cancel-in-progress: false
+
+jobs:
+  hamta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pdfplumber
+      - name: Förbered grenen bilistor
+        run: |
+          git config user.name "passar-det-bot"
+          git config user.email "passar-det-bot@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin bilistor >/dev/null; then
+            git fetch -q --depth=1 origin bilistor
+            git worktree add -q bilistor FETCH_HEAD
+            git -C bilistor checkout -q -B bilistor
+          else
+            git worktree add -q --detach bilistor
+            git -C bilistor checkout -q --orphan bilistor
+            git -C bilistor rm -rq --cached . && find bilistor -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          fi
+      - name: Hämta och tolka listorna
+        run: python scripts/hamta_bilistor.py bilistor
+      - name: Spara på grenen bilistor
+        run: |
+          cd bilistor
+          git add -A
+          git commit -qm "Bilistor $(date -u +%F)" || echo "inga ändringar"
+          git push -q origin bilistor
