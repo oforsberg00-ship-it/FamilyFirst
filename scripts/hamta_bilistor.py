@@ -80,7 +80,6 @@ def main():
         with pdfplumber.open(fil) as pdf:
             text = "\n".join((p.extract_text() or "") for p in pdf.pages)
         (UT / "ra" / f"{L['id']}.txt").write_text(text, encoding="utf-8")
-        fil.unlink()
         rader, okanda = tolka_joie(text) if L["format"] == "joie" else ([], [])
         resultat["baser"][L["bas"]] = {"marke": L["marke"], "kalla": L["url"], "bilar": rader}
         print(f"{L['id']}: {len(rader)} bilar, {len(okanda)} rader utan känt märke")
