@@ -787,7 +787,7 @@ const vb=v=>v.startsWith('Stokke')?'Stokke':brand(v);
 const vm=v=>v.startsWith('Stokke / Babyzen')?'YOYO':v.replace(vb(v),'').trim();
 const sb=s=>brand(s);
 const sm=s=>s.replace(/^Britax( Römer)?/,'').replace(sb(s),'').trim()||s;
-const SHOPS={babyv:'BabyV','maxi-cosi':'Maxi-Cosi',bugaboo:'Bugaboo',cybex:'Cybex',thule:'Thule',stokke:'Stokke',emmaljunga:'Emmaljunga',silvercross:'Silver Cross',joiebaby:'Joie',nunababy:'Nuna',uppababy:'UPPAbaby',britax:'Britax Römer',naturalbabyshower:'Natural Baby Shower',mypram:'MyPram',kindermaxx:'Kindermaxx',samueljohnston:'Samuel Johnston',myfavouritethingsshop:'My Favourite Things',joolz:'Joolz',elodiedetails:'Elodie',hauck:'Hauck'};
+const SHOPS={jollyroom:'Jollyroom',babyv:'BabyV','maxi-cosi':'Maxi-Cosi',bugaboo:'Bugaboo',cybex:'Cybex',thule:'Thule',stokke:'Stokke',emmaljunga:'Emmaljunga',silvercross:'Silver Cross',joiebaby:'Joie',nunababy:'Nuna',uppababy:'UPPAbaby',britax:'Britax Römer',naturalbabyshower:'Natural Baby Shower',mypram:'MyPram',kindermaxx:'Kindermaxx',samueljohnston:'Samuel Johnston',myfavouritethingsshop:'My Favourite Things',joolz:'Joolz',elodiedetails:'Elodie',hauck:'Hauck'};
 const shop=u=>{if(/\.pdf|scene7\.com|support\.|\/faq|storyblok/.test(u))return 'Se tillverkarens lista';const h=(u.match(/\/\/([^/]+)/)||[])[1]||'';const k=Object.keys(SHOPS).find(k=>h.includes(k));return k?'Till produkten hos '+SHOPS[k]+(/\/en\/us\//.test(u)?' (USA)':''):'Till produkten hos återförsäljaren'};
 const generic=s=>/^Alla |^Modeller från/.test(s);
 const slug=s=>s.replace(/\+/g,' plus ').replace(/&/g,' och ').normalize('NFKD').replace(/[^\x00-\x7f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
@@ -825,6 +825,12 @@ function prodRad(typ,n){const p=nyProd(typ,n);const t=typ==='vagn'?'Barnvagn':'B
  return `<div class="prow"><div><small>${t}</small><b>${esc(n)}</b>${p&&lik(p.n)!==lik(n)?`<span class="hint">Säljs ny som ${esc(p.n)}</span>`:p?'':'<span class="hint">Går inte att köpa ny i Sverige just nu</span>'}</div><div class="pacts">${p?`<a class="btn prod" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(shop(p.u).replace('Till produkten hos','Köp ny hos'))} ↗</a>`:''}${begKnapp(typ,n,!p)}</div>${p?'':begText(typ,n)}</div>`}
 const PIL='<svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3H3v12h12v-4M10 3h5v5M15 3L8 10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 // Köplistan på svaret: det ni har redan, och det ni behöver köpa (babyskydd eller vagn, och adaptern).
+// När något inte går att köpa nytt: visa nya modeller som tillverkaren listar för samma vagn (eller samma babyskydd).
+function alternativ(typ,har,nu){
+ const rows=D.filter(x=>typ==='skydd'?x.v===har:x.s===har).filter(x=>{const n=typ==='skydd'?x.s:x.v;return n!==nu&&nyProd(typ,n)&&(noAd(x)||medf(x)||nyAdapter(x))});
+ const sedd=new Set(),ut=[];for(const x of rows.sort((a,b)=>(noAd(b)-noAd(a))||sv(a.s,b.s))){const n=typ==='skydd'?x.s:x.v;if(!sedd.has(n)){sedd.add(n);ut.push(x)}if(ut.length>=3)break}
+ if(!ut.length)return '';
+ return `<div class="alt"><p class="alt-rubrik">${typ==='skydd'?'Nya babyskydd som passar er '+esc(har):'Nya vagnar som passar ert '+esc(har)}</p>${ut.map(x=>{const n=typ==='skydd'?x.s:x.v;const p=nyProd(typ,n);return `<div class="alt-rad"><div><b>${esc(n)}</b><span class="kmeta">${noAd(x)?'Ingen adapter behövs':medf(x)?'Adaptern följer med vagnen':'Adapter: '+esc(x.a)+(x.p?' · '+esc(x.p)+' kr':'')}</span></div><div class="kacts"><a class="btn ghost" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(shop(p.u).replace('Till produkten hos','Köp ny hos'))} ${PIL}</a><button type="button" class="linkbtn" data-alt="${esc(typ+'|'+n)}">Visa vad som behövs</button></div></div>`}).join('')}<p class="hint">Alla förslag är kontrollerade mot tillverkarens lista.</p></div>`}
 function kopLista(r){
  const harSkydd=st.har==='skydd';
  const kop=harSkydd?['vagn',st.v,'Vagnen']:['skydd',st.s,'Babyskyddet'];
@@ -834,7 +840,7 @@ function kopLista(r){
  const ph=nyProd(har[0],har[1]);
  let n=1,h=`<div class="kop"><h3>Det här behöver ni köpa</h3>`;
  h+=`<div class="krad"><span class="knr">${n++}</span><div class="kinfo"><small>${esc(kop[2])}</small><b>${esc(kop[1])}</b>${p?(lik(p.n)!==lik(kop[1])?`<span class="kmeta">Säljs ny som ${esc(p.n)}</span>`:''):'<span class="kmeta">Går inte att köpa ny i Sverige just nu. Köp begagnat.</span>'}${begText(kop[0],kop[1])}</div>
- <div class="kacts">${p?`<a class="btn" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(shop(p.u).replace('Till produkten hos','Köp ny hos'))} ${PIL}</a>`:''}${begKnapp(kop[0],kop[1],!p)}</div></div>`;
+ <div class="kacts">${p?`<a class="btn" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(shop(p.u).replace('Till produkten hos','Köp ny hos'))} ${PIL}</a>`:''}${begKnapp(kop[0],kop[1],!p)}</div></div>${p?'':alternativ(kop[0],har[1],kop[1])}`;
  if(!noAd(r)&&medf(r)){
   h+=`<div class="krad"><span class="knr ok">✓</span><div class="kinfo"><small>Adaptern</small><b>Följer med vagnen</b><span class="kmeta">Ni behöver inte köpa någon adapter. Köper ni vagnen begagnad, fråga säljaren om adaptrarna finns med.</span></div></div>`;
  }else if(!noAd(r)){
@@ -1333,7 +1339,7 @@ function route(){
  if(id==='salj'){if(!modellNy)ls.modell=null;modellNy=false;renderSalj()}
  window.scrollTo(0,0);
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-beg]');if(!b)return;const[t,n]=b.dataset.beg.split('|');ls.modell={t,n};ls.n=48;modellNy=true;if(location.hash==='#salj')route();else location.hash='salj'});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-alt]');if(a){const[t,n]=a.dataset.alt.split('|');if(t==='skydd'){st.s=n;st.sb=brand(n)}else{st.v=n;st.vb=brand(n)}save();renderTool();window.scrollTo(0,0);return}const b=e.target.closest('[data-beg]');if(!b)return;const[t,n]=b.dataset.beg.split('|');ls.modell={t,n};ls.n=48;modellNy=true;if(location.hash==='#salj')route();else location.hash='salj'});
 window.addEventListener('hashchange',route);
 route();
 })();
@@ -1472,6 +1478,7 @@ footer{background:#0b2a27}
 .vk-ad{margin-top:8px;padding-top:10px;border-top:1px solid var(--line);font-size:14.5px;color:var(--soft)}
 .vk-go{margin-top:6px}
 .extern-info{max-width:46em;margin:0 0 18px;padding:16px 20px;border-radius:16px;background:light-dark(#fff4e5,#3a2a12);border:1.5px solid light-dark(#f2c27b,#6b4a1a)}.extern-info b{display:block;font-size:17px;margin-bottom:4px}.extern-info p{margin:4px 0 0;font-size:15.5px}
+.alt{margin:4px 0 8px 52px;padding:14px 16px;border-radius:16px;background:var(--alt)}.alt-rubrik{font-weight:800;margin:0 0 8px}.alt-rad{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}.alt-rad:first-of-type{border-top:0}.alt-rad b{display:block}.alt .hint{margin:8px 0 0;font-size:14px}@media(max-width:560px){.alt{margin-left:0}}
 </style>
 </body>
 </html>

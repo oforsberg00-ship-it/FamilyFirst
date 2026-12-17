@@ -157,6 +157,54 @@
   "Thule Charm": {
    "u": "https://www.thule.com/sv-se/strollers/full-size-strollers/thule-charm-bundle-_-11500506",
    "n": "Thule Charm"
+  },
+  "Baby Jogger City Elite 2": {
+   "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/framatvand-sittdel/baby-jogger-city-elite-2-sittvagn-opulent-black",
+   "n": "Baby Jogger City Elite 2"
+  },
+  "Baby Jogger City Mini GT2 Double": {
+   "u": "https://www.jollyroom.se/barnvagnar/syskonvagnar/dubbelvagnar/baby-jogger-city-mini-gt-2-syskonvagn-jet",
+   "n": "Baby Jogger City Mini GT2 Double"
+  },
+  "Baby Jogger City Select 2": {
+   "u": "https://www.jollyroom.se/barnvagnar/syskonvagnar/baby-jogger-city-select-2-tencel-sys-bla",
+   "n": "Baby Jogger City Select 2"
+  },
+  "Baby Jogger City Sights": {
+   "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/baby-jogger-city-sights-duovagn-riblack",
+   "n": "Baby Jogger City Sights duovagn"
+  },
+  "Britax Römer B-Agile Double": {
+   "u": "https://www.babyv.se/sv/articles/2.71.20216/britax-b-agile-double-cosmos-black",
+   "n": "Britax Römer B-Agile Double"
+  },
+  "Elodie Mondo": {
+   "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/1861580_elodie-mondo-sulky-black",
+   "n": "Elodie Mondo"
+  },
+  "Joie Litetrax / Mytrax Pro": {
+   "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/joie-litetrax-sulky-shale",
+   "n": "Joie Litetrax"
+  },
+  "Nuna Swiv": {
+   "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/nuna-swiv-sittvagn-caviar",
+   "n": "Nuna Swiv"
+  },
+  "Silver Cross Reef": {
+   "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/silver-cross-reef-sittvagn-orbit",
+   "n": "Silver Cross Reef"
+  },
+  "Stokke / Babyzen YOYO": {
+   "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/stokke-yoyo-3-sittvagn-6-bonpoint-white",
+   "n": "Stokke YOYO³"
+  },
+  "Thule Sleek": {
+   "u": "https://www.babyv.se/sv/articles/2.215.7722/thule-sleek-duovagn-navy-bluesilver-chassi",
+   "n": "Thule Sleek"
+  },
+  "UPPAbaby Vista / Cruz": {
+   "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/uppababy-vista-v3-duovagn-savannah",
+   "n": "UPPAbaby Vista V3"
   }
  },
  "skydd": {
@@ -207,6 +255,30 @@
   "Britax Römer Baby-Safe Core": {
    "u": "https://www.babyv.se/sv/articles/2.59.20745/britax-romer-baby-safe-core-babyskydd-med-baby-safe-core-bas",
    "n": "Britax Römer Baby-Safe Core med bas"
+  },
+  "BeSafe iZi Go Modular X2": {
+   "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/besafe-izi-go-modular-x2-i-size-babyskydd-peak-mesh",
+   "n": "BeSafe iZi Go Modular X2 i-Size"
+  },
+  "Cybex Cloud G": {
+   "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/cybex-cloud-g-i-size-plus-babyskydd-moon-black",
+   "n": "Cybex Cloud G i-Size Plus"
+  },
+  "Joie i-Level Recline": {
+   "u": "https://www.jollyroom.se/bilstolar/babyskydd/inkl-bas/joie-i-level-recline-babyskydd-eclipse",
+   "n": "Joie i-Level Recline"
+  },
+  "Maxi-Cosi Cabriofix i-Size": {
+   "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/maxi-cosi-cabriofix-i-size-babyskydd-essential-black",
+   "n": "Maxi-Cosi Cabriofix i-Size"
+  },
+  "Thule Maple": {
+   "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/thule-maple-babyskydd-black",
+   "n": "Thule Maple"
+  },
+  "Cybex Aton B2 i-Size": {
+   "u": "https://www.jollyroom.se/bilstolar/babyskydd/baser/cybex-aton-b2-i-size-babyskydd-inkl-base-one-volcano-black",
+   "n": "Cybex Aton B2 i-Size med Base One"
   }
  }
 }
