@@ -533,15 +533,16 @@ for _s, _bb in BILBAS.items():
     for _b in _bb:
         SKYDD_FOR_BAS.setdefault(_b, []).append(_s)
 for _bas, _v in BILAR.get("baser", {}).items():
-    if _bas not in SKYDD_FOR_BAS:
+    _stol = _v.get("typ") == "bilbarnstol"
+    if _bas not in SKYDD_FOR_BAS and not _stol:
         continue
     for _r in _v.get("bilar", []):
         _k = (_r[0], bil_nyckel(_r[1]))
         if not _k[1]:
             continue
-        _sd = BIL_SIDOR.setdefault(_k, {"namn": [], "baser": {}})
+        _sd = BIL_SIDOR.setdefault(_k, {"namn": [], "baser": {}, "stolar": {}})
         _sd["namn"].append(bil_stada(_r[1]))
-        _sd["baser"].setdefault(_bas, []).append(_r)
+        _sd["stolar" if _stol else "baser"].setdefault(_bas, []).append(_r)
 for _sd in BIL_SIDOR.values():
     # Kortaste vanliga stavningen blir sidans namn ("XC60" före "XC60 Recharge").
     _sd["namn"] = sorted(_sd["namn"], key=lambda n: (-_sd["namn"].count(n), len(n)))[0]
@@ -587,11 +588,28 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
         kop.append(f'<div class="krad"><span class="knr ok">✓</span><div class="kinfo"><small>Babyskydd</small><b>{e(s)}</b>'
                    f'{"" if p else "<span class=kmeta>Går inte att köpa ny i Sverige just nu.</span>"}{beg_text("skydd", s)}</div>'
                    f'<div class="kacts">{knappar}</div></div>')
+    stolar = []
+    for stol in sorted(sd["stolar"], key=sv_sort):
+        li, sedda = [], set()
+        for r in sorted(sd["stolar"][stol], key=lambda r: (r[2] or 0, r[1])):
+            k = (r[2], r[3], tuple(r[4]))
+            if k in sedda:
+                continue
+            sedda.add(k)
+            li.append(f'<li class="ja"><b>{e(ar_text(r[2], r[3]))}</b>Godkänd på {e(plats_text(r[4]))}.</li>')
+        kalla = BILAR["baser"][stol].get("kalla", "")
+        stolar.append(f'<div class="box bilbas"><h3>{e(stol)}</h3><ul class="arlista">{"".join(li)}</ul>'
+                      f'<p class="small">Källa: <a href="{e(kalla)}" target="_blank" rel="noopener">{e(BILAR["baser"][stol].get("marke", ""))}s fordonslista</a></p></div>')
+    stol_html = (f'<h2>Bakåtvända bilbarnstolar i {e(bil)}</h2><p>För barn som har vuxit ur babyskyddet. '
+                 f'Enligt tillverkarens egen lista får de här stolarna sitta i {e(bil)}:</p>' + "".join(stolar)) if stolar else ""
     rubrik = f"Vilka babyskydd passar i {bil}?"
     if ok:
         ingress = (f"Enligt tillverkarnas egna listor är {len(ok)} babyskydd från {(', '.join(marken[:-1]) + ' och ' + marken[-1]) if len(marken) > 1 else marken[0]} godkända i {e(bil)} "
                    f"med rätt bas. Här ser ni vilken bas, vilka platser och vilka årsmodeller.")
         desc = f"{len(ok)} babyskydd är godkända i {bil} enligt tillverkarna: " + ", ".join(ok[:5]) + ". Se bas, platser och årsmodeller."
+    elif not sd["baser"]:
+        ingress = f"Vi har inga babyskyddslistor för {e(bil)} än, men tillverkarens lista över bakåtvända bilbarnstolar finns nedanför."
+        desc = f"Vilka bakåtvända bilbarnstolar som får sitta i {bil}, och på vilka platser, enligt tillverkarens lista."
     else:
         ingress = (f"{e(bil)} finns med på tillverkarnas listor, men ingen av baserna är godkänd i den. "
                    "Kolla bilens instruktionsbok eller fråga tillverkaren av babyskyddet.")
@@ -599,8 +617,8 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
     body = f"""<h1>{e(rubrik)}</h1>
 <p>{ingress}</p>
 {('<div class="kop"><h3>Babyskydd som är godkända i ' + e(bil) + '</h3>' + ''.join(kop) + '<p class="small">Basen köps oftast separat. Babyskyddet ska alltid sitta bakåtvänt, och aldrig framför en aktiverad krockkudde.</p></div>') if kop else ''}
-<h2>Baser och platser i {e(bil)}</h2>
-{''.join(delar)}
+{('<h2>Baser och platser i ' + e(bil) + '</h2>' + ''.join(delar)) if delar else ''}
+{stol_html}
 <div class="warn">Hittar ni inte ert babyskydd här betyder det inte att det inte passar, bara att vi inte har tillverkarens lista för det. Kolla bilens instruktionsbok: står det att en plats är i-Size-godkänd fungerar en i-Size-bas där.</div>
 <h2>Ska babyskyddet sitta på en barnvagn också?</h2>
 <p>Kolla vilken adapter som behövs för er vagn. <a href="../../../#kolla">Kolla passform med vagnen</a></p>

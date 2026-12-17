@@ -56,7 +56,11 @@ jobs:
         if: github.event_name != 'push' || contains(github.event.head_commit.message, '[maxicosi]')
         continue-on-error: true
         run: python scripts/hamta_maxicosi.py /tmp/maxicosi && cp /tmp/maxicosi/maxicosi.json bilistor/maxicosi.json
-      - name: Tolka igen med Britax och Maxi-Cosi
+      - name: Hämta Axkids fordonslista (behåller förra om det misslyckas)
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[axkid]')
+        continue-on-error: true
+        run: python scripts/hamta_axkid.py /tmp/axkid && cp /tmp/axkid/axkid.json bilistor/axkid.json
+      - name: Tolka igen med Britax, Maxi-Cosi och Axkid
         run: python scripts/hamta_bilistor.py bilistor
       - name: Spara igen
         run: |

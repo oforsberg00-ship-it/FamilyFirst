@@ -196,8 +196,9 @@ def main():
                 rader.append(r)
             kompakt["baser"][bas] = {**v, "bilar": rader}
     # Maxi-Cosi hämtas av scripts/hamta_maxicosi.py: egna baser och koppling babyskydd -> baser.
-    mx = UT / "maxicosi.json"
-    if mx.exists():
+    for mx in (UT / "maxicosi.json", UT / "axkid.json"):
+        if not mx.exists():
+            continue
         d = json.loads(mx.read_text(encoding="utf-8"))
         kompakt["baser"].update(d.get("baser", {}))
         kompakt.setdefault("skydd", {}).update(d.get("skydd", {}))
