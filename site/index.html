@@ -946,7 +946,10 @@ function bodySkydd(){
 // Passar babyskyddet i bilen? Tillverkarens bilistor per bas (bilar.json hämtas av scripts/hamta_bilistor.py).
 // Bara babyskydd där tillverkaren själv anger vilka baser som hör till finns här.
 const JOIE4=['Joie i-Base 2','Joie i-Base Advance','Joie i-Base Encore','Joie i-Base LX 2'];
-const BILBAS={'Joie i-Snug2':JOIE4,'Joie i-Gemm 3':JOIE4,'Joie i-Jemini':['Joie i-Base 2','Joie i-Base Advance','Joie i-Base LX 2'],'Joie i-Level Recline':['Joie i-Base LX 2']};
+const BESAFE=['BeSafe iZi Modular i-Size base'],VARIO=['Britax Römer Vario Base 5Z'];
+const BILBAS={'BeSafe iZi Go Modular':BESAFE,'BeSafe iZi Go Modular X1':BESAFE,'BeSafe iZi Go Modular X1 i-Size':BESAFE,'BeSafe iZi Go Modular X2':BESAFE,'BeSafe iZi Go Modular i-Size':BESAFE,'BeSafe iZi Go Modular X1 (Joolz-modell)':BESAFE,
+ 'Britax Römer Baby-Safe Pro':VARIO,'Britax Römer Baby-Safe 3 i-Size':VARIO,'Britax Römer Baby-Safe Core':VARIO,
+ 'Joie i-Snug2':JOIE4,'Joie i-Gemm 3':JOIE4,'Joie i-Jemini':['Joie i-Base 2','Joie i-Base Advance','Joie i-Base LX 2'],'Joie i-Level Recline':['Joie i-Base LX 2']};
 let BIL=null,bilLaddar=false;
 const PLATS={1:'framsätet',2:'baksätet, ytterplats',3:'baksätet, mittplats',4:'baksätet, ytterplats',5:'tredje raden, ytterplats',6:'tredje raden, mittplats',7:'tredje raden, ytterplats'};
 const arTxt=(f,t)=>t?`${f}–${t}`:`${f} och senare`;
@@ -958,11 +961,10 @@ function platsTxt(p){const h=n=>p.includes(n),t=[];
  if(h(6))t.push('mittplatsen i tredje raden');
  return t.length>1?t.slice(0,-1).join(', ')+' och '+t.at(-1):t[0]||''}
 function bilBox(s){
- const baser=BILBAS[s];
- if(!baser)return `<details class="opt bil"><summary><b>Passar ${esc(s)} i er bil?</b><span>Kolla tillverkarens lista över bilar.</span></summary><p>Vi har inte läst in ${esc(sb(s))}s lista över bilar än. Ni hittar den hos ${esc(sb(s))} eller i bruksanvisningen. Står er bil inte med, kolla bilens instruktionsbok.</p></details>`;
+ const baser=(BILBAS[s]||[]).filter(b=>!BIL||((BIL.baser[b]||{}).bilar||[]).length);
+ if(!baser.length&&(BIL||!BILBAS[s]))return `<details class="opt bil"><summary><b>Passar ${esc(s)} i er bil?</b><span>Kolla tillverkarens lista över bilar.</span></summary><p>Vi har inte läst in ${esc(sb(s))}s lista över bilar än. Ni hittar den hos ${esc(sb(s))} eller i bruksanvisningen. Står er bil inte med, kolla bilens instruktionsbok.</p></details>`;
  if(!BIL){if(!bilLaddar){bilLaddar=true;fetch('bilar.json').then(r=>r.ok?r.json():null).then(j=>{BIL=j||{baser:{}};renderTool()}).catch(()=>{BIL={baser:{}};renderTool()})}return `<div class="bil"><h3>Passar babyskyddet i er bil?</h3><p class="hint">Hämtar ${esc(sb(s))}s lista över bilar…</p></div>`}
  const rader=baser.flatMap(b=>((BIL.baser[b]||{}).bilar||[]).map(r=>({b,r})));
- if(!rader.length)return '';
  const b0=st.bil||{};
  const marken=[...new Set(rader.map(x=>x.r[0]))].sort(sv);
  const m=marken.includes(b0.m)?b0.m:'';
@@ -978,13 +980,13 @@ function bilBox(s){
   if(k){const min=mod[k].min;const ar=b0.ar&&b0.ar>=min&&b0.ar<=nu?b0.ar:'';
    h+=`<label>Årsmodell<select data-bil="ar"><option value="">Välj år</option>${Array.from({length:nu-min+1},(_,i)=>nu-i).map(y=>`<option ${y===ar?'selected':''}>${y}</option>`).join('')}</select></label></div>`;
    if(ar){
-    const per=baser.map(b=>{const rs=((BIL.baser[b]||{}).bilar||[]).filter(r=>r[0]===m&&nk(r[1])===k&&r[2]<=ar&&(!r[3]||r[3]>=ar));return {b,rs,p:[...new Set(rs.flatMap(r=>r[4]))].sort(),fack:rs.some(r=>r[5]),kalla:(BIL.baser[b]||{}).kalla}}).filter(x=>x.rs.length);
+    const per=baser.map(b=>{const rs=((BIL.baser[b]||{}).bilar||[]).filter(r=>r[0]===m&&nk(r[1])===k&&r[2]<=ar&&(!r[3]||r[3]>=ar));return {b,rs,p:[...new Set(rs.flatMap(r=>r[4]))].sort(),fack:rs.some(r=>r[5]),kom:[...new Set(rs.map(r=>r[6]).filter(Boolean))].join(' '),kalla:(BIL.baser[b]||{}).kalla}}).filter(x=>x.rs.length);
     const namn=esc(m+' '+mod[k].n+' '+ar),ok=per.filter(x=>x.p.length);
-    if(!per.length)h+=`<div class="bil-svar info"><b>${namn} finns inte på ${esc(sb(s))}s lista</b><p>Det betyder inte att den inte passar. Listan är äldre och nyare årsmodeller saknas ofta. ${esc(sb(s))} skriver att ni då ska kolla bilens instruktionsbok eller fråga tillverkaren. Står det att en plats är i-Size-godkänd fungerar en i-Size-bas där.</p></div>`;
-    else if(ok.length)h+=`<div class="bil-svar ok"><b>Ja, ${esc(s)} passar i ${namn} med ${ok.length===1?'den här basen':'någon av de här baserna'}</b><ul>${per.map(x=>`<li>${x.p.length?YES:NO}<span><b>${esc(x.b)}</b>${x.p.length?`Godkänd på ${esc(platsTxt(x.p))}${x.fack?'. Har bilen förvaringsfack i golvet, fråga bilens tillverkare först':''}.`:'Inte godkänd i den här bilen.'} <a href="${esc(x.kalla)}" target="_blank" rel="noopener">Se listan</a></span></li>`).join('')}</ul><p class="hint">Basen köps separat. Babyskyddet ska alltid sitta bakåtvänt, och aldrig framför en aktiverad krockkudde.</p></div>`;
+    if(!per.length)h+=`<div class="bil-svar info"><b>${namn} finns inte på ${esc(sb(s))}s lista</b><p>Det betyder inte att den inte passar, bara att ${esc(sb(s))} inte har testat den. Kolla bilens instruktionsbok eller fråga ${esc(sb(s))}. Står det att en plats är i-Size-godkänd fungerar en i-Size-bas där.</p></div>`;
+    else if(ok.length)h+=`<div class="bil-svar ok"><b>Ja, ${esc(s)} passar i ${namn} med ${ok.length===1?'den här basen':'någon av de här baserna'}</b><ul>${per.map(x=>`<li>${x.p.length?YES:NO}<span><b>${esc(x.b)}</b>${x.p.length?`Godkänd på ${esc(platsTxt(x.p))}${x.fack?'. Har bilen förvaringsfack i golvet, fråga bilens tillverkare först':''}.${x.kom?' Tillverkarens anmärkning: '+esc(x.kom)+'.':''}`:'Inte godkänd i den här bilen.'} <a href="${esc(x.kalla)}" target="_blank" rel="noopener">Se listan</a></span></li>`).join('')}</ul><p class="hint">Basen köps separat. Babyskyddet ska alltid sitta bakåtvänt, och aldrig framför en aktiverad krockkudde.</p></div>`;
     else h+=`<div class="bil-svar no"><b>${esc(sb(s))} har inte godkänt någon av baserna i ${namn}</b><p>Det står i ${esc(sb(s))}s lista. Fråga butiken eller ${esc(sb(s))} innan ni köper.</p></div>`;
    }
-  }else{h+=`</div>`;if(b0.k==='saknas')h+=`<div class="bil-svar info"><b>Er bil finns inte på ${esc(sb(s))}s lista</b><p>Det betyder inte att den inte passar. Listan är äldre och nyare bilar saknas ofta. ${esc(sb(s))} skriver att ni då ska kolla bilens instruktionsbok eller fråga tillverkaren. Står det att en plats är i-Size-godkänd fungerar en i-Size-bas där.</p></div>`;}
+  }else{h+=`</div>`;if(b0.k==='saknas')h+=`<div class="bil-svar info"><b>Er bil finns inte på ${esc(sb(s))}s lista</b><p>Det betyder inte att den inte passar, bara att ${esc(sb(s))} inte har testat den. Kolla bilens instruktionsbok eller fråga ${esc(sb(s))}. Står det att en plats är i-Size-godkänd fungerar en i-Size-bas där.</p></div>`;}
  }else h+=`</div>`;
  return h+`</div>`;
 }

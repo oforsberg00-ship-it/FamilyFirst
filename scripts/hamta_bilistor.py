@@ -35,7 +35,9 @@ LISTOR = [
 # Kända bilmärken, för att dela "Volkswagen Golf VII" i märke och modell. Längsta först.
 MARKEN = sorted("""Abarth|Aiways|Alfa Romeo|Alpine|Aston Martin|Audi|Bentley|BMW|BYD|Cadillac|Chevrolet|Chrysler|Citroën|Citroen|Cupra|Dacia|Daewoo|Daihatsu|Dodge|DS|DS Automobiles|Ferrari|Fiat|Fisker|Ford|Genesis|Honda|Hongqi|Hyundai|Infiniti|Isuzu|Jaguar|Jeep|Kia|Lada|Lamborghini|Lancia|Land Rover|Range Rover|Lexus|Lotus|Lucid|Lynk & Co|Maserati|Maxus|Mazda|Mercedes-Benz|Mercedes|MG|Mini|MINI|Mitsubishi|NIO|Nissan|Opel|Vauxhall|Peugeot|Polestar|Porsche|Renault|Rover|Saab|Seat|SEAT|Skoda|Škoda|Smart|smart|SsangYong|KGM|Subaru|Suzuki|Tesla|Toyota|VW|Volkswagen|Volvo|Xpeng|Zeekr|Leapmotor|Omoda|Jaecoo|Ora|GWM|Voyah|Lucid""".split("|"), key=len, reverse=True)
 NORM_MARKE = {"VW": "Volkswagen", "Citroen": "Citroën", "Mercedes": "Mercedes-Benz", "MINI": "Mini", "SEAT": "Seat",
-              "Škoda": "Skoda", "smart": "Smart", "DS Automobiles": "DS", "Vauxhall": "Opel"}
+              "Škoda": "Skoda", "smart": "Smart", "DS Automobiles": "DS", "Vauxhall": "Opel",
+              "Opel/Vauxhall": "Opel", "Landrover": "Land Rover", "CHERY": "Chery", "ZEEKR": "Zeekr",
+              "Saic Maxus": "Maxus"}
 
 AR = r"(?:19|20)\d\d"
 # En rad i Joies lista: "SB! C4 Picasso (2014>) • ! X ! XXX" eller "Golf VII (2012 - 2020) • • X • - - -"
@@ -103,6 +105,37 @@ def tolka_joie_pdf(pdf):
     return alla, okanda
 
 
+def tolka_besafe_pdf(pdf):
+    """BeSafe: tabell med märke (bara på första raden), modell, första produktionsår och godkända platser.
+    Platser med * kan ha förvaringsfack i golvet. Ett slutår finns inte, så en modells rad gäller fram
+    till året då nästa rad för samma modell börjar."""
+    rader, okanda, marke = [], [], None
+    for sida in pdf.pages:
+        for tab in sida.extract_tables():
+            for r in tab:
+                if not r or len(r) < 4 or (r[0] or "").startswith("Car manufacturer"):
+                    continue
+                m, modell, ar_, pl = [(x or "").replace("\n", " ").strip() for x in r[:4]]
+                if m:
+                    marke = NORM_MARKE.get(m, m)
+                if not (marke and modell and re.fullmatch(AR, ar_)):
+                    if any(r):
+                        okanda.append(" | ".join(x or "" for x in r))
+                    continue
+                platser = sorted({int(x) for x in re.findall(r"\d", pl)})
+                modell = re.sub(r"^([A-Z]{1,3}) (\d{2,3})\b", r"\1\2", modell)  # "XC 60" -> "XC60"
+                rader.append({"marke": marke, "modell": modell, "fran": int(ar_), "till": None, "platser": platser,
+                              "golvfack": "*" in pl, "satt": "isofix"})
+    grupper = {}
+    for b in rader:
+        grupper.setdefault((b["marke"], b["modell"].lower()), []).append(b)
+    for g in grupper.values():
+        g.sort(key=lambda b: b["fran"])
+        for a, b in zip(g, g[1:]):
+            a["till"] = b["fran"]
+    return rader, okanda
+
+
 def main():
     resultat = {"om": "Officiella bilistor från tillverkarna. Plats 1 = framsätet bredvid föraren, 2 = bak vänster, "
                       "3 = bak mitten, 4 = bak höger (enligt tillverkarens bild i listan).",
@@ -118,7 +151,7 @@ def main():
             continue
         with pdfplumber.open(fil) as pdf:
             text = "\n".join((p.extract_text() or "") for p in pdf.pages)
-            rader, okanda = tolka_joie_pdf(pdf) if L["format"] == "joie" else ([], [])
+            rader, okanda = tolka_joie_pdf(pdf) if L["format"] == "joie" else tolka_besafe_pdf(pdf)
             if L["format"] == "besafe":
                 # Spara tabellerna så att tolkningen kan skrivas mot verklig struktur.
                 (UT / "ra" / f"{L['id']}.tabeller.json").write_text(json.dumps(
