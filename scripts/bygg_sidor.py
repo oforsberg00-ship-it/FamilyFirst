@@ -465,6 +465,9 @@ def bygg_guide() -> None:
 _bj = SITE / "bilar.json"
 BILAR = json.loads(_bj.read_text(encoding="utf-8")) if _bj.exists() else {"baser": {}}
 BILBAS = json.loads(re.search(r"/\*BILBAS\*/(.*?)/\*/BILBAS\*/", INDEX, re.S).group(1))
+for _s, _bb in BILAR.get("skydd", {}).items():
+    BILBAS.setdefault(_s, [])
+    BILBAS[_s] += [b for b in _bb if b not in BILBAS[_s]]
 KAROSS = r"suv|sedan|kombi|halvkombi|cabriolet|cabrio|coup[ée]|crossover/cuv|crossover|cuv|mpv|fastback|pickup|van|hatch|hatchback|estate|saloon|limousine|\d ?dr|mk ?\d+"
 
 
@@ -566,7 +569,8 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
                 continue
             sedda.add(k)
             namn = r[1] if bil_stada(r[1]) != sd["namn"] else ""
-            txt = (f"Godkänd på {plats_text(r[4])}" if r[4] else "Inte godkänd i den här bilen")
+            txt = ("Godkänd i bilen. Tillverkaren anger inte vilka platser, se bilens instruktionsbok" if r[4] == [0]
+                   else f"Godkänd på {plats_text(r[4])}" if r[4] else "Inte godkänd i den här bilen")
             extra = (". Har bilen förvaringsfack i golvet, fråga bilens tillverkare först" if len(r) > 5 and r[5] else "")
             extra += (f". Tillverkarens anmärkning: {r[6]}" if len(r) > 6 and r[6] else "")
             li.append(f'<li class="{"ja" if r[4] else "nej"}"><b>{e(ar_text(r[2], r[3]))}{(" · " + e(namn)) if namn else ""}</b>{e(txt + extra)}.</li>')

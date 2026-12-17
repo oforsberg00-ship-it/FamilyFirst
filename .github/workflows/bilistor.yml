@@ -49,10 +49,14 @@ jobs:
           git commit -qm "Bilistor $(date -u +%F)" || echo "inga ändringar"
           git push -q origin bilistor
       - name: Hämta Britax Fit Finder (tar en stund, behåller förra om det misslyckas)
-        if: github.event_name != 'push' || contains(github.event.head_commit.message, 'britax')
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[britax]')
         continue-on-error: true
         run: python scripts/hamta_britax.py /tmp/britax && cp /tmp/britax/britax.json bilistor/britax.json
-      - name: Tolka igen med Britax
+      - name: Hämta Maxi-Cosi Car Seat Advisory Tool (behåller förra om det misslyckas)
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[maxicosi]')
+        continue-on-error: true
+        run: python scripts/hamta_maxicosi.py /tmp/maxicosi && cp /tmp/maxicosi/maxicosi.json bilistor/maxicosi.json
+      - name: Tolka igen med Britax och Maxi-Cosi
         run: python scripts/hamta_bilistor.py bilistor
       - name: Spara igen
         run: |
