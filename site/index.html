@@ -963,7 +963,7 @@ function platsTxt(p){const h=n=>p.includes(n),t=[];
 function bilBox(s){
  const baser=(BILBAS[s]||[]).filter(b=>!BIL||((BIL.baser[b]||{}).bilar||[]).length);
  if(!baser.length&&(BIL||!BILBAS[s]))return `<details class="opt bil"><summary><b>Passar ${esc(s)} i er bil?</b><span>Kolla tillverkarens lista över bilar.</span></summary><p>Vi har inte läst in ${esc(sb(s))}s lista över bilar än. Ni hittar den hos ${esc(sb(s))} eller i bruksanvisningen. Står er bil inte med, kolla bilens instruktionsbok.</p></details>`;
- if(!BIL){if(!bilLaddar){bilLaddar=true;fetch('bilar.json').then(r=>r.ok?r.json():null).then(j=>{BIL=j||{baser:{}};renderTool()}).catch(()=>{BIL={baser:{}};renderTool()})}return `<div class="bil"><h3>Passar babyskyddet i er bil?</h3><p class="hint">Hämtar ${esc(sb(s))}s lista över bilar…</p></div>`}
+ if(!BIL){if(!bilLaddar){bilLaddar=true;fetch('bilar.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{BIL=j||{baser:{}};renderTool()}).catch(()=>{BIL={baser:{}};renderTool()})}return `<div class="bil"><h3>Passar babyskyddet i er bil?</h3><p class="hint">Hämtar ${esc(sb(s))}s lista över bilar…</p></div>`}
  const rader=baser.flatMap(b=>((BIL.baser[b]||{}).bilar||[]).map(r=>({b,r})));
  const b0=st.bil||{};
  const marken=[...new Set(rader.map(x=>x.r[0]))].sort(sv);

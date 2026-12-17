@@ -75,7 +75,7 @@ jobs:
       - name: Hämta tillverkarnas bilistor (grenen bilistor)
         run: |
           if git ls-remote --exit-code --heads origin bilistor >/dev/null; then
-            git fetch -q --depth=1 origin bilistor && git show FETCH_HEAD:site_bilar.json > /tmp/bilar.json && python -c "import json;json.load(open('/tmp/bilar.json'))" && cp /tmp/bilar.json site/bilar.json || echo "behåller site/bilar.json"
+            git fetch -q --depth=1 origin bilistor && git show FETCH_HEAD:site_bilar.json > /tmp/bilar.json && python scripts/sla_ihop_bilar.py /tmp/bilar.json site/bilar.json || echo "behåller site/bilar.json"
           fi
       - name: Stoppa om en köpknapp pekar på en okontrollerad sida
         run: python scripts/kolla_kopknappar.py
