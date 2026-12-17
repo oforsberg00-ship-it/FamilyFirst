@@ -895,10 +895,10 @@ function bodySkydd(){
  const us=Object.fromEntries(vs.map(v=>[v,begagnat(l=>l.vagn===v)]));
  const sorted=[...vs].sort((a,b)=>us[b].n-us[a].n||sv(a,b));
  const show=st.allv?sorted:sorted.slice(0,8);
- h=`<h2 class="q">${vs.length?`${vs.length} ${vs.length===1?'vagn passar':'vagnar passar'} ${esc(s)}`:`Vi hittar ingen vagn för ${esc(s)} än`}</h2><p class="hint">${vs.length?'Välj den vagn ni är intresserade av, så visar vi exakt vad ni behöver köpa.':'Ingen tillverkare har listat det här babyskyddet för någon av vagnarna i guiden.'}</p>`;
+ h=`<h2 class="q">${vs.length?`${vs.length} ${vs.length===1?'vagn passar':'vagnar passar'} ${esc(s)}`:`Vi hittar ingen vagn för ${esc(s)} än`}</h2><p class="hint">${vs.length?'Välj den vagn ni vill ha. I nästa steg ser ni allt som behöver köpas, adaptern också.':'Ingen tillverkare har listat det här babyskyddet för någon av vagnarna i guiden.'}</p>`;
  h+=`<div id="opt1">`;
  if(vs.length){
-  h+=`<div class="vkort-lista">${show.map(v=>{const r=match(v,s);const u=us[v];const p=nyProd('vagn',v);return `<button type="button" class="vkort" data-visa="${esc(v)}"><span class="vk-namn">${esc(v)}</span><span class="vk-rad">${noAd(r)?'Ingen adapter behövs':'Adapter: '+esc(r.a)+(r.p?' · '+esc(r.p)+' kr':'')}</span><span class="vk-rad">${p?'Säljs ny':'Säljs bara begagnad'}${u.n?` · ${u.n} begagnade just nu${u.min?', från '+kronor(u.min):''}`:''}</span><span class="vk-go">Visa vad ni behöver <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`}).join('')}</div>${vs.length>8?`<div class="actions"><button class="btn ghost" data-allv="1">${st.allv?'Visa färre':'Visa alla '+vs.length+' vagnar'}</button></div>`:''}`;
+  h+=`<div class="vkort-lista">${show.map(v=>{const r=match(v,s);const u=us[v];const p=nyProd('vagn',v);const adOk=!/tradera/.test(buyUrl(r));return `<button type="button" class="vkort" data-visa="${esc(v)}"><span class="vk-typ">Barnvagn</span><span class="vk-namn">${esc(v)}</span><span class="vk-kop"><span class="vk-rad"><b>Ny:</b> ${p?'finns hos '+esc(shop(p.u).replace(/^Köp hos |^Till produkten hos /,'')):'går inte att köpa ny i Sverige just nu'}</span><span class="vk-rad"><b>Begagnad:</b> ${u.n?`${u.n} annonser just nu${u.min?', från '+kronor(u.min):''}`:'inga annonser just nu'}</span></span><span class="vk-ad">${noAd(r)?'✓ Babyskyddet passar direkt, ingen adapter behövs':(medf(r)?'✓ Adaptern följer med vagnen':'+ Behöver en adapter'+(r.p&&adOk?' (cirka '+esc(r.p)+' kr)':''))}</span><span class="vk-go">Välj den här vagnen <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`}).join('')}</div>${vs.length>8?`<div class="actions"><button class="btn ghost" data-allv="1">${st.allv?'Visa färre':'Visa alla '+vs.length+' vagnar'}</button></div>`:''}`;
  }
  h+=`</div><div class="sharebar"><button class="btn sharebtn" data-share="babyskydd/${slug(s)}/" data-sharetext="${esc(`Vagnarna som passar ${s}, enligt tillverkarna:`)}">${SHARE_IC} Dela listan</button><span>Skicka listan till den som ska köpa vagnen.</span></div>`;
  h+=`<details class="opt" id="opt2"${st.annons||(st.calc&&(st.calc.vp||st.calc.pp))?' open':''}><summary><b>Funderar ni på att sälja babyskyddet i stället?</b><span>Många säljer babyskyddet och köper ett paket med vagn, babyskydd och adapter.</span></summary><h3>Sälj babyskyddet och köp ett paket</h3><p class="lead">Många säljer babyskyddet när de köper vagn och tar ett paket med vagn, babyskydd och adapter. Då kan ni få tillbaka en del av pengarna.</p>`;
@@ -1448,6 +1448,12 @@ footer{background:#0b2a27}
 @media(max-width:560px){.prog-bar li:not(.cur) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.prog-bar button{grid-template-columns:auto minmax(0,1fr)}
 .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tiles button{min-height:64px;padding:10px 12px}
 .kop .kacts .btn{width:100%;justify-content:center}}
+.vk-typ{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.vkort .vk-namn{font:800 21px/1.2 Nunito,sans-serif;margin-bottom:6px}
+.vk-kop{display:grid;gap:2px}
+.vk-kop .vk-rad b{color:var(--ink)}
+.vk-ad{margin-top:8px;padding-top:10px;border-top:1px solid var(--line);font-size:14.5px;color:var(--soft)}
+.vk-go{margin-top:6px}
 </style>
 </body>
 </html>
