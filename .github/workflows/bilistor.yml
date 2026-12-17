@@ -40,13 +40,21 @@ jobs:
             git -C bilistor checkout -q --orphan bilistor
             git -C bilistor rm -rq --cached . && find bilistor -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           fi
+      - name: Hämta och tolka listorna
+        run: python scripts/hamta_bilistor.py bilistor
+      - name: Spara på grenen bilistor
+        run: |
+          cd bilistor
+          git add -A
+          git commit -qm "Bilistor $(date -u +%F)" || echo "inga ändringar"
+          git push -q origin bilistor
       - name: Hämta Britax Fit Finder (tar en stund, behåller förra om det misslyckas)
         if: github.event_name != 'push' || contains(github.event.head_commit.message, 'britax')
         continue-on-error: true
         run: python scripts/hamta_britax.py /tmp/britax && cp /tmp/britax/britax.json bilistor/britax.json
-      - name: Hämta och tolka listorna
+      - name: Tolka igen med Britax
         run: python scripts/hamta_bilistor.py bilistor
-      - name: Spara på grenen bilistor
+      - name: Spara igen
         run: |
           cd bilistor
           git add -A
