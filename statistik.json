@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-18T18:57:04+00:00",
- "aktiva_totalt": 1480,
- "avslutade_totalt": 287,
+ "uppdaterad": "2026-12-18T22:50:25+00:00",
+ "aktiva_totalt": 1479,
+ "avslutade_totalt": 307,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -172,27 +172,27 @@
    "median_dagar_till_salj": null
   },
   "kategori:adaptrar": {
-   "aktiva_nu": 56,
-   "median_pris_aktiva": 238,
-   "antal_priser_aktiva": 56,
-   "avslutade": 12,
-   "salda": 4,
-   "andel_salda": 0.33,
+   "aktiva_nu": 55,
+   "median_pris_aktiva": 250,
+   "antal_priser_aktiva": 55,
+   "avslutade": 14,
+   "salda": 5,
+   "andel_salda": 0.36,
    "median_slutpris": 305,
    "slutpriser_som_ar_minstvarden": 1,
    "median_utropspris": 352,
-   "median_dagar_till_salj": 1.9
+   "median_dagar_till_salj": 2.0
   },
   "kategori:babyskydd": {
-   "aktiva_nu": 254,
+   "aktiva_nu": 252,
    "median_pris_aktiva": 450,
-   "antal_priser_aktiva": 254,
-   "avslutade": 55,
-   "salda": 11,
+   "antal_priser_aktiva": 252,
+   "avslutade": 59,
+   "salda": 12,
    "andel_salda": 0.2,
-   "median_slutpris": 900,
+   "median_slutpris": 945,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": 788,
+   "median_utropspris": 795,
    "median_dagar_till_salj": 1.9
   },
   "kategori:ovrigt": {
@@ -208,24 +208,24 @@
    "median_dagar_till_salj": null
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 562,
+   "aktiva_nu": 566,
    "median_pris_aktiva": 180,
-   "antal_priser_aktiva": 562,
-   "avslutade": 100,
+   "antal_priser_aktiva": 566,
+   "avslutade": 106,
    "salda": 23,
-   "andel_salda": 0.23,
+   "andel_salda": 0.22,
    "median_slutpris": 229,
    "slutpriser_som_ar_minstvarden": 3,
    "median_utropspris": 227,
    "median_dagar_till_salj": 1.9
   },
   "kategori:vagnar": {
-   "aktiva_nu": 606,
-   "median_pris_aktiva": 394,
-   "antal_priser_aktiva": 606,
-   "avslutade": 120,
+   "aktiva_nu": 604,
+   "median_pris_aktiva": 399,
+   "antal_priser_aktiva": 604,
+   "avslutade": 128,
    "salda": 30,
-   "andel_salda": 0.25,
+   "andel_salda": 0.23,
    "median_slutpris": 560,
    "slutpriser_som_ar_minstvarden": 1,
    "median_utropspris": 360,
@@ -412,15 +412,15 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Bugaboo Donkey 3": {
-   "aktiva_nu": 2,
-   "median_pris_aktiva": 1665,
-   "antal_priser_aktiva": 2,
-   "avslutade": 1,
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 180,
+   "antal_priser_aktiva": 1,
+   "avslutade": 2,
    "salda": 0,
    "andel_salda": 0.0,
    "median_slutpris": null,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": 850,
+   "median_utropspris": 2000,
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Bugaboo Donkey 5": {
@@ -497,14 +497,14 @@
   },
   "tillbehor_vagn:Emmaljunga NXT 3.0 / Sento": {
    "aktiva_nu": 4,
-   "median_pris_aktiva": 1245,
+   "median_pris_aktiva": 1075,
    "antal_priser_aktiva": 4,
-   "avslutade": 0,
+   "avslutade": 1,
    "salda": 0,
-   "andel_salda": null,
+   "andel_salda": 0.0,
    "median_slutpris": null,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": null,
+   "median_utropspris": 990,
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Joolz Geo 3": {
@@ -605,14 +605,14 @@
   },
   "vagn:Britax Römer Affinity 2 / Smile 2 / B-Ready": {
    "aktiva_nu": 2,
-   "median_pris_aktiva": 1550,
+   "median_pris_aktiva": 1325,
    "antal_priser_aktiva": 2,
-   "avslutade": 0,
+   "avslutade": 1,
    "salda": 0,
-   "andel_salda": null,
+   "andel_salda": 0.0,
    "median_slutpris": null,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": null,
+   "median_utropspris": 1200,
    "median_dagar_till_salj": null
   },
   "vagn:Britax Römer B-Agile Double": {
@@ -652,9 +652,9 @@
    "median_dagar_till_salj": null
   },
   "vagn:Bugaboo Butterfly (första generationen)": {
-   "aktiva_nu": 1,
-   "median_pris_aktiva": 4999,
-   "antal_priser_aktiva": 1,
+   "aktiva_nu": 2,
+   "median_pris_aktiva": 3750,
+   "antal_priser_aktiva": 2,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
