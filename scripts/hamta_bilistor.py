@@ -66,6 +66,13 @@ LISTOR = [
     {"id": "besafe-izi-twist-turn", "bas": "BeSafe iZi Twist B och iZi Turn B i-Size", "marke": "BeSafe", "format": "besafe", "typ": "bilbarnstol",
      "sida": "/en/car-seats/toddler-seats/besafe-izi-twist-i-size/", "monster": "izi-twist-b---turn-b-i-size-car-list",
      "url": "https://www.besafe.com/49901a/globalassets/inriverimages/commerce-besafe/besafe--izi-twist-b---turn-b-i-size-car-list_2026-05-01-manual-603.pdf"},
+    # Klippan (klippan.fi, "Sovituslista"). Formatet tolkas när texten har granskats.
+    {"id": "klippan-opti129", "bas": "Klippan Opti129", "marke": "Klippan", "format": "inspektera", "typ": "bilbarnstol",
+     "url": "https://www.klippan.fi/files/Userinstructions/U11040_P05_Klippan%20Opti129%20Vehiclelist.pdf"},
+    {"id": "klippan-cargo", "bas": "Klippan CarGO", "marke": "Klippan", "format": "inspektera", "typ": "bilbarnstol",
+     "url": "https://klippan.mycashflow.fi/files/documents/PROOF_U11147-P02_240429_FIX-A6.pdf"},
+    {"id": "klippan-kiss2plus", "bas": "Klippan KISS 2 Plus", "marke": "Klippan", "format": "inspektera", "typ": "bilbarnstol",
+     "url": "https://klippan.mycashflow.fi/files/documents/U10845-P02%20Vehicle%20list%20KISS2%20Plus.pdf"},
     {"id": "besafe-izi-modular-i-size-base", "bas": "BeSafe iZi Modular i-Size base", "marke": "BeSafe", "format": "besafe",
      "url": "https://www.besafe.com/globalassets/inriverimages/commerce-besafe/besafe-izi-modular-i-size-base-car-list_2026-05-01-manual-603.pdf"},
 ]
@@ -207,7 +214,12 @@ def main():
             continue
         with pdfplumber.open(fil) as pdf:
             text = "\n".join((p.extract_text() or "") for p in pdf.pages)
-            rader, okanda = tolka_joie_pdf(pdf) if L["format"] == "joie" else tolka_besafe_pdf(pdf)
+            if L["format"] == "inspektera":
+                (UT / "ra" / f"{L['id']}.tabeller.json").write_text(json.dumps(
+                    [t for p in pdf.pages[:4] for t in p.extract_tables()], ensure_ascii=False, indent=0), encoding="utf-8")
+                rader, okanda = [], []
+            else:
+                rader, okanda = tolka_joie_pdf(pdf) if L["format"] == "joie" else tolka_besafe_pdf(pdf)
             if L["format"] == "besafe":
                 # Spara tabellerna så att tolkningen kan skrivas mot verklig struktur.
                 (UT / "ra" / f"{L['id']}.tabeller.json").write_text(json.dumps(
