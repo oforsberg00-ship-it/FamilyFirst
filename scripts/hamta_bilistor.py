@@ -73,6 +73,13 @@ LISTOR = [
      "url": "https://klippan.mycashflow.fi/files/documents/PROOF_U11147-P02_240429_FIX-A6.pdf"},
     {"id": "klippan-kiss2plus", "bas": "Klippan KISS 2 Plus", "marke": "Klippan", "format": "inspektera", "typ": "bilbarnstol",
      "url": "https://klippan.mycashflow.fi/files/documents/U10845-P02%20Vehicle%20list%20KISS2%20Plus.pdf"},
+    # Nuna (nunababy.com / dl.nunababy.eu), samma upplägg som Joies listor
+    {"id": "nuna-pipa-next", "bas": "Nuna Base next (PIPA next)", "marke": "Nuna", "format": "joie",
+     "url": "https://nunababy.com/media/catalog/product/N/u/Nuna_PIPAnext_Fitting_List_FL_000034A_3222.pdf"},
+    {"id": "nuna-arra-next", "bas": "Nuna Base next (ARRA next)", "marke": "Nuna", "format": "joie",
+     "url": "https://nunababy.com/media/catalog/product/N/u/Nuna_ARRAnext_fitting_list_GL_de84.pdf"},
+    {"id": "nuna-cari-next", "bas": "Nuna CARI next", "marke": "Nuna", "format": "joie", "typ": "bilbarnstol",
+     "url": "https://dl.nunababy.eu/Instruction_Manual/GL/CARI-next/Nuna_CARInext_FitGuide_GL.pdf"},
     {"id": "besafe-izi-modular-i-size-base", "bas": "BeSafe iZi Modular i-Size base", "marke": "BeSafe", "format": "besafe",
      "url": "https://www.besafe.com/globalassets/inriverimages/commerce-besafe/besafe-izi-modular-i-size-base-car-list_2026-05-01-manual-603.pdf"},
 ]
