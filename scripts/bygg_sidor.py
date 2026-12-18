@@ -539,7 +539,8 @@ PLUSTEST_KALLA = "https://www.vti.se/en/services/laboratory-and-testing/crash-sa
 PLUSTEST = {"Axkid ONE 2": "VTI-0037", "Axkid ONE+ 2": "VTI-0037", "Axkid ONE 3": "VTI-0037", "Axkid ONE+ 3": "VTI-0037",
             "Axkid Minikid 3": "VTI-0041", "Axkid Minikid 4": "VTI-0041", "Axkid Minikid 2": "VTI-0008",
             "Axkid Minikid 1": "VTI-0008", "Axkid Movekid": "VTI-0046", "Axkid Spinkid": "VTI-0049",
-            "Axkid Spinkid 2": "VTI-0049", "Axkid Wolmax": "VTI-0018", "Britax Römer Max-Safe Pro": "VTI-0044", "Britax Römer Safe-Way M": "VTI-0044"}
+            "Axkid Spinkid 2": "VTI-0049", "Axkid Wolmax": "VTI-0018", "Britax Römer Max-Safe Pro": "VTI-0044", "Britax Römer Safe-Way M": "VTI-0044",
+            "BeSafe Stretch² och Stretch B": "VTI-0040, VTI-0042", "BeSafe Beyond² med Beyond Base": "VTI-0045"}
 
 # BIL_SIDOR[(märke, nyckel)] = {"namn": visningsnamn, "baser": {bas: [rader]}}
 BIL_SIDOR: "OrderedDict[tuple[str, str], dict]" = OrderedDict()

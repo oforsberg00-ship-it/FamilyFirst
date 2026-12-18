@@ -56,6 +56,16 @@ LISTOR = [
      "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Plenti/Joie-signature-i-plenti-fitting-list.pdf"},
     {"id": "joie-i-irvana", "bas": "Joie i-Irvana", "marke": "Joie", "format": "joie", "typ": "bilbarnstol",
      "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Irvana/Joie-carseat-i-irvana-fitting-list.pdf"},
+    # BeSafe byter filnamn när listan uppdateras. "sida" är produktsidan där aktuell fil står; URL:en slås upp vid hämtning.
+    {"id": "besafe-stretch", "bas": "BeSafe Stretch² och Stretch B", "marke": "BeSafe", "format": "besafe", "typ": "bilbarnstol",
+     "sida": "/en/car-seats/toddler-seats/besafe-stretch-2/", "monster": "stretch-b-car-list",
+     "url": "https://www.besafe.com/499020/globalassets/inriverimages/commerce-besafe/besafe-stretch-b-car-list_2026-05-04-manual-603.pdf"},
+    {"id": "besafe-beyond", "bas": "BeSafe Beyond² med Beyond Base", "marke": "BeSafe", "format": "besafe", "typ": "bilbarnstol",
+     "sida": "/en/car-seats/isofix-bases/besafe-beyond-base/", "monster": "beyond-car-list",
+     "url": "https://www.besafe.com/499023/globalassets/inriverimages/commerce-besafe/besafe-beyond-car-list_2026-05-04-manual-603.pdf"},
+    {"id": "besafe-izi-twist-turn", "bas": "BeSafe iZi Twist B och iZi Turn B i-Size", "marke": "BeSafe", "format": "besafe", "typ": "bilbarnstol",
+     "sida": "/en/car-seats/toddler-seats/besafe-izi-twist-i-size/", "monster": "izi-twist-b---turn-b-i-size-car-list",
+     "url": "https://www.besafe.com/49901a/globalassets/inriverimages/commerce-besafe/besafe--izi-twist-b---turn-b-i-size-car-list_2026-05-01-manual-603.pdf"},
     {"id": "besafe-izi-modular-i-size-base", "bas": "BeSafe iZi Modular i-Size base", "marke": "BeSafe", "format": "besafe",
      "url": "https://www.besafe.com/globalassets/inriverimages/commerce-besafe/besafe-izi-modular-i-size-base-car-list_2026-05-01-manual-603.pdf"},
 ]
@@ -164,11 +174,29 @@ def tolka_besafe_pdf(pdf):
     return rader, okanda
 
 
+def besafe_aktuell(L):
+    """Slår upp aktuell billista på BeSafes produktsida (samma JSON som sidan själv laddar)."""
+    url = "https://www.besafe.com" + L["sida"] + "?json=true"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (passar-det bilistor)", "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            t = r.read().decode("utf-8", "replace")
+        hit = re.findall(r"/[0-9a-f]{6}/globalassets/[^\"\\]*" + re.escape(L["monster"]) + r"[^\"\\]*\.pdf", t)
+        if hit:
+            print("BeSafe aktuell fil:", hit[0])
+            return "https://www.besafe.com" + hit[0]
+    except Exception as e:  # noqa: BLE001
+        print("kunde inte slå upp BeSafe-sidan", L["sida"], e)
+    return None
+
+
 def main():
     resultat = {"om": "Officiella bilistor från tillverkarna. Plats 1 = framsätet bredvid föraren, 2 = bak vänster, "
                       "3 = bak mitten, 4 = bak höger (enligt tillverkarens bild i listan).",
                 "hamtad": date.today().isoformat(), "baser": {}}
     for L in LISTOR:
+        if L.get("sida"):
+            L["url"] = besafe_aktuell(L) or L["url"]
         fil = UT / "ra" / f"{L['id']}.pdf"
         req = urllib.request.Request(L["url"], headers={"User-Agent": "Mozilla/5.0 (passar-det bilistor)"})
         try:
