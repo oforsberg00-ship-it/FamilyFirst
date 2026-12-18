@@ -1,5 +1,10 @@
 name: Hämta tillverkarnas bilistor
 
+# PDF-listorna (Joie, BeSafe) hämtas snabbt. Tillverkarnas verktyg (Britax, Maxi-Cosi, Axkid) tar
+# en till några timmar var, så de körs parallellt i egna jobb. Varje jobb lämnar sin fil som artefakt,
+# och sista jobbet lägger ihop allt på grenen "bilistor". Misslyckas ett verktyg ligger förra veckans fil kvar.
+# Vid push körs bara de verktyg som nämns i commit-meddelandet: [britax] [maxicosi] [axkid].
+
 on:
   schedule:
     - cron: "23 3 * * 1"    # en gång i veckan, måndag natt
@@ -19,14 +24,54 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  hamta:
+  britax:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[britax]')
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 350
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+        with: {python-version: "3.12"}
+      - run: python scripts/hamta_britax.py ut
+      - uses: actions/upload-artifact@v4
+        with: {name: britax, path: ut/britax.json, retention-days: 3}
+
+  maxicosi:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[maxicosi]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python scripts/hamta_maxicosi.py ut
+      - uses: actions/upload-artifact@v4
+        with: {name: maxicosi, path: ut/maxicosi.json, retention-days: 3}
+
+  axkid:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[axkid]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python scripts/hamta_axkid.py ut
+      - uses: actions/upload-artifact@v4
+        with: {name: axkid, path: ut/axkid.json, retention-days: 3}
+
+  spara:
+    needs: [britax, maxicosi, axkid]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
       - run: pip install -q pdfplumber
       - name: Förbered grenen bilistor
         run: |
@@ -41,29 +86,18 @@ jobs:
             git -C bilistor checkout -q --orphan bilistor
             git -C bilistor rm -rq --cached . && find bilistor -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           fi
-      - name: Hämta och tolka listorna
+      - name: Hämta verktygens filer (de som lyckades)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {path: /tmp/verktyg}
+      - name: Lägg in nya filer, behåll förra för de som saknas
+        run: |
+          for n in britax maxicosi axkid; do
+            if [ -s /tmp/verktyg/$n/$n.json ]; then cp /tmp/verktyg/$n/$n.json bilistor/$n.json; echo "ny $n"; else echo "behåller $n"; fi
+          done
+      - name: Hämta PDF-listorna och lägg ihop allt
         run: python scripts/hamta_bilistor.py bilistor
       - name: Spara på grenen bilistor
-        run: |
-          cd bilistor
-          git add -A
-          git commit -qm "Bilistor $(date -u +%F)" || echo "inga ändringar"
-          git push -q origin bilistor
-      - name: Hämta Britax Fit Finder (tar en stund, behåller förra om det misslyckas)
-        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[britax]')
-        continue-on-error: true
-        run: python scripts/hamta_britax.py /tmp/britax && cp /tmp/britax/britax.json bilistor/britax.json
-      - name: Hämta Maxi-Cosi Car Seat Advisory Tool (behåller förra om det misslyckas)
-        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[maxicosi]')
-        continue-on-error: true
-        run: python scripts/hamta_maxicosi.py /tmp/maxicosi && cp /tmp/maxicosi/maxicosi.json bilistor/maxicosi.json
-      - name: Hämta Axkids fordonslista (behåller förra om det misslyckas)
-        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[axkid]')
-        continue-on-error: true
-        run: python scripts/hamta_axkid.py /tmp/axkid && cp /tmp/axkid/axkid.json bilistor/axkid.json
-      - name: Tolka igen med Britax, Maxi-Cosi och Axkid
-        run: python scripts/hamta_bilistor.py bilistor
-      - name: Spara igen
         run: |
           cd bilistor
           git add -A

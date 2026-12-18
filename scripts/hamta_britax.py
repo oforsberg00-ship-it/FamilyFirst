@@ -24,7 +24,17 @@ BASER = [{"bas": "Britax Römer Vario Base 5Z", "pid": "1087",
          {"bas": "Britax Römer Dualfix Pro M", "pid": "1084", "typ": "bilbarnstol",
           "kalla": SAJT + "/bilbarnstolar/smabarn/dualfix-pro-m/1084.html#fitfinder"},
          {"bas": "Britax Römer Dualfix 5Z", "pid": "3047", "typ": "bilbarnstol",
-          "kalla": SAJT + "/bilbarnstolar/smabarn/dualfix-5z/3047.html#fitfinder"}]
+          "kalla": SAJT + "/bilbarnstolar/smabarn/dualfix-5z/3047.html#fitfinder"},
+         {"bas": "Britax Römer Dualfix M Plus", "pid": "9234", "typ": "bilbarnstol",
+          "kalla": SAJT + "/bilbarnstolar/smabarn/dualfix-m-plus/9234.html#fitfinder"},
+         {"bas": "Britax Römer Swingfix M Plus", "pid": "9237", "typ": "bilbarnstol",
+          "kalla": SAJT + "/bilbarnstolar/smabarn/swingfix-m-plus/9237.html#fitfinder"},
+         {"bas": "Britax Römer Swivel Grow Max Air", "pid": "9258", "typ": "bilbarnstol",
+          "kalla": SAJT + "/bilbarnstolar/baby/swivel-grow-max-air/9258.html#fitfinder"},
+         {"bas": "Britax Römer Swivel 2", "pid": "9252", "typ": "bilbarnstol",
+          "kalla": SAJT + "/bilbarnstolar/smabarn/swivel-2/9252.html#fitfinder"},
+         {"bas": "Britax Römer Safe-Way M", "pid": "1755", "typ": "bilbarnstol",
+          "kalla": SAJT + "/bilbarnstolar/smabarn/safe-way-m/1755.html#fitfinder"}]
 PAUS = 0.35
 HDR = {"User-Agent": "Mozilla/5.0 (passar-det bilistor; kontakt via github.com/oforsberg00-ship-it)",
        "X-Requested-With": "XMLHttpRequest", "Accept": "application/json, text/html"}

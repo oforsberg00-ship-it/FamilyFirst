@@ -62,6 +62,7 @@ def main():
     if not marken:
         sys.exit("inga bilmärken")
     baser = {}
+    stolar = {}
     antal = 0
     for b in marken:
         bid = varden(b).get("car_brand_id")
@@ -89,13 +90,22 @@ def main():
                     post = baser.setdefault(bas, {"marke": "Maxi-Cosi", "kalla": KALLA, "bilar": [], "skydd": skydd})
                     # Plats 0 = Maxi-Cosi anger inte vilka platser.
                     post["bilar"].append([mk, modell, fran, till, [0], 0])
+                # Bilbarnstolar för småbarn (Maxi-Cosis åldersgrupp 2), med eller utan bas.
+                for p in hamta("car_products", brand="MC", car_id=cid, age_category=2).get("product_results", []):
+                    namn = re.sub(r"\s+", " ", p.get("carseat_name", "")).strip()
+                    if not namn:
+                        continue
+                    delar = [x.strip() for x in namn.split("&")]
+                    stol = f"Maxi-Cosi {delar[0]}" + (f" + {delar[1]}" if len(delar) > 1 else "")
+                    post = stolar.setdefault(stol, {"marke": "Maxi-Cosi", "kalla": KALLA, "typ": "bilbarnstol", "bilar": []})
+                    post["bilar"].append([mk, modell, fran, till, [0], 0])
         print(mk, "klart, bilar hittills", antal)
     skydd = {}
     for bas, v in baser.items():
         skydd.setdefault(v.pop("skydd"), []).append(bas)
-    ut = {"hamtad": time.strftime("%Y-%m-%d"), "baser": baser, "skydd": skydd}
+    ut = {"hamtad": time.strftime("%Y-%m-%d"), "baser": {**baser, **stolar}, "skydd": skydd}
     (UT / "maxicosi.json").write_text(json.dumps(ut, ensure_ascii=False), encoding="utf-8")
-    print(len(baser), "baser,", sum(len(v["bilar"]) for v in baser.values()), "rader,", len(skydd), "babyskydd")
+    print(len(baser), "baser,", sum(len(v["bilar"]) for v in baser.values()), "rader,", len(skydd), "babyskydd,", len(stolar), "bilbarnstolar")
 
 
 if __name__ == "__main__":

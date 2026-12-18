@@ -28,6 +28,34 @@ LISTOR = [
      "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Base-lx-2/Joie-carseat-i-base-lx-2-fitting-list.pdf"},
     {"id": "joie-i-base-advance", "bas": "Joie i-Base Advance", "marke": "Joie", "format": "joie",
      "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Base-Advance/Joie-carseat-i-base-advance-fittig-list.pdf"},
+    {"id": "joie-i-spin-360", "bas": "Joie i-Spin 360", "marke": "Joie", "format": "joie", "typ": "bilbarnstol",
+     "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Spin-360/Joie-carseat-i-spin-360-fitting-list.pdf"},
+    {"id": "joie-spin-360-gti", "bas": "Joie spin 360 GTi", "marke": "Joie", "format": "joie", "typ": "bilbarnstol",
+     "url": "https://dl.joiebaby.com/Instruction_Manual/GL/Spin-360-GTi/Joie-carseat-spin-360-gti-fitting-list.pdf"},
+    {"id": "joie-i-spin-multiway", "bas": "Joie i-Spin Multiway", "marke": "Joie", "format": "joie", "typ": "bilbarnstol",
+     "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Spin-Multiway/Joie-carseat-i-spin-multiway-fitting-list.pdf"},
+    {"id": "joie-i-pivot-360", "bas": "Joie i-Pivot 360", "marke": "Joie", "format": "joie", "typ": "bilbarnstol",
+     "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Pivot-360/Joie-carseat-i-pivot-360-fitting-list.pdf"},
+    {"id": "joie-i-soren", "bas": "Joie i-Soren", "marke": "Joie", "format": "joie", "typ": "bilbarnstol",
+     "url": "https://dl.joiebaby.com/Instruction_Manual/GL//i-Soren/Joie-carseat-i-soren-fitting-list.pdf"},
+    {"id": "joie-i-soren-2", "bas": "Joie i-Soren 2", "marke": "Joie", "format": "joie", "typ": "bilbarnstol",
+     "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Soren-2/Joie-carseat-i-soren-2-fitting-list.pdf"},
+    {"id": "joie-i-spin-360-max", "bas": "Joie i-Spin 360 Max", "marke": "Joie", "format": "joie", "typ": "bilbarnstol",
+     "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Spin-360-Max/Joie-carseat-i-spin-360-Max-fitting-list.pdf"},
+    {"id": "joie-i-spin-360-compact", "bas": "Joie i-Spin 360 Compact", "marke": "Joie", "format": "joie", "typ": "bilbarnstol",
+     "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Spin-360-Compact/Joie-carseat-i-spin-360-Compact-fitting-list.pdf"},
+    {"id": "joie-i-harbour-pro", "bas": "Joie i-Harbour Pro", "marke": "Joie", "format": "joie", "typ": "bilbarnstol",
+     "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Harbour-Pro/Joie-signature-i-harbour-pro-fitting-list.pdf"},
+    {"id": "joie-i-spin-xl", "bas": "Joie i-Spin XL", "marke": "Joie", "format": "joie", "typ": "bilbarnstol",
+     "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Spin-XL/Joie-signature-i-spin-xl-fitting-list.pdf"},
+    {"id": "joie-i-spin-safe", "bas": "Joie i-Spin Safe", "marke": "Joie", "format": "joie", "typ": "bilbarnstol",
+     "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Spin-Safe/Joie-carseat-i-spin-safe-fitting-list.pdf"},
+    {"id": "joie-i-harbour", "bas": "Joie i-Harbour", "marke": "Joie", "format": "joie", "typ": "bilbarnstol",
+     "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Harbour/Joie-signature-i-harbour-fitting-list.pdf"},
+    {"id": "joie-i-plenti", "bas": "Joie i-Plenti", "marke": "Joie", "format": "joie", "typ": "bilbarnstol",
+     "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Plenti/Joie-signature-i-plenti-fitting-list.pdf"},
+    {"id": "joie-i-irvana", "bas": "Joie i-Irvana", "marke": "Joie", "format": "joie", "typ": "bilbarnstol",
+     "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Irvana/Joie-carseat-i-irvana-fitting-list.pdf"},
     {"id": "besafe-izi-modular-i-size-base", "bas": "BeSafe iZi Modular i-Size base", "marke": "BeSafe", "format": "besafe",
      "url": "https://www.besafe.com/globalassets/inriverimages/commerce-besafe/besafe-izi-modular-i-size-base-car-list_2026-05-01-manual-603.pdf"},
 ]
@@ -157,7 +185,8 @@ def main():
                 (UT / "ra" / f"{L['id']}.tabeller.json").write_text(json.dumps(
                     [t for p in pdf.pages[:6] for t in p.extract_tables()], ensure_ascii=False, indent=0), encoding="utf-8")
         (UT / "ra" / f"{L['id']}.txt").write_text(text, encoding="utf-8")
-        resultat["baser"][L["bas"]] = {"marke": L["marke"], "kalla": L["url"], "bilar": rader}
+        resultat["baser"][L["bas"]] = {"marke": L["marke"], "kalla": L["url"], "bilar": rader,
+                                      **({"typ": L["typ"]} if L.get("typ") else {})}
         print(f"{L['id']}: {len(rader)} bilar, {len(okanda)} rader utan känt märke")
         for o in okanda[:25]:
             print("   ej tolkad:", o)
@@ -167,14 +196,15 @@ def main():
     for bas, v in resultat["baser"].items():
         sedda, rader = set(), []
         for b in v["bilar"]:
-            if b.get("satt", "isofix") != "isofix":
+            if b.get("satt", "isofix") != "isofix" and not v.get("typ"):
                 continue
             rad = [b["marke"], b["modell"], b["fran"], b["till"], b["platser"], 1 if b["golvfack"] else 0]
             k = json.dumps(rad, ensure_ascii=False)
             if k not in sedda:
                 sedda.add(k)
                 rader.append(rad)
-        kompakt["baser"][bas] = {"marke": v["marke"], "kalla": v["kalla"], "bilar": rader}
+        kompakt["baser"][bas] = {"marke": v["marke"], "kalla": v["kalla"], "bilar": rader,
+                                 **({"typ": v["typ"]} if v.get("typ") else {})}
     # Britax hämtas av scripts/hamta_britax.py till britax.json (samma kompakta format).
     bx = UT / "britax.json"
     if bx.exists():

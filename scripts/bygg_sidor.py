@@ -466,7 +466,9 @@ def bygg_guide() -> None:
 
 
 # ---------- Sidor per bil: vilka babyskydd (och baser) tillverkarna har godkänt i bilen ----------
-_bj = SITE / "bilar.json"
+_bj = ROOT / "data" / "bilar_alla.json"
+if not _bj.exists():
+    _bj = SITE / "bilar.json"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bilformat import packa_upp  # noqa: E402
 BILAR = packa_upp(json.loads(_bj.read_text(encoding="utf-8"))) if _bj.exists() else {"baser": {}}
@@ -537,7 +539,7 @@ PLUSTEST_KALLA = "https://www.vti.se/en/services/laboratory-and-testing/crash-sa
 PLUSTEST = {"Axkid ONE 2": "VTI-0037", "Axkid ONE+ 2": "VTI-0037", "Axkid ONE 3": "VTI-0037", "Axkid ONE+ 3": "VTI-0037",
             "Axkid Minikid 3": "VTI-0041", "Axkid Minikid 4": "VTI-0041", "Axkid Minikid 2": "VTI-0008",
             "Axkid Minikid 1": "VTI-0008", "Axkid Movekid": "VTI-0046", "Axkid Spinkid": "VTI-0049",
-            "Axkid Spinkid 2": "VTI-0049", "Axkid Wolmax": "VTI-0018", "Britax Römer Max-Safe Pro": "VTI-0044"}
+            "Axkid Spinkid 2": "VTI-0049", "Axkid Wolmax": "VTI-0018", "Britax Römer Max-Safe Pro": "VTI-0044", "Britax Römer Safe-Way M": "VTI-0044"}
 
 # BIL_SIDOR[(märke, nyckel)] = {"namn": visningsnamn, "baser": {bas: [rader]}}
 BIL_SIDOR: "OrderedDict[tuple[str, str], dict]" = OrderedDict()
@@ -617,7 +619,9 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
             if k in sedda:
                 continue
             sedda.add(k)
-            li.append(f'<li class="ja"><b>{e(ar_text(r[2], r[3]))}</b>Godkänd på {e(plats_text(r[4]))}.</li>')
+            ptxt = ("Godkänd i bilen. Tillverkaren anger inte vilka platser, se bilens instruktionsbok" if r[4] == [0]
+                    else f"Godkänd på {plats_text(r[4])}")
+            li.append(f'<li class="ja"><b>{e(ar_text(r[2], r[3]))}</b>{e(ptxt)}.</li>')
         kalla = BILAR["baser"][stol].get("kalla", "")
         pt = PLUSTEST.get(stol)
         pt_html = (f' <a class="badge ok" href="{PLUSTEST_KALLA}" target="_blank" rel="noopener" title="Godkänd i VTI:s Plustest, nr {pt}">Plustestad</a>' if pt else "")
@@ -625,11 +629,12 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
                       f'<p class="small">Källa: <a href="{e(kalla)}" target="_blank" rel="noopener">{e(BILAR["baser"][stol].get("marke", ""))}s fordonslista</a></p></div>')
     stol_html = (f'<h2>Bakåtvända bilbarnstolar i {e(bil)}</h2><p>För barn som har vuxit ur babyskyddet. "Plustestad" betyder att stolen klarat Plustestet hos VTI, ett frivilligt svenskt krocktest med högre krav på skydd av barnets nacke än lagkravet. '
                  f'Enligt tillverkarens egen lista får de här stolarna sitta i {e(bil)}:</p>' + "".join(stolar)) if stolar else ""
-    rubrik = f"Vilka babyskydd passar i {bil}?"
+    rubrik = f"Vilka babyskydd och bilbarnstolar passar i {bil}?"
     if ok:
         ingress = (f"Enligt tillverkarnas egna listor är {len(ok)} babyskydd från {(', '.join(marken[:-1]) + ' och ' + marken[-1]) if len(marken) > 1 else marken[0]} godkända i {e(bil)} "
                    f"med rätt bas. Här ser ni vilken bas, vilka platser och vilka årsmodeller.")
-        desc = f"{len(ok)} babyskydd är godkända i {bil} enligt tillverkarna: " + ", ".join(ok[:5]) + ". Se bas, platser och årsmodeller."
+        desc = (f"{len(ok)} babyskydd och {len(sd['stolar'])} bilbarnstolar är godkända i {bil} enligt tillverkarnas listor: "
+                + ", ".join(ok[:4]) + ". Se bas, platser och årsmodeller.")
     elif not sd["baser"]:
         ingress = f"Vi har inga babyskyddslistor för {e(bil)} än, men tillverkarens lista över bakåtvända bilbarnstolar finns nedanför."
         desc = f"Vilka bakåtvända bilbarnstolar som får sitta i {bil}, och på vilka platser, enligt tillverkarens lista."
@@ -661,18 +666,18 @@ def bygg_bilar() -> None:
         marken.setdefault(mk, []).append((k, sd))
         bygg_bil(mk, k, sd)
     for mk, mods in marken.items():
-        lista = "".join(f'<li><a href="{k}/">{e(sd["namn"])}<small>{len(bil_godkand(sd))} babyskydd godkända</small></a></li>' for k, sd in mods)
-        body = (f"<h1>Vilka babyskydd passar i {e(mk)}?</h1><p>Välj er {e(mk)}-modell. Vi visar vilka babyskydd och baser "
+        lista = "".join(f'<li><a href="{k}/">{e(sd["namn"])}<small>{len(bil_godkand(sd))} babyskydd · {len(sd["stolar"])} bilbarnstolar</small></a></li>' for k, sd in mods)
+        body = (f"<h1>Vilka babyskydd och bilbarnstolar passar i {e(mk)}?</h1><p>Välj er {e(mk)}-modell. Vi visar vilka babyskydd och baser "
                 f"tillverkarna har godkänt i bilen, på vilka platser och för vilka årsmodeller.</p><ul class=\"grid\">{lista}</ul>"
                 f'<p><a href="../">Alla bilmärken</a></p>')
-        sida(f"bil/{slug(mk)}/", f"Babyskydd som passar i {mk} – {NAMN}",
+        sida(f"bil/{slug(mk)}/", f"Babyskydd och bilbarnstolar som passar i {mk} – {NAMN}",
              f"Se vilka babyskydd som är godkända i {len(mods)} {mk}-modeller enligt tillverkarnas egna listor.",
              body, [("Start", ""), ("Bilar", "bil/"), (mk, None)])
     lista = "".join(f'<li><a href="{slug(mk)}/">{e(mk)}<small>{len(m)} modeller</small></a></li>' for mk, m in marken.items())
     kallor = ", ".join(sorted({marke(SKYDD_FOR_BAS[b][0]) for b in BILAR.get("baser", {}) if b in SKYDD_FOR_BAS}, key=sv_sort))
-    body = (f"<h1>Vilket babyskydd passar i er bil?</h1><p>Välj bilmärke. Uppgifterna kommer från tillverkarnas egna listor "
+    body = (f"<h1>Vilket babyskydd och vilken bilbarnstol passar i er bil?</h1><p>Välj bilmärke. Uppgifterna kommer från tillverkarnas egna listor "
             f"över bilar ({e(kallor.rsplit(', ', 1)[0] + ' och ' + kallor.rsplit(', ', 1)[1] if ', ' in kallor else kallor)}) och uppdateras varje vecka. {len(BIL_SIDOR)} bilmodeller.</p><ul class=\"grid\">{lista}</ul>")
-    sida("bil/", f"Vilket babyskydd passar i er bil? – {NAMN}",
+    sida("bil/", f"Vilket babyskydd och vilken bilbarnstol passar i er bil? – {NAMN}",
          f"Se vilka babyskydd som är godkända i {len(BIL_SIDOR)} bilmodeller enligt tillverkarnas egna listor ({kallor}).",
          body, [("Start", ""), ("Bilar", None)])
 
