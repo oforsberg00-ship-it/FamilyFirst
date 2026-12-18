@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-18T10:48:37+00:00",
- "aktiva_totalt": 1481,
- "avslutade_totalt": 244,
+ "uppdaterad": "2026-12-18T13:55:25+00:00",
+ "aktiva_totalt": 1476,
+ "avslutade_totalt": 253,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -172,9 +172,9 @@
    "median_dagar_till_salj": null
   },
   "kategori:adaptrar": {
-   "aktiva_nu": 58,
-   "median_pris_aktiva": 274,
-   "antal_priser_aktiva": 58,
+   "aktiva_nu": 59,
+   "median_pris_aktiva": 250,
+   "antal_priser_aktiva": 59,
    "avslutade": 9,
    "salda": 3,
    "andel_salda": 0.33,
@@ -184,16 +184,16 @@
    "median_dagar_till_salj": 1.7
   },
   "kategori:babyskydd": {
-   "aktiva_nu": 259,
+   "aktiva_nu": 256,
    "median_pris_aktiva": 450,
-   "antal_priser_aktiva": 259,
-   "avslutade": 50,
-   "salda": 9,
-   "andel_salda": 0.18,
-   "median_slutpris": 800,
+   "antal_priser_aktiva": 256,
+   "avslutade": 53,
+   "salda": 11,
+   "andel_salda": 0.21,
+   "median_slutpris": 900,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": 760,
-   "median_dagar_till_salj": 1.1
+   "median_utropspris": 788,
+   "median_dagar_till_salj": 1.9
   },
   "kategori:ovrigt": {
    "aktiva_nu": 1,
@@ -208,25 +208,25 @@
    "median_dagar_till_salj": null
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 543,
+   "aktiva_nu": 544,
    "median_pris_aktiva": 199,
-   "antal_priser_aktiva": 543,
-   "avslutade": 85,
+   "antal_priser_aktiva": 544,
+   "avslutade": 86,
    "salda": 18,
    "andel_salda": 0.21,
    "median_slutpris": 189,
    "slutpriser_som_ar_minstvarden": 3,
-   "median_utropspris": 202,
+   "median_utropspris": 214,
    "median_dagar_till_salj": 1.8
   },
   "kategori:vagnar": {
-   "aktiva_nu": 620,
-   "median_pris_aktiva": 394,
-   "antal_priser_aktiva": 620,
-   "avslutade": 100,
-   "salda": 24,
+   "aktiva_nu": 616,
+   "median_pris_aktiva": 388,
+   "antal_priser_aktiva": 616,
+   "avslutade": 105,
+   "salda": 25,
    "andel_salda": 0.24,
-   "median_slutpris": 1025,
+   "median_slutpris": 810,
    "slutpriser_som_ar_minstvarden": 1,
    "median_utropspris": 300,
    "median_dagar_till_salj": 1.0
@@ -519,6 +519,18 @@
    "median_utropspris": null,
    "median_dagar_till_salj": null
   },
+  "tillbehor_vagn:Silver Cross Wave / Coast": {
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 1,
+   "antal_priser_aktiva": 1,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
+   "median_dagar_till_salj": null
+  },
   "tillbehor_vagn:Stokke / Babyzen YOYO": {
    "aktiva_nu": 4,
    "median_pris_aktiva": 630,
@@ -724,9 +736,9 @@
    "median_dagar_till_salj": 1.5
   },
   "vagn:Bugaboo Fox": {
-   "aktiva_nu": 4,
-   "median_pris_aktiva": 2680,
-   "antal_priser_aktiva": 3,
+   "aktiva_nu": 5,
+   "median_pris_aktiva": 2940,
+   "antal_priser_aktiva": 4,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
