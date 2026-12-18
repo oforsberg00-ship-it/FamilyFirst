@@ -3,7 +3,7 @@ name: Hämta tillverkarnas bilistor
 # PDF-listorna (Joie, BeSafe) hämtas snabbt. Tillverkarnas verktyg (Britax, Maxi-Cosi, Axkid) tar
 # en till några timmar var, så de körs parallellt i egna jobb. Varje jobb lämnar sin fil som artefakt,
 # och sista jobbet lägger ihop allt på grenen "bilistor". Misslyckas ett verktyg ligger förra veckans fil kvar.
-# Vid push körs bara de verktyg som nämns i commit-meddelandet: [britax] [maxicosi] [axkid].
+# Vid push körs bara de verktyg som nämns i commit-meddelandet: [britax] [maxicosi] [axkid] [cybex].
 
 on:
   schedule:
@@ -63,8 +63,21 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: {name: axkid, path: ut/axkid.json, retention-days: 3}
 
+  cybex:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[cybex]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python scripts/hamta_cybex.py ut
+      - uses: actions/upload-artifact@v4
+        with: {name: cybex, path: ut/cybex.json, retention-days: 3}
+
   spara:
-    needs: [britax, maxicosi, axkid]
+    needs: [britax, maxicosi, axkid, cybex]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -92,7 +105,7 @@ jobs:
         with: {path: /tmp/verktyg}
       - name: Lägg in nya filer, behåll förra för de som saknas
         run: |
-          for n in britax maxicosi axkid; do
+          for n in britax maxicosi axkid cybex; do
             if [ -s /tmp/verktyg/$n/$n.json ]; then cp /tmp/verktyg/$n/$n.json bilistor/$n.json; echo "ny $n"; else echo "behåller $n"; fi
           done
       - name: Hämta PDF-listorna och lägg ihop allt
