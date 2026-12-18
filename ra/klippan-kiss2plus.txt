@@ -1,0 +1,383 @@
+U10845 P02
+KISS 2 Plus
+Autolista
+Fordonslista
+Vehicle List
+Lista de Coches
+Fahrzeugliste
+Каталог автомобилей
+For updated list see: www.klippan.fi
+FI Autolistassa on lueteltu kaikki autot, joihin KISS 2 Plus sopii. Autot ovat varustettu
+ECE R16 hyväksytyillä (tai vastaava) 3 piste turvavyöllä. Huomaa, että turvaistuin ei
+sovi kaikkien autojen kaikille istuimille. Automallit muuttuvat jatkuvasti, ja joissakin
+turvavyön pituutta ja istuimen tyyppiä on muutettu. Varmista aina, että KISS 2 Plus
+sopii sinun autoosi. Istuin voi asentaa 3- piste turvavyöllä tai ISOFIX- järjestelmällä
+kiinnitettynä.
+SE Fordonslistan innehåller alla bilar som KISS 2 Plus passar till. Bilarna är utrustade
+med trepunktsbälten godkända enligt ECE R16 eller motsvarande. Observera att
+stolen inte passar alla platser i alla bilar. Bilmodeller ändras kontinuerligt, i vissa fall
+med annan bälteslängd eller typ av säten. Försäkra dig därför om att KISS 2 Plus
+verkligen passar i din bil. Stolen kan monteras med trepunktsbälte eller med ISOFIX.
+UK Vehicle list contains all cars KISS 2 Plus fits. Equipped with three-point belts
+approved according to ECE R16 or equivalent. Note that the car seat does not fit all
+seats in all cars. Car models are constantly changing, in some cases with different
+belt length or type of seat. Make sure therefore that KISS 2 Plus really fit in your car.
+The seat can be fitted with three-point belt or with ISOFIX.
+DE Diese Fahrzeugliste enthält alle Autos, in denen der KISS 2 Plus Sitz angewendet
+werden kann. Sie sind mit Dreipunktgurten laut ECE R16 oder entsprechender
+Vorschrift ausgestattet. Denken Sie daran, dass der TriofixSitz nicht auf alle Autositze
+passt. Die Automodelle werden ständig verändert und in bestimmten Fällen mit
+unterschiedlichen Gurtlängen und Autositzarten versehen. Stellen Sie deshalb sicher,
+dass der KISS 2 Plus Sitz wirklich in Ihr Auto passt. Der Kindersitz kann
+Dreipunktgurten sowie ISOFIX befestigt werden.
+ES Esta lista include todos los vehículos autom´viles, en los que se puede anclar la
+silla KISS 2 Plus. Están aquipados con cinturones de tres puntos autorizados de
+conformidad con la norma ECE R16 o equivalente. Tenga en cuenta que la silla no
+cabe en todos los asientos en todos los coches. Los modelos de coches están
+cambiando constantemente, y en algunos casos la longitude del cinturón de
+seguridad y los tipos se han modificado. Por lo tanto, asegúrese de que la silla KISS 2
+Plus puede realmente adaptarse a su coche. El asiento se puede equipar con
+cinturones de dos o tres puntos o con ISOFIX.
+FR Cette liste de voiture vous présente tous les modèles compatibles avec le siège
+KISS 2 Plus. Ces voitures sont toutes équipées de ceinture Trois points en conformité
+avec la norme ECE R16 ou équivalente.
+Noter que le siège Triofix ne peut pas s’installer dans toutes les voitures. Les
+modèles de voitures changent constamment, et dans certains cas la longueur des
+ceintures et des sièges peuvent varier.
+Veuillez donc vous assurer que le KISS 2 Plus peut s’installer dans votre voiture. Le
+siège peut être installé avec la ceinture deux ou trois points et l’ISOFIX
+RU В каталоге машин указаны все машины которым подходит KISS 2 Plus. Они
+оснащены 3- точечными ремнями на которые есть сертификат ECE R16 или
+соответствующий ему. Обрати внимание, что автокресло не подходит на все
+сиденья указанных в каталоге машин. Марки машин меняются и в каком-то
+случае может измениться длина ремня безопасности или форма сиденья
+машины. Проверь, что KISS 2 Plus действительно подходит для твоей машины.
+Автокресло можно установить 3-точечными ремнями или креплением ISOFIX
+Mikäli autosi ei löydy listalta
+Om er bil inte finns i fordonslistan.
+If your car is not mentioned in the vehicle list
+Si su vehículo no aparece en la lista de vehículos compatibles
+Mass group categories
+0+ 1
+Seating positions
+Rear facing Forward facing
+Up to 13 kg (29lbs) 9-18 kg (20-40lbs)
+Size class
+Front seat Not ISOFIX equipped
+Seat type
+Rear outboard seat Size class C, D, E1 A, B, B1, C, D1
+Isofix Seat type IL2 IL, IUF3
+Size class
+Rear centre seat Not ISOFIX equipped
+Seat type
+FI: Mikäli autosi ei löydy listalta, tarkista auton käsikirjasta minkä tyyppinen Isofix istuin soveltuu
+siihen. Auton käsikirjasta löytyy esim. yllä oleva taulukko. KISS 2 Plus soveltuu autoihin joissa on
+C ryhmän Isofix-kiinnitys.
+SE: Om inte er bilmodell finns på fordonslistan så kolla i bilens handbok vilken typ av ISOFIX
+barnstol passar er bil. I bilens handbok finns t.ex. en tabell enligt ovan.
+KISS 2 Plus passar bilar med ISOFIX klass: C
+UK: If your car is not on the list, check the vehicle manual for the type of Isofix seat suitable for
+it. In the manual there can be found a table like above. KISS 2 Plus is suitable for cars with Isofix
+grp C type of attachment.
+ES: Si su coche no está en la lista, compruebe en el manual del fabricante el tipo de isofix
+compatible con el vehículo. En el manual puede encontrar una tabla como la mostrada aquí. KISS
+2 Plus es compatible con vehículos equipados con isofix de tipo C
+FR: Si votre véhicule n’est pas dans la liste, veuillez consulter le manuel d’utilisation de
+l’automobile qui indique le type d’isofix compatible avec celle ci.
+Vous trouverez dans le manuel des indications comme ci dessous.
+KISS 2 Plus est compatible avec des véhicules équipés en isofix de type C
+CZ: Pokud vaše auto není na seznamu, podívejte se do návodu k vozidlu. Tam je uvedeno, jaký
+typ Isofixové sedačky je do něj vhodný. KISS 2 Plus je vhodný pro auta s Isofixovým typem
+připojení skupin C.
+
+ISOFIX 3P BELT
+Selkä meno-suuntaan Selkä meno-suuntaan
+Ryggen i färdrikt-ning Ryggen i färdrikt-ning
+Rearward faced Rearward faced
+0-18 KG 0-18 KG
+Alfa Romeo
+159 2 , 4 2 , 4
+159 Sportwagon 2 , 4 2 , 4
+Giuletta 2 , 4 2 , 4
+Mito 2 , 4 2 , 4
+Audi
+A1 2 , 4 1 , 2 , 4
+A1 Sportback 1 , 2 , 4 1 , 2 , 4
+A3 Sportback 2 , 4
+A4 1 , 2 , 4 1 , 2 , 4
+A4 Allroad Quattro 1 , 2 , 4 1 , 2 , 4
+A4 Avant 1 , 2 , 4 1 , 2 , 4
+A5 Coupe 1 ,2 , 4 1 , 2 , 4
+A5 Sportback 1 , 2 , 4 1 , 2 , 4
+A6 1 , 2 , 4 1 , 2 , 4
+A6 Avant 1 , 2 , 4 1 , 2 , 4
+A7 Sportback 1 , 2 , 4 1 , 2 , 4
+Q3 1 , 2 , 4 1 , 2 , 4
+Q5 1 , 2 , 4 1 , 2 , 4
+Q7 1 , 2 , 4 1 , 2 , 4
+BMW
+1 series 2 , 4 2 , 4
+2 series 1 , 2 , 4 1 , 2 , 4
+3 series 2 , 4 2 , 4
+3 series Touring 2 , 4 2 , 4
+4 series 2 , 4 2 , 4
+5 series 2 , 4 1 , 2 , 4
+5 series Touring 2 , 4 1 , 2 , 4
+5 GT 2 , 4 1 , 2 , 4
+X1 2 , 4 1 , 2 , 4
+X3 2 , 4 1 , 2 , 4
+X4 2 , 4 1 , 2 , 4
+X5 2 , 4 1 , 2 , 4
+Chevrolet
+Aveo 1 , 2 , 4 1 , 2 , 4
+Captiva 2 , 4 1 , 2 , 3 , 4
+Cruze 2 , 4 1 , 2 , 4
+Orlando 2 , 4 1 , 2 , 3 , 4
+Spark 2 , 4 1 , 2 , 3 , 4
+Citroen
+Berlingo 2 , 4 1 , 2 , 4
+C1 2 , 4 1 , 2 , 4
+C3 2 , 4 1 , 2 , 4
+C3 Picasso 2 , 4 1 , 2 , 3 , 4
+DS3 2 , 4 1 , 2 , 4
+DS3 Cabrio 2 , 4 1 , 2 , 4
+C4 2 , 4 1 , 2 , 4
+C4 Cactus 2 , 4 1 , 2 , 4
+C4 Picasso 3 1 , 3
+DS4 2 , 4 1 , 2 , 4
+Grand C4 Picasso 2 , 4 1 , 3
+C5 2 , 4 1 , 2 , 4
+C5 Tourer 2 , 4 1 , 2 , 4
+DS5 2 , 4 1 , 2 , 3 , 4
+Jumper 1
+Jumpy 1
+Dacia
+Duster 2 , 4 1 , 2 , 4
+Logan MVC 2 , 4 1 , 2 , 3 , 4
+Sandero 2 , 4 1 , 2 , 3 , 4
+Fiat
+500 2 , 4 2 , 4
+Bravo 2 , 4 1 , 2 , 4
+Doblo 1
+Doblo 5-seats 2 , 4 2 , 3 ,4
+Fiorino 1
+Freemont 2 , 3 , 4 2 , 3 , 4 , 5 ,6
+Panda 2 , 4 2 , 4
+Punto 2 , 4 2 , 4
+Scudo 1
+Ford
+B-Max 2 , 4 2 , 4
+C-Max 2 , 4 2 , 4
+Connect 1
+Fiesta 2 , 4 2 , 4
+Focus 2 , 4 2 , 4
+Focus Wagon 2 , 4 2 , 4
+Galaxy 3 3 , 5 , 6
+Grand C-Max 2 , 4 2 , 3 , 4 , 5 , 6
+KA 2 , 4 2 , 4
+Kuga 2 , 4 2 , 3 , 4
+Mondeo 2 , 4 2 , 4
+Mondeo Wagon 2 , 4 2 , 4
+S-Max 2 , 4 2 , 4
+Tourned 2 , 4 2 , 4
+Transit 1
+Honda
+Accord 2 , 4 1 , 2 , 4
+Accord Tourer 2 , 4 1 , 2 , 4
+Civic 2 , 4 2 , 3 , 4
+Civic Sedan 2 , 4 2 , 3 , 4
+Civic Tourer 2 , 4 2 , 4
+CR-V 2 , 4 2 , 3 , 4
+CRZ 1
+Insight 2 , 4 1 , 2 , 3 , 4
+Jazz 2 , 4 1 , 2 , 3 , 4
+Hyundai
+i20 2 , 4 1 , 2 , 3 , 4
+ix20 2 , 4 1 , 2 , 3 , 4
+i30 2 , 4 1 , 2 , 4
+i30 CW 2 , 4 1 , 2 , 4
+i40 Sedan 2 , 4 1 , 2 , 4
+i40 Wagon 2 , 4 1 , 2 , 4
+Genesis Coupe 2.,.4 2 , 4
+ix35 2 , 4 1 , 2 , 3 , 4
+Santa Fe 2 , 4 1 , 2 , 3 , 4
+ix55 2 , 4 1 , 2 , 3 , 4
+Veloster 2 , 4 1 , 2 , 4
+Jaguar
+XF 2 , 4 2 , 4
+XJ 2 , 4 2 , 4
+Jeep
+Compass 2 , 4 2 , 4
+Patriot 2 , 4 2 , 4
+Kia
+Cee`d 2 , 4 1 , 2 , 4
+Cee`d SW 2 , 4 1 , 2 , 4
+Sorento 2 , 4 1 , 2 , 4
+Soul 2 , 4 1 , 2 , 3 , 4
+Sportage 2 , 4 1 , 2 , 3 , 4
+Venga 2 , 4 1 , 2 , 3 , 4
+Land Rover
+Discovery 4 2 , 4 1 , 2 , 3 , 4
+Freelander 2 2 , 4 1 , 2 , 3 , 4
+Range Rover 2 , 4 1 , 2 , 3 , 4
+Lexus
+CT 2 , 4 1 , 2 , 4
+GS 2 , 4 1 , 2 , 4
+IS 2 , 4 1 , 2 , 4
+LS 2 , 4 1 ,2 , 4
+RX 2 , 4 1 , 2 , 3 , 4
+Mazda
+2 2 , 4 2 , 3 , 4
+3 2 , 4 2 , 4
+5 2 , 4 2 , 4
+6 2 , 4 2 , 3 , 4
+6 Wagon 2 , 4 2 , 4
+CX-5 2 , 4 1 , 2 , 3 , 4
+CX-7 2 , 4 2 , 4
+Mercedes-Benz
+A-Class 2 , 4 2 , 4
+B-Class 2 , 4 2 , 4
+C-Class 2 , 4 2 , 4
+CLS-Class 2 , 4 2 , 4
+E-Class 2 , 4 2 , 4
+G-Class 2 , 4 2 , 4
+GLK-Class 2 , 4 2 , 4
+Viano 5 , 6 5 , 6
+Mini
+Cabrio 2 , 4 1 , 2 , 4
+Contryman 2 , 4 1 , 2 , 4
+Cooper 2 , 4 1 , 2 , 4
+Clubman 2 , 4 1 , 2 , 4
+Mitsubishi
+ASX 2 , 4 1 , 2 , 3 , 4
+Colt 2 , 4 1 , 2 , 4
+iMiEV 2 , 4
+Lancer Sportback 2 , 4 2 , 4
+Outlander 2 , 4 1 , 2 , 3 , 4
+Nissan
+Juke 2 , 4 2 , 3 , 4
+Micra 2 , 4 1 , 2 , 4
+Note 2 , 4 1 , 2 , 4
+NV200 7-seats 2 , 4 1 , 2 , 3 , 4 , 5 , 6
+NV200 VAN 1
+Qashqai 2 , 4 2 , 4
+Qashqai+2 2 , 4 2 , 3 , 4
+Opel
+Antara 2 , 4 2 , 3 , 4
+Astra 2 , 4 2 , 3 , 4
+Astra ST 2 , 4 2 , 3 , 4
+Corsa 2 , 4 2 , 4
+Insignia 2 , 4 1 , 2 , 4
+Insignia ST 2 , 4 1 , 2 , 4
+Meriva 2 , 4 1 , 2 , 4
+Peugeot
+108 2 , 4 1 , 2 , 4
+206+ 2 , 4 1 , 2 , 4
+207 2 , 4 1 , 2 , 4
+208 2 , 4 1 , 2 , 4
+2008 2 , 4 1 , 2 , 4
+308 2 , 4 1 , 2 , 4
+308cc
+308SW 2 , 4 1 , 2 , 4
+3008 1 , 3
+508 2 , 4 1 , 2 , 3 , 4
+508SW 2 , 4 1 , 2 , 3 , 4
+5008 2 , 3 , 4 1 , 3
+Partner Tepee 2 , 4 1 , 2 , 3 , 4
+Renault
+Clio 2 , 4 1 , 2 , 4
+Grand Senic 1 , 3
+Laguna 2 , 4 1 , 2 , 4
+Megane 2 , 4 1 , 2 , 4
+Megane RS 2 , 4 1 , 2 , 4
+Twingo 1 , 2 , 4 1 , 2 , 4
+Saab
+*9-3 2 , 4 1 , 2 , 4
+*9-5 2 , 4 1 , 2 , 4
+Seat
+Alhambra 2 , 3 , 4 , 5 , 6 1, 2, 3, 4, 5, 6
+Altea 2 , 4 1 , 2 , 4
+Exeo 2 , 4 1 , 2 , 4
+Exeo ST 2 , 4 1 , 2 , 4
+Ibiza 2 , 4 1 , 2 , 4
+Ibiza ST 2 , 4 1 , 2 , 4
+Leon 2 , 4 1 , 2 , 4
+Leon ST 2 , 4 1 , 2 , 4
+MII 2 , 4 1 , 2 , 4
+Toledo 2 , 4 1 , 2 , 4
+Skoda
+Fabia 2 , 4 1 , 2 , 4
+Octavia 2 , 4 1 , 2 , 4
+Octavia Combi 2 , 4 1 , 2 , 4
+Superb 2 , 4 2 , 4
+Superb Combi 2 , 4 2 , 4
+Yeti 1 , 2 , 4 1 , 2 , 4
+Subaru
+Forester 2 , 4 2 , 4
+Legacy 2 , 4 2 , 4
+Legacy STW 2 , 4 2 , 4
+Outback 2 , 4 2 , 4
+WRX 2 , 4 2 , 4
+XV 2 , 4 2 , 4
+Suzuki
+Alto 2 , 4 2 , 4
+Grand Vitara 2 , 4 2 , 4
+Jimny 2 , 4
+Swift 2 , 4 1 , 2 , 4
+SX4 2 , 4 2 , 4
+Toyota
+Auris 2 , 4 1 , 2 , 4
+Avensis 2 , 4 1 , 2 , 4
+Avensis Wagon 2 , 4 1 , 2 , 4
+Aygo 2 , 4 1 , 2 , 4
+Corolla 2 , 4 1 , 2 , 3 , 4
+HiAce 1
+Land Cruiser 2 , 4 1 , 2 , 3 , 4
+Prius 2 , 4 1 , 2 , 4
+RAV4 2 , 4 1 , 2 , 4
+Urban Cruiser 2 , 4 1 , 2 , 3 , 4
+Verso 2 , 4 1 , 2 , 3 , 4
+Verso-S 2 , 4 1 , 2 , 4
+Yarris 2 , 4 1 , 2 , 3 , 4
+Volkswagen
+Beetle 2 , 4 2 , 4
+Caddy 2 , 4 1 , 2 , 4
+Golf 2 , 4 2 , 4
+Golf Plus 2 , 4 2 , 4
+Golf Variant 2 , 4 1 , 2 , 4
+Jetta 2 , 4 1 , 2 , 4
+Passat 2 , 4 1 , 2 , 4
+Passat Variant 2 , 4 1 , 2 , 4
+Passat CC 2 , 4 1 , 2 , 4
+Polo 2 , 4 1 , 2 , 4
+Sharan 2 , 3 , 4 , 5 , 6 1, 2, 3, 4, 5, 6
+Scirocco 1 , 2 , 4 1 , 2 , 4
+Tiguan 2 , 4 1 , 2 , 3 , 4
+Touran 2 , 4 1 , 2 , 3 , 4
+UP 2 , 4 1 , 2 , 4
+Volvo
+C30 2 , 4 1 , 2 , 4
+S40 2 , 4 1 , 2 , 4
+V50 2 , 4 1 , 2 , 4
+S60 2 , 4 1 , 2 , 4
+V60 2 , 4 1 , 2 , 4
+XC60 2 , 4 1 , 2 , 3 , 4
+C70 2 , 4 1
+V70 2 , 4 1 , 2 , 4
+XC70 2 , 4 1 , 2 , 4
+S80 2 , 4 1 , 2 , 4
+XC90 2 , 4 1 , 2 , 3 , 4
+
+
+BABY ON BOARD
+Passengers weight in the rear seat in a frontal impact.
+Vehicle speed 50km/h stop distance 550mm retardation 30g.
+Passengers weight 40kg x 30g = 1200kg
+Passengers weight 75 kg x 30g = 2250 kg
+- No elephants in the backseat –
+FASTEN YOUR SEATBELTS!
+Oy Klippan Ab
+Santaradantie 8
+FI-01370 VANTAA
+info@klippan.fi / +358 9 836 243 0
+www.klippan.fi
