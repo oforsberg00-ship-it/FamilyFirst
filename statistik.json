@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-17T23:52:57+00:00",
+ "uppdaterad": "2026-12-18T00:46:05+00:00",
  "aktiva_totalt": 1469,
  "avslutade_totalt": 231,
  "per_grupp": {
@@ -221,7 +221,7 @@
   },
   "kategori:vagnar": {
    "aktiva_nu": 615,
-   "median_pris_aktiva": 360,
+   "median_pris_aktiva": 370,
    "antal_priser_aktiva": 615,
    "avslutade": 93,
    "salda": 21,
