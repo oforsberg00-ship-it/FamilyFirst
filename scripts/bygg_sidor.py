@@ -253,7 +253,7 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 {'<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' if ld else ''}
 </head>
 <body>
-<header><div class="w"><a class="logo" href="{up}">{LOGO}{NAMN}</a><nav><a href="{up}#kolla">Kolla passform</a><a href="{up}bil/">Bilar</a><a href="{up}#salj">Köp och sälj</a><a href="{up}guide/">Guide</a></nav></div></header>
+<header><div class="w"><a class="logo" href="{up}">{LOGO}{NAMN}</a><nav><a href="{up}#kolla">Kolla passform</a><a href="{up}bil/">Bilar</a><a href="{up}bilbarnstol/">Bilbarnstol</a><a href="{up}#salj">Köp och sälj</a><a href="{up}guide/">Guide</a></nav></div></header>
 <main><div class="w">
 <div class="crumbs">{c}</div>
 {body}
@@ -595,7 +595,7 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
             (f'<a href="../../../babyskydd/{slug(x)}/">{e(x)}</a>' if x in SKYDD_MED_PAR else e(x)) for x in skydd)
         status = "godkänd" if any(r[4] for r in rader) else "inte godkänd"
         delar.append((marke(skydd[0]), f'<details class="box bilbas"><summary><b>{e(bas)}</b> <span class="small">{status}</span></summary>'
-                     f'<p class="small">Används med: {lankar}</p>'
+                     f'<p class="small">Används med: {lankar}. <a href="../../../stol/{slug(bas)}/">Alla bilar för {e(bas)}</a></p>'
                      f'<ul class="arlista">{"".join(li)}</ul><p class="small">Källa: <a href="{e(kalla)}" target="_blank" rel="noopener">'
                      f'{e(marke(skydd[0]))}s lista över bilar</a></p></details>'))
     kop = []
@@ -626,9 +626,9 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
         kalla = BILAR["baser"][stol].get("kalla", "")
         pt = PLUSTEST.get(stol)
         pt_html = (f' <a class="badge ok" href="{PLUSTEST_KALLA}" target="_blank" rel="noopener" title="Godkänd i VTI:s Plustest, nr {pt}">Plustestad</a>' if pt else "")
-        stolar.append(f'<div class="box bilbas"><h3>{e(stol)}{pt_html}</h3><ul class="arlista">{"".join(li)}</ul>'
+        stolar.append(f'<div class="box bilbas"><h3><a href="../../../stol/{slug(stol)}/">{e(stol)}</a>{pt_html}</h3><ul class="arlista">{"".join(li)}</ul>'
                       f'<p class="small">Källa: <a href="{e(kalla)}" target="_blank" rel="noopener">{e(BILAR["baser"][stol].get("marke", ""))}s fordonslista</a></p></div>')
-    stol_html = (f'<h2>Bakåtvända bilbarnstolar i {e(bil)}</h2><p>För barn som har vuxit ur babyskyddet. "Plustestad" betyder att stolen klarat Plustestet hos VTI, ett frivilligt svenskt krocktest med högre krav på skydd av barnets nacke än lagkravet. '
+    stol_html = (f'<h2 id="stolar">Bilbarnstolar i {e(bil)}</h2><p>För barn som har vuxit ur babyskyddet. Plustestade stolar är bakåtvända och visas först. "Plustestad" betyder att stolen klarat Plustestet hos VTI, ett frivilligt svenskt krocktest med högre krav på skydd av barnets nacke än lagkravet. '
                  f'Enligt tillverkarens egen lista får de här stolarna sitta i {e(bil)}:</p>' + "".join(stolar)) if stolar else ""
     rubrik = f"Vilka babyskydd och bilbarnstolar passar i {bil}?"
     if ok:
@@ -637,8 +637,8 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
         desc = (f"{len(ok)} babyskydd och {len(sd['stolar'])} bilbarnstolar är godkända i {bil} enligt tillverkarnas listor: "
                 + ", ".join(ok[:4]) + ". Se bas, platser och årsmodeller.")
     elif not sd["baser"]:
-        ingress = f"Vi har inga babyskyddslistor för {e(bil)} än, men tillverkarens lista över bakåtvända bilbarnstolar finns nedanför."
-        desc = f"Vilka bakåtvända bilbarnstolar som får sitta i {bil}, och på vilka platser, enligt tillverkarens lista."
+        ingress = f"Vi har inga babyskyddslistor för {e(bil)} än, men tillverkarnas listor över bilbarnstolar finns nedanför."
+        desc = f"Vilka bilbarnstolar som får sitta i {bil}, och på vilka platser, enligt tillverkarens lista."
     else:
         ingress = (f"{e(bil)} finns med på tillverkarnas listor, men ingen av baserna är godkänd i den. "
                    "Kolla bilens instruktionsbok eller fråga tillverkaren av babyskyddet.")
@@ -683,8 +683,96 @@ def bygg_bilar() -> None:
          body, [("Start", ""), ("Bilar", None)])
 
 
+def bygg_stol(namn: str, v: dict, typ: str) -> None:
+    """En sida per stol eller bas: i vilka bilar den är godkänd, enligt tillverkarens lista."""
+    rader = [r for r in v.get("bilar", []) if r[4]]
+    if not rader:
+        return
+    per_marke = OrderedDict()
+    for r in sorted(rader, key=lambda r: (sv_sort(r[0]), sv_sort(r[1]), r[2] or 0)):
+        per_marke.setdefault(r[0], []).append(r)
+    pt = PLUSTEST.get(namn)
+    pt_html = (f' <a class="badge ok" href="{PLUSTEST_KALLA}" target="_blank" rel="noopener">Plustestad ({e(pt)})</a>' if pt else "")
+    anvands = SKYDD_FOR_BAS.get(namn, [])
+    delar = []
+    for mk, rs in per_marke.items():
+        li, sedda = [], set()
+        for r in rs:
+            k = (r[1], r[2], r[3], tuple(r[4]))
+            if k in sedda:
+                continue
+            sedda.add(k)
+            ptxt = ("godkänd, se bilens instruktionsbok för plats" if r[4] == [0] else plats_text(r[4]))
+            sida_bil = BIL_SIDOR.get((mk, bil_nyckel(r[1])))
+            lank = f'../../bil/{slug(mk)}/{bil_nyckel(r[1])}/' if sida_bil else ""
+            namn_html = f'<a href="{lank}">{e(r[1])}</a>' if lank else e(r[1])
+            li.append(f"<li><b>{namn_html} ({e(ar_text(r[2], r[3]))})</b>{e(ptxt)}</li>")
+        delar.append(f'<details class="box bilbas"><summary><b>{e(mk)}</b> <span class="small">{len(li)} modeller</span></summary>'
+                     f'<ul class="arlista">{"".join(li)}</ul></details>')
+    antal = sum(len(x) for x in per_marke.values())
+    vad = "babyskyddet" if typ == "babyskydd" else "bilbarnstolen"
+    rubrik = f"I vilka bilar passar {namn}?"
+    om_bas = (f"<p>Basen används med: {', '.join(e(x) for x in anvands)}.</p>" if anvands else "")
+    body = f"""<h1>{e(rubrik)}{pt_html}</h1>
+<p>Enligt {e(v.get('marke', ''))}s egen lista är {e(namn)} godkänd i {antal} bilmodeller och årsmodeller från {len(per_marke)} bilmärken. Tryck på ett märke för att se modeller, årsmodeller och platser.</p>
+{om_bas}
+{''.join(delar)}
+<div class="warn">Står er bil inte med betyder det inte att {vad} inte passar, bara att tillverkaren inte har testat den. Kolla bilens instruktionsbok: en i-Size-märkt plats fungerar för i-Size-stolar.</div>
+<p class="small">Källa: <a href="{e(v.get('kalla', ''))}" target="_blank" rel="noopener">{e(v.get('marke', ''))}s lista över bilar</a>. Uppdateras varje vecka.</p>
+<p><a href="../">Alla stolar och baser</a> · <a href="../../bil/">Välj bil i stället</a></p>"""
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{
+        "@type": "Question", "name": rubrik, "acceptedAnswer": {"@type": "Answer", "text":
+            f"Enligt {v.get('marke', '')}s lista är {namn} godkänd i {antal} bilmodeller, bland annat "
+            + ", ".join(f"{r[0]} {r[1]}" for r in rader[:5]) + "."}}]}
+    sida(f"stol/{slug(namn)}/", f"{rubrik} – {NAMN}",
+         f"{namn} är godkänd i {antal} bilmodeller enligt {v.get('marke', '')}s egen lista. Se modeller, årsmodeller och platser.",
+         body, [("Start", ""), ("Stolar", "stol/"), (namn, None)], ld)
+
+
+def bygg_stolar() -> None:
+    grupper = {"bilbarnstol": [], "babyskydd": []}
+    for namn, v in sorted(BILAR.get("baser", {}).items(), key=lambda x: sv_sort(x[0])):
+        typ = "bilbarnstol" if v.get("typ") == "bilbarnstol" else ("babyskydd" if namn in SKYDD_FOR_BAS else None)
+        if not typ or not any(r[4] for r in v.get("bilar", [])):
+            continue
+        bygg_stol(namn, v, typ)
+        grupper[typ].append(namn)
+    def lista(ns):
+        return "".join(f'<li><a href="{slug(n)}/">{e(n)}{" <small>Plustestad</small>" if n in PLUSTEST else ""}</a></li>'
+                       for n in sorted(ns, key=lambda n: (n not in PLUSTEST, sv_sort(n))))
+    body = (f"<h1>I vilka bilar passar stolen?</h1><p>Välj bilbarnstol eller bas för babyskydd. Vi visar i vilka bilar tillverkaren har godkänt den, enligt tillverkarens egen lista.</p>"
+            f"<h2>Bilbarnstolar</h2><p class='small'>Plustestade stolar är bakåtvända och visas först.</p><ul class=\"grid\">{lista(grupper['bilbarnstol'])}</ul>"
+            f"<h2>Baser och babyskydd</h2><ul class=\"grid\">{lista(grupper['babyskydd'])}</ul>")
+    sida("stol/", f"I vilka bilar passar bilbarnstolen? – {NAMN}",
+         "Se i vilka bilar varje bilbarnstol och babyskyddsbas är godkänd, enligt tillverkarnas egna listor.",
+         body, [("Start", ""), ("Stolar", None)])
+
+
+def bygg_valj_stol() -> None:
+    """Snabbväljare: bil -> bilbarnstolar (öppnar bilsidan vid rätt avsnitt)."""
+    idx = OrderedDict()
+    for (mk, k), sd in sorted(BIL_SIDOR.items(), key=lambda x: (sv_sort(x[0][0]), sv_sort(x[1]["namn"]))):
+        if sd["stolar"]:
+            idx.setdefault(mk, []).append([sd["namn"], f"{slug(mk)}/{k}"])
+    data = json.dumps(idx, ensure_ascii=False, separators=(",", ":"))
+    body = f"""<h1>Vilken bilbarnstol passar i vår bil?</h1>
+<p>Välj er bil. Ni ser direkt vilka bilbarnstolar tillverkarna har godkänt i den, och på vilka platser. Stolar som klarat Plustestet visas först.</p>
+<div class="box"><label>Bilmärke<br><select id="vm"><option value="">Välj märke</option></select></label><br><br>
+<label>Modell<br><select id="vmod" disabled><option value="">Välj modell</option></select></label></div>
+<p><a href="../stol/">Eller välj stolen först</a></p>
+<script>
+const D={data};const vm=document.getElementById('vm'),vmod=document.getElementById('vmod');
+Object.keys(D).forEach(m=>vm.add(new Option(m,m)));
+vm.onchange=()=>{{vmod.length=1;(D[vm.value]||[]).forEach(([n,u])=>vmod.add(new Option(n,u)));vmod.disabled=!vm.value}};
+vmod.onchange=()=>{{if(vmod.value)location.href='../bil/'+vmod.value+'/#stolar'}};
+</script>"""
+    sida("bilbarnstol/", f"Vilken bilbarnstol passar i vår bil? – {NAMN}",
+         "Välj bil och se vilka bilbarnstolar tillverkarna har godkänt, med Plustestade stolar först.",
+         body, [("Start", ""), ("Bilbarnstol", None)])
+
+
 def main() -> None:
-    for d in ("passar", "babyskydd", "guide", "bil"):
+    for d in ("passar", "babyskydd", "guide", "bil", "stol", "bilbarnstol"):
         shutil.rmtree(SITE / d, ignore_errors=True)
     URLS.append(BASE)
     bygg_oversikt()
@@ -696,6 +784,8 @@ def main() -> None:
         bygg_skydd(s)
     bygg_guide()
     bygg_bilar()
+    bygg_stolar()
+    bygg_valj_stol()
     idag = date.today().isoformat()
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
