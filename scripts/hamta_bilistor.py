@@ -74,6 +74,11 @@ LISTOR = [
     {"id": "klippan-kiss2plus", "bas": "Klippan KISS 2 Plus", "marke": "Klippan", "format": "klippan", "typ": "bilbarnstol",
      "spalter": [["ISOFIX", 100, 190], ["trepunktsbälte", 190, 300]],
      "url": "https://klippan.mycashflow.fi/files/documents/U10845-P02%20Vehicle%20list%20KISS2%20Plus.pdf"},
+    # Avionaut: billistorna ligger inte längre på avionaut.com. Manualerna sparas för att se om listan finns där.
+    {"id": "avionaut-aerofix-rwf", "bas": "Avionaut AeroFIX RWF", "marke": "Avionaut", "format": "inspektera", "typ": "bilbarnstol",
+     "url": "https://avionaut.com/media/productattach/a/e/aerofix_rwf_iq_orbit_manual.pdf"},
+    {"id": "avionaut-sky", "bas": "Avionaut Sky", "marke": "Avionaut", "format": "inspektera", "typ": "bilbarnstol",
+     "url": "https://avionaut.com/media/productattach/s/k/sky_airflow_manual.pdf"},
     # Nuna (nunababy.com / dl.nunababy.eu), samma upplägg som Joies listor
     {"id": "nuna-pipa-next", "bas": "Nuna Base next (PIPA next)", "marke": "Nuna", "format": "joie",
      "url": "https://nunababy.com/media/catalog/product/N/u/Nuna_PIPAnext_Fitting_List_FL_000034A_3222.pdf"},
@@ -252,6 +257,111 @@ def tolka_klippan_pdf(pdf, spalter=None):
     return rader, okanda
 
 
+# Recaro Child Safety: samma JSON som rutan "Fahrzeugkompatibilität" på recaro-childsafety.com läser.
+# Platser enligt deras bild: 1 = fram, 2/4 = bak ytter, 3 = bak mitten, 5/7 = tredje raden ytter, 6 = mitten.
+RECARO_URL = "https://www.recaro-childsafety.com/cdn/shop/t/3/assets/hierarchical_json_structure.json"
+RECARO_KALLA = "https://www.recaro-childsafety.com/pages/fahrzeugkompatibilitat"
+RECARO_KAROSS = {"Fließheck": "Halvkombi", "Limousine": "Sedan", "Kombi": "Kombi", "SUV": "SUV", "Cabrio": "Cabriolet",
+                 "Crossover": "Crossover", "Van": "Van", "Mehrzweckfahrzeug": "MPV", "Pickup": "Pickup",
+                 "SUV-Coupe": "SUV Coupé"}
+
+
+def recaro_baser() -> dict:
+    req = urllib.request.Request(RECARO_URL, headers={"User-Agent": "Mozilla/5.0 (passar-det bilistor)"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            d = json.loads(r.read().decode("utf-8", "replace"))
+    except Exception as e:  # noqa: BLE001
+        print("KUNDE INTE HÄMTA Recaro", e)
+        return {}
+    (UT / "ra" / "recaro.json").write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    baser = {f"Recaro {p}": {"marke": "Recaro", "kalla": RECARO_KALLA, "typ": "bilbarnstol", "bilar": []}
+             for p in d.get("products", [])}
+    for b in d.get("brands", []):
+        mk = NORM_MARKE.get(b["name"], {"FIAT": "Fiat", "Citroen": "Citroën", "Rolls Royce": "Rolls-Royce"}.get(b["name"], b["name"]))
+        for m in b.get("models", []):
+            for t in m.get("types", []):
+                kar = t.get("name", "")
+                kar = "Coupé" if kar.startswith("Coup") else RECARO_KAROSS.get(kar, "")
+                modell = (m["name"].strip() + (" " + kar if kar else "")).strip()
+                for y in t.get("years", []):
+                    fran, till = ar(y.get("name", ""))
+                    for prod, pl in (y.get("compatibility") or {}).items():
+                        platser = sorted({int(x) for x in re.findall(r"[1-7]", pl or "")})
+                        if fran and platser and f"Recaro {prod}" in baser:
+                            baser[f"Recaro {prod}"]["bilar"].append([mk, modell, fran, till, platser, 0])
+    for k, v in baser.items():
+        print(k, len(v["bilar"]), "bilar")
+    return {k: v for k, v in baser.items() if v["bilar"]}
+
+
+# Swandoo: listan ligger inbäddad i sidan "Car Seat Compatibility List" på swandoo.com (JSON i sidans skript).
+# Varje stol har sju koder i platsordning 1-7 (1 = fram, 2/4 = bak ytter, 3 = bak mitten, 5-7 = tredje raden).
+# Första tecknet: 1 = passar, 0 = passar inte. Bokstaven pekar på tillverkarens anmärkning.
+SWANDOO_URL = "https://swandoo.com/pages/car-seat-compatibility-list"
+SWANDOO_STOLAR = {"Albert": ("Swandoo Albert", None), "Marie": ("Swandoo Marie", "bilbarnstol"),
+                  "Charlie": ("Swandoo Charlie", "bilbarnstol")}
+SWANDOO_ANM = {
+    "a": "kräver ISOFIX-fästen", "c": "var noga med att ISOFIX-fästet sitter rätt", "e": "framsätet är svårare att justera",
+    "f": "se manualen för hur ISOFIX-fästena nås", "h": "passar inte bilar med förvaringsfack i golvet",
+    "i": "se manualen", "j": "bara med utfyllnadsbit i golvfacket", "l": "skjut fram framsätet så långt det går",
+    "m": "bara under 1,35 m", "n": "utan ISOFIX bara med trepunktsbälte", "r": "monteras med trepunktsbälte",
+    "I": "förvaringsfack i golvet, kolla bilens instruktionsbok om stödben", "J": "stolen kan inte vridas i den här bilen",
+    "K": "brant bilsäte, kan bli mindre bekvämt för barnet",
+    "L": "svårt att lossa ISOFIX, armstödet tar plats (se manualen)",
+    "M": "monteras med trepunktsbälte; svårt att lossa ISOFIX, armstödet tar plats (se manualen)",
+}
+FACELIFT = re.compile(r"After (\d{4}) Facelift")
+
+
+def swandoo_baser():
+    req = urllib.request.Request(SWANDOO_URL, headers={"User-Agent": "Mozilla/5.0 (passar-det bilistor)"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            html = r.read().decode("utf-8", "replace")
+        i = html.index('"brands"')
+        d, _ = json.JSONDecoder().raw_decode(html[html.rindex("{", 0, i):])
+    except Exception as e:  # noqa: BLE001
+        print("KUNDE INTE HÄMTA Swandoo", e)
+        return {}, {}
+    (UT / "ra" / "swandoo.json").write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    tips = d.get("tooltips", {})
+    baser = {namn: {"marke": "Swandoo", "kalla": SWANDOO_URL, "bilar": [], **({"typ": typ} if typ else {})}
+             for namn, typ in SWANDOO_STOLAR.values()}
+    for b in d.get("brands", []):
+        mk = b["Name"].strip()
+        mk = {"Opel / Vauxhall": "Opel", "Citroen": "Citroën"}.get(mk, NORM_MARKE.get(mk, mk))
+        for m in b.get("Models", []):
+            modell = re.sub(r",\s*", " ", m["Name"]).replace("Van/Minibus", "Van").strip()
+            for y in m.get("Years", []):
+                fran, till = ar(y.get("Name", ""))
+                if not fran:
+                    continue
+                for nyckel, (namn, _) in SWANDOO_STOLAR.items():
+                    koder = y.get(nyckel) or []
+                    platser, anm = [], {}
+                    for pos, kod in enumerate(koder[:7], start=1):
+                        if not kod.startswith("1"):
+                            continue
+                        platser.append(pos)
+                        bokstav = kod[1:2]
+                        if bokstav and bokstav != "Z":
+                            fl = FACELIFT.search(tips.get(bokstav, ""))
+                            txt = SWANDOO_ANM.get(bokstav) or (f"efter faceliften {fl.group(1)}" if fl else "")
+                            if fl and "1.35" in tips.get(bokstav, ""):
+                                txt += ", bara under 1,35 m"
+                            if txt:
+                                anm.setdefault(txt, []).append(pos)
+                    if platser:
+                        rad = [mk, modell, fran, till, platser, 0]
+                        if anm:
+                            rad.append("; ".join(f"plats {', '.join(map(str, p))}: {t}" for t, p in anm.items()))
+                        baser[namn]["bilar"].append(rad)
+    for k, v in baser.items():
+        print(k, len(v["bilar"]), "bilar")
+    return {k: v for k, v in baser.items() if v["bilar"]}, {"Swandoo Albert": ["Swandoo Albert"]}
+
+
 def main():
     resultat = {"om": "Officiella bilistor från tillverkarna. Plats 1 = framsätet bredvid föraren, 2 = bak vänster, "
                       "3 = bak mitten, 4 = bak höger (enligt tillverkarens bild i listan).",
@@ -331,6 +441,11 @@ def main():
         d = json.loads(mx.read_text(encoding="utf-8"))
         kompakt["baser"].update(d.get("baser", {}))
         kompakt.setdefault("skydd", {}).update(d.get("skydd", {}))
+    kompakt["baser"].update(recaro_baser())
+    sw, sw_skydd = swandoo_baser()
+    kompakt["baser"].update(sw)
+    if "Swandoo Albert" in sw:
+        kompakt.setdefault("skydd", {}).update(sw_skydd)
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
     from bilformat import packa
     (UT / "site_bilar.json").write_text(json.dumps(packa(kompakt), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

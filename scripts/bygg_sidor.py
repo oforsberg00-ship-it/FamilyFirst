@@ -476,7 +476,7 @@ BILBAS = json.loads(re.search(r"/\*BILBAS\*/(.*?)/\*/BILBAS\*/", INDEX, re.S).gr
 for _s, _bb in BILAR.get("skydd", {}).items():
     BILBAS.setdefault(_s, [])
     BILBAS[_s] += [b for b in _bb if b not in BILBAS[_s]]
-KAROSS = r"suv|sedan|kombi|halvkombi|cabriolet|cabrio|coup[ée]|crossover/cuv|crossover|cuv|mpv|fastback|pickup|van|hatch|hatchback|estate|saloon|limousine|\d ?dr|mk ?\d+"
+KAROSS = r"suv|sedan|kombi|halvkombi|cabriolet|cabrio|coup[ée]|convertible|minibus|compact-suv|crossover/cuv|crossover|cuv|mpv|fastback|pickup|van|hatch|hatchback|estate|saloon|limousine|\d ?dr|mk ?\d+"
 
 
 def bil_stada(m: str) -> str:
