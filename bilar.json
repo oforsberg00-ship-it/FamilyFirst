@@ -1,6 +1,6 @@
 {
  "om": "Officiella bilistor från tillverkarna. Plats 1 = framsätet bredvid föraren, 2 = bak vänster, 3 = bak mitten, 4 = bak höger (enligt tillverkarens bild i listan).",
- "hamtad": "2026-12-18",
+ "hamtad": "2026-12-19",
  "baser": {
   "Joie i-Base Encore": {
    "marke": "Joie",
@@ -430232,7 +430232,3426 @@
   "Klippan Opti129": {
    "marke": "Klippan",
    "kalla": "https://www.klippan.fi/files/Userinstructions/U11040_P05_Klippan%20Opti129%20Vehiclelist.pdf",
-   "bilar": [],
+   "bilar": [
+    {
+     "marke": "Alfa Romeo",
+     "modell": "159",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Alfa Romeo",
+     "modell": "159 Sportwagon",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Alfa Romeo",
+     "modell": "Giuletta",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Alfa Romeo",
+     "modell": "Mito",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A1",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A1 Sportback",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A3",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A4",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A4 Allroad Quattro",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A4 Avant",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A5 Coupe",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A5 Sportback",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A6",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A6 Avant",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A7 Sportback",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "Q3",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "Q5",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "Q7",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "BMW",
+     "modell": "series",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "BMW",
+     "modell": "series",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "BMW",
+     "modell": "series",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "BMW",
+     "modell": "series Touring",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "BMW",
+     "modell": "series",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "BMW",
+     "modell": "series",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "BMW",
+     "modell": "series Touring",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "BMW",
+     "modell": "GT",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "BMW",
+     "modell": "X1",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "BMW",
+     "modell": "X3",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "BMW",
+     "modell": "X4",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "BMW",
+     "modell": "X5",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "Berlingo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C1",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C3",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C3 Picasso",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "DS3",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "DS3 Cabrio",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "DS4",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C4",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C4 Cactus",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C4 Picasso",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      3
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C4 Spacetourer",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "Grand C4 Picasso",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      3
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C5",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C5 Tourer",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "DS5",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "Jumper",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "Jumpy",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Chevrolet",
+     "modell": "Aveo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Chevrolet",
+     "modell": "Captiva",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Chevrolet",
+     "modell": "Cruze",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Chevrolet",
+     "modell": "Kalos",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Chevrolet",
+     "modell": "Orlando",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Chevrolet",
+     "modell": "Spark",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Chrysler",
+     "modell": "Pacifia",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Dacia",
+     "modell": "Duster",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Dacia",
+     "modell": "Logan MVC",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Dacia",
+     "modell": "Sandero",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Fiat",
+     "modell": "500 / 500L",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Fiat",
+     "modell": "Bravo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Fiat",
+     "modell": "Doblo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Fiat",
+     "modell": "Doblo 5-seats",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Fiat",
+     "modell": "Fiorino",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Fiat",
+     "modell": "Freemont",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4,
+      5,
+      7
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Fiat",
+     "modell": "Panda",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Fiat",
+     "modell": "Punto",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Fiat",
+     "modell": "Scudo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "B-Max",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "C-Max",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Connect",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Fiesta",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Focus",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Focus Tournier",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Focus Wagon",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Galaxy",
+     "fran": null,
+     "till": null,
+     "platser": [
+      3,
+      5,
+      7
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Grand C-Max",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4,
+      5,
+      7
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "KA",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Kuga",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Mondeo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Mondeo Wagon",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Ranger",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "S-Max",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Tourneo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Honda",
+     "modell": "Accord",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Honda",
+     "modell": "Accord Tourer",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Honda",
+     "modell": "Civic",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Honda",
+     "modell": "Civic Sedan",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Honda",
+     "modell": "Civic Tourer",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Honda",
+     "modell": "CR-V",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Honda",
+     "modell": "CRZ",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Honda",
+     "modell": "Insight",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Honda",
+     "modell": "Jazz",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "i20",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "ix20",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "i30",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "i30 CW",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "i40 Sedan",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "i40 Wagon",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "Genesis Coupe",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "ix35",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "Santa Fe",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "ix55",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "Veloster",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Jaguar",
+     "modell": "XF",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Jaguar",
+     "modell": "XJ",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Jeep",
+     "modell": "Compass",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Jeep",
+     "modell": "Patriot",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Kia",
+     "modell": "Cee`d",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Kia",
+     "modell": "Cee`d SW",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Kia",
+     "modell": "Ioniq",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Kia",
+     "modell": "Sedona",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Kia",
+     "modell": "Sorento",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Kia",
+     "modell": "Soul",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Kia",
+     "modell": "Sportage",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Kia",
+     "modell": "Venga",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Land Rover",
+     "modell": "Discovery",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Land Rover",
+     "modell": "Freelander",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Land Rover",
+     "modell": "Range Rover",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Lexus",
+     "modell": "CT",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Lexus",
+     "modell": "GS",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Lexus",
+     "modell": "IS",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Lexus",
+     "modell": "LS",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Lexus",
+     "modell": "RX",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Nissan",
+     "modell": "Juke",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Nissan",
+     "modell": "Micra",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Nissan",
+     "modell": "Note",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Nissan",
+     "modell": "NV200 7-seats",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Nissan",
+     "modell": "NV200 VAN",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Nissan",
+     "modell": "Qashqai",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Nissan",
+     "modell": "Qashqai+2",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Nissan",
+     "modell": "X-trail",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Mazda",
+     "modell": "Wagon",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4,
+      7
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Mazda",
+     "modell": "CX-5",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Mazda",
+     "modell": "CX-7",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Mercedes-Benz",
+     "modell": "A-Class",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Mercedes-Benz",
+     "modell": "B-Class",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Mercedes-Benz",
+     "modell": "C-Class",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Mercedes-Benz",
+     "modell": "CLS-Class",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Mercedes-Benz",
+     "modell": "E-Class",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Mercedes-Benz",
+     "modell": "G-Class",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Mercedes-Benz",
+     "modell": "GLK-Class",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Mercedes-Benz",
+     "modell": "Viano",
+     "fran": null,
+     "till": null,
+     "platser": [
+      5,
+      7
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Mini",
+     "modell": "Cabrio",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Mini",
+     "modell": "Contryman",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Mini",
+     "modell": "Cooper",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Mini",
+     "modell": "Clubman",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Mitsubishi",
+     "modell": "ASX",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Mitsubishi",
+     "modell": "Colt",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Mitsubishi",
+     "modell": "Lancer Sportback",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Mitsubishi",
+     "modell": "Outlander",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Opel",
+     "modell": "Antara",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Opel",
+     "modell": "Astra",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Opel",
+     "modell": "Astra ST",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Opel",
+     "modell": "Combo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Opel",
+     "modell": "Corsa",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Opel",
+     "modell": "Insignia",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Opel",
+     "modell": "Insignia ST",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Opel",
+     "modell": "Meriva",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Opel",
+     "modell": "Mokka",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Opel",
+     "modell": "Zafira",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "108",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "206+",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "207",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "208",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "2008",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "308",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "308cc",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "308SW",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "3008",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      3
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "508",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "508SW",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "5008",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      3
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "Expert Tepee",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "Partner Tepee",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Polestar",
+     "modell": "Polestar",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Polestar",
+     "modell": "Polestar",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Saab",
+     "modell": "*9-3",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Saab",
+     "modell": "*9-5",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Skoda",
+     "modell": "Fabia",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Skoda",
+     "modell": "Karoq",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Skoda",
+     "modell": "Kodiaq",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Skoda",
+     "modell": "Octavia",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Skoda",
+     "modell": "Octavia Combi",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Skoda",
+     "modell": "Superb",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Skoda",
+     "modell": "Superb Combi",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Skoda",
+     "modell": "Yeti",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Renault",
+     "modell": "Clio",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Renault",
+     "modell": "Grand Senic",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      3
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Renault",
+     "modell": "Laguna",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Renault",
+     "modell": "Megane",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Renault",
+     "modell": "Megane RS",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Renault",
+     "modell": "Twingo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Alhambra",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Altea",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Arona",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Ateca",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Exeo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Exeo ST",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Ibiza",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Ibiza ST",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Leon",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Leon ST",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Seat",
+     "modell": "MII",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Toledo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Subaru",
+     "modell": "Forester",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Subaru",
+     "modell": "Legacy",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Subaru",
+     "modell": "Legacy STW",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Subaru",
+     "modell": "Outback",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Subaru",
+     "modell": "WRX",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Subaru",
+     "modell": "XV",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Suzuki",
+     "modell": "Alto",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Suzuki",
+     "modell": "Grand Vitara",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Suzuki",
+     "modell": "Jimny",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Suzuki",
+     "modell": "Splash",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Suzuki",
+     "modell": "Swift",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Suzuki",
+     "modell": "SX4",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Beetle",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Caddy",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Golf",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Golf Plus",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Golf Variant",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Jetta",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Multivan T6",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Passat",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Passat Variant",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Passat CC",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Polo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Sharan",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Scirocco",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Tiguan",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Touran",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Touareg",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "UP",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Tesla",
+     "modell": "Model",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Auris",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Avensis",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Avensis Wagon",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Aygo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Corolla",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "CH-R",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "HiAce",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Land Cruiser",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Prius",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "RAV4",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Urban Cruiser",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Verso",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Verso-S",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Yaris",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "C30",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "S40",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "V50",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "S60",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "V60",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "XC60",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "C70",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "V70",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "XC70",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "S80",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "V90",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "XC90",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte"
+    }
+   ],
    "typ": "bilbarnstol"
   },
   "Klippan CarGO": {
@@ -430244,7 +433663,5574 @@
   "Klippan KISS 2 Plus": {
    "marke": "Klippan",
    "kalla": "https://klippan.mycashflow.fi/files/documents/U10845-P02%20Vehicle%20list%20KISS2%20Plus.pdf",
-   "bilar": [],
+   "bilar": [
+    {
+     "marke": "Alfa Romeo",
+     "modell": "159",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Alfa Romeo",
+     "modell": "159",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Alfa Romeo",
+     "modell": "159 Sportwagon",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Alfa Romeo",
+     "modell": "159 Sportwagon",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Alfa Romeo",
+     "modell": "Giuletta",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Alfa Romeo",
+     "modell": "Giuletta",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Alfa Romeo",
+     "modell": "Mito",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Alfa Romeo",
+     "modell": "Mito",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A1",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A1",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A1 Sportback",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A1 Sportback",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A3 Sportback",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A4",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A4",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A4 Allroad Quattro",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A4 Allroad Quattro",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A4 Avant",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A4 Avant",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A5 Coupe",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A5 Coupe",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A5 Sportback",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A5 Sportback",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A6",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A6",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A6 Avant",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A6 Avant",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A7 Sportback",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Audi",
+     "modell": "A7 Sportback",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "Q3",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Audi",
+     "modell": "Q3",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "Q5",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Audi",
+     "modell": "Q5",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Audi",
+     "modell": "Q7",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Audi",
+     "modell": "Q7",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "BMW",
+     "modell": "series",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "BMW",
+     "modell": "series",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "BMW",
+     "modell": "series",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "BMW",
+     "modell": "series",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "BMW",
+     "modell": "series",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "BMW",
+     "modell": "series",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "BMW",
+     "modell": "series Touring",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "BMW",
+     "modell": "series Touring",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "BMW",
+     "modell": "series",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "BMW",
+     "modell": "series",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "BMW",
+     "modell": "series",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "BMW",
+     "modell": "series",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "BMW",
+     "modell": "series Touring",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "BMW",
+     "modell": "series Touring",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Chevrolet",
+     "modell": "Aveo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Chevrolet",
+     "modell": "Aveo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Chevrolet",
+     "modell": "Captiva",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Chevrolet",
+     "modell": "Captiva",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Chevrolet",
+     "modell": "Cruze",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Chevrolet",
+     "modell": "Cruze",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Chevrolet",
+     "modell": "Orlando",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Chevrolet",
+     "modell": "Orlando",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Chevrolet",
+     "modell": "Spark",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Chevrolet",
+     "modell": "Spark",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "Berlingo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "Berlingo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C1",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C1",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C3",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C3",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C3 Picasso",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C3 Picasso",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "DS3",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "DS3",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "DS3 Cabrio",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "DS3 Cabrio",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C4",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C4",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C4 Cactus",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C4 Cactus",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C4 Picasso",
+     "fran": null,
+     "till": null,
+     "platser": [
+      3
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C4 Picasso",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      3
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "DS4",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "DS4",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "Grand C4 Picasso",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "Grand C4 Picasso",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      3
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C5",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C5",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C5 Tourer",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "C5 Tourer",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "DS5",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "DS5",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "Jumper",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Citroën",
+     "modell": "Jumpy",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Dacia",
+     "modell": "Duster",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Dacia",
+     "modell": "Duster",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Dacia",
+     "modell": "Logan MVC",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Dacia",
+     "modell": "Logan MVC",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Dacia",
+     "modell": "Sandero",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Dacia",
+     "modell": "Sandero",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Fiat",
+     "modell": "500",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Fiat",
+     "modell": "500",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Fiat",
+     "modell": "Bravo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Fiat",
+     "modell": "Bravo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Fiat",
+     "modell": "Doblo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Fiat",
+     "modell": "Doblo 5-seats",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Fiat",
+     "modell": "Doblo 5-seats",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Fiat",
+     "modell": "Fiorino",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Fiat",
+     "modell": "Freemont",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Fiat",
+     "modell": "Freemont",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4,
+      5,
+      7
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "B-Max",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Ford",
+     "modell": "B-Max",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "C-Max",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Ford",
+     "modell": "C-Max",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Connect",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Fiesta",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Fiesta",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Focus",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Focus",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Focus Wagon",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Focus Wagon",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Galaxy",
+     "fran": null,
+     "till": null,
+     "platser": [
+      3
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Galaxy",
+     "fran": null,
+     "till": null,
+     "platser": [
+      3,
+      5,
+      7
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Grand C-Max",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Grand C-Max",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4,
+      5,
+      7
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "KA",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Ford",
+     "modell": "KA",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Kuga",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Kuga",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Mondeo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Mondeo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Mondeo Wagon",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Mondeo Wagon",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "S-Max",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Ford",
+     "modell": "S-Max",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Tourned",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Tourned",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Ford",
+     "modell": "Transit",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Honda",
+     "modell": "Accord",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Honda",
+     "modell": "Accord",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Honda",
+     "modell": "Accord Tourer",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Honda",
+     "modell": "Accord Tourer",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Honda",
+     "modell": "Civic",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Honda",
+     "modell": "Civic",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Honda",
+     "modell": "Civic Sedan",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Honda",
+     "modell": "Civic Sedan",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Honda",
+     "modell": "Civic Tourer",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Honda",
+     "modell": "Civic Tourer",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Honda",
+     "modell": "CR-V",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Honda",
+     "modell": "CR-V",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Honda",
+     "modell": "CRZ",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Honda",
+     "modell": "Insight",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Honda",
+     "modell": "Insight",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Honda",
+     "modell": "Jazz",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Honda",
+     "modell": "Jazz",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "i20",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "i20",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "ix20",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "ix20",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "i30",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "i30",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "i30 CW",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "i30 CW",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "i40 Sedan",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "i40 Sedan",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "i40 Wagon",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "i40 Wagon",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "Genesis Coupe 2.,.4",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "ix35",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "ix35",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "Santa Fe",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "Santa Fe",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "ix55",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Hyundai",
+     "modell": "ix55",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Jaguar",
+     "modell": "XF",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Jaguar",
+     "modell": "XF",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Jaguar",
+     "modell": "XJ",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Jaguar",
+     "modell": "XJ",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Jeep",
+     "modell": "Compass",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Jeep",
+     "modell": "Compass",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Jeep",
+     "modell": "Patriot",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Jeep",
+     "modell": "Patriot",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Kia",
+     "modell": "Cee`d",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Kia",
+     "modell": "Cee`d",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Kia",
+     "modell": "Cee`d SW",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Kia",
+     "modell": "Cee`d SW",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Kia",
+     "modell": "Sorento",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Kia",
+     "modell": "Sorento",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Kia",
+     "modell": "Soul",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Kia",
+     "modell": "Soul",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Kia",
+     "modell": "Sportage",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Kia",
+     "modell": "Sportage",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Kia",
+     "modell": "Venga",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Kia",
+     "modell": "Venga",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Land Rover",
+     "modell": "Discovery",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Land Rover",
+     "modell": "Discovery",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Land Rover",
+     "modell": "Freelander",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Land Rover",
+     "modell": "Freelander",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Land Rover",
+     "modell": "Range Rover",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Land Rover",
+     "modell": "Range Rover",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Lexus",
+     "modell": "CT",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Lexus",
+     "modell": "CT",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Lexus",
+     "modell": "GS",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Lexus",
+     "modell": "GS",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Lexus",
+     "modell": "IS",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Lexus",
+     "modell": "IS",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Lexus",
+     "modell": "LS",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Lexus",
+     "modell": "LS",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Lexus",
+     "modell": "RX",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Lexus",
+     "modell": "RX",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Mazda",
+     "modell": "Wagon",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Mazda",
+     "modell": "Wagon",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Mazda",
+     "modell": "CX-5",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Mazda",
+     "modell": "CX-5",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Mazda",
+     "modell": "CX-7",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Mazda",
+     "modell": "CX-7",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Mercedes-Benz",
+     "modell": "A-Class",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Mercedes-Benz",
+     "modell": "A-Class",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Mercedes-Benz",
+     "modell": "B-Class",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Mercedes-Benz",
+     "modell": "B-Class",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Mercedes-Benz",
+     "modell": "C-Class",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Mercedes-Benz",
+     "modell": "C-Class",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Mercedes-Benz",
+     "modell": "CLS-Class",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Mercedes-Benz",
+     "modell": "CLS-Class",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Mini",
+     "modell": "Cabrio",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Mini",
+     "modell": "Cabrio",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Mini",
+     "modell": "Contryman",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Mini",
+     "modell": "Contryman",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Mini",
+     "modell": "Cooper",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Mini",
+     "modell": "Cooper",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Mini",
+     "modell": "Clubman",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Mini",
+     "modell": "Clubman",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Mitsubishi",
+     "modell": "ASX",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Mitsubishi",
+     "modell": "ASX",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Mitsubishi",
+     "modell": "Colt",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Mitsubishi",
+     "modell": "Colt",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Mitsubishi",
+     "modell": "iMiEV",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Mitsubishi",
+     "modell": "Lancer Sportback",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Mitsubishi",
+     "modell": "Lancer Sportback",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Mitsubishi",
+     "modell": "Outlander",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Mitsubishi",
+     "modell": "Outlander",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Nissan",
+     "modell": "Juke",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Nissan",
+     "modell": "Juke",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Nissan",
+     "modell": "Micra",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Nissan",
+     "modell": "Micra",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Nissan",
+     "modell": "Note",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Nissan",
+     "modell": "Note",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Nissan",
+     "modell": "NV200 7-seats",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Nissan",
+     "modell": "NV200 7-seats",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Nissan",
+     "modell": "NV200 VAN",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Nissan",
+     "modell": "Qashqai",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Nissan",
+     "modell": "Qashqai",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Nissan",
+     "modell": "Qashqai+2",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Nissan",
+     "modell": "Qashqai+2",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Opel",
+     "modell": "Antara",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Opel",
+     "modell": "Antara",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Opel",
+     "modell": "Astra",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Opel",
+     "modell": "Astra",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Opel",
+     "modell": "Astra ST",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Opel",
+     "modell": "Astra ST",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Opel",
+     "modell": "Corsa",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Opel",
+     "modell": "Corsa",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Opel",
+     "modell": "Insignia",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Opel",
+     "modell": "Insignia",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Opel",
+     "modell": "Insignia ST",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Opel",
+     "modell": "Insignia ST",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Opel",
+     "modell": "Meriva",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Opel",
+     "modell": "Meriva",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "108",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "108",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "206+",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "206+",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "207",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "207",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "208",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "208",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "2008",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "2008",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "308",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Peugeot",
+     "modell": "308",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Renault",
+     "modell": "Clio",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Renault",
+     "modell": "Clio",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Renault",
+     "modell": "Grand Senic",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      3
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Renault",
+     "modell": "Laguna",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Renault",
+     "modell": "Laguna",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Renault",
+     "modell": "Megane",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Renault",
+     "modell": "Megane",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Renault",
+     "modell": "Megane RS",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Renault",
+     "modell": "Megane RS",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Renault",
+     "modell": "Twingo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Renault",
+     "modell": "Twingo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Saab",
+     "modell": "*9-3",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Saab",
+     "modell": "*9-3",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Saab",
+     "modell": "*9-5",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Saab",
+     "modell": "*9-5",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Alhambra",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      3,
+      4,
+      5,
+      7
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Alhambra",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4,
+      5,
+      7
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Altea",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Altea",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Exeo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Exeo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Exeo ST",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Exeo ST",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Ibiza",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Ibiza",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Ibiza ST",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Ibiza ST",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Leon",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Leon",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Leon ST",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Leon ST",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Seat",
+     "modell": "MII",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Seat",
+     "modell": "MII",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Toledo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Seat",
+     "modell": "Toledo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Skoda",
+     "modell": "Fabia",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Skoda",
+     "modell": "Fabia",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Skoda",
+     "modell": "Octavia",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Skoda",
+     "modell": "Octavia",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Skoda",
+     "modell": "Octavia Combi",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Skoda",
+     "modell": "Octavia Combi",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Skoda",
+     "modell": "Superb",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Skoda",
+     "modell": "Superb",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Skoda",
+     "modell": "Superb Combi",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Skoda",
+     "modell": "Superb Combi",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Skoda",
+     "modell": "Yeti",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Skoda",
+     "modell": "Yeti",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Subaru",
+     "modell": "Forester",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Subaru",
+     "modell": "Forester",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Subaru",
+     "modell": "Legacy",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Subaru",
+     "modell": "Legacy",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Suzuki",
+     "modell": "Alto",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Suzuki",
+     "modell": "Alto",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Suzuki",
+     "modell": "Grand Vitara",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Suzuki",
+     "modell": "Grand Vitara",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Suzuki",
+     "modell": "Jimny",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Suzuki",
+     "modell": "Swift",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Suzuki",
+     "modell": "Swift",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Suzuki",
+     "modell": "SX4",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Suzuki",
+     "modell": "SX4",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Auris",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Auris",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Avensis",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Avensis",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Avensis Wagon",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Avensis Wagon",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Aygo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Aygo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Corolla",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Corolla",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "HiAce",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Land Cruiser",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Land Cruiser",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Prius",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Prius",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "RAV4",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "RAV4",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Urban Cruiser",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Urban Cruiser",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Verso",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Verso",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Verso-S",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Verso-S",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Yarris",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Toyota",
+     "modell": "Yarris",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Beetle",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Beetle",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Caddy",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Caddy",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Golf",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Golf",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Golf Plus",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Golf Plus",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Golf Variant",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Golf Variant",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Jetta",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Jetta",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Passat",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Passat",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Passat Variant",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Passat Variant",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Passat CC",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Passat CC",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Polo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Polo",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Sharan",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      3,
+      4,
+      5,
+      7
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Sharan",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Scirocco",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Scirocco",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Tiguan",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Tiguan",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Touran",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "Touran",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "UP",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volkswagen",
+     "modell": "UP",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "C30",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "C30",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "S40",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "S40",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "V50",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "V50",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "S60",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "S60",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "V60",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "V60",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "XC60",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "XC60",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "C70",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "C70",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "V70",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "V70",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "XC70",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "XC70",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "S80",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "S80",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "XC90",
+     "fran": null,
+     "till": null,
+     "platser": [
+      2,
+      4
+     ],
+     "golvfack": false,
+     "satt": "isofix",
+     "anm": "ISOFIX"
+    },
+    {
+     "marke": "Volvo",
+     "modell": "XC90",
+     "fran": null,
+     "till": null,
+     "platser": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "golvfack": false,
+     "satt": "balte",
+     "anm": "trepunktsbälte"
+    }
+   ],
    "typ": "bilbarnstol"
   },
   "Nuna Base next (PIPA next)": {
