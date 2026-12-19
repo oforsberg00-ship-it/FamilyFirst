@@ -531,6 +531,8 @@ def plats_text(p: list) -> str:
 
 
 def ar_text(f, t) -> str:
+    if not f:
+        return "årsmodell anges inte i listan"
     return f"{f}–{t}" if t else f"{f} och senare"
 
 
@@ -616,12 +618,13 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
     for stol in sorted(sd["stolar"], key=lambda x: (x not in PLUSTEST, sv_sort(x))):
         li, sedda = [], set()
         for r in sorted(sd["stolar"][stol], key=lambda r: (r[2] or 0, r[1])):
-            k = (r[2], r[3], tuple(r[4]))
+            anm6 = r[6] if len(r) > 6 and r[6] else ""
+            k = (r[2], r[3], tuple(r[4]), anm6)
             if k in sedda:
                 continue
             sedda.add(k)
             ptxt = ("Godkänd i bilen. Tillverkaren anger inte vilka platser, se bilens instruktionsbok" if r[4] == [0]
-                    else f"Godkänd på {plats_text(r[4])}")
+                    else f"Godkänd på {plats_text(r[4])}") + (f" ({anm6})" if anm6 else "")
             li.append(f'<li class="ja"><b>{e(ar_text(r[2], r[3]))}</b>{e(ptxt)}.</li>')
         kalla = BILAR["baser"][stol].get("kalla", "")
         pt = PLUSTEST.get(stol)
@@ -698,16 +701,17 @@ def bygg_stol(namn: str, v: dict, typ: str) -> None:
     for mk, rs in per_marke.items():
         li, sedda = [], set()
         for r in rs:
-            k = (r[1], r[2], r[3], tuple(r[4]))
+            anm6 = r[6] if len(r) > 6 and r[6] else ""
+            k = (r[1], r[2], r[3], tuple(r[4]), anm6)
             if k in sedda:
                 continue
             sedda.add(k)
-            ptxt = ("godkänd, se bilens instruktionsbok för plats" if r[4] == [0] else plats_text(r[4]))
+            ptxt = ("godkänd, se bilens instruktionsbok för plats" if r[4] == [0] else plats_text(r[4])) + (f" ({anm6})" if anm6 else "")
             sida_bil = BIL_SIDOR.get((mk, bil_nyckel(r[1])))
             lank = f'../../bil/{slug(mk)}/{bil_nyckel(r[1])}/' if sida_bil else ""
             namn_html = f'<a href="{lank}">{e(r[1])}</a>' if lank else e(r[1])
             li.append(f"<li><b>{namn_html} ({e(ar_text(r[2], r[3]))})</b>{e(ptxt)}</li>")
-        delar.append(f'<details class="box bilbas"><summary><b>{e(mk)}</b> <span class="small">{len(li)} modeller</span></summary>'
+        delar.append(f'<details class="box bilbas"><summary><b>{e(mk)}</b> <span class="small">{len({x[1] for x in rs})} modeller</span></summary>'
                      f'<ul class="arlista">{"".join(li)}</ul></details>')
     antal = sum(len(x) for x in per_marke.values())
     vad = "babyskyddet" if typ == "babyskydd" else "bilbarnstolen"

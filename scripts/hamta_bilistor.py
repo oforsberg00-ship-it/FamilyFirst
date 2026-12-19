@@ -66,12 +66,13 @@ LISTOR = [
     {"id": "besafe-izi-twist-turn", "bas": "BeSafe iZi Twist B och iZi Turn B i-Size", "marke": "BeSafe", "format": "besafe", "typ": "bilbarnstol",
      "sida": "/en/car-seats/toddler-seats/besafe-izi-twist-i-size/", "monster": "izi-twist-b---turn-b-i-size-car-list",
      "url": "https://www.besafe.com/49901a/globalassets/inriverimages/commerce-besafe/besafe--izi-twist-b---turn-b-i-size-car-list_2026-05-01-manual-603.pdf"},
-    # Klippan (klippan.fi, "Sovituslista"). Formatet tolkas när texten har granskats.
-    {"id": "klippan-opti129", "bas": "Klippan Opti129", "marke": "Klippan", "format": "inspektera", "typ": "bilbarnstol",
+    # Klippan (klippan.fi). CarGO-listan är bara bilder (ingen text) och tolkas inte än.
+    {"id": "klippan-opti129", "bas": "Klippan Opti129", "marke": "Klippan", "format": "klippan", "typ": "bilbarnstol",
      "url": "https://www.klippan.fi/files/Userinstructions/U11040_P05_Klippan%20Opti129%20Vehiclelist.pdf"},
     {"id": "klippan-cargo", "bas": "Klippan CarGO", "marke": "Klippan", "format": "inspektera", "typ": "bilbarnstol",
      "url": "https://klippan.mycashflow.fi/files/documents/PROOF_U11147-P02_240429_FIX-A6.pdf"},
-    {"id": "klippan-kiss2plus", "bas": "Klippan KISS 2 Plus", "marke": "Klippan", "format": "inspektera", "typ": "bilbarnstol",
+    {"id": "klippan-kiss2plus", "bas": "Klippan KISS 2 Plus", "marke": "Klippan", "format": "klippan", "typ": "bilbarnstol",
+     "spalter": [["ISOFIX", 100, 190], ["trepunktsbälte", 190, 300]],
      "url": "https://klippan.mycashflow.fi/files/documents/U10845-P02%20Vehicle%20list%20KISS2%20Plus.pdf"},
     # Nuna (nunababy.com / dl.nunababy.eu), samma upplägg som Joies listor
     {"id": "nuna-pipa-next", "bas": "Nuna Base next (PIPA next)", "marke": "Nuna", "format": "joie",
@@ -204,6 +205,53 @@ def besafe_aktuell(L):
     return None
 
 
+# Klippans bild: 1 = fram, 4 = bak vänster, 3 = bak mitten, 2 = bak höger, 6/5 = tredje raden vänster/höger.
+KLIPPAN_PLATS = {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 7}
+
+
+def tolka_klippan_pdf(pdf, spalter=None):
+    """Klippans listor: märkesrubrik på egen rad, sedan 'modell 1, 2, 4'. Inga årsmodeller anges.
+    spalter: lista av (namn, x_fran, x_till) för sifferkolumner, t.ex. ISOFIX och trepunktsbälte."""
+    rader, okanda = [], []
+    for pg in pdf.pages:
+        ws = pg.extract_words()
+        halv = pg.width / 2
+        # Tvåspaltiga sidor (Opti129): märke/modell börjar i båda halvorna.
+        tva = not spalter and any(w["x0"] > halv * 1.0 and w["text"].lower() in MARKE_LC for w in ws)
+        for sida in ((0, halv), (halv, pg.width)) if tva else ((0, pg.width),):
+            linjer = {}
+            for w in ws:
+                if sida[0] <= w["x0"] < sida[1]:
+                    linjer.setdefault(round(w["top"] / 3), []).append(w)
+            marke = None
+            for k in sorted(linjer):
+                lw = sorted(linjer[k], key=lambda w: w["x0"])
+                ord_ = [w for w in lw if not re.fullmatch(r",?[1-7]?,?", w["text"])]
+                tal = [w for w in lw if re.fullmatch(r",?[1-7],?", w["text"])]
+                namn = " ".join(w["text"] for w in ord_).strip()
+                if not tal:
+                    if namn.lower() in MARKE_LC:
+                        m = MARKE_LC[namn.lower()]
+                        marke = NORM_MARKE.get(m, m)
+                    continue
+                if not marke or not namn:
+                    okanda.append(namn)
+                    continue
+                grupper = ([(None, tal)] if not spalter else
+                           [(n, [w for w in tal if a <= w["x0"] < b]) for n, a, b in spalter])
+                if not spalter:
+                    grupper = [("trepunktsbälte", tal)]
+                for satt, ts in grupper:
+                    pl = sorted({KLIPPAN_PLATS[int(w["text"].strip(","))] for w in ts})
+                    if pl:
+                        r = {"marke": marke, "modell": namn, "fran": None, "till": None, "platser": pl,
+                             "golvfack": False, "satt": "balte" if satt == "trepunktsbälte" else "isofix"}
+                        if spalter:
+                            r["anm"] = satt
+                        rader.append(r)
+    return rader, okanda
+
+
 def main():
     resultat = {"om": "Officiella bilistor från tillverkarna. Plats 1 = framsätet bredvid föraren, 2 = bak vänster, "
                       "3 = bak mitten, 4 = bak höger (enligt tillverkarens bild i listan).",
@@ -221,7 +269,9 @@ def main():
             continue
         with pdfplumber.open(fil) as pdf:
             text = "\n".join((p.extract_text() or "") for p in pdf.pages)
-            if L["format"] == "inspektera":
+            if L["format"] == "klippan":
+                rader, okanda = tolka_klippan_pdf(pdf, L.get("spalter"))
+            elif L["format"] == "inspektera":
                 (UT / "ra" / f"{L['id']}.tabeller.json").write_text(json.dumps(
                     [t for p in pdf.pages[:4] for t in p.extract_tables()], ensure_ascii=False, indent=0), encoding="utf-8")
                 rader, okanda = [], []
@@ -246,6 +296,8 @@ def main():
             if b.get("satt", "isofix") != "isofix" and not v.get("typ"):
                 continue
             rad = [b["marke"], b["modell"], b["fran"], b["till"], b["platser"], 1 if b["golvfack"] else 0]
+            if b.get("anm"):
+                rad.append(b["anm"])
             k = json.dumps(rad, ensure_ascii=False)
             if k not in sedda:
                 sedda.add(k)
