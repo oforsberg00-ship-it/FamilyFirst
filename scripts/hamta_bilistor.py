@@ -74,6 +74,9 @@ LISTOR = [
     {"id": "klippan-kiss2plus", "bas": "Klippan KISS 2 Plus", "marke": "Klippan", "format": "klippan", "typ": "bilbarnstol",
      "spalter": [["ISOFIX", 100, 190], ["trepunktsbälte", 190, 300]],
      "url": "https://klippan.mycashflow.fi/files/documents/U10845-P02%20Vehicle%20list%20KISS2%20Plus.pdf"},
+    # Joies kompatibilitetstabell för vagnar och babyskydd (bara bild-rutnät, sparas för granskning).
+    {"id": "joie-vagnkompatibilitet", "bas": "Joie vagnkompatibilitet", "marke": "Joie", "format": "inspektera", "typ": "bilbarnstol",
+     "url": "https://dl.joiebaby.com/Instruction_Manual/GL/S2966_GEN_CompatibilityCharts_GL.pdf"},
     # Nuna (nunababy.com / dl.nunababy.eu), samma upplägg som Joies listor
     {"id": "nuna-pipa-next", "bas": "Nuna Base next (PIPA next)", "marke": "Nuna", "format": "joie",
      "url": "https://nunababy.com/media/catalog/product/N/u/Nuna_PIPAnext_Fitting_List_FL_000034A_3222.pdf"},
