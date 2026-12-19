@@ -77,6 +77,11 @@ LISTOR = [
     # Joies kompatibilitetstabell för vagnar och babyskydd (bara bild-rutnät, sparas för granskning).
     {"id": "joie-vagnkompatibilitet", "bas": "Joie vagnkompatibilitet", "marke": "Joie", "format": "inspektera", "typ": "bilbarnstol",
      "url": "https://dl.joiebaby.com/Instruction_Manual/GL/S2966_GEN_CompatibilityCharts_GL.pdf"},
+    # Vagnlistor (bara rutnät/tabeller) som sparas för granskning.
+    {"id": "thule-spring-adapter", "bas": "Thule Spring adapterlista", "marke": "Thule", "format": "inspektera", "typ": "bilbarnstol",
+     "url": "https://www.thule.com/-/s/approved/std.lang.all/38/58/783858.pdf?rev=11.1"},
+    {"id": "easywalker-adapter", "bas": "Easywalker adapterlista", "marke": "Easywalker", "format": "inspektera", "typ": "bilbarnstol",
+     "url": "https://cdn.shopify.com/s/files/1/0260/1749/7140/files/Car_seat_compatibility_EN_V06.pdf?v=1792508519"},
     # Nuna (nunababy.com / dl.nunababy.eu), samma upplägg som Joies listor
     {"id": "nuna-pipa-next", "bas": "Nuna Base next (PIPA next)", "marke": "Nuna", "format": "joie",
      "url": "https://nunababy.com/media/catalog/product/N/u/Nuna_PIPAnext_Fitting_List_FL_000034A_3222.pdf"},
