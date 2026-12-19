@@ -74,11 +74,6 @@ LISTOR = [
     {"id": "klippan-kiss2plus", "bas": "Klippan KISS 2 Plus", "marke": "Klippan", "format": "klippan", "typ": "bilbarnstol",
      "spalter": [["ISOFIX", 100, 190], ["trepunktsbälte", 190, 300]],
      "url": "https://klippan.mycashflow.fi/files/documents/U10845-P02%20Vehicle%20list%20KISS2%20Plus.pdf"},
-    # Avionaut: billistorna ligger inte längre på avionaut.com. Manualerna sparas för att se om listan finns där.
-    {"id": "avionaut-aerofix-rwf", "bas": "Avionaut AeroFIX RWF", "marke": "Avionaut", "format": "inspektera", "typ": "bilbarnstol",
-     "url": "https://avionaut.com/media/productattach/a/e/aerofix_rwf_iq_orbit_manual.pdf"},
-    {"id": "avionaut-sky", "bas": "Avionaut Sky", "marke": "Avionaut", "format": "inspektera", "typ": "bilbarnstol",
-     "url": "https://avionaut.com/media/productattach/s/k/sky_airflow_manual.pdf"},
     # Nuna (nunababy.com / dl.nunababy.eu), samma upplägg som Joies listor
     {"id": "nuna-pipa-next", "bas": "Nuna Base next (PIPA next)", "marke": "Nuna", "format": "joie",
      "url": "https://nunababy.com/media/catalog/product/N/u/Nuna_PIPAnext_Fitting_List_FL_000034A_3222.pdf"},
