@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-19T14:46:43+00:00",
- "aktiva_totalt": 1475,
- "avslutade_totalt": 351,
+ "uppdaterad": "2026-12-19T15:08:29+00:00",
+ "aktiva_totalt": 1470,
+ "avslutade_totalt": 357,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -184,15 +184,15 @@
    "median_dagar_till_salj": 3.0
   },
   "kategori:babyskydd": {
-   "aktiva_nu": 257,
+   "aktiva_nu": 256,
    "median_pris_aktiva": 450,
-   "antal_priser_aktiva": 257,
-   "avslutade": 61,
+   "antal_priser_aktiva": 256,
+   "avslutade": 62,
    "salda": 13,
    "andel_salda": 0.21,
    "median_slutpris": 900,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": 795,
+   "median_utropspris": 798,
    "median_dagar_till_salj": 2.0
   },
   "kategori:ovrigt": {
@@ -208,25 +208,25 @@
    "median_dagar_till_salj": null
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 576,
-   "median_pris_aktiva": 188,
-   "antal_priser_aktiva": 576,
-   "avslutade": 121,
-   "salda": 28,
+   "aktiva_nu": 573,
+   "median_pris_aktiva": 190,
+   "antal_priser_aktiva": 573,
+   "avslutade": 124,
+   "salda": 29,
    "andel_salda": 0.23,
-   "median_slutpris": 189,
+   "median_slutpris": 153,
    "slutpriser_som_ar_minstvarden": 5,
-   "median_utropspris": 225,
+   "median_utropspris": 224,
    "median_dagar_till_salj": 2.0
   },
   "kategori:vagnar": {
-   "aktiva_nu": 590,
+   "aktiva_nu": 589,
    "median_pris_aktiva": 399,
-   "antal_priser_aktiva": 590,
-   "avslutade": 149,
-   "salda": 41,
+   "antal_priser_aktiva": 589,
+   "avslutade": 151,
+   "salda": 42,
    "andel_salda": 0.28,
-   "median_slutpris": 780,
+   "median_slutpris": 778,
    "slutpriser_som_ar_minstvarden": 1,
    "median_utropspris": 379,
    "median_dagar_till_salj": 1.9
