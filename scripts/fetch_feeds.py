@@ -166,6 +166,7 @@ def till_annons(p: dict, butik: str) -> dict | None:
         "url": p["url"],
         "vagn": matchning.vagn(titel),
         "skydd": matchning.skydd(titel),
+        "stol": matchning.stol(titel) if sektion != "vagnar" else None,
         "adapterFor": matchning.adapter_for_marke(titel) if sektion == "adaptrar" else None,
         "condition": "Nytt",
         "kind": "ny",

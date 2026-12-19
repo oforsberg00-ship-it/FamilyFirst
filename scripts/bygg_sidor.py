@@ -276,6 +276,25 @@ _gv = json.loads(_pj.read_text(encoding="utf-8")).get("google_verifiering", "") 
 GOOGLE_META = f'\n<meta name="google-site-verification" content="{html.escape(_gv)}">' if _gv else ""
 
 
+# Lägsta pris för nya produkter, från butikernas egna produktflöden (scripts/priser.py). Tomt utan flöden.
+_pf = ROOT / "site" / "priser.json"
+PRISER = json.loads(_pf.read_text(encoding="utf-8")) if _pf.exists() else {}
+
+
+def pris_html(typ: str, namn: str, kort: bool = False) -> str:
+    p = (PRISER.get(typ) or {}).get(namn)
+    if not p:
+        return ""
+    pris, butik_namn, url, antal = p
+    kr = f"{pris:,}".replace(",", " ")
+    lank = f'<a href="{e(url)}" target="_blank" rel="sponsored nofollow noopener">{e(butik_namn)}</a>'
+    if kort:
+        return f' <span class="small">Ny från <b>{kr} kr</b> hos {lank}</span>'
+    fler = f" Vi har priser från {antal} butiker." if antal > 1 else ""
+    return (f'<div class="box pris"><p>Lägsta pris för ny just nu: <b>{kr} kr</b> hos {lank}.{fler}</p>'
+            f'<p class="small">Från butikens eget produktflöde, uppdateras varje timme. Annonslänk.</p></div>')
+
+
 def bygg_par(v: str, s: str, r: dict) -> None:
     kl, kt = STATUS.get(r["st"], ("mid", r["st"]))
     via_marke = generisk(r["s"])
@@ -307,7 +326,7 @@ def bygg_par(v: str, s: str, r: dict) -> None:
 {kop_rad(1, 'Barnvagnen', 'vagn', v)}
 {kop_rad(2, 'Babyskyddet', 'skydd', s)}
 <div class="krad"><span class="knr{' ok' if utan else ''}">{'✓' if utan else '3'}</span><div class="kinfo"><small>{'Adapter' if utan else 'Adaptern, som behövs för att babyskyddet ska sitta på vagnen'}</small><b>{'Behövs inte' if utan else e(r['a'])}</b>{f'<span class="kpris">{e(pris)}</span>' if pris and not utan and 'tradera.com' not in kop else ''}{('<span class="kmeta">Går inte att köpa ny i Sverige just nu.</span>' + beg_text('adapter', v)) if not utan and not medf and 'tradera.com' in kop else ''}{f'<span class="kmeta">{e(r["n"])}</span>' if r.get('n') else ''}</div>
-{'' if utan else '<div class="kacts"><span class="kmeta">Följer med vagnen, behöver inte köpas</span></div>' if medf else (f'<div class="kacts">{beg_knapp("adapter", v, True)}</div>' if 'tradera.com' in kop else f'<div class="kacts"><a class="btn" href="{e(kop)}" target="_blank" rel="noopener">{e(kopt)} ↗</a></div>')}</div>
+{'' if utan else '<div class="kacts"><span class="kmeta">' + ("Följer med babyskyddet" if "Swandoo" in r["a"] else "Följer med vagnen") + ', behöver inte köpas</span></div>' if medf else (f'<div class="kacts">{beg_knapp("adapter", v, True)}</div>' if 'tradera.com' in kop else f'<div class="kacts"><a class="btn" href="{e(kop)}" target="_blank" rel="noopener">{e(kopt)} ↗</a></div>')}</div>
 {'' if utan else ORD_ADAPTER}
 </div>
 <p class="small">Gäller vagnmodellerna: {e(r['m'])}. Uppgiften om att det passar kommer från: <span class="badge {kl}">{e(kt)}</span> · <a href="{e(r['u'])}" target="_blank" rel="noopener">{'Se tillverkarens lista' if r.get('k') else 'Se källan'}</a></p>
@@ -346,6 +365,7 @@ def bygg_vagn(v: str) -> None:
     desc = f"{len(skydd)} babyskydd passar {v} med rätt adapter. Se listan, vilken adapter ni behöver och vad den kostar."
     body = f"""<h1>{e(rubrik)}</h1>
 <p>{len(skydd)} babyskydd passar {e(v)} enligt våra källor. Gäller vagnmodellerna: {e(rader[0]['m'])}.</p>
+{pris_html("vagn", v)}
 <div class="box"><h3>Adapter</h3>{''.join(f'<p>{e(a)}</p>' for a in adaptrar)}</div>
 {extra}
 <h2>Välj ert babyskydd</h2>
@@ -370,6 +390,7 @@ def bygg_skydd(s: str) -> None:
     desc = f"{s} passar på {len(vagnar)} barnvagnar med rätt adapter. Se vilka och vilken adapter som behövs."
     body = f"""<h1>{e(rubrik)}</h1>
 <p>{e(s)} passar på {len(vagnar)} {'barnvagn' if len(vagnar) == 1 else 'barnvagnar'} i vår databas. Klicka på vagnen för att se vilken adapter ni behöver.</p>
+{pris_html("skydd", s)}
 {extra}
 {lista}
 <p class="small">Saknas er vagn? Då har vi ingen källa som visar att den passar. Kontrollera med tillverkaren innan ni köper.</p>
@@ -629,7 +650,7 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
         kalla = BILAR["baser"][stol].get("kalla", "")
         pt = PLUSTEST.get(stol)
         pt_html = (f' <a class="badge ok" href="{PLUSTEST_KALLA}" target="_blank" rel="noopener" title="Godkänd i VTI:s Plustest, nr {pt}">Plustestad</a>' if pt else "")
-        stolar.append(f'<div class="box bilbas"><h3><a href="../../../stol/{slug(stol)}/">{e(stol)}</a>{pt_html}</h3><ul class="arlista">{"".join(li)}</ul>'
+        stolar.append(f'<div class="box bilbas"><h3><a href="../../../stol/{slug(stol)}/">{e(stol)}</a>{pt_html}</h3>{pris_html("stol", stol, True)}<ul class="arlista">{"".join(li)}</ul>'
                       f'<p class="small">Källa: <a href="{e(kalla)}" target="_blank" rel="noopener">{e(BILAR["baser"][stol].get("marke", ""))}s fordonslista</a></p></div>')
     stol_html = (f'<h2 id="stolar">Bilbarnstolar i {e(bil)}</h2><p>För barn som har vuxit ur babyskyddet. Plustestade stolar är bakåtvända och visas först. "Plustestad" betyder att stolen klarat Plustestet hos VTI, ett frivilligt svenskt krocktest med högre krav på skydd av barnets nacke än lagkravet. '
                  f'Enligt tillverkarens egen lista får de här stolarna sitta i {e(bil)}:</p>' + "".join(stolar)) if stolar else ""
@@ -713,12 +734,13 @@ def bygg_stol(namn: str, v: dict, typ: str) -> None:
             li.append(f"<li><b>{namn_html} ({e(ar_text(r[2], r[3]))})</b>{e(ptxt)}</li>")
         delar.append(f'<details class="box bilbas"><summary><b>{e(mk)}</b> <span class="small">{len({x[1] for x in rs})} modeller</span></summary>'
                      f'<ul class="arlista">{"".join(li)}</ul></details>')
-    antal = sum(len(x) for x in per_marke.values())
+    antal = len({(r[0], r[1], r[2], r[3]) for r in rader})
     vad = "babyskyddet" if typ == "babyskydd" else "bilbarnstolen"
     rubrik = f"I vilka bilar passar {namn}?"
     om_bas = (f"<p>Basen används med: {', '.join(e(x) for x in anvands)}.</p>" if anvands else "")
     body = f"""<h1>{e(rubrik)}{pt_html}</h1>
 <p>Enligt {e(v.get('marke', ''))}s egen lista är {e(namn)} godkänd i {antal} bilmodeller och årsmodeller från {len(per_marke)} bilmärken. Tryck på ett märke för att se modeller, årsmodeller och platser.</p>
+{pris_html("stol", namn) if typ == "bilbarnstol" else ""}
 {om_bas}
 {''.join(delar)}
 <div class="warn">Står er bil inte med betyder det inte att {vad} inte passar, bara att tillverkaren inte har testat den. Kolla bilens instruktionsbok: en i-Size-märkt plats fungerar för i-Size-stolar.</div>

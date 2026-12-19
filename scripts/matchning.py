@@ -172,6 +172,39 @@ def adapter_for_marke(rubrik: str) -> str | None:
     return None
 
 
+def _stol_regler():
+    """Bilbarnstolar från tillverkarnas billistor (data/bilar_alla.json, typ bilbarnstol)."""
+    fil = ROOT / "data" / "bilar_alla.json"
+    if not fil.exists():
+        return []
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from bilformat import packa_upp
+    d = json.loads(fil.read_text(encoding="utf-8"))
+    baser = packa_upp(d).get("baser", {}) if any("rader" in v for v in d.get("baser", {}).values()) else d.get("baser", {})
+    regler = []
+    for s in sorted((k for k, v in baser.items() if v.get("typ") == "bilbarnstol"), key=len, reverse=True):
+        kort = re.split(r" \+ | med | och ", s)[0].strip()
+        marke, mregex = _marke(kort)
+        modell = re.sub(r"^(Britax( Römer)?|" + re.escape(marke) + r")\s*", "", kort).strip()
+        if len(modell) < 2:
+            continue
+        mod = r"\b" + r"[\s\-]?".join(re.escape(w) for w in modell.split()) + r"(?![\w+])"
+        regler.append((s, re.compile(mregex, re.I), re.compile(mod, re.I)))
+    return regler
+
+
+_STOLAR = _stol_regler()
+
+
+def stol(rubrik: str) -> str | None:
+    """Bilbarnstol i rubriken, om den finns i någon tillverkares billista."""
+    for namn, marke, modell in _STOLAR:
+        if marke.search(rubrik) and modell.search(rubrik):
+            return namn
+    return None
+
+
 if __name__ == "__main__":
     for t in ["Bugaboo Fox adapter för Maxi-Cosi", "Maxi Cosi Pebble Plus babyskydd okrockad",
               "Cybex Cloud Z i-Size Babyskydd med Bilstolsbas", "Bugaboo Butterfly 2 adapter",
