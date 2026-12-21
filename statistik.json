@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-21T13:16:41+00:00",
- "aktiva_totalt": 1403,
- "avslutade_totalt": 601,
+ "uppdaterad": "2026-12-21T14:14:21+00:00",
+ "aktiva_totalt": 1401,
+ "avslutade_totalt": 605,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -187,13 +187,13 @@
    "aktiva_nu": 232,
    "median_pris_aktiva": 450,
    "antal_priser_aktiva": 232,
-   "avslutade": 110,
-   "salda": 28,
-   "andel_salda": 0.25,
-   "median_slutpris": 700,
+   "avslutade": 111,
+   "salda": 29,
+   "andel_salda": 0.26,
+   "median_slutpris": 650,
    "slutpriser_som_ar_minstvarden": 1,
    "median_utropspris": 650,
-   "median_dagar_till_salj": 2.6
+   "median_dagar_till_salj": 2.7
   },
   "kategori:ovrigt": {
    "aktiva_nu": 4,
@@ -211,24 +211,24 @@
    "aktiva_nu": 591,
    "median_pris_aktiva": 179,
    "antal_priser_aktiva": 591,
-   "avslutade": 219,
+   "avslutade": 220,
    "salda": 58,
    "andel_salda": 0.26,
    "median_slutpris": 174,
    "slutpriser_som_ar_minstvarden": 8,
-   "median_utropspris": 222,
+   "median_utropspris": 224,
    "median_dagar_till_salj": 2.8
   },
   "kategori:vagnar": {
-   "aktiva_nu": 528,
+   "aktiva_nu": 526,
    "median_pris_aktiva": 400,
-   "antal_priser_aktiva": 528,
-   "avslutade": 234,
-   "salda": 61,
+   "antal_priser_aktiva": 526,
+   "avslutade": 236,
+   "salda": 62,
    "andel_salda": 0.26,
-   "median_slutpris": 650,
+   "median_slutpris": 687,
    "slutpriser_som_ar_minstvarden": 3,
-   "median_utropspris": 380,
+   "median_utropspris": 382,
    "median_dagar_till_salj": 2.8
   },
   "tillbehor_babyskydd:BeSafe iZi Go": {
@@ -365,7 +365,7 @@
   },
   "tillbehor_babyskydd:Maxi-Cosi Pebble Plus": {
    "aktiva_nu": 1,
-   "median_pris_aktiva": 720,
+   "median_pris_aktiva": 699,
    "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
@@ -496,15 +496,15 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Bugaboo Fox": {
-   "aktiva_nu": 18,
-   "median_pris_aktiva": 324,
-   "antal_priser_aktiva": 18,
-   "avslutade": 8,
-   "salda": 5,
-   "andel_salda": 0.62,
-   "median_slutpris": 229,
+   "aktiva_nu": 17,
+   "median_pris_aktiva": 200,
+   "antal_priser_aktiva": 17,
+   "avslutade": 9,
+   "salda": 6,
+   "andel_salda": 0.67,
+   "median_slutpris": 339,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": 339,
+   "median_utropspris": 449,
    "median_dagar_till_salj": 3.4
   },
   "tillbehor_vagn:Cybex Eezy S": {
