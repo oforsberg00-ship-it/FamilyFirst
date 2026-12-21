@@ -1,7 +1,7 @@
 """Lägsta pris för nya produkter, från butikernas egna produktflöden (fetch_feeds.py).
 
 Läser site/data.json och skriver site/priser.json:
-    {"uppdaterad": "...", "vagn": {namn: [pris, butik, url, antal_butiker]}, "skydd": {...}, "stol": {...}}
+    {"uppdaterad": "...", "vagn": {namn: [pris, butik, url, antal_butiker, bild]}, "skydd": {...}, "stol": {...}}
 
 Bara varor som butiken själv anger finns i lager tas med. Begagnat från Tradera räknas inte.
 Saknas produktflöden blir filen tom, och sajten visar då inga priser.
@@ -34,7 +34,7 @@ def main() -> None:
             butiker.setdefault((typ, namn), set()).add(a.get("source"))
             nu = ut[typ].get(namn)
             if not nu or a["price"] < nu[0]:
-                ut[typ][namn] = [round(a["price"]), a.get("source") or "", a["url"], 0]
+                ut[typ][namn] = [round(a["price"]), a.get("source") or "", a["url"], 0, a.get("image") or ""]
     for (typ, namn), b in butiker.items():
         ut[typ][namn][3] = len(b)
     UT.write_text(json.dumps(ut, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

@@ -305,6 +305,70 @@ BOCK = ('<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><pat
 e = html.escape
 
 
+CSS += """
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;list-style:none;padding:0;margin:12px 0 20px}
+.pkort{display:flex;gap:14px;background:var(--panel,#fff);border:1px solid var(--line);border-radius:16px;padding:12px;align-items:flex-start}
+.pbild{flex:0 0 84px;height:84px;border-radius:12px;background:var(--alt);display:grid;place-items:center;overflow:hidden;color:var(--soft)}
+.pbild img{width:100%;height:100%;object-fit:contain;background:#fff}
+.pinfo{min-width:0;flex:1}
+.pmarke{font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.pinfo h3{font-size:15.5px;margin:2px 0 6px;line-height:1.3}.pinfo h3 a{color:inherit;text-decoration:none}.pinfo h3 a:hover{text-decoration:underline}
+.ptag{display:inline-block;font-size:12.5px;font-weight:600;color:var(--ok);background:var(--okbg);border-radius:999px;padding:2px 9px}
+.psub{font-size:12.5px;color:var(--soft);margin:6px 0 0}
+.ppris{font-size:13.5px;margin:8px 0 0}.ppris b{font-weight:700}
+.pknapp{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pknapp a{font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:inherit;background:var(--panel,#fff)}
+.pknapp a.ny{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.pkort.stor{padding:16px;margin:16px 0}
+@media(max-width:600px){.pbild{flex-basis:64px;height:64px}.pkort{padding:10px;gap:10px}.pkort.stor .pbild{flex-basis:96px;height:96px}}.pkort.stor .pbild{flex-basis:132px;height:132px}.pkort.stor h3{font-size:18px}
+"""
+
+IKON = {
+    "vagn": '<svg width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 18c0-6 4.5-10.5 11-10.5h3c1.6 0 2.6 1.6 1.8 3.1L18 18z" fill="currentColor" opacity=".45"/><path d="M7 18h18v2.5A3.5 3.5 0 0 1 21.5 24h-11A3.5 3.5 0 0 1 7 20.5z" fill="currentColor" opacity=".7"/><circle cx="10" cy="27" r="2.3" fill="currentColor"/><circle cx="22" cy="27" r="2.3" fill="currentColor"/></svg>',
+    "skydd": '<svg width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 14h20l-2.6 8.5H7z" fill="currentColor" opacity=".7"/><path d="M14.5 14a9.5 9.5 0 0 1 9.5-9.5V14" fill="currentColor" opacity=".45"/><path d="M6 14c2-6 7-9 14-9" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>',
+}
+
+
+def kort_ordning(typ: str, namn: str) -> tuple:
+    """Det som går att köpa först: pris från butik, sedan köplänk, sedan begagnade, sedan bokstavsordning."""
+    p = (PRISER.get(typ) or {}).get(namn)
+    return (p is None, ny_prod(typ, namn) is None, -len(exakt(typ, namn)), sv_sort(namn))
+
+
+def produktkort(typ: str, namn: str, href: str = "", tagg: str = "", under: str = "", stor: bool = False) -> str:
+    """Produktkort: bild och pris från butikernas flöden (när de finns), passformsetikett, ny och begagnad."""
+    from urllib.parse import quote
+    p = (PRISER.get(typ) or {}).get(namn)
+    bild = p[4] if p and len(p) > 4 and p[4] else ""
+    img = (f'<img src="{e(bild)}" alt="{e(namn)}" loading="lazy" referrerpolicy="no-referrer">' if bild
+           else IKON.get(typ, IKON["vagn"]))
+    L = exakt(typ, namn)
+    beg = sorted(x["price"] for x in L if x.get("price"))
+    pris = []
+    if p:
+        pris.append(f'Ny från <b>{p[0]:,} kr</b>'.replace(",", " "))
+    if beg:
+        pris.append(f'Begagnad från <b>{beg[0]:,} kr</b>'.replace(",", " "))
+    knappar = []
+    if p:
+        knappar.append(f'<a class="ny" href="{e(p[2])}" target="_blank" rel="sponsored nofollow noopener">Köp ny hos {e(p[1] or butik(p[2]))} ↗</a>')
+    else:
+        np_ = ny_prod(typ, namn)
+        if np_:
+            knappar.append(f'<a class="ny" href="{e(np_["u"])}" target="_blank" rel="sponsored noopener">Köp ny hos {e(butik(np_["u"]))} ↗</a>')
+    if L:
+        knappar.append(f'<a href="{BASE}?beg={quote(typ + "|" + namn)}#salj">{len(L)} begagnade</a>')
+    else:
+        knappar.append(f'<a href="https://www.tradera.com/search?q={quote(modell_sok(namn))}" target="_blank" rel="noopener">Sök begagnad ↗</a>')
+    rubrik = f'<a href="{e(href)}">{e(namn)}</a>' if href else e(namn)
+    return (f'<article class="pkort{" stor" if stor else ""}"><div class="pbild">{img}</div><div class="pinfo">'
+            f'<span class="pmarke">{e(marke(namn))}</span><h3>{rubrik}</h3>'
+            f'{f"<span class=ptag>✓ {e(tagg)}</span>" if tagg else ""}'
+            f'{f"<p class=psub>{e(under)}</p>" if under else ""}'
+            f'{("<p class=ppris>" + " · ".join(pris) + "</p>") if pris else ""}'
+            f'<div class="pknapp">{"".join(knappar)}</div></div></article>')
+
+
 def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, str]], ld: dict | None = None) -> None:
     djup = path.count("/")
     up = "../" * djup
@@ -360,7 +424,7 @@ def pris_html(typ: str, namn: str, kort: bool = False) -> str:
     p = (PRISER.get(typ) or {}).get(namn)
     if not p:
         return ""
-    pris, butik_namn, url, antal = p
+    pris, butik_namn, url, antal = p[:4]
     kr = f"{pris:,}".replace(",", " ")
     lank = f'<a href="{e(url)}" target="_blank" rel="sponsored nofollow noopener">{e(butik_namn)}</a>'
     if kort:
@@ -430,8 +494,10 @@ def bygg_vagn(v: str) -> None:
     rader = [r for r in D if r["v"] == v]
     adaptrar = list(OrderedDict.fromkeys(r["a"] for r in rader))
     g = gruppera(skydd)
-    lista = "".join(f'<h3>{e(m)}</h3><ul class="grid">' + "".join(
-        f'<li><a href="{slug(s)}/">{e(s)}</a></li>' for s in ss) + "</ul>" for m, ss in g.items())
+    vanlig = max(adaptrar, key=lambda a: sum(1 for x in skydd if PAR[(v, x)]["a"] == a)) if skydd else ""
+    lista = '<div class="pgrid">' + "".join(
+        produktkort("skydd", x, f"{slug(x)}/", f"Passar {v}", "" if PAR[(v, x)]["a"] == vanlig else PAR[(v, x)]["a"])
+        for x in sorted(skydd, key=lambda x: kort_ordning("skydd", x))) + "</div>"
     extra = "".join(f'<div class="warn">{e(t)}</div>' for t in anm(v, ""))
     marken = [r["s"] for r in rader if r["s"].startswith("Modeller från")]
     if marken:
@@ -440,7 +506,7 @@ def bygg_vagn(v: str) -> None:
     desc = f"{len(skydd)} babyskydd passar {v} med rätt adapter. Se listan, vilken adapter ni behöver och vad den kostar."
     body = f"""<h1>{e(rubrik)}</h1>
 <p>{len(skydd)} babyskydd passar {e(v)} enligt våra källor. Gäller vagnmodellerna: {e(rader[0]['m'])}.</p>
-{pris_html("vagn", v)}
+{produktkort("vagn", v, "", "", "Vagnmodeller: " + rader[0]['m'], True)}
 <div class="box"><h3>Adapter</h3>{''.join(f'<p>{e(a)}</p>' for a in adaptrar)}</div>
 {extra}
 <h2>Välj ert babyskydd</h2>
@@ -457,15 +523,15 @@ def bygg_vagn(v: str) -> None:
 def bygg_skydd(s: str) -> None:
     vagnar = [v for (v, ss) in PAR if ss == s]
     g = gruppera(vagnar)
-    lista = "".join(f'<h3>{e(m)}</h3><ul class="grid">' + "".join(
-        f'<li><a href="../../passar/{slug(v)}/{slug(s)}/">{e(v)}<small>{e(PAR[(v, s)]["a"])}</small></a></li>'
-        for v in vs) + "</ul>" for m, vs in g.items())
+    lista = '<div class="pgrid">' + "".join(
+        produktkort("vagn", v, f"../../passar/{slug(v)}/{slug(s)}/", f"Passar {s}", PAR[(v, s)]["a"])
+        for v in sorted(vagnar, key=lambda v: kort_ordning("vagn", v))) + "</div>"
     extra = "".join(f'<div class="warn">{e(t)}</div>' for t in anm("", s) if not re.search("Otter|i-Snug|Mico", t))
     rubrik = f"Vilka barnvagnar passar {s}?"
     desc = f"{s} passar på {len(vagnar)} barnvagnar med rätt adapter. Se vilka och vilken adapter som behövs."
     body = f"""<h1>{e(rubrik)}</h1>
 <p>{e(s)} passar på {len(vagnar)} {'barnvagn' if len(vagnar) == 1 else 'barnvagnar'} i vår databas. Klicka på vagnen för att se vilken adapter ni behöver.</p>
-{pris_html("skydd", s)}
+{produktkort("skydd", s, "", "", "", True)}
 {extra}
 {lista}
 <p class="small">Saknas er vagn? Då har vi ingen källa som visar att den passar. Kontrollera med tillverkaren innan ni köper.</p>
@@ -697,13 +763,9 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
                      f'<ul class="arlista">{"".join(li)}</ul><p class="small">Källa: <a href="{e(kalla)}" target="_blank" rel="noopener">'
                      f'{e(marke(skydd[0]))}s lista över bilar</a></p></details>'))
     kop = []
-    for s in ok:
-        p = ny_prod("skydd", s)
-        namn_html = (f'<a href="../../../babyskydd/{slug(s)}/">{e(s)}</a>' if s in SKYDD_MED_PAR else e(s))
-        meta = [x for x in (beg_lank("skydd", s), pris_html("skydd", s, True).strip()) if x]
-        kopl = (f'<a class="kopa" href="{e(p["u"])}" target="_blank" rel="noopener">Köp<span> hos {e(butik(p["u"]))}</span> ↗</a>' if p else "")
-        kop.append(f'<li><span class="bock" aria-hidden="true">✓</span><span class="namn">{namn_html}'
-                   f'{("<small>" + " · ".join(meta) + "</small>") if meta else ""}</span>{kopl}</li>')
+    for s in sorted(ok, key=lambda x: kort_ordning("skydd", x)):
+        href = f"../../../babyskydd/{slug(s)}/" if s in SKYDD_MED_PAR else ""
+        kop.append(produktkort("skydd", s, href, f"Godkänd i {bil}"))
     delar_html, forra = "", None
     for m, d in delar:
         if m != forra:
@@ -755,7 +817,7 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
     body = f"""<h1>{e(rubrik)}</h1>
 <p class="ingress">{ingress}</p>
 {('<nav class="hopp" aria-label="Hoppa till">' + hopp + '</nav>') if hopp else ''}
-{('<section class="sekt" id="babyskydd"><h2>Babyskydd <span class="antal">' + str(len(kop)) + '</span></h2><ul class="lista">' + ''.join(kop) + '</ul><p class="small">Basen köps oftast separat. Babyskyddet ska alltid sitta bakåtvänt, och aldrig framför en aktiverad krockkudde.</p></section>') if kop else ''}
+{('<section class="sekt" id="babyskydd"><h2>Babyskydd <span class="antal">' + str(len(kop)) + '</span></h2><div class="pgrid">' + ''.join(kop[:6]) + '</div>' + (f'<details class="fler"><summary>Visa alla {len(kop)} babyskydd</summary><div class="pgrid">' + ''.join(kop[6:]) + '</div></details>' if len(kop) > 6 else '') + '<p class="small">Basen köps oftast separat. Babyskyddet ska alltid sitta bakåtvänt, och aldrig framför en aktiverad krockkudde.</p></section>') if kop else ''}
 {stol_html}
 {('<details class="sekt fall" id="baser"><summary><h2>Baser, platser och årsmodeller</h2></summary><p class="small">Tryck på en bas för att se platser och årsmodeller.</p>' + delar_html + '</details>') if delar else ''}
 <div class="warn">Hittar ni inte ert babyskydd här betyder det inte att det inte passar, bara att vi inte har tillverkarens lista för det. Kolla bilens instruktionsbok: står det att en plats är i-Size-godkänd fungerar en i-Size-bas där.</div>
