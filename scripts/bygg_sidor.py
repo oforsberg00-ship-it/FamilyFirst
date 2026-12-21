@@ -323,6 +323,49 @@ CSS += """
 @media(max-width:600px){.pbild{flex-basis:64px;height:64px}.pkort{padding:10px;gap:10px}.pkort.stor .pbild{flex-basis:96px;height:96px}}.pkort.stor .pbild{flex-basis:132px;height:132px}.pkort.stor h3{font-size:18px}
 """
 
+
+# Sökruta som ersätter långa rullistor: skriv några bokstäver, välj bland träffarna.
+SOK_CSS = """
+.sok{position:relative;margin:6px 0 4px}
+.sok input{font:inherit;font-size:16px;width:100%;box-sizing:border-box;padding:13px 14px 13px 42px;border:1px solid var(--line);border-radius:14px;background:var(--panel,#fff) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='9' cy='9' r='6' stroke='%235b6b68' stroke-width='2' fill='none'/%3E%3Cpath d='M14 14l4 4' stroke='%235b6b68' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 14px center;color:inherit}
+.sok input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.sok ul{list-style:none;margin:6px 0 0;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--panel,#fff);box-shadow:var(--sh,0 8px 24px -12px #0003)}
+.sok ul:empty{display:none}
+.sok li{padding:10px 12px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.sok li small{color:var(--soft);font-size:12.5px;white-space:nowrap}
+.sok li.akt,.sok li:hover{background:var(--alt)}
+.sok li.tom{cursor:default;color:var(--soft)}.sok li.tom:hover{background:none}
+.sok .valt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border:1px solid var(--ok);background:var(--okbg);border-radius:14px}
+.sok .valt b{font-weight:600}
+.sok .valt button{font:inherit;font-size:14px;border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;padding:4px}
+"""
+
+SOK_JS = r"""<script>
+window.sokruta=function(rot,items,valj,o){o=o||{};
+ var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+ var norm=function(s){return String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()};
+ items.forEach(function(x){x.n=norm(x.t+' '+(x.alias||''))});
+ if(o.valt){rot.innerHTML='<div class="valt"><span><b>'+esc(o.valt)+'</b>'+(o.valtSub?' <small>'+esc(o.valtSub)+'</small>':'')+'</span><button type="button">Ändra</button></div>';
+  rot.querySelector('button').onclick=function(){valj(null)};return}
+ rot.innerHTML='<input type="search" autocomplete="off" placeholder="'+esc(o.placeholder||'Sök')+'" aria-label="'+esc(o.placeholder||'Sök')+'"><ul role="listbox"></ul>';
+ var inp=rot.querySelector('input'),ul=rot.querySelector('ul'),akt=0,trf=[];
+ function visa(){var q=norm(inp.value),ord=q?q.split(' '):[];
+  if(!q){trf=o.tomma?items.filter(o.tomma).slice(0,o.max||8):[]}
+  else{trf=items.filter(function(x){return ord.every(function(w){return x.n.indexOf(w)>=0})});
+   trf.sort(function(a,b){var pa=a.n.indexOf(q)===0?0:(' '+a.n).indexOf(' '+ord[0])>=0?1:2,pb=b.n.indexOf(q)===0?0:(' '+b.n).indexOf(' '+ord[0])>=0?1:2;return pa-pb||(a.p||0)-(b.p||0)});
+   trf=trf.slice(0,o.max||8)}
+  akt=0;
+  ul.innerHTML=trf.map(function(x,i){return '<li role="option" data-i="'+i+'"'+(i===akt?' class="akt"':'')+'><span>'+esc(x.t)+'</span>'+(x.s?'<small>'+esc(x.s)+'</small>':'')+'</li>'}).join('')+(q&&!trf.length?'<li class="tom">Hittar inget. Prova ett annat ord.</li>':'')}
+ function markera(){Array.prototype.forEach.call(ul.children,function(li,i){li.classList.toggle('akt',i===akt)})}
+ inp.addEventListener('input',visa);inp.addEventListener('focus',visa);
+ inp.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){akt=Math.min(akt+1,trf.length-1);markera();e.preventDefault()}else if(e.key==='ArrowUp'){akt=Math.max(akt-1,0);markera();e.preventDefault()}else if(e.key==='Enter'&&trf[akt]){e.preventDefault();valj(trf[akt].v)}else if(e.key==='Escape'){inp.value='';visa()}});
+ ul.addEventListener('mousedown',function(e){var li=e.target.closest('li[data-i]');if(li){e.preventDefault();valj(trf[+li.dataset.i].v)}});
+ if(o.fokus)inp.focus();
+};
+</script>"""
+
+CSS += SOK_CSS
+
 IKON = {
     "vagn": '<svg width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 18c0-6 4.5-10.5 11-10.5h3c1.6 0 2.6 1.6 1.8 3.1L18 18z" fill="currentColor" opacity=".45"/><path d="M7 18h18v2.5A3.5 3.5 0 0 1 21.5 24h-11A3.5 3.5 0 0 1 7 20.5z" fill="currentColor" opacity=".7"/><circle cx="10" cy="27" r="2.3" fill="currentColor"/><circle cx="22" cy="27" r="2.3" fill="currentColor"/></svg>',
     "skydd": '<svg width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 14h20l-2.6 8.5H7z" fill="currentColor" opacity=".7"/><path d="M14.5 14a9.5 9.5 0 0 1 9.5-9.5V14" fill="currentColor" opacity=".45"/><path d="M6 14c2-6 7-9 14-9" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>',
@@ -930,15 +973,13 @@ def bygg_valj_stol() -> None:
             idx.setdefault(mk, []).append([sd["namn"], f"{slug(mk)}/{k}"])
     data = json.dumps(idx, ensure_ascii=False, separators=(",", ":"))
     body = f"""<h1>Vilken bilbarnstol passar i vår bil?</h1>
-<p>Välj er bil. Ni ser direkt vilka bilbarnstolar tillverkarna har godkänt i den, och på vilka platser. Stolar som klarat Plustestet visas först.</p>
-<div class="box"><label>Bilmärke<br><select id="vm"><option value="">Välj märke</option></select></label><br><br>
-<label>Modell<br><select id="vmod" disabled><option value="">Välj modell</option></select></label></div>
+<p>Skriv er bil. Ni ser direkt vilka bilbarnstolar tillverkarna har godkänt i den, och på vilka platser. Stolar som klarat Plustestet visas först.</p>
+<div class="box"><b>Er bil</b><div class="sok" id="bilsok"></div><p class="small">Till exempel Volvo XC60, Tesla Model Y eller Kia Ceed.</p></div>
 <p><a href="../stol/">Eller välj stolen först</a></p>
+{SOK_JS}
 <script>
-const D={data};const vm=document.getElementById('vm'),vmod=document.getElementById('vmod');
-Object.keys(D).forEach(m=>vm.add(new Option(m,m)));
-vm.onchange=()=>{{vmod.length=1;(D[vm.value]||[]).forEach(([n,u])=>vmod.add(new Option(n,u)));vmod.disabled=!vm.value}};
-vmod.onchange=()=>{{if(vmod.value)location.href='../bil/'+vmod.value+'/#stolar'}};
+const D={data};const B=[];Object.keys(D).forEach(m=>D[m].forEach(([n,u])=>B.push({{t:m+' '+n,v:u,p:-D[m].length}})));
+sokruta(document.getElementById('bilsok'),B,u=>{{if(u)location.href='../bil/'+u+'/#stolar'}},{{placeholder:'Sök bil, t.ex. Volvo XC60',fokus:false}});
 </script>"""
     sida("bilbarnstol/", f"Vilken bilbarnstol passar i vår bil? – {NAMN}",
          "Välj bil och se vilka bilbarnstolar tillverkarna har godkänt, med Plustestade stolar först.",
@@ -958,7 +999,7 @@ def bygg_onskelista() -> None:
     ut = SITE / "onskelista"
     ut.mkdir(parents=True, exist_ok=True)
     (ut / "bilar.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    body = ONSKELISTA_HTML
+    body = SOK_JS + ONSKELISTA_HTML
     sida("onskelista/", f"Önskelista för bebisen, där allt passar ihop – {NAMN}",
          "Gör en önskelista med vagn, babyskydd och adapter som passar ihop enligt tillverkarna, och dela den med släkt och vänner.",
          body, [("Start", ""), ("Önskelista", None)])
@@ -967,8 +1008,10 @@ def bygg_onskelista() -> None:
 ONSKELISTA_HTML = r"""<style>
 #ol .falt{display:grid;gap:14px;margin:18px 0}
 #ol label{display:grid;gap:6px;font-weight:600}
-#ol select,#ol input,#ol textarea{font:inherit;padding:11px 12px;border:1px solid var(--line,#ddd);border-radius:12px;background:#fff;width:100%;box-sizing:border-box}
+#ol select,#ol #t,#ol textarea{font:inherit;padding:11px 12px;border:1px solid var(--line,#ddd);border-radius:12px;background:#fff;width:100%;box-sizing:border-box}
 #ol textarea{min-height:96px}
+#ol .sok input{text-align:left}
+#ol .lbl{display:block;font-weight:600;margin-bottom:2px}
 #ol .rad{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line,#eee)}
 #ol .rad:first-child{border-top:0}
 #ol .ikon{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px}
@@ -1008,7 +1051,7 @@ const bilarFor=mk=>(B&&B.b[mk])||[];
 const koda=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const avkoda=s=>{try{s=s.replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0))))}catch(e){return null}};
 const fran=()=>{const m=location.hash.match(/l=([A-Za-z0-9_-]+)/);return m?avkoda(m[1]):null};
-let L=fran(),redigera=!L;
+let L=fran(),redigera=!L,F='';
 L=Object.assign({t:'',v:'',s:'',m:'',c:'',e:[]},L||{});
 // Bara kända namn får visas: en länk kan vara ändrad av någon annan.
 if(!V.includes(L.v))L.v='';if(!S.includes(L.s))L.s='';if(!(B&&B.b[L.m]))L.m='';
@@ -1061,20 +1104,22 @@ function dela(btn){
 function opt(lista,val,tom){return `<option value="">${tom}</option>`+lista.map(x=>`<option ${x===val?'selected':''}>${esc(x)}</option>`).join('')}
 function ritaRed(){
  const passar=L.v?S.filter(s=>match(L.v,s)):[],ovriga=S.filter(s=>!passar.includes(s));
- const sOpt=`<option value="">Välj babyskydd</option>`+(L.v?`<optgroup label="Passar ${esc(L.v)}">${passar.map(s=>`<option ${s===L.s?'selected':''}>${esc(s)}</option>`).join('')}</optgroup><optgroup label="Övriga, passform okänd">`:'')+ovriga.map(s=>`<option ${s===L.s?'selected':''}>${esc(s)}</option>`).join('')+(L.v?'</optgroup>':'');
- const mk=B?Object.keys(B.b).sort(sv):[];
+ 
  $('ol').innerHTML=`<h1>Gör en önskelista där allt passar ihop</h1><p>Välj vagn, babyskydd och bil. Vi visar direkt om allt passar enligt tillverkarnas egna listor och vilken adapter som behövs. Sedan delar ni listan med släkt och vänner.</p>
 <div class="falt"><label>Listans namn<input id="t" maxlength="80" placeholder="Till exempel Saras och Johans bebis" value="${esc(L.t)}"></label>
-<label>Barnvagn<select id="v">${opt(V,L.v,'Välj barnvagn')}</select></label>
-<label>Babyskydd<select id="s">${sOpt}</select></label>
-<label>Bilmärke (frivilligt)<select id="m">${opt(mk,L.m,'Välj bilmärke')}</select></label>
-${L.m?`<label>Bilmodell<select id="c"><option value="">Välj modell</option>${bilarFor(L.m).map(x=>`<option value="${esc(x[1])}" ${x[1]===L.c?'selected':''}>${esc(x[0])}</option>`).join('')}</select></label>`:''}
+<div><b class="lbl">Barnvagn</b><div class="sok" id="sv"></div></div>
+<div><b class="lbl">Babyskydd</b><div class="sok" id="ss"></div></div>
+<div><b class="lbl">Bil (frivilligt)</b><div class="sok" id="sb"></div></div>
 <label>Egna önskningar, en per rad (frivilligt)<textarea id="e" placeholder="Skötväska&#10;Regnskydd till vagnen">${esc(L.e.join('\n'))}</textarea></label></div>
 <h2>Så här ser listan ut</h2><div class="lista">${rader()||'<p class="hint">Välj något ovanför.</p>'}</div>
 <div class="knappar"><button class="btn" id="klar">Klar, visa listan att dela</button></div>
 <p class="hint">Vi sparar ingenting om er. Hela listan finns i länken ni delar.</p>`;
- const satt=(k,fn)=>$(k)&&($(k).onchange=()=>{fn($(k).value);ritaRed()});
- satt('v',x=>L.v=x);satt('s',x=>L.s=x);satt('m',x=>{L.m=x;L.c=''});satt('c',x=>L.c=x);
+ const nasta=id=>{F=id;ritaRed()};
+ sokruta($('sv'),V.map(v=>({t:v,v})),x=>{L.v=x||'';if(!x)L.s=L.s;nasta(x?'ss':'sv')},{placeholder:'Sök vagn, t.ex. Bugaboo Fox',valt:L.v,fokus:F==='sv'});
+ sokruta($('ss'),[...passar.map(x=>({t:x,v:x,s:'Passar vagnen',p:0})),...ovriga.map(x=>({t:x,v:x,s:L.v?'Passform okänd':'',p:1}))],x=>{L.s=x||'';nasta(x?'sb':'ss')},{placeholder:'Sök babyskydd, t.ex. Pebble eller Cloud',valt:L.s,valtSub:L.v&&L.s?(match(L.v,L.s)?'✓ Passar vagnen':'Passform okänd'):'',fokus:F==='ss',tomma:L.v?(x=>x.p===0):null,max:L.v&&passar.length?12:8});
+ const bilar=Object.keys(B?B.b:{}).flatMap(m=>B.b[m].map(x=>({t:m+' '+x[0],v:m+'|'+x[1],p:-B.b[m].length})));
+ const bilNamn=L.m&&L.c?L.m+' '+(bilarFor(L.m).find(x=>x[1]===L.c)||[''])[0]:'';
+ sokruta($('sb'),bilar,x=>{if(x){[L.m,L.c]=x.split('|')}else{L.m='';L.c=''}nasta(x?'':'sb')},{placeholder:'Sök bil, t.ex. Volvo XC60',valt:bilNamn,fokus:F==='sb'});
  $('t').oninput=()=>L.t=$('t').value.slice(0,80);
  $('e').oninput=()=>L.e=$('e').value.split('\n').map(x=>x.slice(0,120)).slice(0,30);
  $('klar').onclick=()=>{L.e=L.e.filter(x=>x.trim());history.replaceState(null,'','#l='+koda(L));redigera=false;rita();scrollTo(0,0)};

@@ -65,6 +65,8 @@ def main():
                 post["typ"] = "bilbarnstol"
             for m in hamta(f"manufacturers/{k['id']}") or []:
                 mk = NORM.get(m["name"], m["name"])
+                if mk in ("Gerrys Car", "Sm"):  # testmärken i Cybex databas, inga riktiga bilar
+                    continue
                 d = hamta(f"tests/{SPRAK}/{k['id']}/{m['id']}") or {}
                 for t in d.get("typelist", []):
                     fran, till = ar(t.get("year"))

@@ -31,6 +31,11 @@ for bas, v in gammal.get("baser", {}).items():
         print("behåller tidigare rader för", bas)
 for k, v in gammal.get("skydd", {}).items():
     ny.setdefault("skydd", {}).setdefault(k, v)
+# Cybex databas innehåller två testmärken med alla modeller från andra märken. De är inga riktiga bilar.
+OGILTIGA_MARKEN = {"Gerrys Car", "Sm"}
+for v in ny["baser"].values():
+    if v.get("bilar"):
+        v["bilar"] = [r for r in v["bilar"] if r[0] not in OGILTIGA_MARKEN]
 ALLA.parent.mkdir(exist_ok=True)
 json.dump(packa(ny), open(ALLA, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 guide = dict(ny, baser={b: v for b, v in ny["baser"].items() if v.get("typ") != "bilbarnstol"})
