@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-21T02:09:14+00:00",
- "aktiva_totalt": 1405,
- "avslutade_totalt": 566,
+ "uppdaterad": "2026-12-21T08:58:01+00:00",
+ "aktiva_totalt": 1402,
+ "avslutade_totalt": 576,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -172,9 +172,9 @@
    "median_dagar_till_salj": null
   },
   "kategori:adaptrar": {
-   "aktiva_nu": 39,
+   "aktiva_nu": 42,
    "median_pris_aktiva": 199,
-   "antal_priser_aktiva": 39,
+   "antal_priser_aktiva": 42,
    "avslutade": 38,
    "salda": 20,
    "andel_salda": 0.53,
@@ -211,25 +211,25 @@
    "aktiva_nu": 593,
    "median_pris_aktiva": 179,
    "antal_priser_aktiva": 593,
-   "avslutade": 201,
-   "salda": 52,
+   "avslutade": 205,
+   "salda": 54,
    "andel_salda": 0.26,
-   "median_slutpris": 227,
+   "median_slutpris": 202,
    "slutpriser_som_ar_minstvarden": 8,
    "median_utropspris": 225,
    "median_dagar_till_salj": 2.8
   },
   "kategori:vagnar": {
-   "aktiva_nu": 538,
+   "aktiva_nu": 532,
    "median_pris_aktiva": 400,
-   "antal_priser_aktiva": 538,
-   "avslutade": 219,
-   "salda": 55,
+   "antal_priser_aktiva": 532,
+   "avslutade": 225,
+   "salda": 57,
    "andel_salda": 0.25,
    "median_slutpris": 724,
    "slutpriser_som_ar_minstvarden": 3,
    "median_utropspris": 380,
-   "median_dagar_till_salj": 2.6
+   "median_dagar_till_salj": 2.7
   },
   "tillbehor_babyskydd:BeSafe iZi Go": {
    "aktiva_nu": 1,
@@ -385,6 +385,18 @@
    "median_slutpris": null,
    "slutpriser_som_ar_minstvarden": 0,
    "median_utropspris": 550,
+   "median_dagar_till_salj": null
+  },
+  "tillbehor_vagn:Baby Jogger City Mini GT2 Double": {
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 179,
+   "antal_priser_aktiva": 1,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Britax Römer B-Agile M / R": {
