@@ -328,7 +328,7 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 {'<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' if ld else ''}
 </head>
 <body>
-<header><div class="w"><a class="logo" href="{up}">{LOGO}{NAMN}</a><button type="button" class="menyknapp" aria-expanded="false" aria-controls="meny" onclick="var n=document.getElementById('meny'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Meny</button><nav id="meny"><a href="{up}#kolla">Kolla passform</a><a href="{up}bil/">Bilar</a><a href="{up}bilbarnstol/">Bilbarnstol</a><a href="{up}#salj">Köp och sälj</a><a href="{up}guide/">Guide</a></nav></div></header>
+<header><div class="w"><a class="logo" href="{up}">{LOGO}{NAMN}</a><button type="button" class="menyknapp" aria-expanded="false" aria-controls="meny" onclick="var n=document.getElementById('meny'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Meny</button><nav id="meny"><a href="{up}#kolla">Kolla passform</a><a href="{up}bil/">Bilar</a><a href="{up}bilbarnstol/">Bilbarnstol</a><a href="{up}onskelista/">Önskelista</a><a href="{up}#salj">Köp och sälj</a><a href="{up}guide/">Guide</a></nav></div></header>
 <main><div class="w">
 <div class="crumbs">{c}</div>
 {body}
@@ -883,8 +883,148 @@ vmod.onchange=()=>{{if(vmod.value)location.href='../bil/'+vmod.value+'/#stolar'}
          body, [("Start", ""), ("Bilbarnstol", None)])
 
 
+def bygg_onskelista() -> None:
+    """Önskelista: föräldern väljer vagn, babyskydd och bil. Hela listan ligger i länken, inget sparas hos oss."""
+    skydd = sorted(BILBAS, key=sv_sort)
+    idx = {s: i for i, s in enumerate(skydd)}
+    bilar = OrderedDict()
+    for (mk, k), sd in sorted(BIL_SIDOR.items(), key=lambda x: (sv_sort(x[0][0]), sv_sort(x[1]["namn"]))):
+        if not sd["baser"]:
+            continue
+        bilar.setdefault(mk, []).append([sd["namn"], k, [idx[s] for s in bil_godkand(sd)]])
+    data = {"s": skydd, "baser": {s: 1 for s in skydd}, "b": bilar}
+    ut = SITE / "onskelista"
+    ut.mkdir(parents=True, exist_ok=True)
+    (ut / "bilar.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    body = ONSKELISTA_HTML
+    sida("onskelista/", f"Önskelista för bebisen, där allt passar ihop – {NAMN}",
+         "Gör en önskelista med vagn, babyskydd och adapter som passar ihop enligt tillverkarna, och dela den med släkt och vänner.",
+         body, [("Start", ""), ("Önskelista", None)])
+
+
+ONSKELISTA_HTML = r"""<style>
+#ol .falt{display:grid;gap:14px;margin:18px 0}
+#ol label{display:grid;gap:6px;font-weight:600}
+#ol select,#ol input,#ol textarea{font:inherit;padding:11px 12px;border:1px solid var(--line,#ddd);border-radius:12px;background:#fff;width:100%;box-sizing:border-box}
+#ol textarea{min-height:96px}
+#ol .rad{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line,#eee)}
+#ol .rad:first-child{border-top:0}
+#ol .ikon{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px}
+#ol .ja{background:#1f9d55}#ol .info{background:#8a94a6}#ol .nej{background:#d64545}
+#ol .rad b{display:block}#ol .rad small{display:block;color:#5b6475;margin-top:3px}
+#ol .olkop{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#ol .olkop a{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line,#ddd);text-decoration:none}
+#ol .olkop a.ny{background:#ff6b4a;border-color:#ff6b4a;color:#fff}
+#ol .lista{background:#fff;border:1px solid var(--line,#eee);border-radius:18px;padding:6px 18px;margin:16px 0}
+#ol .knappar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+#ol~p{display:none}
+#ol .olkop a.ny{font-weight:600}
+#ol .hint{color:#5b6475;font-size:14px}
+</style>
+<div id="ol"><p class="hint">Hämtar listan…</p></div>
+<script type="module">
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sv=(a,b)=>a.localeCompare(b,'sv');
+const ladda=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
+const [D,PROD,B]=await Promise.all([ladda('../compat.json'),ladda('../produkter.json'),ladda('bilar.json')]);
+const FLERORD=['Bébé Confort','Silver Cross','Baby Jogger'];
+const brand=x=>x.startsWith('Britax')?'Britax Römer':x.startsWith('Stokke')?'Stokke':FLERORD.find(b=>x.startsWith(b+' '))||x.split(' ')[0];
+const generic=s=>/^Alla |^Modeller från/.test(s);
+const V=[...new Set(D.map(r=>r.v))].sort(sv);
+const S=[...new Set([...D.map(r=>r.s).filter(s=>!generic(s)),...(B?B.s:[])])].sort(sv);
+const match=(v,s)=>D.find(r=>r.v===v&&r.s===s)||D.find(r=>r.v===v&&generic(r.s)&&r.s.includes(brand(s).split(' ')[0]));
+const slug=s=>s.replace(/\+/g,' plus ').replace(/&/g,' och ').normalize('NFKD').replace(/[^\x00-\x7f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const nyProd=(t,n)=>((PROD||{})[t]||{})[n]||null;
+const trad=n=>'https://www.tradera.com/search?q='+encodeURIComponent(n.replace(/^Stokke \/ Babyzen /,'Babyzen ').replace(/ \/ .*$/,'').replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim());
+const host=u=>((u.match(/\/\/(?:www\.)?([^/]+)/)||[])[1]||'butiken');
+const medfoljer=r=>/följer med/i.test(r.a)||/^Medföljande/.test(r.a);
+const ingenAdapter=r=>/^Ingen adapter/.test(r.a);
+const bilarFor=mk=>(B&&B.b[mk])||[];
+
+// Listan ligger i länken: #l=<base64url av JSON>. Inget sparas hos oss.
+const koda=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const avkoda=s=>{try{s=s.replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0))))}catch(e){return null}};
+const fran=()=>{const m=location.hash.match(/l=([A-Za-z0-9_-]+)/);return m?avkoda(m[1]):null};
+let L=fran(),redigera=!L;
+L=Object.assign({t:'',v:'',s:'',m:'',c:'',e:[]},L||{});
+// Bara kända namn får visas: en länk kan vara ändrad av någon annan.
+if(!V.includes(L.v))L.v='';if(!S.includes(L.s))L.s='';if(!(B&&B.b[L.m]))L.m='';
+if(!bilarFor(L.m).some(x=>x[1]===L.c))L.c='';
+L.t=String(L.t||'').slice(0,80);L.e=(Array.isArray(L.e)?L.e:[]).map(x=>String(x).slice(0,120)).slice(0,30);
+
+function kopLankar(typ,n){
+ const p=nyProd(typ,n);
+ return `<div class="olkop">${p?`<a class="ny" href="${esc(p.u)}" target="_blank" rel="sponsored noopener">Köp ny hos ${esc(host(p.u))} ↗</a>`:''}<a href="${esc(trad(n))}" target="_blank" rel="noopener">Begagnad på Tradera ↗</a></div>`;
+}
+function rader(){
+ const h=[];const r=L.v&&L.s?match(L.v,L.s):null;
+ if(L.v)h.push(`<div class="rad"><span class="ikon ja">1</span><div><b>Barnvagn: ${esc(L.v)}</b>${kopLankar('vagn',L.v)}</div></div>`);
+ if(L.s){
+  let status='';
+  if(L.v)status=r?`<small>✓ Passar på ${esc(L.v)} enligt ${esc(r.st==='Tillverkare'?'tillverkaren':'källan')}.</small>`:`<small>Vi hittar inte den här kombinationen i tillverkarnas listor. Kolla med vagnens tillverkare innan ni köper.</small>`;
+  h.push(`<div class="rad"><span class="ikon ${!L.v||r?'ja':'nej'}">2</span><div><b>Babyskydd: ${esc(L.s)}</b>${status}${kopLankar('skydd',L.s)}</div></div>`);
+ }
+ if(r&&!ingenAdapter(r)){
+  const lank=r.k||r.u;
+  h.push(`<div class="rad"><span class="ikon ja">3</span><div><b>Adapter: ${esc(r.a)}</b>${medfoljer(r)?'<small>Följer med, behöver inte köpas.</small>':`<small>Behövs för att babyskyddet ska sitta på vagnen.</small>${lank&&!/\.pdf|support\.|\/faq/.test(lank)?`<div class="olkop"><a class="ny" href="${esc(lank)}" target="_blank" rel="sponsored noopener">Se adaptern hos ${esc(host(lank))} ↗</a></div>`:''}`}</div></div>`);
+ }
+ if(L.m&&L.c){
+  const bil=bilarFor(L.m).find(x=>x[1]===L.c),namn=L.m+' '+bil[0],sidan=`../bil/${slug(L.m)}/${L.c}/`;
+  let txt;
+  if(!L.s)txt=`<small><a href="${sidan}">Se vilka babyskydd och bilbarnstolar som passar i ${esc(namn)}</a></small>`;
+  else if(!(B.baser[L.s]))txt=`<small>Vi har inte ${esc(brand(L.s))}s lista över bilar för det här babyskyddet. Kolla bilens instruktionsbok.</small>`;
+  else if(bil[2].map(i=>B.s[i]).includes(L.s))txt=`<small>✓ ${esc(L.s)} finns som godkänd på ${esc(brand(L.s))}s lista för ${esc(namn)}. Vilken bas eller bältesmontering, vilka årsmodeller och vilka platser som gäller står på <a href="${sidan}">bilsidan</a>.</small>`;
+  else txt=`<small>${esc(namn)} står inte som godkänd på ${esc(brand(L.s))}s lista. Det betyder inte att den inte passar, bara att den inte finns med. Kolla bilens instruktionsbok. <a href="${sidan}">Babyskydd som finns på listorna för ${esc(namn)}</a></small>`;
+  h.push(`<div class="rad"><span class="ikon ${L.s&&B.baser[L.s]&&bil[2].map(i=>B.s[i]).includes(L.s)?'ja':'info'}">🚗</span><div><b>Bil: ${esc(namn)}</b>${txt}</div></div>`);
+ }
+ L.e.filter(x=>x.trim()).forEach(x=>h.push(`<div class="rad"><span class="ikon info">+</span><div><b>${esc(x)}</b></div></div>`));
+ return h.join('');
+}
+const lankUrl=()=>location.origin+location.pathname+'#l='+koda(L);
+function visa(){
+ const r=rader();
+ $('ol').innerHTML=`<h1>${esc(L.t||'Vår önskelista')}</h1><p>Vagn, babyskydd, adapter och bil är kontrollerade mot tillverkarnas egna listor. Köper ni babyskyddet begagnat: fråga om det har varit med i en krock, och kolla bäst före-datumet.</p><div class="lista">${r||'<p class="hint">Listan är tom.</p>'}</div>
+<div class="knappar"><button class="btn" id="dela">Dela listan</button><button class="btn ghost" id="andra">Ändra listan</button></div>
+<p class="hint">Hela listan finns i länken, vi sparar ingenting. Ändrar ni listan får ni en ny länk att dela. Gör en egen önskelista på <a href="./">Passar dets önskelista</a>.</p>
+<p class="hint">Köplänkar kan vara annonslänkar: köper ni något kan vi få en liten provision. Det påverkar aldrig vad som visas som passande.</p>`;
+ $('andra').onclick=()=>{redigera=true;rita()};
+ $('dela').onclick=e=>dela(e.target);
+}
+function dela(btn){
+ const url=lankUrl(),text=(L.t||'Vår önskelista')+' – allt passar ihop enligt tillverkarna';
+ if(navigator.share){navigator.share({title:L.t||'Vår önskelista',text,url}).catch(()=>{});return}
+ navigator.clipboard.writeText(url).then(()=>{btn.textContent='Länken är kopierad'}).catch(()=>prompt('Kopiera länken:',url));
+}
+function opt(lista,val,tom){return `<option value="">${tom}</option>`+lista.map(x=>`<option ${x===val?'selected':''}>${esc(x)}</option>`).join('')}
+function ritaRed(){
+ const passar=L.v?S.filter(s=>match(L.v,s)):[],ovriga=S.filter(s=>!passar.includes(s));
+ const sOpt=`<option value="">Välj babyskydd</option>`+(L.v?`<optgroup label="Passar ${esc(L.v)}">${passar.map(s=>`<option ${s===L.s?'selected':''}>${esc(s)}</option>`).join('')}</optgroup><optgroup label="Övriga, passform okänd">`:'')+ovriga.map(s=>`<option ${s===L.s?'selected':''}>${esc(s)}</option>`).join('')+(L.v?'</optgroup>':'');
+ const mk=B?Object.keys(B.b).sort(sv):[];
+ $('ol').innerHTML=`<h1>Gör en önskelista där allt passar ihop</h1><p>Välj vagn, babyskydd och bil. Vi visar direkt om allt passar enligt tillverkarnas egna listor och vilken adapter som behövs. Sedan delar ni listan med släkt och vänner.</p>
+<div class="falt"><label>Listans namn<input id="t" maxlength="80" placeholder="Till exempel Saras och Johans bebis" value="${esc(L.t)}"></label>
+<label>Barnvagn<select id="v">${opt(V,L.v,'Välj barnvagn')}</select></label>
+<label>Babyskydd<select id="s">${sOpt}</select></label>
+<label>Bilmärke (frivilligt)<select id="m">${opt(mk,L.m,'Välj bilmärke')}</select></label>
+${L.m?`<label>Bilmodell<select id="c"><option value="">Välj modell</option>${bilarFor(L.m).map(x=>`<option value="${esc(x[1])}" ${x[1]===L.c?'selected':''}>${esc(x[0])}</option>`).join('')}</select></label>`:''}
+<label>Egna önskningar, en per rad (frivilligt)<textarea id="e" placeholder="Skötväska&#10;Regnskydd till vagnen">${esc(L.e.join('\n'))}</textarea></label></div>
+<h2>Så här ser listan ut</h2><div class="lista">${rader()||'<p class="hint">Välj något ovanför.</p>'}</div>
+<div class="knappar"><button class="btn" id="klar">Klar, visa listan att dela</button></div>
+<p class="hint">Vi sparar ingenting om er. Hela listan finns i länken ni delar.</p>`;
+ const satt=(k,fn)=>$(k)&&($(k).onchange=()=>{fn($(k).value);ritaRed()});
+ satt('v',x=>L.v=x);satt('s',x=>L.s=x);satt('m',x=>{L.m=x;L.c=''});satt('c',x=>L.c=x);
+ $('t').oninput=()=>L.t=$('t').value.slice(0,80);
+ $('e').oninput=()=>L.e=$('e').value.split('\n').map(x=>x.slice(0,120)).slice(0,30);
+ $('klar').onclick=()=>{L.e=L.e.filter(x=>x.trim());history.replaceState(null,'','#l='+koda(L));redigera=false;rita();scrollTo(0,0)};
+}
+function rita(){if(!D){$('ol').innerHTML='<p>Kunde inte hämta listorna. Ladda om sidan.</p>';return}redigera?ritaRed():visa()}
+addEventListener('hashchange',()=>{const n=fran();if(n){L=Object.assign(L,n);redigera=false;rita()}});
+rita();
+</script>"""
+
+
 def main() -> None:
-    for d in ("passar", "babyskydd", "guide", "bil", "stol", "bilbarnstol"):
+    for d in ("passar", "babyskydd", "guide", "bil", "stol", "bilbarnstol", "onskelista"):
         shutil.rmtree(SITE / d, ignore_errors=True)
     URLS.append(BASE)
     bygg_oversikt()
@@ -898,6 +1038,7 @@ def main() -> None:
     bygg_bilar()
     bygg_stolar()
     bygg_valj_stol()
+    bygg_onskelista()
     idag = date.today().isoformat()
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
