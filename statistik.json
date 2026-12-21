@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-20T23:51:05+00:00",
- "aktiva_totalt": 1403,
- "avslutade_totalt": 565,
+ "uppdaterad": "2026-12-21T02:09:14+00:00",
+ "aktiva_totalt": 1405,
+ "avslutade_totalt": 566,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -208,13 +208,13 @@
    "median_dagar_till_salj": null
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 591,
+   "aktiva_nu": 593,
    "median_pris_aktiva": 179,
-   "antal_priser_aktiva": 591,
-   "avslutade": 200,
-   "salda": 51,
+   "antal_priser_aktiva": 593,
+   "avslutade": 201,
+   "salda": 52,
    "andel_salda": 0.26,
-   "median_slutpris": 225,
+   "median_slutpris": 227,
    "slutpriser_som_ar_minstvarden": 8,
    "median_utropspris": 225,
    "median_dagar_till_salj": 2.8
@@ -422,6 +422,18 @@
    "slutpriser_som_ar_minstvarden": 0,
    "median_utropspris": 399,
    "median_dagar_till_salj": 2.8
+  },
+  "tillbehor_vagn:Bugaboo Donkey (första generationen)": {
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 250,
+   "antal_priser_aktiva": 1,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
+   "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Bugaboo Donkey 2": {
    "aktiva_nu": 1,
