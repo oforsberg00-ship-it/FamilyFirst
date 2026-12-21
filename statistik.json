@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-21T10:09:34+00:00",
- "aktiva_totalt": 1402,
- "avslutade_totalt": 584,
+ "uppdaterad": "2026-12-21T12:21:17+00:00",
+ "aktiva_totalt": 1403,
+ "avslutade_totalt": 596,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -172,9 +172,9 @@
    "median_dagar_till_salj": null
   },
   "kategori:adaptrar": {
-   "aktiva_nu": 43,
+   "aktiva_nu": 47,
    "median_pris_aktiva": 199,
-   "antal_priser_aktiva": 43,
+   "antal_priser_aktiva": 47,
    "avslutade": 38,
    "salda": 20,
    "andel_salda": 0.53,
@@ -187,9 +187,9 @@
    "aktiva_nu": 231,
    "median_pris_aktiva": 450,
    "antal_priser_aktiva": 231,
-   "avslutade": 109,
+   "avslutade": 110,
    "salda": 28,
-   "andel_salda": 0.26,
+   "andel_salda": 0.25,
    "median_slutpris": 700,
    "slutpriser_som_ar_minstvarden": 1,
    "median_utropspris": 650,
@@ -208,27 +208,27 @@
    "median_dagar_till_salj": null
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 592,
+   "aktiva_nu": 591,
    "median_pris_aktiva": 179,
-   "antal_priser_aktiva": 592,
-   "avslutade": 210,
+   "antal_priser_aktiva": 591,
+   "avslutade": 216,
    "salda": 56,
-   "andel_salda": 0.27,
+   "andel_salda": 0.26,
    "median_slutpris": 174,
    "slutpriser_som_ar_minstvarden": 8,
-   "median_utropspris": 225,
+   "median_utropspris": 224,
    "median_dagar_till_salj": 2.8
   },
   "kategori:vagnar": {
-   "aktiva_nu": 532,
+   "aktiva_nu": 530,
    "median_pris_aktiva": 400,
-   "antal_priser_aktiva": 532,
-   "avslutade": 227,
-   "salda": 58,
+   "antal_priser_aktiva": 530,
+   "avslutade": 232,
+   "salda": 61,
    "andel_salda": 0.26,
-   "median_slutpris": 687,
+   "median_slutpris": 650,
    "slutpriser_som_ar_minstvarden": 3,
-   "median_utropspris": 379,
+   "median_utropspris": 380,
    "median_dagar_till_salj": 2.8
   },
   "tillbehor_babyskydd:BeSafe iZi Go": {
@@ -472,9 +472,9 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Bugaboo Donkey 5": {
-   "aktiva_nu": 5,
-   "median_pris_aktiva": 350,
-   "antal_priser_aktiva": 5,
+   "aktiva_nu": 7,
+   "median_pris_aktiva": 400,
+   "antal_priser_aktiva": 7,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -619,6 +619,18 @@
    "aktiva_nu": 2,
    "median_pris_aktiva": 850,
    "antal_priser_aktiva": 2,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
+   "median_dagar_till_salj": null
+  },
+  "tillbehor_vagn:UPPAbaby Minu": {
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 205,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
