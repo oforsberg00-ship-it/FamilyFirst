@@ -41,6 +41,6 @@ jobs:
           git checkout -q --orphan specs-ny
           git rm -rq --cached . && git clean -fdq
           cp /tmp/ut/*.json .
-          git add spec_*.json
+          git add -f spec_*.json
           git commit -qm "Produktfakta $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -qf origin specs-ny:specs
