@@ -1453,6 +1453,44 @@
    "godk": "ECE R44, grupp 0+",
    "kalla": "https://www.cybex-online.com/en/cz/p/cs-go-aton-5.html",
    "not": "Cybex anger max 13 kg. Om längden anger sidan både 45–87 cm och max 80 cm, så kolla bruksanvisningen för just ert exemplar."
+  },
+  "Cybex Aton Q": {
+   "typ": "babyskydd",
+   "vikt": 13,
+   "alder": "upp till ca 18 månader",
+   "godk": "UN R44/04, grupp 0+",
+   "montering": "Bilens bälte eller ISOFIX-bas (Base Q, Base Q-Fix)",
+   "kalla": "https://mios.cybex-online.com/en-lv/car-seats/atonq"
+  },
+  "Cybex Aton": {
+   "typ": "babyskydd",
+   "vikt": 13,
+   "alder": "upp till ca 18 månader",
+   "godk": "UN R44/04, grupp 0+",
+   "kalla": "https://www.cybex-online.com/en/gb/p/CS_SI_Aton_EN.html",
+   "not": "Cybex anger också max 80 cm i barnets längd."
+  },
+  "Cybex Cloud Q": {
+   "typ": "babyskydd",
+   "vikt": 13,
+   "alder": "upp till ca 18 månader",
+   "godk": "ECE R44, grupp 0+",
+   "kalla": "https://cybex-online.com/en-lv/car-seats/cloudq/21"
+  },
+  "Cybex Aton B i-Size": {
+   "typ": "babyskydd",
+   "lang": [
+    45,
+    87
+   ],
+   "vikt": 13,
+   "bak": [
+    45,
+    87
+   ],
+   "alder": "upp till ca 24 månader",
+   "godk": "UN R129",
+   "kalla": "https://www.cybex-online.com/en/no/p/cs-si-aton-b-i-size.html"
   }
  }
 }
