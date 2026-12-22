@@ -1795,6 +1795,47 @@
    "vikt_min": 9,
    "godk": "ECE R44/04, grupp I/II/III",
    "kalla": "https://images.maxi-cosi.com/dorel-public-storage-prod/manuals/MC8604_2018_maxicosi_carseat_titan_pro_manual.pdf"
+  },
+  "Joie i-Pivot 360": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    105
+   ],
+   "vikt": 21,
+   "bak": [
+    40,
+    105
+   ],
+   "fram": [
+    76,
+    105
+   ],
+   "alder": "0 – ca 4 år",
+   "godk": "ECE R129/03",
+   "montering": "ISOFIX och stödben, bas ingår",
+   "kalla": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Pivot-360/Joie-carseat-i-pivot-360-instruction-manual.pdf"
+  },
+  "Joie i-Spin XL": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    150
+   ],
+   "vikt": 36,
+   "bak": [
+    40,
+    105
+   ],
+   "fram": [
+    76,
+    105
+   ],
+   "alder": "0 – ca 12 år",
+   "godk": "UN R129",
+   "montering": "ISOFIX och stödben med sele, bilens bälte som bältesstol",
+   "not": "Med sele upp till 105 cm och 18 kg. Som bältesstol 100–150 cm och upp till 36 kg.",
+   "kalla": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Spin-XL/Joie-signature-i-spin-xl-instruction-manual.pdf"
   }
  }
 }
