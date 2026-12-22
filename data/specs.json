@@ -1515,6 +1515,62 @@
    "godk": "ECE R44, grupp 0+",
    "montering": "Bilens bälte eller ISOFIX-bas",
    "kalla": "https://www.maxi-cosi.co.uk/customer-service/pebble"
+  },
+  "Britax Römer Baby-Safe Plus SHR II": {
+   "typ": "babyskydd",
+   "vikt": 13,
+   "alder": "upp till ca 12–15 månader",
+   "godk": "ECE R44, grupp 0+",
+   "kalla": "https://www.britax-roemer.com/product-support?pid=1500"
+  },
+  "Britax Römer Baby-Safe 2 i-Size": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    83
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    83
+   ],
+   "alder": "upp till ca 15 månader",
+   "godk": "i-Size",
+   "kalla": "https://www.britax-roemer.com/baby-safe-2-i-size/3011.html"
+  },
+  "Britax Römer Baby-Safe i-Size": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    83
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    83
+   ],
+   "alder": "upp till ca 15 månader",
+   "godk": "i-Size",
+   "kalla": "https://www.britax-roemer.com/baby-safe-i-size/3005.html"
+  },
+  "Britax Römer Dualfix M Plus": {
+   "typ": "bilbarnstol",
+   "lang": [
+    61,
+    105
+   ],
+   "vikt": 20,
+   "bak": [
+    61,
+    105
+   ],
+   "fram": [
+    76,
+    105
+   ],
+   "alder": "3 månader – 4 år",
+   "godk": "i-Size",
+   "kalla": "https://www.britax-roemer.com/car-seats/toddler/dualfix-m-plus/9234.html"
   }
  }
 }
