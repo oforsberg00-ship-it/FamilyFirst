@@ -433,6 +433,7 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 <link rel="stylesheet" href="{up}fonts/fonts.css">
 <style>{CSS}</style>
 {'<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' if ld else ''}
+{STATS}
 </head>
 <body>
 <header><div class="w"><a class="logo" href="{up}">{LOGO}{NAMN}</a><button type="button" class="menyknapp" aria-expanded="false" aria-controls="meny" onclick="var n=document.getElementById('meny'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Meny</button><nav id="meny"><a href="{up}#kolla">Kolla passform</a><a href="{up}bil/">Bilar</a><a href="{up}bilbarnstol/">Bilbarnstol</a><a href="{up}onskelista/">Önskelista</a><a href="{up}#salj">Köp och sälj</a><a href="{up}guide/">Guide</a></nav></div></header>
@@ -456,6 +457,12 @@ URLS: list[str] = []
 _pj = SITE / "partner.json"
 _gv = json.loads(_pj.read_text(encoding="utf-8")).get("google_verifiering", "") if _pj.exists() else ""
 GOOGLE_META = f'\n<meta name="google-site-verification" content="{html.escape(_gv)}">' if _gv else ""
+
+# Besöksstatistik (GoatCounter, utan cookies) + räkna klick på köpknappar
+STATS = ('<script data-goatcounter="https://oobilo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
+         '<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[rel~=sponsored],a[href*=tradera]");'
+         'if(!a||!window.goatcounter||!window.goatcounter.count)return;var h="";try{h=new URL(a.href).hostname.replace(/^www\\./,"")}catch(x){}'
+         'window.goatcounter.count({path:"klick-"+h,title:location.pathname,event:true})});</script>')
 
 
 # Lägsta pris för nya produkter, från butikernas egna produktflöden (scripts/priser.py). Tomt utan flöden.
