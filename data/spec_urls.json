@@ -1,4 +1,43 @@
 {
+ "BeSafe Go Beyond": [
+  "https://www.besafe.com/sv/bilstolar/babyskydd/besafe-go-beyond/",
+  "https://www.besafe.com/gb/car-seats/baby-seats/besafe-go-beyond/",
+  "https://www.besafe.com/en/car-seats/baby-seats/besafe-go-beyond/"
+ ],
+ "BeSafe Stretch² och Stretch B": [
+  "https://www.besafe.com/sv/bilstolar/bilbarnstolar/besafe-stretch-2/",
+  "https://www.besafe.com/gb/car-seats/toddler-seats/besafe-stretch-2/",
+  "https://www.besafe.com/en/car-seats/toddler-seats/besafe-stretch-2/"
+ ],
+ "BeSafe iZi Go Modular": [
+  "https://www.besafe.com/sv/bilstolar/babyskydd/besafe-izi-go-modular-i-size/",
+  "https://www.besafe.com/gb/car-seats/baby-seats/besafe-izi-go-modular-i-size/",
+  "https://www.besafe.com/en/car-seats/baby-seats/besafe-izi-go-modular-i-size/"
+ ],
+ "BeSafe iZi Go Modular X1": [
+  "https://www.besafe.com/sv/bilstolar/babyskydd/besafe-izi-go-modular-x1/"
+ ],
+ "BeSafe iZi Go Modular X1 (Joolz-modell)": [
+  "https://www.besafe.com/sv/bilstolar/babyskydd/besafe-izi-go-modular-x1/"
+ ],
+ "BeSafe iZi Go Modular X1 i-Size": [
+  "https://www.besafe.com/sv/bilstolar/babyskydd/besafe-izi-go-modular-x1/"
+ ],
+ "BeSafe iZi Go Modular X2": [
+  "https://www.besafe.com/sv/bilstolar/babyskydd/besafe-izi-go-modular-x2-i-size/",
+  "https://www.besafe.com/gb/car-seats/baby-seats/besafe-izi-go-modular-x2-i-size/",
+  "https://www.besafe.com/en/car-seats/baby-seats/besafe-izi-go-modular-x2-i-size/"
+ ],
+ "BeSafe iZi Go Modular i-Size": [
+  "https://www.besafe.com/sv/bilstolar/babyskydd/besafe-izi-go-modular-i-size/",
+  "https://www.besafe.com/gb/car-seats/baby-seats/besafe-izi-go-modular-i-size/",
+  "https://www.besafe.com/en/car-seats/baby-seats/besafe-izi-go-modular-i-size/"
+ ],
+ "BeSafe iZi Go X1": [
+  "https://www.besafe.com/sv/bilstolar/babyskydd/besafe-izi-go-x1-/",
+  "https://www.besafe.com/gb/car-seats/baby-seats/besafe-izi-go-x1-/",
+  "https://www.besafe.com/en/car-seats/baby-seats/besafe-izi-go-x1-/"
+ ],
  "BeSafe iZi Twist B och iZi Turn B i-Size": [
   "https://www.besafe.com/sv/bilstolar/babyskydd/izi-twist-b-i-size/",
   "https://www.besafe.com/gb/car-seats/baby-seats/izi-twist-b-i-size/",
@@ -74,55 +113,84 @@
   "https://www.britax-romer.no/bilstoler/baby/swivel-grow-max-air/9258.html",
   "https://www.britax-romer.fr/sieges-auto/bebe/swivel-grow-max-air/9258.html"
  ],
- "Bugaboo Bee 6": [
-  "https://www.bugaboo.com/sv-se/bee-6-travel-system/",
-  "https://www.bugaboo.com/at-de/bee-6-travel-system/",
-  "https://www.bugaboo.com/be-fr/bee-6-travel-system/"
+ "Bugaboo Bee 5": [
+  "https://www.bugaboo.com/sv-se/support/bugaboo-bee-5/",
+  "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-bee-5/",
+  "https://www.bugaboo.com/gb-en/support/bugaboo-bee-5/"
  ],
- "Bugaboo Butterfly (första generationen)": [
-  "https://www.bugaboo.com/sv-se/paket/butterfly/",
-  "https://www.bugaboo.com/gb-en/bundles/butterfly/",
-  "https://www.bugaboo.com/be-fr/packs/butterfly/"
+ "Bugaboo Bee 6": [
+  "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-bee-6/",
+  "https://www.bugaboo.com/sv-se/bee-6-travel-system/",
+  "https://www.bugaboo.com/gb-en/pushchairs/bugaboo-bee-6/"
  ],
  "Bugaboo Butterfly 2": [
   "https://www.bugaboo.com/sv-se/paket/butterfly-2/",
-  "https://www.bugaboo.com/gb-en/bundles/butterfly-2/",
-  "https://www.bugaboo.com/be-fr/packs/butterfly-2/"
+  "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-butterfly-2/",
+  "https://www.bugaboo.com/gb-en/bundles/butterfly-2/"
  ],
- "Bugaboo Donkey (första generationen)": [
-  "https://www.bugaboo.com/us-en/create-your-own/donkey/",
-  "https://www.bugaboo.com/us-es/create-your-own/donkey/",
-  "https://www.bugaboo.com/jp-ja/%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B5%E3%83%AA%E3%83%BC/donkey/"
+ "Bugaboo Cameleon 3": [
+  "https://www.bugaboo.com/kr-ko/%EC%8A%A4%ED%8A%B8%EB%A1%A4%EB%9F%AC/bugaboo-cameleon-3/",
+  "https://www.bugaboo.com/jp-ja/%E3%82%B9%E3%83%88%E3%83%AD%E3%83%BC%E3%83%A9%E3%83%BC/bugaboo-cameleon-3/"
+ ],
+ "Bugaboo Cameleon 3 Plus": [
+  "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-cameleon-3-plus/",
+  "https://www.bugaboo.com/gb-en/pushchairs/bugaboo-cameleon-3-plus/",
+  "https://www.bugaboo.com/fr-fr/bugaboo-cameleon-3-plus/"
+ ],
+ "Bugaboo Donkey 2": [
+  "https://www.bugaboo.com/sv-se/bugaboo-donkey-2/",
+  "https://www.bugaboo.com/sv-se/support/bugaboo-donkey-2/",
+  "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-donkey-2-duo/"
  ],
  "Bugaboo Donkey 3": [
   "https://www.bugaboo.com/sv-se/donkey-3-barnvagnar/",
-  "https://www.bugaboo.com/dk-en/donkey-3-strollers/",
-  "https://www.bugaboo.com/fi-en/donkey-3-strollers/"
+  "https://www.bugaboo.com/sv-se/support/bugaboo-donkey-3/",
+  "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-donkey-3-duo/"
  ],
  "Bugaboo Donkey 5": [
   "https://www.bugaboo.com/sv-se/donkey-5/",
   "https://www.bugaboo.com/sv-se/paket/donkey-5-duo/",
-  "https://www.bugaboo.com/gb-en/donkey-5/"
+  "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-donkey-5/"
+ ],
+ "Bugaboo Donkey 6": [
+  "https://www.bugaboo.com/sv-se/bugaboo-donkey-6/",
+  "https://www.bugaboo.com/gb-en/bugaboo-donkey-6/",
+  "https://www.bugaboo.com/at-de/bugaboo-donkey-6/"
  ],
  "Bugaboo Dragonfly": [
   "https://www.bugaboo.com/sv-se/paket/dragonfly/",
-  "https://www.bugaboo.com/sv-se/paket/dragonfly-plus/",
+  "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-dragonfly/",
   "https://www.bugaboo.com/gb-en/bundles/dragonfly/"
  ],
  "Bugaboo Fox": [
-  "https://www.bugaboo.com/jp-ja/%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B5%E3%83%AA%E3%83%BC/fox/",
-  "https://www.bugaboo.com/us-es/carritos/travel-systems/fox-travel-system/",
-  "https://www.bugaboo.com/us-en/strollers/travel-systems/fox-travel-system/"
+  "https://www.bugaboo.com/sv-se/support/bugaboo-fox/",
+  "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-fox/",
+  "https://www.bugaboo.com/sv-se/shop-pretty-perfect/bugaboo-fox/"
  ],
  "Bugaboo Fox 5 / Fox 5 Renew": [
   "https://www.bugaboo.com/sv-se/paket/fox-5/",
-  "https://www.bugaboo.com/gb-en/bundles/fox-5/",
-  "https://www.bugaboo.com/fr-fr/fox-5/"
+  "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-fox-5/",
+  "https://www.bugaboo.com/gb-en/bundles/fox-5/"
+ ],
+ "Bugaboo Kangaroo": [
+  "https://www.bugaboo.com/sv-se/bugaboo-kangaroo/",
+  "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-kangaroo/",
+  "https://www.bugaboo.com/gb-en/bugaboo-kangaroo/"
+ ],
+ "Bugaboo Otter by Nuna": [
+  "https://www.bugaboo.com/sv-se/babyskydd/bugaboo-otter-by-nuna/",
+  "https://www.bugaboo.com/gb-en/car-seat/bugaboo-otter-by-nuna/",
+  "https://www.bugaboo.com/jp-ja/bugaboo-otter-by-nuna/"
  ],
  "Bugaboo Turtle Air by Nuna": [
-  "https://www.bugaboo.com/fr-fr/packs/turtle-air-by-nuna/",
-  "https://www.bugaboo.com/cz-en/bundles/turtle-air-by-nuna/",
-  "https://www.bugaboo.com/hr-en/bundles/turtle-air-by-nuna/"
+  "https://www.bugaboo.com/sv-se/babyskydd/bugaboo-turtle-air-by-nuna/",
+  "https://www.bugaboo.com/gb-en/car-seat/bugaboo-turtle-air-by-nuna/",
+  "https://www.bugaboo.com/fr-fr/packs/turtle-air-by-nuna/"
+ ],
+ "Bugaboo Turtle by Nuna": [
+  "https://www.bugaboo.com/sv-se/babyskydd/bugaboo-turtle-by-nuna/",
+  "https://www.bugaboo.com/gb-en/car-seat/bugaboo-turtle-by-nuna/",
+  "https://www.bugaboo.com/jp-ja/bugaboo-turtle-by-nuna/"
  ],
  "Bumprider Connect": [
   "https://bumprider.com/sv/collections/connect",
@@ -165,9 +233,9 @@
   "https://www.cybex-online.com/sv/se/p/st-go-eos-lux.html"
  ],
  "Cybex Libelle / Orfeo": [
+  "https://www.cybex-online.com/sv/se/ny/cybex-libelle/",
   "https://www.cybex-online.com/sv/se/libelle-gold-stroller.html",
-  "https://www.cybex-online.com/en/us/gold-libelle.html",
-  "https://www.cybex-online.com/en/be/libelle-gold-stroller.html"
+  "https://www.cybex-online.com/en/us/gold-libelle.html"
  ],
  "Cybex Mios": [
   "https://www.cybex-online.com/sv/se/mios-platinum.html",
@@ -259,8 +327,9 @@
   "https://joiebaby.com/tw/evalite-duo"
  ],
  "Joie Finiti": [
-  "https://joiebaby.com/tw/signature-finiti",
-  "https://joiebaby.com/my/signature-finiti-4in1-pushchair"
+  "https://joiebaby.com/uk/joie-signature-finiti-trio-travel-system-2026",
+  "https://joiebaby.com/en/joie-signature-finiti-trio-travel-system-2026",
+  "https://joiebaby.com/tw/signature-finiti"
  ],
  "Joie Honour": [
   "https://joiebaby.com/se/honour-carry-cot",
@@ -490,5 +559,38 @@
   "https://swandoo.com/products/charlie",
   "https://swandoo.com/de-at/products/charlie",
   "https://swandoo.com/de-be/products/charlie"
+ ],
+ "Thule Charm": [
+  "https://www.thule.com/en-gb/strollers/full-size-strollers/thule-charm-bundle-_-11500502",
+  "https://www.thule.com/en-gb/strollers/full-size-strollers/thule-charm-bundle-_-11500504",
+  "https://www.thule.com/en-gb/strollers/full-size-strollers/thule-charm-bundle-_-11500506"
+ ],
+ "Thule Maple": [
+  "https://www.thule.com/en-gb/car-seats/infant-car-seats/thule-maple-infant-seat-_-14000005",
+  "https://www.thule.com/en-gb/car-seats/infant-car-seats/thule-maple-infant-seat-_-14000038",
+  "https://www.thule.com/en-gb/car-seats/infant-car-seats/thule-maple-infant-seat-_-14000039"
+ ],
+ "Thule Sleek": [
+  "https://www.thule.com/en-gb/strollers/full-size-strollers/thule-sleek-_-11000011"
+ ],
+ "Thule Sleek 2": [
+  "https://www.thule.com/en-gb/strollers/full-size-strollers/thule-sleek-2-_-11000037",
+  "https://www.thule.com/en-gb/strollers/full-size-strollers/thule-sleek-2-_-11000039",
+  "https://www.thule.com/en-gb/strollers/full-size-strollers/thule-sleek-2-bundle-_-11000038"
+ ],
+ "Thule Spring 2": [
+  "https://www.thule.com/en-gb/strollers/compact-strollers/thule-spring-2-_-11300252",
+  "https://www.thule.com/en-gb/strollers/compact-strollers/thule-spring-2-_-11300253",
+  "https://www.thule.com/en-gb/strollers/compact-strollers/thule-spring-2-_-11300254"
+ ],
+ "Thule Urban Glide 3": [
+  "https://www.thule.com/en-gb/strollers/jogging-strollers/thule-urban-glide-3-_-10101710",
+  "https://www.thule.com/en-gb/strollers/jogging-strollers/thule-urban-glide-3-_-10101986",
+  "https://www.thule.com/en-gb/strollers/jogging-strollers/thule-urban-glide-3-_-10101991"
+ ],
+ "Thule Urban Glide 3 Double": [
+  "https://www.thule.com/en-gb/strollers/double-jogging-strollers/thule-urban-glide-3-double-_-10101998",
+  "https://www.thule.com/cs-cz/strollers/double-jogging-strollers/thule-urban-glide-3-double-_-10101998",
+  "https://www.thule.com/da-dk/strollers/double-jogging-strollers/thule-urban-glide-3-double-_-10101998"
  ]
 }

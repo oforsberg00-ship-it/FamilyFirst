@@ -27,7 +27,7 @@ bilstolar bilstol bilbarnstol bilbarnstolar babyskydd barnvagn barnvagnar barnva
 resevagn resevagnar duovagn liggvagn syskonvagn vagn vagnar car seat seats carseat carseats infant baby toddler child children kids kid
 stroller strollers pram prams pushchair pushchairs buggy buggies travel system systems lightweight compact cabin
 spinning rotating rotation swivel reboarder rearward rear facing forward booster convertible in
-signature collection new nieuw neu i size isize r129 un ece r44 group plus line edition range model
+signature collection new nieuw neu i size isize r129 un ece r44 group line edition range model
 multi mode multimode suspension reversible pushbar height adjustable wheel integrated isofix lie flat cot carry
 trio duo bundle 2in1 3in1 4in1 in st go pl cs ca ac cx si set gold platinum silver cbx
 strollers-buggies car-seats baby-car-seats toddler-car-seats
@@ -88,7 +88,7 @@ def modellvarianter(namn, marke):
     return out
 
 
-def matcha_en(mo, adresser):
+def matcha_en(mo, adresser, mw=()):
     kand = []
     for a in adresser:
         path = urllib.parse.urlparse(a).path
@@ -100,7 +100,7 @@ def matcha_en(mo, adresser):
             sista = ord_av(seg[-2])  # Britax: /dualfix-5z/3047.html
         if not all(w in sista for w in mo):
             continue
-        extra = [w for w in sista if w not in mo and w not in ALLMANT and not re.fullmatch(r"\d{4,}|20\d\d", w)]
+        extra = [w for w in sista if w not in mo and w not in mw and w not in ALLMANT and not re.fullmatch(r"\d{4,}|20\d\d", w)]
         if extra:
             continue
         if any(w in TILLBEHOR for w in ord_av(path)):
@@ -116,13 +116,16 @@ def matcha():
     adr = json.loads(ADR.read_text(encoding="utf-8"))
     ut, saknas = {}, []
     for typ, namn, marke in sorted(produkter(b), key=lambda x: (x[2], x[1])):
+        if re.search(r"första generationen|före 20", namn):
+            saknas.append((typ, namn, "äldre generation, hoppas över"))
+            continue
         t = tillv_for(marke, adr)
         if not t:
             saknas.append((typ, namn, "ingen tillverkarsida i listan"))
             continue
         hit = []
         for mo in modellvarianter(namn, marke):
-            hit += matcha_en(mo, adr[t])
+            hit += matcha_en(mo, adr[t], set(ord_av(marke)) | set(ord_av(t)))
         if hit:
             ut[namn] = hit[:3]
         else:
