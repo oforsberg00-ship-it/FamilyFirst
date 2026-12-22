@@ -203,6 +203,8 @@ main{padding:28px max(5vw,16px) 56px}
 .badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:700}
 .badge.ok{background:var(--okbg);color:var(--ok)}.badge.mid{background:var(--warnbg);color:light-dark(#8a4b00,#ffc27a)}
 .warn{background:var(--warnbg);border-radius:12px;padding:12px 14px;margin:8px 0}
+.ftab{border-collapse:collapse;width:100%;margin:8px 0 12px}.ftab th,.ftab td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}.ftab th{width:42%;font-weight:600}
+.tabwrap{overflow-x:auto}
 .beg-sak summary{cursor:pointer}.beg-sak ul{margin:12px 0 0;padding-left:20px}.beg-sak li{margin:6px 0}
 .small{font-size:15px;color:var(--soft)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;padding:0;list-style:none}
@@ -584,6 +586,7 @@ def bygg_skydd(s: str) -> None:
     body = f"""<h1>{e(rubrik)}</h1>
 <p>{e(s)} passar på {len(vagnar)} {'barnvagn' if len(vagnar) == 1 else 'barnvagnar'} i vår databas. Klicka på vagnen för att se vilken adapter ni behöver.</p>
 {produktkort("skydd", s, "", "", "", True)}
+{spec_html(s)}
 {extra}
 {lista}
 {SAKERHET_BEG}
@@ -662,6 +665,7 @@ def bygg_guide() -> None:
     kort = "".join(f'<a class="kort" href="{a["slug"]}/"><b>{e(a["titel"])}</b><span>{e(a["kort"])}</span></a>' for a in G.ARTIKLAR)
     body = f"""<h1>Guide: babyskydd, barnvagn och säkerhet</h1>
 <p class="ingress">Svar på det man undrar när man ska köpa babyskydd och barnvagn, med källor så att du kan kontrollera själv.</p>
+<div class="mer"><a class="kort" href="hur-lange-babyskydd/"><b>Hur länge kan man använda babyskyddet?</b><span>Längd- och viktgränser per modell</span></a><a class="kort" href="bakatvand-bilbarnstol/"><b>Bakåtvänd bilbarnstol</b><span>Hur länge och upp till vilken längd, per modell</span></a><a class="kort" href="../marke/"><b>Alla märken</b><span>Cybex, Britax Römer, Maxi-Cosi, Axkid med flera</span></a></div>
 <h2>Det här bör du tänka på</h2>
 <ul class="punkter">
 <li>Passar babyskyddet vagnen? Det avgörs av exakt modell och adapter, inte av märket.</li>
@@ -772,6 +776,66 @@ SAKERHET_BEG = (
     '</ul><p class="small">Källor: <a href="https://fyrbodal.ntf.se/media/39065/bibtipsweb.pdf" target="_blank" rel="noopener">NTF</a>, '
     '<a href="https://taenk.dk/forbrugerliv/familieliv/brugte-autostole-er-de-sikre" target="_blank" rel="noopener">Forbrugerrådet Tænk</a>, '
     '<a href="https://www.dagensps.se/motor/nya-regler-for-bilbarnstolar-sa-valjer-du-ratt/" target="_blank" rel="noopener">NTF via Dagens PS</a>.</p></details>')
+
+_sp = ROOT / "data" / "specs.json"
+SPECS = json.loads(_sp.read_text(encoding="utf-8")).get("produkter", {}) if _sp.exists() else {}
+
+
+def cm(r):
+    return f"{r[0]}–{r[1]} cm"
+
+
+def spec_kort(n: str) -> str:
+    s = SPECS.get(n)
+    if not s:
+        return ""
+    d = []
+    if s.get("lang"):
+        d.append(f"Barnets längd {cm(s['lang'])}")
+    if s.get("vikt"):
+        d.append(f"max {str(s['vikt']).replace('.', ',')} kg")
+    return ", ".join(d)
+
+
+def spec_html(n: str) -> str:
+    """Faktaruta från tillverkaren och hur länge produkten kan användas."""
+    s = SPECS.get(n)
+    if not s:
+        return ""
+    rad = []
+    if s.get("lang"):
+        rad.append(("Barnets längd", cm(s["lang"])))
+    if s.get("vikt"):
+        v = str(s["vikt"]).replace(".", ",")
+        rad.append(("Barnets vikt", f"{str(s['vikt_min']).replace('.', ',')}–{v} kg" if s.get("vikt_min") else f"max {v} kg"))
+    if s.get("alder"):
+        rad.append(("Ålder, ungefär", s["alder"]))
+    riktn = []
+    if s.get("bak"):
+        riktn.append(f"bakåtvänt {cm(s['bak'])}")
+    if s.get("bak_kg"):
+        riktn.append(f"bakåtvänt {s['bak_kg'][0]}–{s['bak_kg'][1]} kg")
+    if s.get("fram"):
+        riktn.append(f"framåtvänt {cm(s['fram'])}")
+    if riktn:
+        rad.append(("Åkriktning", ", ".join(riktn)))
+    for k, t in (("montering", "Montering"), ("godk", "Godkänd enligt"), ("livslangd", "Livslängd enligt tillverkaren")):
+        if s.get(k):
+            rad.append((t, s[k]))
+    tab = "".join(f"<tr><th>{e(a)}</th><td>{e(b)}</td></tr>" for a, b in rad)
+    hur = ""
+    if s.get("lang") or s.get("vikt"):
+        gr = " eller ".join(x for x in (f"{s['lang'][1]} cm långt" if s.get("lang") else "",
+                                           f"väger {str(s['vikt']).replace('.', ',')} kg" if s.get("vikt") else "") if x)
+        hur = f'<p><b>Hur länge kan den användas?</b> Tills barnet är {e(gr)}, det som kommer först. Det är tillverkarens gräns.</p>'
+    if s.get("fram"):
+        hur += f'<p class="small">Framåtvänt först från {s["fram"][0]} cm enligt tillverkaren. NTF rekommenderar att barn åker bakåtvänt till 4–5 års ålder.</p>'
+    elif s.get("bak") and s["bak"][1] >= 105:
+        hur += '<p class="small">Stolen är bara bakåtvänd. NTF rekommenderar bakåtvänt åkande till 4–5 års ålder.</p>'
+    not_ = f'<p class="small">{e(s["not"])}</p>' if s.get("not") else ""
+    return (f'<div class="box fakta"><h2>Fakta från tillverkaren</h2><table class="ftab">{tab}</table>{hur}{not_}'
+            f'<p class="small">Källa: <a href="{e(s["kalla"])}" target="_blank" rel="noopener">{e(marke(n))}</a>. Följ alltid bruksanvisningen.</p></div>')
+
 
 # BIL_SIDOR[(märke, nyckel)] = {"namn": visningsnamn, "baser": {bas: [rader]}}
 BIL_SIDOR: "OrderedDict[tuple[str, str], dict]" = OrderedDict()
@@ -956,6 +1020,7 @@ def bygg_stol(namn: str, v: dict, typ: str) -> None:
     body = f"""<h1>{e(rubrik)}{pt_html}</h1>
 <p>Enligt {e(v.get('marke', ''))}s egen lista är {e(namn)} godkänd i {antal} bilmodeller och årsmodeller från {len(per_marke)} bilmärken. Tryck på ett märke för att se modeller, årsmodeller och platser.</p>
 {pris_html("stol", namn) if typ == "bilbarnstol" else ""}
+{spec_html(namn)}
 {om_bas}
 {''.join(delar)}
 {SAKERHET_BEG}
@@ -1192,11 +1257,12 @@ def bygg_marken() -> None:
         href = f"{up}babyskydd/{slug(s)}/" if s in SKYDD_MED_PAR else ""
         baser = [b for b in BILBAS.get(s, []) if b in baser_ok]
         extra = (" Baser: " + ", ".join(baser) + ".") if baser else ""
-        return produktkort("skydd", s, href, "", skydd_info(s) + "." + extra)
+        sk = spec_kort(s)
+        return produktkort("skydd", s, href, "", (sk + ". " if sk else "") + skydd_info(s) + "." + extra)
 
     def stol_rad(n, up):
         pt = ' <span class="badge ok">Plustestad</span>' if n in PLUSTEST else ""
-        return (f'<li><a href="{up}stol/{slug(n)}/">{e(n)}{pt}<small>Godkänd i {antal_bilar(n)} bilmodeller och årsmodeller enligt tillverkaren</small></a></li>')
+        return (f'<li><a href="{up}stol/{slug(n)}/">{e(n)}{pt}<small>{(e(spec_kort(n)) + ". ") if spec_kort(n) else ""}Godkänd i {antal_bilar(n)} bilmodeller och årsmodeller enligt tillverkaren</small></a></li>')
 
     def vagn_kort(v, up):
         n = sum(1 for (x, _) in PAR if x == v)
@@ -1255,6 +1321,52 @@ def bygg_marken() -> None:
          [("Start", ""), ("Märken", None)])
 
 
+def bygg_faktasidor() -> None:
+    """Två faktasidor från tillverkardata: hur länge babyskydd räcker, och bakåtvända bilbarnstolar."""
+    up = "../../"
+    skydd = sorted([(n, s) for n, s in SPECS.items() if s["typ"] == "babyskydd" and s.get("lang")],
+                   key=lambda x: (-x[1]["lang"][1], sv_sort(x[0])))
+    def lank_skydd(n):
+        return f'<a href="{up}babyskydd/{slug(n)}/">{e(n)}</a>' if n in SKYDD_MED_PAR else e(n)
+    rader = "".join(f'<tr><td>{lank_skydd(n)}</td><td>{cm(s["lang"])}</td><td>{("max " + str(s["vikt"]) + " kg") if s.get("vikt") else "–"}</td>'
+                    f'<td>{e(s.get("alder", "–"))}</td><td><a href="{e(s["kalla"])}" target="_blank" rel="noopener">Källa</a></td></tr>' for n, s in skydd)
+    faq = [("Hur länge kan man använda ett babyskydd?",
+            "Tills barnet når babyskyddets gräns för längd eller vikt, det som kommer först. De flesta babyskydd i tabellen räcker till 75–87 cm, ungefär 12–24 månader.", []),
+           ("När ska man byta från babyskydd till bilbarnstol?",
+            "När barnet har nått babyskyddets längd- eller viktgräns. Byt sedan till en bakåtvänd bilbarnstol. NTF rekommenderar bakåtvänt åkande till 4–5 års ålder.", [])]
+    body = (f"<h1>Hur länge kan man använda babyskyddet?</h1>"
+            f"<p class=\"ingress\">Varje babyskydd har en gräns för barnets längd och vikt. När barnet når den ska ni byta till en bilbarnstol. "
+            f"Här är gränserna enligt tillverkarna, sorterade efter hur långt barnet får bli.</p>"
+            f'<div class="tabwrap"><table class="ftab"><tr><th>Babyskydd</th><th>Barnets längd</th><th>Vikt</th><th>Ålder ungefär</th><th></th></tr>{rader}</table></div>'
+            + faq_html(faq) +
+            f'<p class="small">Fler babyskydd läggs till efter hand. Följ alltid bruksanvisningen för just ert babyskydd.</p>'
+            f'<p><a href="../bakatvand-bilbarnstol/">Nästa steg: bakåtvända bilbarnstolar</a> · <a href="{up}marke/">Alla märken</a></p>')
+    sida("guide/hur-lange-babyskydd/", f"Hur länge kan man använda babyskydd? Gränser per modell – {NAMN}",
+         "Hur länge räcker babyskyddet? Barnets längd- och viktgräns för " + ", ".join(n for n, _ in skydd[:3]) + " med flera, enligt tillverkarna.",
+         body, [("Start", ""), ("Guide", "guide/"), ("Hur länge babyskydd", None)], faq_ld(faq))
+
+    stolar = sorted([(n, s) for n, s in SPECS.items() if s["typ"] == "bilbarnstol" and (s.get("bak") or s.get("bak_kg"))],
+                    key=lambda x: (-(x[1].get("bak") or [0, 0])[1], -(x[1].get("vikt") or 0), sv_sort(x[0])))
+    def bakt(s):
+        return cm(s["bak"]) if s.get("bak") else f'{s["bak_kg"][0]}–{s["bak_kg"][1]} kg'
+    rader = "".join(f'<tr><td><a href="{up}stol/{slug(n)}/">{e(n)}</a>{" <span class=\"badge ok\">Plustestad</span>" if n in PLUSTEST else ""}</td>'
+                    f'<td>{bakt(s)}</td><td>{("max " + str(s["vikt"]).replace(".", ",") + " kg") if s.get("vikt") else "–"}</td>'
+                    f'<td>{cm(s["fram"]) if s.get("fram") else "Nej"}</td><td>{e(s.get("montering", "–"))}</td></tr>' for n, s in stolar)
+    faq = [("Hur länge ska barn åka bakåtvänt?",
+            "NTF rekommenderar bakåtvänt åkande till 4–5 års ålder. Flera stolar i tabellen är godkända bakåtvänt upp till 125 cm, ungefär 7 år.", []),
+           ("När får man vända bilbarnstolen framåt?",
+            "Tidigast när stolens tillverkare tillåter det. För i-Size-stolar är det från 76 cm och 15 månader, men bakåtvänt är säkrare så länge barnet får plats.", [])]
+    body = (f"<h1>Bakåtvänd bilbarnstol: hur länge och upp till vilken längd?</h1>"
+            f"<p class=\"ingress\">Bakåtvända bilbarnstolar i vår databas, sorterade efter hur långt barnet får bli och fortfarande åka bakåtvänt. "
+            f"Gränserna kommer från tillverkarna. Tryck på en stol för att se i vilka bilar den är godkänd.</p>"
+            f'<div class="tabwrap"><table class="ftab"><tr><th>Bilbarnstol</th><th>Bakåtvänt</th><th>Vikt</th><th>Framåtvänt</th><th>Montering</th></tr>{rader}</table></div>'
+            + faq_html(faq) + SAKERHET_BEG +
+            f'<p><a href="{up}bilbarnstol/">Vilken bilbarnstol passar i er bil?</a> · <a href="../hur-lange-babyskydd/">Hur länge räcker babyskyddet?</a></p>')
+    sida("guide/bakatvand-bilbarnstol/", f"Bakåtvänd bilbarnstol: längd- och viktgränser per modell – {NAMN}",
+         "Hur länge kan barnet åka bakåtvänt? Gränser för " + ", ".join(n for n, _ in stolar[:3]) + " med flera, enligt tillverkarna, och i vilka bilar de passar.",
+         body, [("Start", ""), ("Guide", "guide/"), ("Bakåtvänd bilbarnstol", None)], faq_ld(faq))
+
+
 def main() -> None:
     for d in ("passar", "babyskydd", "guide", "bil", "stol", "bilbarnstol", "onskelista", "marke"):
         shutil.rmtree(SITE / d, ignore_errors=True)
@@ -1272,6 +1384,7 @@ def main() -> None:
     bygg_valj_stol()
     bygg_onskelista()
     bygg_marken()
+    bygg_faktasidor()
     idag = date.today().isoformat()
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
