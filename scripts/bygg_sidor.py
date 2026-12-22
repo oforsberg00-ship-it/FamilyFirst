@@ -1229,6 +1229,30 @@ rita();
 </script>"""
 
 
+ISIZE_TEXT = ("Tillverkaren har ingen lista över bilmodeller för den här stolen. Den är godkänd som i-Size-stol (UN R129), "
+              "och i-Size-stolar passar på de platser i bilen som bilens tillverkare har märkt i-Size. Kolla bilens instruktionsbok "
+              "vilka platser det gäller, och följ stolens bruksanvisning.")
+
+
+def isize_stolar() -> list[str]:
+    return sorted([n for n, s in SPECS.items() if s.get("isize") and n not in BILAR.get("baser", {})], key=sv_sort)
+
+
+def bygg_isize_stolar() -> None:
+    for n in isize_stolar():
+        s = SPECS[n]
+        m = s.get("marke") or marke(n)
+        vad = "babyskydd" if s["typ"] == "babyskydd" else "bilbarnstol"
+        body = (f"<h1>I vilka bilar passar {e(n)}?</h1>"
+                f'<div class="warn">{e(ISIZE_TEXT)}</div>'
+                f"{spec_html(n)}{SAKERHET_BEG}"
+                f'<p><a href="../../marke/{slug(m)}/{"babyskydd" if vad == "babyskydd" else "bilbarnstol"}/">Alla {e(m)}-{"babyskydd" if vad == "babyskydd" else "bilbarnstolar"}</a> · '
+                f'<a href="../../guide/bakatvand-bilbarnstol/">Bakåtvända bilbarnstolar</a></p>')
+        sida(f"stol/{slug(n)}/", f"{n}: i vilka bilar passar den, längd och vikt – {NAMN}",
+             f"{n}: {spec_kort(n)}. i-Size-stol utan egen billista, passar på bilplatser märkta i-Size. Uppgifter från {m}.",
+             body, [("Start", ""), ("Stolar", "stol/"), (n, None)])
+
+
 def bygg_marken() -> None:
     """Märkessidor: /marke/<märke>/ samt /babyskydd/, /bilbarnstol/ och /barnvagn/ per märke.
     Bara produkter som redan finns i våra tillverkarkällor."""
@@ -1245,6 +1269,9 @@ def bygg_marken() -> None:
         M.setdefault(m_av(s), {"vagn": [], "skydd": [], "stol": []})["skydd"].append(s)
     for n, v in stolar_ok.items():
         M.setdefault(m_av(n, v), {"vagn": [], "skydd": [], "stol": []})["stol"].append(n)
+    for n in isize_stolar():
+        g_ = M.setdefault(SPECS[n].get("marke") or marke(n), {"vagn": [], "skydd": [], "stol": []})
+        g_["skydd" if SPECS[n]["typ"] == "babyskydd" else "stol"].append(n)
     M = OrderedDict(sorted(M.items(), key=lambda x: sv_sort(x[0])))
 
     def antal_bilar(n):
@@ -1262,13 +1289,15 @@ def bygg_marken() -> None:
         return ", ".join(delar).capitalize()
 
     def skydd_kort(s, up):
-        href = f"{up}babyskydd/{slug(s)}/" if s in SKYDD_MED_PAR else ""
+        href = f"{up}babyskydd/{slug(s)}/" if s in SKYDD_MED_PAR else (f"{up}stol/{slug(s)}/" if s in isize_stolar() else "")
         baser = [b for b in BILBAS.get(s, []) if b in baser_ok]
         extra = (" Baser: " + ", ".join(baser) + ".") if baser else ""
         sk = spec_kort(s)
         return produktkort("skydd", s, href, "", (sk + ". " if sk else "") + skydd_info(s) + "." + extra)
 
     def stol_rad(n, up):
+        if n not in BILAR.get("baser", {}):
+            return (f'<li><a href="{up}stol/{slug(n)}/">{e(n)}<small>{(e(spec_kort(n)) + ". ") if spec_kort(n) else ""}i-Size: passar på bilplatser märkta i-Size</small></a></li>')
         pt = ' <span class="badge ok">Plustestad</span>' if n in PLUSTEST else ""
         return (f'<li><a href="{up}stol/{slug(n)}/">{e(n)}{pt}<small>{(e(spec_kort(n)) + ". ") if spec_kort(n) else ""}Godkänd i {antal_bilar(n)} bilmodeller och årsmodeller enligt tillverkaren</small></a></li>')
 
@@ -1294,8 +1323,10 @@ def bygg_marken() -> None:
         if g["stol"]:
             up = "../../../"
             lst = sorted(g["stol"], key=lambda n: (n not in PLUSTEST, sv_sort(n)))
-            body = (f"<h1>{e(m)} bilbarnstol</h1><p class=\"ingress\">Alla {len(lst)} bilbarnstolar från {e(m)} som finns i tillverkarens "
-                    f"egen lista över bilar. Tryck på en stol för att se i vilka bilar den är godkänd, och på vilka platser.</p>"
+            ingr = (f"Alla {len(lst)} bilbarnstolar från {e(m)} som finns i tillverkarens egen lista över bilar. Tryck på en stol för att se i vilka bilar den är godkänd, och på vilka platser."
+                    if not any(n in isize_stolar() for n in lst) else
+                    f"{len(lst)} bilbarnstolar från {e(m)} med längd och vikt enligt tillverkaren. " + e(ISIZE_TEXT.replace("för den här stolen. Den är godkänd som i-Size-stol", "för de här stolarna. De är godkända som i-Size-stolar").replace("följ stolens", "följ stolarnas")))
+            body = (f"<h1>{e(m)} bilbarnstol</h1><p class=\"ingress\">{ingr}</p>"
                     + SAKERHET_BEG + f'<ul class="grid">{"".join(stol_rad(n, up) for n in lst)}</ul>'
                     + f'<p><a href="{up}bilbarnstol/">Sök på er bil i stället</a> · <a href="../">Allt från {e(m)}</a></p>')
             sida(f"marke/{ms}/bilbarnstol/", f"{m} bilbarnstol: alla modeller och vilka bilar de passar i – {NAMN}",
@@ -1335,7 +1366,8 @@ def bygg_faktasidor() -> None:
     skydd = sorted([(n, s) for n, s in SPECS.items() if s["typ"] == "babyskydd" and s.get("lang")],
                    key=lambda x: (-x[1]["lang"][1], sv_sort(x[0])))
     def lank_skydd(n):
-        return f'<a href="{up}babyskydd/{slug(n)}/">{e(n)}</a>' if n in SKYDD_MED_PAR else e(n)
+        return (f'<a href="{up}babyskydd/{slug(n)}/">{e(n)}</a>' if n in SKYDD_MED_PAR
+                else f'<a href="{up}stol/{slug(n)}/">{e(n)}</a>' if n in isize_stolar() else e(n))
     rader = "".join(f'<tr><td>{lank_skydd(n)}</td><td>{cm(s["lang"])}</td><td>{("max " + str(s["vikt"]) + " kg") if s.get("vikt") else "–"}</td>'
                     f'<td>{e(s.get("alder", "–"))}</td><td><a href="{e(s["kalla"])}" target="_blank" rel="noopener">Källa</a></td></tr>' for n, s in skydd)
     faq = [("Hur länge kan man använda ett babyskydd?",
@@ -1413,6 +1445,7 @@ def main() -> None:
     bygg_stolar()
     bygg_valj_stol()
     bygg_onskelista()
+    bygg_isize_stolar()
     bygg_marken()
     bygg_faktasidor()
     bygg_resevagnar()

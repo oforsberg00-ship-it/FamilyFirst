@@ -693,6 +693,129 @@
    "montering": "i-Base Encore (ISOFIX)",
    "godk": "ECE R129/03 (i-Size)",
    "kalla": "https://glsupport.joiebaby.com/hc/en-us/articles/18345039449236-i-Harbour-manual-and-specifications"
+  },
+  "Kinderkraft Xpedition 3 i-Size": {
+   "typ": "bilbarnstol",
+   "marke": "Kinderkraft",
+   "isize": true,
+   "lang": [
+    40,
+    105
+   ],
+   "vikt": 22,
+   "bak": [
+    40,
+    105
+   ],
+   "godk": "UN R129 (i-Size)",
+   "montering": "ISOFIX, 360° rotation",
+   "kalla": "https://kinderkraft.pl/produkty/xpedition-3-i-size"
+  },
+  "Kinderkraft Xpedition 2 i-Size": {
+   "typ": "bilbarnstol",
+   "marke": "Kinderkraft",
+   "isize": true,
+   "lang": [
+    40,
+    150
+   ],
+   "bak": [
+    40,
+    105
+   ],
+   "fram": [
+    76,
+    105
+   ],
+   "montering": "ISOFIX och förankringsband (Top Tether)",
+   "godk": "ECE R129/03",
+   "not": "Från 100 till 150 cm används stolen framåtvänd med bilens trepunktsbälte.",
+   "kalla": "https://kinderkraft.pl/media/wysiwyg/manual/Kinderkraft-XPEDITION-2-I-SIZE-manual-EN.pdf"
+  },
+  "Kinderkraft I-Fix i-Size": {
+   "typ": "bilbarnstol",
+   "marke": "Kinderkraft",
+   "isize": true,
+   "lang": [
+    40,
+    150
+   ],
+   "bak": [
+    40,
+    105
+   ],
+   "fram": [
+    76,
+    105
+   ],
+   "montering": "ISOFIX och stödben",
+   "godk": "ECE R129/03",
+   "not": "Från 100 till 150 cm används stolen som bältesstol.",
+   "kalla": "https://kinderkraft.pl/media/wysiwyg/manual/Kinderkraft-I-FIX-manual-PL.pdf"
+  },
+  "Kinderkraft Safety Fix 2 i-Size": {
+   "typ": "bilbarnstol",
+   "marke": "Kinderkraft",
+   "isize": true,
+   "lang": [
+    76,
+    150
+   ],
+   "fram": [
+    76,
+    105
+   ],
+   "montering": "ISOFIX och förankringsband (76–105 cm)",
+   "godk": "i-Size",
+   "not": "Bara framåtvänd. Med sele 76–105 cm och upp till 18 kg, sedan 100–150 cm med bilens bälte.",
+   "kalla": "https://kinderkraft.pl/media/wysiwyg/manual/Kinderkraft-SAFETY-FIX-2-I-SIZE-manual-PL.pdf"
+  },
+  "Kinderkraft Comfort Up i-Size": {
+   "typ": "bilbarnstol",
+   "marke": "Kinderkraft",
+   "isize": true,
+   "lang": [
+    76,
+    150
+   ],
+   "fram": [
+    76,
+    105
+   ],
+   "montering": "Bilens trepunktsbälte",
+   "godk": "i-Size",
+   "not": "Bara framåtvänd. Med sele 76–105 cm och upp till 18 kg, sedan 100–150 cm med bilens bälte.",
+   "kalla": "https://kinderkraft.pl/media/wysiwyg/manual/Kinderkraft-COMFORT-UP-I-SIZE-manual-PL.pdf"
+  },
+  "Kinderkraft Junior Fix 2 i-Size": {
+   "typ": "bilbarnstol",
+   "marke": "Kinderkraft",
+   "isize": true,
+   "lang": [
+    100,
+    150
+   ],
+   "montering": "ISOFIX och bilens trepunktsbälte, eller bara bältet",
+   "godk": "ECE R129/03",
+   "not": "Bältesstol, framåtvänd.",
+   "kalla": "https://kinderkraft.pl/media/wysiwyg/manual/Kinderkraft-JUNIOR-FIX-I-SIZE-manual-PL.pdf"
+  },
+  "Kinderkraft I-Lite i-Size": {
+   "typ": "babyskydd",
+   "marke": "Kinderkraft",
+   "isize": true,
+   "lang": [
+    40,
+    87
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    87
+   ],
+   "montering": "Endura Safe FX-bas (ISOFIX och stödben) eller bilens trepunktsbälte",
+   "godk": "i-Size",
+   "kalla": "https://kinderkraft.pl/media/wysiwyg/manual/Kinderkraft-I-LITE-I-SIZE-manual-PL.pdf"
   }
  }
 }
