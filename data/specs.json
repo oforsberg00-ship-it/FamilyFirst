@@ -569,6 +569,130 @@
    "not": "Vikten varierar med utförande, från 6,2 kg.",
    "kalla": "https://support.stokke.com/hc/en-us/articles/44630770312337-General-info-Stokke-YOYO",
    "typ": "vagn"
+  },
+  "Cybex Aton B2 i-Size": {
+   "typ": "babyskydd",
+   "lang": [
+    45,
+    87
+   ],
+   "vikt": 13,
+   "alder": "upp till ca 24 månader",
+   "bak": [
+    45,
+    87
+   ],
+   "godk": "UN R129/04 (i-Size)",
+   "kalla": "https://www.cybex-online.com/en/row/p/cs-cx-aton-b2-i-size.html"
+  },
+  "Thule Maple": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    75
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    75
+   ],
+   "montering": "Thule Alfi ISOFIX-bas eller bilens bälte",
+   "godk": "UN R129/3 (i-Size)",
+   "kalla": "https://www.thule.com/en-me/car-seats/infant-car-seats/thule-maple-infant-seat-_-14000039"
+  },
+  "Joie i-Spin 360": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    105
+   ],
+   "vikt": 19,
+   "alder": "0–4 år",
+   "bak": [
+    40,
+    105
+   ],
+   "fram": [
+    76,
+    105
+   ],
+   "godk": "i-Size",
+   "kalla": "https://joiebaby.com/en/i-spin-360-spinning-baby-car-seat"
+  },
+  "Joie i-Spin 360 Max": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    105
+   ],
+   "vikt": 19,
+   "bak": [
+    40,
+    105
+   ],
+   "fram": [
+    76,
+    105
+   ],
+   "godk": "ECE R129/03 (i-Size)",
+   "kalla": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Spin-360-Max/Joie-carseat-i-spin-360-Max-instruction-manual.pdf"
+  },
+  "Joie i-Spin 360 Compact": {
+   "typ": "bilbarnstol",
+   "lang": [
+    61,
+    105
+   ],
+   "alder": "ca 6 månader – 4 år",
+   "bak": [
+    61,
+    105
+   ],
+   "fram": [
+    76,
+    105
+   ],
+   "kalla": "https://joiebaby.com/uk/i-spin-360-compact-spinning-car-seat"
+  },
+  "Joie i-Spin Multiway": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    125
+   ],
+   "vikt": 25,
+   "alder": "0–7 år",
+   "bak": [
+    40,
+    105
+   ],
+   "fram": [
+    76,
+    105
+   ],
+   "montering": "ISOFIX och förankringsband",
+   "not": "Med sele upp till 18,5 kg. Som bältesstol framåtvänd 100–125 cm, max 25 kg.",
+   "kalla": "https://joiebaby.com/eu/i-spin-multiway-spinning-car-seat"
+  },
+  "Joie i-Harbour": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    105
+   ],
+   "vikt": 18,
+   "alder": "0–4 år",
+   "bak": [
+    40,
+    105
+   ],
+   "fram": [
+    76,
+    105
+   ],
+   "montering": "i-Base Encore (ISOFIX)",
+   "godk": "ECE R129/03 (i-Size)",
+   "kalla": "https://glsupport.joiebaby.com/hc/en-us/articles/18345039449236-i-Harbour-manual-and-specifications"
   }
  }
 }
