@@ -1,4 +1,4 @@
-"""Passar dets egen kategorisering av barnutrustning: huvudkategori + underkategori
+"""Oobilos egen kategorisering av barnutrustning: huvudkategori + underkategori
 utifrån källans kategori och annonsens rubrik.
 
 Ändra eller lägg till sökord här. Reglerna prövas uppifrån och ner, första träffen vinner.

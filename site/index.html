@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Passar det – barnutrustning</title>
+<title>Oobilo – barnutrustning som passar</title>
 <meta name="claude:search" content="En svensk sajt för småbarnsföräldrar med fem tydliga sidor: start, en guide i tre steg som visar om babyskyddet passar barnvagnen och vilken adapter som behövs, säkerhetsråd för begagnat med kända återkallelser och versionsfällor, begagnade annonser från Tradera med märkning av vad som passar samt berättelsen om varför sajten startades. Kompatibilitetsguide och adapterguide för resesystem.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -40,7 +40,7 @@ nav a[aria-current=page]{background:#fff;color:var(--band);font-weight:700}
 @media(max-width:640px){header .wrap{flex-direction:column;align-items:stretch}nav{margin-inline:-4px}}
 </style>
 <header><div class="wrap">
-<a class="logo" href="#hem"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#ff6b4a"/><path d="M8.5 15.5l4.2 4.2 8.8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Passar det</a>
+<a class="logo" href="#hem"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#ff6b4a"/><path d="M8.5 15.5l4.2 4.2 8.8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Oobilo</a>
 <button type="button" class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="huvudmeny"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Meny</span></button>
 <nav aria-label="Huvudmeny" id="huvudmeny"><a href="#hem" class="mer">Start</a><a href="#kolla">Kolla passform</a><a href="bil/">Bilar</a><a href="bilbarnstol/">Bilbarnstol</a><a href="onskelista/">Önskelista</a><a href="#salj">Köp och sälj</a><a href="#present">Köpa present</a><a href="guide/">Guide</a><a href="#sakerhet" class="mer">Säkerhet</a><a href="#om" class="mer">Om oss</a></nav>
 </div></header>
@@ -588,7 +588,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-weight:500;min-height:36p
 <div class="band"><div class="wrap story">
 <div><h2>Hur säkra är uppgifterna?</h2><p>Varje kombination är märkt med var den kommer ifrån. Saknas en kombination betyder det att vi inte har bekräftat den, inte att den inte passar.</p>
 <ul class="legend"><li><span class="badge b0">Tillverkare</span> hämtat från tillverkarens egen sida</li><li><span class="badge b1">Återförsäljare</span> från en butik, kontrollera mot tillverkaren</li><li><span class="badge b2">Bara märke</span> källan anger märken men inte modeller</li></ul></div>
-<div><h2>Kontrollera alltid själv</h2><p>Passar det är en guide och ersätter inte tillverkarens bruksanvisning. Följ alltid viktgränser och anvisningar för vagn, adapter och babyskydd. Uppgifterna kontrollerades 14–15 december 2026.</p></div>
+<div><h2>Kontrollera alltid själv</h2><p>Oobilo är en guide och ersätter inte tillverkarens bruksanvisning. Följ alltid viktgränser och anvisningar för vagn, adapter och babyskydd. Uppgifterna kontrollerades 14–15 december 2026.</p></div>
 </div></div>
 </section>
 <section class="page" id="p-integritet">
@@ -615,7 +615,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer nav{display:flex;flex-wrap:wrap;gap:2px 4px;margin-left:-10px}
 footer nav a{color:#cfe3de;padding:6px 10px;min-height:auto;display:inline-block;white-space:nowrap}
 </style>
-<footer><div class="wrap"><span>Passar det är ett arbetsnamn. Första versionen, december 2026. Länkar till butiker kan vara annonslänkar: köper ni något kan vi få en liten provision. Det påverkar aldrig vilka produkter vi visar eller om de passar.</span><nav aria-label="Sidfot"><a href="#kolla">Kolla passform</a><a href="bil/">Bilar</a><a href="guide/">Guide</a><a href="passar/">Alla vagnar och babyskydd</a><a href="#sakerhet">Säkerhet</a><a href="#present">Köpa present</a><a href="#om">Om oss</a><a href="#integritet">Integritet</a></nav></div></footer>
+<footer><div class="wrap"><span>Oobilo. Första versionen, december 2026. Länkar till butiker kan vara annonslänkar: köper ni något kan vi få en liten provision. Det påverkar aldrig vilka produkter vi visar eller om de passar.</span><nav aria-label="Sidfot"><a href="#kolla">Kolla passform</a><a href="bil/">Bilar</a><a href="guide/">Guide</a><a href="passar/">Alla vagnar och babyskydd</a><a href="#sakerhet">Säkerhet</a><a href="#present">Köpa present</a><a href="#om">Om oss</a><a href="#integritet">Integritet</a></nav></div></footer>
 <script src="partner.js" defer></script>
 
 
@@ -808,7 +808,7 @@ const noAd=r=>/^Ingen adapter/.test(r.a);
 const BAS=location.origin+location.pathname.replace(/index\.html$/,'');
 function dela(path,text,btn){
  const url=BAS+path;
- if(navigator.share){navigator.share({title:'Passar det?',text,url}).catch(()=>{});return}
+ if(navigator.share){navigator.share({title:'Oobilo',text,url}).catch(()=>{});return}
  const done=()=>{if(btn){const o=btn.innerHTML;btn.textContent='Länken är kopierad';setTimeout(()=>btn.innerHTML=o,2500)}};
  (navigator.clipboard?navigator.clipboard.writeText(text+'\n'+url):Promise.reject()).then(done,()=>{prompt('Kopiera länken:',url)});
 }
@@ -1184,7 +1184,7 @@ function renderSalj(){
  if(ls.sec==='stora')rows=rows.filter(l=>STORA.includes(l.section));else if(ls.sec!=='alla')rows=rows.filter(l=>l.section===ls.sec);
  rows.sort(ls.sort==='cheap'?(a,b)=>(a.price??1e9)-(b.price??1e9):ls.sort==='dear'?(a,b)=>(b.price??-1)-(a.price??-1):ls.sort==='end'?(a,b)=>new Date(a.endDate||8e15)-new Date(b.endDate||8e15):(a,b)=>(b.id>a.id?1:-1));
  rows.sort((a,b)=>((fitOf(b)||[])[0]==='yes')-((fitOf(a)||[])[0]==='yes'));
- if(!L.length){$('grid').innerHTML=location.protocol==='file:'?'<div class="empty">Annonserna visas bara på webbsidan, inte i en sparad fil. Öppna <a href="https://oforsberg00-ship-it.github.io/FamilyFirst/#salj">oforsberg00-ship-it.github.io/FamilyFirst</a>.</div>':'<div class="empty">Annonserna hämtas flera gånger per dygn. Kom tillbaka om en stund.</div>';$('moreBtn').hidden=true;return}
+ if(!L.length){$('grid').innerHTML=location.protocol==='file:'?'<div class="empty">Annonserna visas bara på webbsidan, inte i en sparad fil. Öppna <a href="https://oobilo.se/#salj">oobilo.se</a>.</div>':'<div class="empty">Annonserna hämtas flera gånger per dygn. Kom tillbaka om en stund.</div>';$('moreBtn').hidden=true;return}
  if(!rows.length){$('grid').innerHTML='<div class="empty">Inga annonser matchar just nu. Prova att ta bort filtret eller söka på något annat.</div>';$('moreBtn').hidden=true;return}
  $('grid').innerHTML=rows.slice(0,ls.n).map(l=>{const f=fitOf(l);return `<a class="ad" href="${esc(l.url)}" target="_blank" rel="noopener"><div class="img">${l.image?`<img src="${esc(l.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'Ingen bild'}</div><div class="b">${f?`<span class="fit ${f[0]}">${esc(f[1])}</span>`:''}<h3>${esc(l.title)}</h3><span class="pr">${esc(kr(l.price))}</span><span class="meta">${l.buyNow?'Köp nu':'Auktion'+(l.bids?' · '+l.bids+' bud':'')}${l.endDate?' · '+esc(left(l.endDate)):''}</span><span class="go">${l.source==='Tradera'?'Till annonsen på Tradera':'Till butiken '+esc(l.source)} ↗</span></div></a>`}).join('');
  $('moreBtn').hidden=rows.length<=ls.n;
@@ -1303,10 +1303,10 @@ function saljForm(e){
  if(passar)rad.push(passar);
  if(typ==='skydd'){const s2=[];if($('sellKrock').checked)s2.push('Har aldrig varit med i en krock.');if(!ar)s2.push('Tillverkningsdatum: [står på etiketten under skalet].');if(s2.length)rad.push(s2.join(' '))}
  if(rec.length)rad.push('Obs: '+rec.map(x=>x[1]).join(' ')+(ar?` Det här exemplaret är tillverkat ${ar}.`:''));
- if(kand)rad.push(`Kontrollerat på Passar det: ${passar?'passformen bygger på tillverkarnas egna listor':'modellen finns i vår databas'}${rec.length?'':', och modellen finns inte bland återkallelserna vi bevakar'}. Se allt den passar ihop med: ${lank}`);
+ if(kand)rad.push(`Kontrollerat på Oobilo: ${passar?'passformen bygger på tillverkarnas egna listor':'modellen finns i vår databas'}${rec.length?'':', och modellen finns inte bland återkallelserna vi bevakar'}. Se allt den passar ihop med: ${lank}`);
  rad.push([pris?`Pris: ${Number(pris).toLocaleString('sv-SE')} kr.`:'',ort?`Hämtas i ${ort}.`:'Hämtas i [ort].'].filter(Boolean).join(' '));
  t=rad.join('\n\n');
- trygg=!kand?`<div class="trygg varn"><b>Modellen finns inte i vår databas än</b><p class="hint" style="margin:6px 0 0">Vi kan inte visa vad den passar ihop med, så annonsen får ingen märkning. Tipsa oss gärna om modellen under Kolla passform.</p></div>`:`<div class="trygg ${rec.length?'varn':''}"><b>${rec.length?'Kontrollera tillverkningsdatum':'Kontrollerat på Passar det'}</b><ul><li><span class="tk">✓</span>Modellen finns i vår databas</li>${passar?`<li><span class="tk">✓</span>Passform enligt tillverkarnas egna listor</li>`:''}<li>${rec.length?'<span class="tk n">!</span>Modellen har en återkallelse. Kontrollera tillverkningsdatum innan ni säljer.':'<span class="tk">✓</span>Ingen återkallelse bland dem vi bevakar'}</li></ul><small>Raden "Kontrollerat på Passar det" och länken finns med i texten, så köparen kan se själv.</small></div>`;
+ trygg=!kand?`<div class="trygg varn"><b>Modellen finns inte i vår databas än</b><p class="hint" style="margin:6px 0 0">Vi kan inte visa vad den passar ihop med, så annonsen får ingen märkning. Tipsa oss gärna om modellen under Kolla passform.</p></div>`:`<div class="trygg ${rec.length?'varn':''}"><b>${rec.length?'Kontrollera tillverkningsdatum':'Kontrollerat på Oobilo'}</b><ul><li><span class="tk">✓</span>Modellen finns i vår databas</li>${passar?`<li><span class="tk">✓</span>Passform enligt tillverkarnas egna listor</li>`:''}<li>${rec.length?'<span class="tk n">!</span>Modellen har en återkallelse. Kontrollera tillverkningsdatum innan ni säljer.':'<span class="tk">✓</span>Ingen återkallelse bland dem vi bevakar'}</li></ul><small>Raden "Kontrollerat på Oobilo" och länken finns med i texten, så köparen kan se själv.</small></div>`;
  $('sellTrygg').innerHTML=trygg;
  $('sellRubrik').value=rub;$('sellText').value=t;
 }

@@ -25,8 +25,8 @@ import guide_innehall as G  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
-BASE = os.environ.get("SITE_URL", "https://oforsberg00-ship-it.github.io/FamilyFirst/").rstrip("/") + "/"
-NAMN = "Passar det"
+BASE = os.environ.get("SITE_URL", "https://oobilo.se/").rstrip("/") + "/"
+NAMN = "Oobilo"
 KONTROLLERAT = "december 2026"
 
 D = json.loads((SITE / "compat.json").read_text(encoding="utf-8"))
@@ -1091,7 +1091,7 @@ function visa(){
  const r=rader();
  $('ol').innerHTML=`<h1>${esc(L.t||'Vår önskelista')}</h1><p>Vagn, babyskydd, adapter och bil är kontrollerade mot tillverkarnas egna listor. Köper ni babyskyddet begagnat: fråga om det har varit med i en krock, och kolla bäst före-datumet.</p><div class="lista">${r||'<p class="hint">Listan är tom.</p>'}</div>
 <div class="knappar"><button class="btn" id="dela">Dela listan</button><button class="btn ghost" id="andra">Ändra listan</button></div>
-<p class="hint">Hela listan finns i länken, vi sparar ingenting. Ändrar ni listan får ni en ny länk att dela. Gör en egen önskelista på <a href="./">Passar dets önskelista</a>.</p>
+<p class="hint">Hela listan finns i länken, vi sparar ingenting. Ändrar ni listan får ni en ny länk att dela. Gör en egen önskelista på <a href="./">Oobilos önskelista</a>.</p>
 <p class="hint">Köplänkar kan vara annonslänkar: köper ni något kan vi få en liten provision. Det påverkar aldrig vad som visas som passande.</p>`;
  $('andra').onclick=()=>{redigera=true;rita()};
  $('dela').onclick=e=>dela(e.target);
