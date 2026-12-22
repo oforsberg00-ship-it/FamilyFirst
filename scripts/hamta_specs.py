@@ -223,7 +223,7 @@ def main():
     adr_cache = {}
     for typ, namn, marke in sorted(alla, key=lambda x: (x[2], x[1])):
         tillv = next((k for k in TILLV if marke.lower().startswith(k.lower()) or k.lower().startswith(marke.lower())), None)
-        if not tillv or (bara and tillv not in bara):
+        if not tillv or (bara and not any(tillv.lower().startswith(x.lower()) for x in bara)):
             continue
         bas, pref, krav = TILLV[tillv]
         if tillv not in adr_cache:
