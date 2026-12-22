@@ -1,0 +1,40 @@
+name: Hämta produktfakta från tillverkarna
+
+on:
+  workflow_dispatch:
+    inputs:
+      marken:
+        description: "Bara dessa tillverkare (mellanslag mellan), tomt = alla"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  hamta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Hämta tidigare kandidater (grenen specs)
+        run: |
+          if git ls-remote --exit-code --heads origin specs >/dev/null; then
+            git fetch -q --depth=1 origin specs && git show FETCH_HEAD:specs_kandidater.json > data/specs_kandidater.json || true
+          fi
+      - name: Hämta fakta
+        run: python scripts/hamta_specs.py ${{ github.event.inputs.marken }}
+      - name: Spara på grenen specs
+        run: |
+          mkdir -p /tmp/ut && cp data/specs_kandidater.json /tmp/ut/
+          git config user.name "oobilo-specs"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan specs-ny
+          git rm -rq --cached . && git clean -fdq
+          cp /tmp/ut/specs_kandidater.json .
+          git add specs_kandidater.json
+          git commit -qm "Produktfakta $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -qf origin specs-ny:specs
