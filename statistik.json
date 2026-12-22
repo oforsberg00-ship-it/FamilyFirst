@@ -1,6 +1,6 @@
 {
- "uppdaterad": "2026-12-22T01:28:43+00:00",
- "aktiva_totalt": 1397,
+ "uppdaterad": "2026-12-22T02:24:58+00:00",
+ "aktiva_totalt": 1399,
  "avslutade_totalt": 658,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
@@ -124,7 +124,7 @@
    "median_dagar_till_salj": null
   },
   "babyskydd:Cybex Cloud T": {
-   "aktiva_nu": 2,
+   "aktiva_nu": 3,
    "median_pris_aktiva": 1675,
    "antal_priser_aktiva": 2,
    "avslutade": 1,
@@ -196,9 +196,9 @@
    "median_dagar_till_salj": 3.7
   },
   "kategori:babyskydd": {
-   "aktiva_nu": 239,
+   "aktiva_nu": 240,
    "median_pris_aktiva": 499,
-   "antal_priser_aktiva": 239,
+   "antal_priser_aktiva": 240,
    "avslutade": 121,
    "salda": 30,
    "andel_salda": 0.25,
@@ -220,9 +220,9 @@
    "median_dagar_till_salj": null
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 591,
+   "aktiva_nu": 592,
    "median_pris_aktiva": 179,
-   "antal_priser_aktiva": 591,
+   "antal_priser_aktiva": 592,
    "avslutade": 240,
    "salda": 63,
    "andel_salda": 0.26,
@@ -402,6 +402,18 @@
   "tillbehor_babyskydd:Thule Maple": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 4000,
+   "antal_priser_aktiva": 1,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
+   "median_dagar_till_salj": null
+  },
+  "tillbehor_vagn:Baby Jogger City Mini GT2": {
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 546,
    "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
