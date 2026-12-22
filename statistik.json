@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-22T19:43:49+00:00",
+ "uppdaterad": "2026-12-22T20:08:49+00:00",
  "aktiva_totalt": 1405,
- "avslutade_totalt": 709,
+ "avslutade_totalt": 711,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -196,9 +196,9 @@
    "median_dagar_till_salj": 3.7
   },
   "kategori:babyskydd": {
-   "aktiva_nu": 241,
+   "aktiva_nu": 242,
    "median_pris_aktiva": 500,
-   "antal_priser_aktiva": 241,
+   "antal_priser_aktiva": 242,
    "avslutade": 128,
    "salda": 31,
    "andel_salda": 0.24,
@@ -223,19 +223,19 @@
    "aktiva_nu": 604,
    "median_pris_aktiva": 180,
    "antal_priser_aktiva": 604,
-   "avslutade": 261,
+   "avslutade": 262,
    "salda": 67,
    "andel_salda": 0.26,
    "median_slutpris": 179,
    "slutpriser_som_ar_minstvarden": 10,
-   "median_utropspris": 222,
+   "median_utropspris": 224,
    "median_dagar_till_salj": 2.8
   },
   "kategori:vagnar": {
-   "aktiva_nu": 507,
+   "aktiva_nu": 506,
    "median_pris_aktiva": 399,
-   "antal_priser_aktiva": 507,
-   "avslutade": 278,
+   "antal_priser_aktiva": 506,
+   "avslutade": 279,
    "salda": 74,
    "andel_salda": 0.27,
    "median_slutpris": 790,
@@ -470,6 +470,18 @@
    "slutpriser_som_ar_minstvarden": 0,
    "median_utropspris": 399,
    "median_dagar_till_salj": 2.8
+  },
+  "tillbehor_vagn:Bugaboo Butterfly (första generationen)": {
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 196,
+   "antal_priser_aktiva": 1,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
+   "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Bugaboo Donkey (första generationen)": {
    "aktiva_nu": 1,
