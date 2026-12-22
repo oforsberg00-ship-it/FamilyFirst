@@ -1385,6 +1385,74 @@
    "ihop": "88 × 79 × 34 cm",
    "typ": "vagn",
    "kalla": "https://www.thule.com/en-gb/strollers/double-jogging-strollers/thule-urban-glide-3-double-_-10101998"
+  },
+  "Cybex Aton S2 i-Size": {
+   "typ": "babyskydd",
+   "lang": [
+    45,
+    87
+   ],
+   "vikt": 13,
+   "bak": [
+    45,
+    87
+   ],
+   "alder": "upp till ca 24 månader",
+   "godk": "UN R129/03 (i-Size)",
+   "kalla": "https://www.cybex-online.com/en/de/p/cs-go-aton-s2-i-size.html"
+  },
+  "Cybex Aton M i-Size": {
+   "typ": "babyskydd",
+   "lang": [
+    45,
+    87
+   ],
+   "vikt": 13,
+   "bak": [
+    45,
+    87
+   ],
+   "alder": "upp till ca 24 månader",
+   "godk": "i-Size (UN R129)",
+   "kalla": "https://www.cybex-online.com/en/gb/p/10084760.html"
+  },
+  "Cybex Cloud Z2 i-Size": {
+   "typ": "babyskydd",
+   "lang": [
+    45,
+    87
+   ],
+   "vikt": 13,
+   "bak": [
+    45,
+    87
+   ],
+   "alder": "upp till ca 24 månader",
+   "godk": "UN R129/03 (i-Size)",
+   "kalla": "https://www.cybex-online.com/en/jp/p/cs-pl-cloud-z2-i-size.html"
+  },
+  "Cybex Cloud Z i-Size": {
+   "typ": "babyskydd",
+   "lang": [
+    45,
+    87
+   ],
+   "vikt": 13,
+   "bak": [
+    45,
+    87
+   ],
+   "alder": "upp till ca 24 månader",
+   "godk": "UN R129/02 (i-Size)",
+   "kalla": "https://www.cybex-online.com/on/demandware.static/-/Sites-cybex-master-catalog/default/dw3dfee6ad/pdfs/manuals/Set_ST_PL_Priam_EN/01_user-guide-cloud-z-i-size.pdf"
+  },
+  "Cybex Aton 5": {
+   "typ": "babyskydd",
+   "vikt": 13,
+   "alder": "upp till ca 18 månader",
+   "godk": "ECE R44, grupp 0+",
+   "kalla": "https://www.cybex-online.com/en/cz/p/cs-go-aton-5.html",
+   "not": "Cybex anger max 13 kg. Om längden anger sidan både 45–87 cm och max 80 cm, så kolla bruksanvisningen för just ert exemplar."
   }
  }
 }

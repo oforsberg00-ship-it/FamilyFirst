@@ -210,7 +210,7 @@ def tolka_vagn(t):
     elif tr:
         oklart["ihop"] = [x[1] for x in tr[:4]]
     tr = []
-    for m in re.finditer(r"(?:stroller weight|pushchair weight|buggy weight|vagnens vikt|frame weight|chassis weight|produktvikt|product weight|total weight|vikt på vagn\w*)[^0-9]{0,30}?(\d{1,2}(?:[.,]\d{1,2})?)\s*kg", t, re.I):
+    for m in re.finditer(r"(?<!max )(?:stroller weight(?! capacity)|pushchair weight|buggy weight|vagnens vikt|frame weight|chassis weight|produktvikt|product weight|total weight|vikt på vagn\w*)[^0-9]{0,30}?(\d{1,2}(?:[.,]\d{1,2})?)\s*kg", t, re.I):
         v = float(m.group(1).replace(",", "."))
         if 3 <= v <= 25:
             tr.append((v, ut_(t, m)))

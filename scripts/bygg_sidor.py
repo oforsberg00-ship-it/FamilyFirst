@@ -837,7 +837,8 @@ def spec_html(n: str) -> str:
     if s.get("lang") or s.get("vikt"):
         gr = " eller ".join(x for x in (f"{s['lang'][1]} cm långt" if s.get("lang") else "",
                                            f"väger {str(s['vikt']).replace('.', ',')} kg" if s.get("vikt") else "") if x)
-        hur = f'<p><b>Hur länge kan den användas?</b> Tills barnet är {e(gr)}, det som kommer först. Det är tillverkarens gräns.</p>'
+        hur = (f'<p><b>Hur länge kan den användas?</b> Tills barnet {"är " if s.get("lang") else ""}{e(gr)}'
+               f'{", det som kommer först" if s.get("lang") and s.get("vikt") else ""}. Det är tillverkarens gräns.</p>')
     if s.get("fram"):
         hur += f'<p class="small">Framåtvänt först från {s["fram"][0]} cm enligt tillverkaren. NTF rekommenderar att barn åker bakåtvänt till 4–5 års ålder.</p>'
     elif s.get("bak") and s["bak"][1] >= 105:
