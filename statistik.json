@@ -1,6 +1,6 @@
 {
- "uppdaterad": "2026-12-22T12:05:33+00:00",
- "aktiva_totalt": 1402,
+ "uppdaterad": "2026-12-22T12:14:15+00:00",
+ "aktiva_totalt": 1404,
  "avslutade_totalt": 681,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
@@ -196,9 +196,9 @@
    "median_dagar_till_salj": 3.7
   },
   "kategori:babyskydd": {
-   "aktiva_nu": 242,
+   "aktiva_nu": 243,
    "median_pris_aktiva": 500,
-   "antal_priser_aktiva": 242,
+   "antal_priser_aktiva": 243,
    "avslutade": 122,
    "salda": 30,
    "andel_salda": 0.25,
@@ -232,9 +232,9 @@
    "median_dagar_till_salj": 2.8
   },
   "kategori:vagnar": {
-   "aktiva_nu": 504,
-   "median_pris_aktiva": 394,
-   "antal_priser_aktiva": 504,
+   "aktiva_nu": 505,
+   "median_pris_aktiva": 399,
+   "antal_priser_aktiva": 505,
    "avslutade": 271,
    "salda": 72,
    "andel_salda": 0.27,
@@ -856,9 +856,9 @@
    "median_dagar_till_salj": null
   },
   "vagn:Cybex Balios S / Talos S": {
-   "aktiva_nu": 1,
-   "median_pris_aktiva": 8000,
-   "antal_priser_aktiva": 1,
+   "aktiva_nu": 2,
+   "median_pris_aktiva": 8250,
+   "antal_priser_aktiva": 2,
    "avslutade": 1,
    "salda": 1,
    "andel_salda": 1.0,
