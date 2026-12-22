@@ -805,6 +805,8 @@ def spec_html(n: str) -> str:
         return ""
     if s["typ"] == "vagn":
         rad = [(a_, b_) for a_, b_ in (("Mått hopfälld", s.get("ihop")), ("Vagnens vikt", (str(s["vikt_vagn"]).replace(".", ",") + " kg") if s.get("vikt_vagn") else None),
+               ("Total produktvikt", (str(s["vikt_total"]).replace(".", ",") + " kg") if s.get("vikt_total") else None),
+               ("Ramens vikt", (str(s["ram"]).replace(".", ",") + " kg") if s.get("ram") else None),
                ("Barnets vikt", f"max {s['barn_max']} kg" if s.get("barn_max") else None), ("Ålder", s.get("alder")), ("Handbagage på flyg", s.get("kabin"))) if b_]
         tab = "".join(f"<tr><th>{e(a_)}</th><td>{e(b_)}</td></tr>" for a_, b_ in rad)
         not_ = f'<p class="small">{e(s["not"])}</p>' if s.get("not") else ""
@@ -1409,9 +1411,9 @@ def bygg_faktasidor() -> None:
 
 def bygg_resevagnar() -> None:
     up = "../../"
-    vs = sorted([(n, s) for n, s in SPECS.items() if s["typ"] == "vagn"], key=lambda x: (x[1].get("vikt_vagn") or 99, sv_sort(x[0])))
+    vs = sorted([(n, s) for n, s in SPECS.items() if s["typ"] == "vagn" and s.get("kabin")], key=lambda x: (x[1].get("vikt_vagn") or x[1].get("vikt_total") or 99, sv_sort(x[0])))
     rader = "".join(f'<tr><td><a href="{up}passar/{slug(n)}/">{e(n)}</a></td><td>{e(s.get("ihop", "–"))}</td>'
-                    f'<td>{(str(s["vikt_vagn"]).replace(".", ",") + " kg") if s.get("vikt_vagn") else "–"}</td><td>{e(s.get("kabin", "–"))}</td>'
+                    f'<td>{(str(s.get("vikt_vagn") or s.get("vikt_total")).replace(".", ",") + " kg") if (s.get("vikt_vagn") or s.get("vikt_total")) else "–"}</td><td>{e(s.get("kabin", "–"))}</td>'
                     f'<td>{sum(1 for (x, _) in PAR if x == n)}</td></tr>' for n, s in vs)
     faq = [("Får man ta med barnvagn som handbagage?",
             "Det beror på flygbolaget. Vagnarna i tabellen är enligt tillverkarna gjorda för att få plats i bagagehyllan på de flesta flyg, men måtten för handbagage skiljer sig. Kolla alltid med flygbolaget före resan.", []),

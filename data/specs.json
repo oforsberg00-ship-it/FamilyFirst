@@ -39,7 +39,7 @@
     40,
     87
    ],
-   "vikt": 13,
+   "vikt": 13.0,
    "alder": "0–18 månader",
    "bak": [
     40,
@@ -54,7 +54,7 @@
     40,
     87
    ],
-   "vikt": 13,
+   "vikt": 13.0,
    "alder": "0–18 månader",
    "bak": [
     40,
@@ -101,7 +101,7 @@
     40,
     87
    ],
-   "vikt": 13,
+   "vikt": 13.0,
    "alder": "0–24 månader",
    "bak": [
     40,
@@ -132,7 +132,7 @@
     40,
     75
    ],
-   "vikt": 12,
+   "vikt": 12.0,
    "alder": "0–12 månader",
    "bak": [
     40,
@@ -425,7 +425,7 @@
     40,
     150
    ],
-   "vikt": 36,
+   "vikt": 36.0,
    "alder": "0–12 år",
    "montering": "ISOFIX (bas inbyggd)",
    "godk": "i-Size",
@@ -437,7 +437,7 @@
     40,
     105
    ],
-   "vikt": 18,
+   "vikt": 18.0,
    "alder": "0–4 år",
    "montering": "ISOFIX (bas inbyggd)",
    "godk": "i-Size",
@@ -460,8 +460,8 @@
     61,
     105
    ],
-   "vikt": 17,
-   "alder": "3 månader – 4 år (från födseln med spädbarnsinlägg, 40–60 cm)",
+   "vikt": 17.0,
+   "alder": "3 månader – 4 år",
    "montering": "FamilyFix 360 Pro-bas (ISOFIX)",
    "godk": "i-Size",
    "kalla": "https://www.maxi-cosi.se/bilstolar/pearl-360-pro"
@@ -816,6 +816,173 @@
    "montering": "Endura Safe FX-bas (ISOFIX och stödben) eller bilens trepunktsbälte",
    "godk": "i-Size",
    "kalla": "https://kinderkraft.pl/media/wysiwyg/manual/Kinderkraft-I-LITE-I-SIZE-manual-PL.pdf"
+  },
+  "Maxi-Cosi Emerald 360 S": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    150
+   ],
+   "vikt": 36.0,
+   "alder": "0–12 år",
+   "godk": "i-Size",
+   "kalla": "https://www.maxi-cosi.se/bilstolar/emerald-360-s"
+  },
+  "Maxi-Cosi Mica Pro Eco": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    105
+   ],
+   "vikt": 18.0,
+   "alder": "0–4 år",
+   "godk": "i-Size",
+   "kalla": "https://www.maxi-cosi.se/bilstolar/mica-pro-eco-i-size"
+  },
+  "Maxi-Cosi Mica Slide Pro": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    105
+   ],
+   "vikt": 18.0,
+   "alder": "0–4 år",
+   "godk": "i-Size",
+   "kalla": "https://www.maxi-cosi.se/bilstolar/mica-slide-pro"
+  },
+  "Maxi-Cosi Pearl S + Familyfix S": {
+   "typ": "bilbarnstol",
+   "lang": [
+    61,
+    105
+   ],
+   "vikt": 18.0,
+   "alder": "3 månader – 4 år",
+   "godk": "i-Size",
+   "kalla": "https://www.maxi-cosi.se/bilstolar/pearl-s"
+  },
+  "Maxi-Cosi Pearl Slide Pro + FamilyFix Slide Pro": {
+   "typ": "bilbarnstol",
+   "lang": [
+    61,
+    105
+   ],
+   "vikt": 17.5,
+   "alder": "3 månader – 4 år",
+   "godk": "i-Size",
+   "kalla": "https://www.maxi-cosi.se/bilstolar/pearl-slide-pro"
+  },
+  "Maxi-Cosi Pearl XL Slide Pro + Familyfix Slide Pro": {
+   "typ": "bilbarnstol",
+   "lang": [
+    61,
+    150
+   ],
+   "vikt": 36.0,
+   "alder": "3 månader – 12 år",
+   "godk": "i-Size",
+   "kalla": "https://www.maxi-cosi.se/bilstolar/pearl-xl-slide-pro"
+  },
+  "Maxi-Cosi Pebble S": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    83
+   ],
+   "vikt": 13.0,
+   "alder": "0–15 månader",
+   "bak": [
+    40,
+    83
+   ],
+   "kalla": "https://www.maxi-cosi.se/bilstolar/pebble-s"
+  },
+  "Maxi-Cosi Coral Slide Pro": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    87
+   ],
+   "vikt": 13.0,
+   "alder": "0–24 månader",
+   "bak": [
+    40,
+    87
+   ],
+   "kalla": "https://www.maxi-cosi.se/bilstolar/coral-slide-pro"
+  },
+  "Maxi-Cosi Eva3": {
+   "typ": "vagn",
+   "vikt_total": 8.2,
+   "barn_max": 22,
+   "alder": "0–4 år",
+   "kalla": "https://www.maxi-cosi.se/barnvagnar/eva3",
+   "ram": 6.24
+  },
+  "Maxi-Cosi Fame Cabin": {
+   "typ": "vagn",
+   "vikt_total": 8.2,
+   "barn_max": 22,
+   "alder": "0–4 år",
+   "kalla": "https://www.maxi-cosi.se/barnvagnar/fame-cabin",
+   "ram": 5.5,
+   "kabin": "Ja, IATA-kompatibel enligt Maxi-Cosi"
+  },
+  "Maxi-Cosi Lara Select": {
+   "typ": "vagn",
+   "vikt_total": 7.21,
+   "barn_max": 22,
+   "alder": "0–4 år",
+   "kalla": "https://www.maxi-cosi.se/barnvagnar/lara-select",
+   "ram": 5.56
+  },
+  "Maxi-Cosi Lara2": {
+   "typ": "vagn",
+   "vikt_total": 6.4,
+   "barn_max": 22,
+   "alder": "0–4 år",
+   "kalla": "https://www.maxi-cosi.se/barnvagnar/lara2",
+   "kabin": "Ja, IATA-kompatibel enligt Maxi-Cosi"
+  },
+  "Maxi-Cosi Leona2": {
+   "typ": "vagn",
+   "vikt_total": 8.84,
+   "barn_max": 22,
+   "alder": "0–4 år",
+   "kalla": "https://www.maxi-cosi.se/barnvagnar/leona2"
+  },
+  "Maxi-Cosi Oxford Cabin": {
+   "typ": "vagn",
+   "vikt_total": 7.9,
+   "barn_max": 22,
+   "alder": "0–4 år",
+   "kalla": "https://www.maxi-cosi.se/barnvagnar/oxford-cabin",
+   "ram": 7.6,
+   "kabin": "Ja, IATA-kompatibel enligt Maxi-Cosi"
+  },
+  "Maxi-Cosi Oxford Flex": {
+   "typ": "vagn",
+   "vikt_total": 15.14,
+   "barn_max": 22,
+   "alder": "0–4 år",
+   "kalla": "https://www.maxi-cosi.se/barnvagnar/oxford-flex",
+   "ram": 11.31,
+   "kabin": "Ja, IATA-kompatibel enligt Maxi-Cosi"
+  },
+  "Maxi-Cosi Soho": {
+   "typ": "vagn",
+   "vikt_total": 8.1,
+   "barn_max": 22,
+   "alder": "0–4 år",
+   "kalla": "https://www.maxi-cosi.se/barnvagnar/soho"
+  },
+  "Maxi-Cosi Zelia3": {
+   "typ": "vagn",
+   "vikt_total": 10.7,
+   "barn_max": 22,
+   "alder": "0–4 år",
+   "kalla": "https://www.maxi-cosi.se/barnvagnar/zelia3",
+   "ram": 7.2
   }
  }
 }
