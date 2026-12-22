@@ -1936,6 +1936,135 @@
    ],
    "kalla": "https://www.besafe.com/492519/globalassets/inriverimages/commerce-besafe/besafe_izi_go_modular_x1_quick_guide_2020_01_31-web-manual-602.pdf",
    "godk": "i-Size"
+  },
+  "Nuna Pipa Next": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    83
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    83
+   ],
+   "kalla": "https://nunababy.eu/en/pipa-next-infant-car-seat-next-system",
+   "godk": "ECE R129"
+  },
+  "Nuna Pipa Lite": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    83
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    83
+   ],
+   "kalla": "https://nunababy.eu/uk/car-seats/pipa-lite-infant-car-seat",
+   "godk": "ECE R129/03",
+   "not": "Gäller nuvarande Pipa Lite (R129). En äldre Pipa Lite var godkänd enligt R44 för grupp 0+, upp till 13 kg. Kolla etiketten på ert exemplar."
+  },
+  "Nuna Arra Next": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    85
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    85
+   ],
+   "kalla": "https://ensupport.nunababy.com/hc/en-us/articles/4409207230356-ARRA-next-Features",
+   "godk": "ECE R129/03"
+  },
+  "Joie i-Gemm 3": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    85
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    85
+   ],
+   "kalla": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Gemm-3/Joie-carseat-i-gemm-3-instruction-manual-832C.pdf",
+   "godk": "ECE R129/03",
+   "alder": "upp till ca 15 månader"
+  },
+  "Joie i-Snug2": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    75
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    75
+   ],
+   "kalla": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Gemm-3/Joie-carseat-i-gemm-3-instruction-manual-832C.pdf",
+   "godk": "ECE R129/03",
+   "alder": "upp till ca 12 månader"
+  },
+  "Joie i-Gemm 2": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    85
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    85
+   ],
+   "kalla": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Gemm-2/Joie-carseat-i-gemm-2-instruction-manual.pdf",
+   "godk": "ECE R129/00"
+  },
+  "Joie i-Juva": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    75
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    75
+   ],
+   "kalla": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Juva/Joie-carseat-i-juva-with-i-base-2-manual.pdf",
+   "godk": "ECE R129/03"
+  },
+  "Joie Calmi R129": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    75
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    75
+   ],
+   "kalla": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Harbour/Joie-signature-i-harbour-with-i-base-manual.pdf",
+   "godk": "ECE R129/03"
+  },
+  "Joie i-Level Pro": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    87
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    87
+   ],
+   "kalla": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Harbour/Joie-signature-i-harbour-with-i-base-manual.pdf",
+   "godk": "ECE R129/03"
   }
  }
 }
