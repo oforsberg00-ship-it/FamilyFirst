@@ -801,23 +801,6 @@
    "not": "Bältesstol, framåtvänd.",
    "kalla": "https://kinderkraft.pl/media/wysiwyg/manual/Kinderkraft-JUNIOR-FIX-I-SIZE-manual-PL.pdf"
   },
-  "Kinderkraft I-Lite i-Size": {
-   "typ": "babyskydd",
-   "marke": "Kinderkraft",
-   "isize": true,
-   "lang": [
-    40,
-    87
-   ],
-   "vikt": 13,
-   "bak": [
-    40,
-    87
-   ],
-   "montering": "Endura Safe FX-bas (ISOFIX och stödben) eller bilens trepunktsbälte",
-   "godk": "i-Size",
-   "kalla": "https://kinderkraft.pl/media/wysiwyg/manual/Kinderkraft-I-LITE-I-SIZE-manual-PL.pdf"
-  },
   "Maxi-Cosi Emerald 360 S": {
    "typ": "bilbarnstol",
    "lang": [
@@ -1836,6 +1819,123 @@
    "montering": "ISOFIX och stödben med sele, bilens bälte som bältesstol",
    "not": "Med sele upp till 105 cm och 18 kg. Som bältesstol 100–150 cm och upp till 36 kg.",
    "kalla": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Spin-XL/Joie-signature-i-spin-xl-instruction-manual.pdf"
+  },
+  "Kinderkraft I-Lite": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    87
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    87
+   ],
+   "montering": "Endura Safe FX-bas (ISOFIX och stödben) eller bilens trepunktsbälte",
+   "godk": "i-Size",
+   "kalla": "https://kinderkraft.pl/media/wysiwyg/manual/Kinderkraft-I-LITE-I-SIZE-manual-PL.pdf"
+  },
+  "Britax Römer Baby-Safe 5Z": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    85
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    85
+   ],
+   "kalla": "https://www.britax-roemer.com/baby-safe-5z/2000036979.html",
+   "alder": "upp till ca 15 månader"
+  },
+  "Britax Römer Baby-Safe 5Z2": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    85
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    85
+   ],
+   "kalla": "https://britax-roemer.com/car-seats/baby-car-seats/baby-safe-5z2/3054.html",
+   "alder": "upp till ca 15 månader"
+  },
+  "Britax Römer Baby-Safe Core": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    83
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    83
+   ],
+   "kalla": "https://www.britax-roemer.com/car-seats/baby-car-seats/baby-safe-core/2071.html",
+   "alder": "upp till ca 15 månader",
+   "montering": "Baby-Safe Core Base (ISOFIX) eller bilens bälte",
+   "godk": "i-Size",
+   "not": "Britax produktsida anger 40–83 cm. Britax vanliga frågor anger 40–85 cm för flyggodkännandet. Vi visar den lägre gränsen."
+  },
+  "BeSafe iZi Go Modular": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    75
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    75
+   ],
+   "kalla": "https://www.besafe.com/4a44a4/globalassets/inriverimages/commerce-besafe/user-manual-besafe-izi-go-modular_2024-03-12-manual-601.pdf.pdf",
+   "alder": "ca 0–12 månader",
+   "godk": "UN R129 (i-Size)"
+  },
+  "BeSafe iZi Go Modular X1": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    75
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    75
+   ],
+   "kalla": "https://www.besafe.com/492519/globalassets/inriverimages/commerce-besafe/besafe_izi_go_modular_x1_quick_guide_2020_01_31-web-manual-602.pdf",
+   "godk": "i-Size"
+  },
+  "BeSafe iZi Go Modular X1 i-Size": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    75
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    75
+   ],
+   "kalla": "https://www.besafe.com/492519/globalassets/inriverimages/commerce-besafe/besafe_izi_go_modular_x1_quick_guide_2020_01_31-web-manual-602.pdf",
+   "godk": "i-Size"
+  },
+  "BeSafe iZi Go Modular X1 (Joolz-modell)": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    75
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    75
+   ],
+   "kalla": "https://www.besafe.com/492519/globalassets/inriverimages/commerce-besafe/besafe_izi_go_modular_x1_quick_guide_2020_01_31-web-manual-602.pdf",
+   "godk": "i-Size"
   }
  }
 }
