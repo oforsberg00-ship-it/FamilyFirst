@@ -90,6 +90,49 @@
   },
   "oklart": {}
  },
+ "Bugaboo Bee 6": {
+  "typ": "vagn",
+  "url": "https://www.bugaboo.com/gb-en/pushchairs/bugaboo-bee-6/",
+  "titel": "Bugaboo Bee 6 carrycot and seat pushchair black sun canopy, black fabrics, black base | Bugaboo",
+  "varden": {
+   "vikt_vagn": 9.4
+  },
+  "bevis": {
+   "vikt_vagn": "V002963 Specifications Specifications General Pushchair weight 9.4 kg Age range 0 months – 4 years"
+  },
+  "oklart": {
+   "ihop": [
+    "PU leather-look material Dimensions Dimensions Folded Compact two-piece fold 76 x 47 x 34 cm (L x W x H) One-piece self-s",
+    "x 47 x 34 cm (L x W x H) One-piece self-standing fold 90 x 47 x 36 cm (L x W x H) In use Lowest h"
+   ]
+  }
+ },
+ "Bugaboo Donkey 2": {
+  "typ": "vagn",
+  "url": "https://www.bugaboo.com/sv-se/bugaboo-donkey-2/",
+  "titel": "Bugaboo Donkey 5 duo syskonvagn med dubbelsits midnight black sufflett, midnight black klädsel, svart chassi | Bugaboo",
+  "varden": {
+   "ihop": "89 × 60 × 35 cm"
+  },
+  "bevis": {
+   "ihop": "produktens lapp för exakta tvättråd. Mått Mått Hopfälld Kompakt hopfällning i två delar 89 x 60 x 35 cm (L x B x H) Hopfällning i et"
+  },
+  "oklart": {}
+ },
+ "Bugaboo Donkey 3": {
+  "typ": "vagn",
+  "url": "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-donkey-3-duo/",
+  "titel": "Bugaboo Donkey 3 Mono-barnvagn med liggdel och sittdel röd sufflett, svart klädsel, aluminium chassi | Bugaboo",
+  "varden": {
+   "ihop": "89 × 60 × 35 cm",
+   "vikt_vagn": 13.9
+  },
+  "bevis": {
+   "ihop": "er Grepp för styre 100 % konstläder Mått Mått Hopfälld Kompakt hopfällning i två delar 89 x 60 x 35 cm Hopfällbar i ett stycke (sjä",
+   "vikt_vagn": "6 Specifikationer Specifikationer Allmänt Barnvagnens vikt 13,9 kg Åldersintervall 0 månader ti"
+  },
+  "oklart": {}
+ },
  "Bugaboo Donkey 5": {
   "typ": "vagn",
   "url": "https://www.bugaboo.com/sv-se/donkey-5/",
@@ -104,13 +147,13 @@
  },
  "Bugaboo Fox": {
   "typ": "vagn",
-  "url": "https://www.bugaboo.com/us-es/carritos/travel-systems/fox-travel-system/",
-  "titel": "Bugaboo Fox 5 2-in-1 stroller Grey Melange sun canopy, Grey Melange fabrics, graphite base | Bugaboo",
+  "url": "https://www.bugaboo.com/sv-se/support/bugaboo-fox/",
+  "titel": "Bugaboo Fox 5 2-i-1-vagn forest green sufflett, forest green klädsel, svart chassi | Bugaboo",
   "varden": {
-   "vikt_vagn": 12.2
+   "ihop": "89 × 53 × 34 cm"
   },
   "bevis": {
-   "vikt_vagn": "ishment Specifications Specifications General Stroller weight (fully assembled) With seat: 12.2 kg/26.9 lbs. With bassinet: 13 k"
+   "ihop": "tvättmärkningen för exakta tvättråd. Mått Mått Hopfälld Kompakt hopfällning i två delar 89 x 53 x 34 cm Hopfällbar i ett stycke (sjä"
   },
   "oklart": {}
  },
@@ -313,15 +356,17 @@
  },
  "Joie Finiti": {
   "typ": "vagn",
-  "url": "https://joiebaby.com/my/signature-finiti-4in1-pushchair",
-  "titel": "Joie Signature finiti pushchair | lightweight and compact",
-  "varden": {
-   "vikt_vagn": 11.21
-  },
-  "bevis": {
-   "vikt_vagn": "oof ™ foam-filled rubber tyres SPECIFICATIONS Product weight: 11.21 kg Open Size: l 91 x w 63 x h 1"
-  },
-  "oklart": {}
+  "url": "https://joiebaby.com/uk/joie-signature-finiti-trio-travel-system-2026",
+  "titel": "Joie Signature finiti™ Trio | lightweight, compact newborn travel system",
+  "varden": {},
+  "bevis": {},
+  "oklart": {
+   "vikt_vagn": [
+    "Product usage: birth to 22 kg (approx. 4 years) Product weight: 12.5 kg Product dimensions: Open: l",
+    "usage: 40 to 75 cm (birth to approx. 12 months) Product weight: 3.3 kg Product dimensions: l 64.8 x",
+    "29/03 ramble xl: Product usage: birth to 9 kg Product weight: 3.8 kg Product dimensions: l 90 x w"
+   ]
+  }
  },
  "Joie Honour": {
   "typ": "vagn",
@@ -944,6 +989,97 @@
   },
   "bevis": {
    "godk": "o product information 1 / 10 Charlie Charlie i-Size Booster Seat Charlie is the"
+  },
+  "oklart": {}
+ },
+ "Thule Charm": {
+  "typ": "vagn",
+  "url": "https://www.thule.com/en-gb/strollers/full-size-strollers/thule-charm-bundle-_-11500502",
+  "titel": "Thule Charm 2 in 1 | Thule | United Kingdom",
+  "varden": {
+   "ihop": "91 × 61 × 59 cm"
+  },
+  "bevis": {
+   "ihop": "capacity (seat) 22 kg Colour Black on black Folded dimensions 91 x 61 x 59 cm Door pass through 61.5 cm"
+  },
+  "oklart": {}
+ },
+ "Thule Maple": {
+  "typ": "babyskydd",
+  "url": "https://www.thule.com/en-gb/car-seats/infant-car-seats/thule-maple-infant-seat-_-14000005",
+  "titel": "Thule Maple | Thule | United Kingdom",
+  "varden": {
+   "lang": [
+    40,
+    75
+   ],
+   "godk": "i-Size (UN R129)"
+  },
+  "bevis": {
+   "lang": "stroller use £249.00 249 GBP Quick overview Child height 40-75 cm Certification UN R129/3, i-S",
+   "godk": "overview Child height 40-75 cm Certification UN R129/3, i-Size compliant Fits to"
+  },
+  "oklart": {}
+ },
+ "Thule Sleek": {
+  "typ": "vagn",
+  "url": "https://www.thule.com/en-gb/strollers/full-size-strollers/thule-sleek-_-11000011",
+  "titel": "Thule Sleek | Thule | United Kingdom",
+  "varden": {
+   "ihop": "83 × 60,5 × 42 cm",
+   "vikt_vagn": 22.0
+  },
+  "bevis": {
+   "ihop": "ty harness 5-point Country of origin Poland Folded dimensions 83 x 60.5 x 42 cm Sitting height 63 cm Mee",
+   "vikt_vagn": "Children 2 kids Model number 11000011 Max stroller weight capacity 22 kg Shoulder width 30 cm Saf"
+  },
+  "oklart": {}
+ },
+ "Thule Sleek 2": {
+  "typ": "vagn",
+  "url": "https://www.thule.com/en-gb/strollers/full-size-strollers/thule-sleek-2-_-11000037",
+  "titel": "Thule Sleek 2 | Thule | United Kingdom",
+  "varden": {
+   "ihop": "83 × 60,5 × 42 cm"
+  },
+  "bevis": {
+   "ihop": "ets safety standards Country of origin Poland Folded dimensions 83 x 60.5 x 42 cm Sitting height 63 cm Chi"
+  },
+  "oklart": {}
+ },
+ "Thule Spring 2": {
+  "typ": "vagn",
+  "url": "https://www.thule.com/en-gb/strollers/compact-strollers/thule-spring-2-_-11300252",
+  "titel": "Thule Spring 2 | Thule | United Kingdom",
+  "varden": {
+   "ihop": "75 × 45 × 39 cm"
+  },
+  "bevis": {
+   "ihop": "4 cm Children 1 kid Colour Black on black Folded dimensions 75 x 45 x 39 cm Safety harness 5-point M"
+  },
+  "oklart": {}
+ },
+ "Thule Urban Glide 3": {
+  "typ": "vagn",
+  "url": "https://www.thule.com/en-gb/strollers/jogging-strollers/thule-urban-glide-3-_-10101710",
+  "titel": "Thule Urban Glide 3 | Thule | United Kingdom",
+  "varden": {
+   "ihop": "88 × 58 × 31 cm"
+  },
+  "bevis": {
+   "ihop": "eets safety standards Country of origin China Folded dimensions 88 x 58 x 31 cm Door pass through 69 cm"
+  },
+  "oklart": {}
+ },
+ "Thule Urban Glide 3 Double": {
+  "typ": "vagn",
+  "url": "https://www.thule.com/en-gb/strollers/double-jogging-strollers/thule-urban-glide-3-double-_-10101998",
+  "titel": "Thule Urban Glide 3 double | Thule | United Kingdom",
+  "varden": {
+   "ihop": "88 × 79 × 34 cm"
+  },
+  "bevis": {
+   "ihop": "cm Children 2 kids Colour Black on black Folded dimensions 88 x 79 x 34 cm Door pass through 80 cm"
   },
   "oklart": {}
  }

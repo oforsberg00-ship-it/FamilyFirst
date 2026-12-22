@@ -1324,6 +1324,67 @@
    "typ": "vagn",
    "vikt_total": 7.3,
    "kalla": "https://www.silvercrossbaby.com/collections/nia"
+  },
+  "Bugaboo Bee 6": {
+   "vikt_vagn": 9.4,
+   "ihop": "76 × 47 × 34 cm",
+   "not": "Måttet gäller hopfällning i två delar. I ett stycke: 90 × 47 × 36 cm.",
+   "typ": "vagn",
+   "kalla": "https://www.bugaboo.com/gb-en/pushchairs/bugaboo-bee-6/"
+  },
+  "Bugaboo Donkey 2": {
+   "ihop": "89 × 60 × 35 cm",
+   "not": "Måttet gäller hopfällning i två delar enligt Bugaboo.",
+   "typ": "vagn",
+   "kalla": "https://www.bugaboo.com/sv-se/bugaboo-donkey-2/"
+  },
+  "Bugaboo Donkey 3": {
+   "ihop": "89 × 60 × 35 cm",
+   "not": "Måttet gäller hopfällning i två delar enligt Bugaboo.",
+   "typ": "vagn",
+   "kalla": "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-donkey-3-duo/"
+  },
+  "Bugaboo Donkey 5": {
+   "ihop": "89 × 60 × 35 cm",
+   "not": "Måttet gäller hopfällning i två delar enligt Bugaboo.",
+   "typ": "vagn",
+   "kalla": "https://www.bugaboo.com/sv-se/donkey-5/"
+  },
+  "Bugaboo Fox": {
+   "ihop": "89 × 53 × 34 cm",
+   "not": "Måttet gäller hopfällning i två delar enligt Bugaboo.",
+   "typ": "vagn",
+   "kalla": "https://www.bugaboo.com/sv-se/support/bugaboo-fox/"
+  },
+  "Thule Charm": {
+   "ihop": "91 × 61 × 59 cm",
+   "typ": "vagn",
+   "kalla": "https://www.thule.com/en-gb/strollers/full-size-strollers/thule-charm-bundle-_-11500502"
+  },
+  "Thule Sleek": {
+   "ihop": "83 × 60,5 × 42 cm",
+   "typ": "vagn",
+   "kalla": "https://www.thule.com/en-gb/strollers/full-size-strollers/thule-sleek-_-11000011"
+  },
+  "Thule Sleek 2": {
+   "ihop": "83 × 60,5 × 42 cm",
+   "typ": "vagn",
+   "kalla": "https://www.thule.com/en-gb/strollers/full-size-strollers/thule-sleek-2-_-11000037"
+  },
+  "Thule Spring 2": {
+   "ihop": "75 × 45 × 39 cm",
+   "typ": "vagn",
+   "kalla": "https://www.thule.com/en-gb/strollers/compact-strollers/thule-spring-2-_-11300252"
+  },
+  "Thule Urban Glide 3": {
+   "ihop": "88 × 58 × 31 cm",
+   "typ": "vagn",
+   "kalla": "https://www.thule.com/en-gb/strollers/jogging-strollers/thule-urban-glide-3-_-10101710"
+  },
+  "Thule Urban Glide 3 Double": {
+   "ihop": "88 × 79 × 34 cm",
+   "typ": "vagn",
+   "kalla": "https://www.thule.com/en-gb/strollers/double-jogging-strollers/thule-urban-glide-3-double-_-10101998"
   }
  }
 }
