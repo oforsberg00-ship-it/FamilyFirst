@@ -560,6 +560,7 @@ def bygg_vagn(v: str) -> None:
     body = f"""<h1>{e(rubrik)}</h1>
 <p>{len(skydd)} babyskydd passar {e(v)} enligt våra källor. Gäller vagnmodellerna: {e(rader[0]['m'])}.</p>
 {produktkort("vagn", v, "", "", "Vagnmodeller: " + rader[0]['m'], True)}
+{spec_html(v)}
 <div class="box"><h3>Adapter</h3>{''.join(f'<p>{e(a)}</p>' for a in adaptrar)}</div>
 {extra}
 <h2>Välj ert babyskydd</h2>
@@ -665,7 +666,7 @@ def bygg_guide() -> None:
     kort = "".join(f'<a class="kort" href="{a["slug"]}/"><b>{e(a["titel"])}</b><span>{e(a["kort"])}</span></a>' for a in G.ARTIKLAR)
     body = f"""<h1>Guide: babyskydd, barnvagn och säkerhet</h1>
 <p class="ingress">Svar på det man undrar när man ska köpa babyskydd och barnvagn, med källor så att du kan kontrollera själv.</p>
-<div class="mer"><a class="kort" href="hur-lange-babyskydd/"><b>Hur länge kan man använda babyskyddet?</b><span>Längd- och viktgränser per modell</span></a><a class="kort" href="bakatvand-bilbarnstol/"><b>Bakåtvänd bilbarnstol</b><span>Hur länge och upp till vilken längd, per modell</span></a><a class="kort" href="../marke/"><b>Alla märken</b><span>Cybex, Britax Römer, Maxi-Cosi, Axkid med flera</span></a></div>
+<div class="mer"><a class="kort" href="hur-lange-babyskydd/"><b>Hur länge kan man använda babyskyddet?</b><span>Längd- och viktgränser per modell</span></a><a class="kort" href="bakatvand-bilbarnstol/"><b>Bakåtvänd bilbarnstol</b><span>Hur länge och upp till vilken längd, per modell</span></a><a class="kort" href="resevagn-handbagage/"><b>Resevagn som handbagage</b><span>Mått hopfälld och vikt per vagn</span></a><a class="kort" href="../marke/"><b>Alla märken</b><span>Cybex, Britax Römer, Maxi-Cosi, Axkid med flera</span></a></div>
 <h2>Det här bör du tänka på</h2>
 <ul class="punkter">
 <li>Passar babyskyddet vagnen? Det avgörs av exakt modell och adapter, inte av märket.</li>
@@ -802,6 +803,13 @@ def spec_html(n: str) -> str:
     s = SPECS.get(n)
     if not s:
         return ""
+    if s["typ"] == "vagn":
+        rad = [(a_, b_) for a_, b_ in (("Mått hopfälld", s.get("ihop")), ("Vagnens vikt", (str(s["vikt_vagn"]).replace(".", ",") + " kg") if s.get("vikt_vagn") else None),
+               ("Barnets vikt", f"max {s['barn_max']} kg" if s.get("barn_max") else None), ("Ålder", s.get("alder")), ("Handbagage på flyg", s.get("kabin"))) if b_]
+        tab = "".join(f"<tr><th>{e(a_)}</th><td>{e(b_)}</td></tr>" for a_, b_ in rad)
+        not_ = f'<p class="small">{e(s["not"])}</p>' if s.get("not") else ""
+        return (f'<div class="box fakta"><h2>Mått och vikt enligt tillverkaren</h2><table class="ftab">{tab}</table>{not_}'
+                f'<p class="small">Kolla alltid ert flygbolags mått för handbagage. Källa: <a href="{e(s["kalla"])}" target="_blank" rel="noopener">{e(marke(n))}</a>.</p></div>')
     rad = []
     if s.get("lang"):
         rad.append(("Barnets längd", cm(s["lang"])))
@@ -1367,6 +1375,28 @@ def bygg_faktasidor() -> None:
          body, [("Start", ""), ("Guide", "guide/"), ("Bakåtvänd bilbarnstol", None)], faq_ld(faq))
 
 
+def bygg_resevagnar() -> None:
+    up = "../../"
+    vs = sorted([(n, s) for n, s in SPECS.items() if s["typ"] == "vagn"], key=lambda x: (x[1].get("vikt_vagn") or 99, sv_sort(x[0])))
+    rader = "".join(f'<tr><td><a href="{up}passar/{slug(n)}/">{e(n)}</a></td><td>{e(s.get("ihop", "–"))}</td>'
+                    f'<td>{(str(s["vikt_vagn"]).replace(".", ",") + " kg") if s.get("vikt_vagn") else "–"}</td><td>{e(s.get("kabin", "–"))}</td>'
+                    f'<td>{sum(1 for (x, _) in PAR if x == n)}</td></tr>' for n, s in vs)
+    faq = [("Får man ta med barnvagn som handbagage?",
+            "Det beror på flygbolaget. Vagnarna i tabellen är enligt tillverkarna gjorda för att få plats i bagagehyllan på de flesta flyg, men måtten för handbagage skiljer sig. Kolla alltid med flygbolaget före resan.", []),
+           ("Vilken resevagn är lättast?",
+            "Bland vagnarna i tabellen är Cybex Libelle, Joolz Aer och Joolz Aer+ lättast, 6 kg enligt tillverkarna.", [])]
+    body = (f"<h1>Resevagn som handbagage: mått och vikt</h1>"
+            f"<p class=\"ingress\">Resevagnar som tillverkaren anger går att ta med som handbagage, med mått hopfälld och vikt. "
+            f"Sista kolumnen visar hur många babyskydd som passar på vagnen.</p>"
+            f'<div class="tabwrap"><table class="ftab"><tr><th>Vagn</th><th>Hopfälld</th><th>Vikt</th><th>Handbagage</th><th>Babyskydd som passar</th></tr>{rader}</table></div>'
+            + faq_html(faq) +
+            f'<p class="small">Fler vagnar läggs till efter hand. Alla uppgifter kommer från tillverkarnas egna sidor.</p>'
+            f'<p><a href="{up}marke/">Alla märken</a> · <a href="{up}#kolla">Kolla vilket babyskydd som passar</a></p>')
+    sida("guide/resevagn-handbagage/", f"Resevagn som handbagage: mått hopfälld och vikt – {NAMN}",
+         "Resevagnar som går att ta med som handbagage: " + ", ".join(n for n, _ in vs[:4]) + ". Mått hopfälld, vikt och vilka babyskydd som passar.",
+         body, [("Start", ""), ("Guide", "guide/"), ("Resevagn handbagage", None)], faq_ld(faq))
+
+
 def main() -> None:
     for d in ("passar", "babyskydd", "guide", "bil", "stol", "bilbarnstol", "onskelista", "marke"):
         shutil.rmtree(SITE / d, ignore_errors=True)
@@ -1385,6 +1415,7 @@ def main() -> None:
     bygg_onskelista()
     bygg_marken()
     bygg_faktasidor()
+    bygg_resevagnar()
     idag = date.today().isoformat()
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

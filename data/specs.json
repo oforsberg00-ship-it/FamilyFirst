@@ -1,39 +1,574 @@
 {
-  "om": "Fakta från tillverkarnas egna produktsidor och bruksanvisningar, hämtade 22 december 2026. lang = barnets längd i cm, vikt = max vikt i kg, bak/fram = längd i cm för bakåtvänt/framåtvänt åkande.",
-  "produkter": {
-    "Cybex Cloud T": {"typ": "babyskydd", "lang": [45, 87], "vikt": 13, "alder": "upp till ca 24 månader", "bak": [45, 87], "montering": "Base T (ISOFIX) eller bilens bälte", "godk": "UN R129/03 (i-Size)", "kalla": "https://www.cybex-online.com/sv/se/p/cs-pl-cloud-t-i-size.html"},
-    "Maxi-Cosi Pebble 360": {"typ": "babyskydd", "lang": [40, 83], "vikt": 13, "alder": "0–15 månader", "bak": [40, 83], "montering": "FamilyFix 360-bas (ISOFIX) eller bilens bälte", "godk": "UN R129 (i-Size)", "kalla": "https://www.maxi-cosi.se/bilstolar/pebble-360"},
-    "Maxi-Cosi Pebble 360 Pro": {"typ": "babyskydd", "lang": [40, 87], "vikt": 13, "alder": "0–18 månader", "bak": [40, 87], "godk": "UN R129 (i-Size)", "kalla": "https://images.maxi-cosi.co.uk/dorel-public-storage-prod/manuals/MC8052_CRS_Pebble360Pro_UM_LR.pdf"},
-    "Maxi-Cosi Pebble 360 Pro2": {"typ": "babyskydd", "lang": [40, 87], "vikt": 13, "alder": "0–18 månader", "bak": [40, 87], "montering": "FamilyFix 360 Pro-bas (ISOFIX) eller bilens bälte", "godk": "UN R129 (i-Size)", "kalla": "https://www.maxi-cosi.se/bilstolar/pebble-360-pro2"},
-    "Joolz Pebble 360 Pro2": {"typ": "babyskydd", "lang": [40, 87], "vikt": 13, "alder": "0–18 månader", "bak": [40, 87], "godk": "UN R129 (i-Size)", "kalla": "https://www.maxi-cosi.se/bilstolar/pebble-360-pro2", "not": "Samma babyskydd som Maxi-Cosi Pebble 360 Pro², gjort i samarbete med Joolz."},
-    "Maxi-Cosi Pebble Pro": {"typ": "babyskydd", "lang": [45, 75], "alder": "0–12 månader", "bak": [45, 75], "montering": "ISOFIX-bas eller bilens bälte", "godk": "i-Size", "kalla": "https://www.maxi-cosi.se/bilstolar/pebble-pro-i-size"},
-    "Maxi-Cosi Pebble Slide Pro": {"typ": "babyskydd", "lang": [40, 87], "vikt": 13, "alder": "0–24 månader", "bak": [40, 87], "godk": "i-Size", "kalla": "https://www.maxi-cosi.se/bilstolar/pebble-slide-pro"},
-    "Maxi-Cosi Coral 360": {"typ": "babyskydd", "lang": [40, 75], "vikt": 12, "alder": "0–12 månader", "bak": [40, 75], "montering": "ISOFIX-bas eller bilens bälte", "godk": "i-Size", "kalla": "https://www.maxi-cosi.se/bilstolar/coral-360"},
-    "Maxi-Cosi Cabriofix i-Size": {"typ": "babyskydd", "lang": [40, 75], "vikt": 12, "alder": "0–12 månader", "bak": [40, 75], "godk": "i-Size", "kalla": "https://www.maxi-cosi.se/bilstolar/cabriofix-i-size"},
-    "Britax Römer Baby-Safe Pro": {"typ": "babyskydd", "lang": [40, 85], "vikt": 13, "alder": "upp till ca 15 månader", "bak": [40, 85], "montering": "Vario Base 5Z, Flex Base 5Z, Flex Base iSense eller bilens bälte", "kalla": "https://www.britax-roemer.com/car-seats/baby-car-seats/baby-safe-pro/2073.html"},
-    "Britax Römer Baby-Safe 3 i-Size": {"typ": "babyskydd", "lang": [40, 83], "vikt": 13, "bak": [40, 83], "godk": "i-Size", "kalla": "https://www.britax-roemer.com/faq-page/faq-page.html"},
-    "BeSafe iZi Go Modular i-Size": {"typ": "babyskydd", "lang": [40, 75], "vikt": 13, "alder": "0–12 månader", "bak": [40, 75], "montering": "ISOFIX med bas eller bilens trepunktsbälte", "godk": "i-Size", "kalla": "https://www.besafe.com/gb/car-seats/baby-seats/besafe-izi-go-modular-i-size/"},
-    "Axkid Minikid 4": {"typ": "bilbarnstol", "lang": [61, 125], "vikt": 36, "alder": "ca 6 månader – 7 år", "bak": [61, 125], "montering": "Bilens bälte", "godk": "UN R129 (i-Size)", "kalla": "https://axkid.com/product/minikid-4/"},
-    "Axkid Minikid 4 Pro": {"typ": "bilbarnstol", "lang": [61, 125], "vikt": 36, "alder": "ca 6 månader – 7 år", "bak": [61, 125], "montering": "Bilens bälte", "godk": "UN R129", "kalla": "https://axkid.com/product/minikid-4-pro/"},
-    "Axkid Minikid 4 Max": {"typ": "bilbarnstol", "lang": [61, 125], "vikt": 36, "alder": "ca 6 månader – 7 år", "bak": [61, 125], "montering": "Bilens bälte", "godk": "UN R129", "kalla": "https://axkid.com/sv/product/axkid-care-minikid-4-max/"},
-    "Axkid Movekid": {"typ": "bilbarnstol", "lang": [61, 125], "vikt": 36, "alder": "ca 7 månader – 7 år", "bak": [61, 125], "montering": "Bilens bälte", "godk": "UN R129 (i-Size)", "kalla": "https://axkid.com/product/movekid/"},
-    "Axkid ONE 3": {"typ": "bilbarnstol", "lang": [61, 125], "vikt": 23, "alder": "upp till ca 7 år", "bak": [61, 125], "montering": "ISOFIX", "godk": "UN R129", "livslangd": "15 år", "kalla": "https://axkid.com/product/one-3/"},
-    "Axkid Spinkid 2": {"typ": "bilbarnstol", "lang": [40, 105], "vikt": 18, "alder": "0–4 år", "bak": [40, 105], "montering": "ISOFIX", "godk": "UN R129", "kalla": "https://axkid.com/product/spinkid-2/"},
-    "Axkid Spinkid": {"typ": "bilbarnstol", "lang": [40, 105], "vikt": 18, "alder": "0–4 år", "bak": [40, 105], "godk": "UN R129", "kalla": "https://axkid.com/product/spinkid/"},
-    "Axkid Move": {"typ": "bilbarnstol", "vikt": 25, "vikt_min": 9, "alder": "ca 6 månader – 6 år", "bak_kg": [9, 25], "montering": "Bilens bälte och förankringsband", "godk": "ECE R44/04", "kalla": "https://axkid.com/app/uploads/1102567_rev-3_72102_Move.pdf"},
-    "Britax Römer Max-Safe Pro": {"typ": "bilbarnstol", "lang": [61, 125], "vikt": 36, "alder": "3 månader – 7 år", "bak": [61, 125], "kalla": "https://www.britax-roemer.com/car-seats/toddler/max-safe-pro/1754.html"},
-    "Britax Römer Dualfix Pro M": {"typ": "bilbarnstol", "lang": [61, 105], "vikt": 19, "alder": "3 månader – 4 år", "bak": [61, 105], "fram": [76, 105], "godk": "i-Size", "kalla": "https://www.britax-roemer.com/car-seats/toddler/dualfix-pro-m/1084.html"},
-    "Britax Römer Dualfix 5Z": {"typ": "bilbarnstol", "lang": [61, 105], "vikt": 18, "alder": "3 månader – 4 år", "bak": [61, 105], "fram": [76, 105], "montering": "Vario Base 5Z", "godk": "i-Size", "kalla": "https://www.britax-roemer.com/car-seats/toddler/dualfix-5z/3047.html"},
-    "Cybex Sirona T i-Size": {"typ": "bilbarnstol", "lang": [45, 105], "vikt": 18, "alder": "upp till 4 år", "bak": [45, 105], "montering": "Base T eller Base Z2", "godk": "UN R129/03", "kalla": "https://www.cybex-online.com/en/gb/p/10099409.html"},
-    "Cybex Sirona G3 i-Size": {"typ": "bilbarnstol", "lang": [61, 105], "vikt": 19, "alder": "3 månader – ca 4 år", "bak": [61, 105], "kalla": "https://www.cybex-online.com/en/cz/p/cs-go-sirona-g3.html"},
-    "Cybex Anoris T2 i-Size": {"typ": "bilbarnstol", "lang": [76, 125], "vikt": 21, "alder": "15 månader – ca 7 år", "fram": [76, 125], "kalla": "https://www.cybex-online.com/en/gb/cybex-car-seats-awards.html"},
-    "Cybex Pallas G3": {"typ": "bilbarnstol", "lang": [76, 150], "vikt": 50, "vikt_min": 9, "alder": "15 månader – ca 12 år", "kalla": "https://www.cybex-online.com/en/gb/car-seats/toddler-car-seats/"},
-    "Maxi-Cosi Emerald 360 Pro": {"typ": "bilbarnstol", "lang": [40, 150], "vikt": 36, "alder": "0–12 år", "montering": "ISOFIX (bas inbyggd)", "godk": "i-Size", "kalla": "https://www.maxi-cosi.se/bilstolar/emerald-360-pro"},
-    "Maxi-Cosi Mica 360 Pro": {"typ": "bilbarnstol", "lang": [40, 105], "vikt": 18, "alder": "0–4 år", "montering": "ISOFIX (bas inbyggd)", "godk": "i-Size", "kalla": "https://www.maxi-cosi.se/bilstolar/mica-360-pro"},
-    "Maxi-Cosi Mica": {"typ": "bilbarnstol", "lang": [40, 105], "alder": "0–4 år", "montering": "ISOFIX (bas inbyggd)", "godk": "i-Size", "kalla": "https://www.maxi-cosi.se/bilstolar/mica"},
-    "Maxi-Cosi Pearl 360 Pro + FamilyFix 360 Pro": {"typ": "bilbarnstol", "lang": [61, 105], "vikt": 17, "alder": "3 månader – 4 år (från födseln med spädbarnsinlägg, 40–60 cm)", "montering": "FamilyFix 360 Pro-bas (ISOFIX)", "godk": "i-Size", "kalla": "https://www.maxi-cosi.se/bilstolar/pearl-360-pro"},
-    "Maxi-Cosi Pearl 360 + FamilyFix 360": {"typ": "bilbarnstol", "lang": [61, 105], "vikt": 17.4, "alder": "3 månader – 4 år", "montering": "FamilyFix 360-bas (ISOFIX)", "godk": "UN R129/03 (i-Size)", "kalla": "https://www.maxi-cosi.se/bilstolar/pearl-360"},
-    "BeSafe iZi Twist B och iZi Turn B i-Size": {"typ": "bilbarnstol", "lang": [40, 105], "vikt": 18, "bak": [40, 105], "godk": "i-Size", "not": "Uppgiften gäller iZi Twist B i-Size.", "kalla": "https://www.besafe.com/4a44f0/globalassets/inriverimages/commerce-besafe/besafe_izi_twist_b_user_manual-2024_01_29-manual-601.pdf"},
-    "BeSafe Stretch² och Stretch B": {"typ": "bilbarnstol", "vikt": 36, "alder": "Stretch B ca 0–7 år, Stretch² ca 6 månader – 7 år", "bak_kg": [0, 36], "kalla": "https://www.besafe.com/sv/bilstolar/"}
+ "om": "Fakta från tillverkarnas egna produktsidor och bruksanvisningar, hämtade 22 december 2026. lang = barnets längd i cm, vikt = max vikt i kg, bak/fram = längd i cm för bakåtvänt/framåtvänt åkande.",
+ "produkter": {
+  "Cybex Cloud T": {
+   "typ": "babyskydd",
+   "lang": [
+    45,
+    87
+   ],
+   "vikt": 13,
+   "alder": "upp till ca 24 månader",
+   "bak": [
+    45,
+    87
+   ],
+   "montering": "Base T (ISOFIX) eller bilens bälte",
+   "godk": "UN R129/03 (i-Size)",
+   "kalla": "https://www.cybex-online.com/sv/se/p/cs-pl-cloud-t-i-size.html"
+  },
+  "Maxi-Cosi Pebble 360": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    83
+   ],
+   "vikt": 13,
+   "alder": "0–15 månader",
+   "bak": [
+    40,
+    83
+   ],
+   "montering": "FamilyFix 360-bas (ISOFIX) eller bilens bälte",
+   "godk": "UN R129 (i-Size)",
+   "kalla": "https://www.maxi-cosi.se/bilstolar/pebble-360"
+  },
+  "Maxi-Cosi Pebble 360 Pro": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    87
+   ],
+   "vikt": 13,
+   "alder": "0–18 månader",
+   "bak": [
+    40,
+    87
+   ],
+   "godk": "UN R129 (i-Size)",
+   "kalla": "https://images.maxi-cosi.co.uk/dorel-public-storage-prod/manuals/MC8052_CRS_Pebble360Pro_UM_LR.pdf"
+  },
+  "Maxi-Cosi Pebble 360 Pro2": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    87
+   ],
+   "vikt": 13,
+   "alder": "0–18 månader",
+   "bak": [
+    40,
+    87
+   ],
+   "montering": "FamilyFix 360 Pro-bas (ISOFIX) eller bilens bälte",
+   "godk": "UN R129 (i-Size)",
+   "kalla": "https://www.maxi-cosi.se/bilstolar/pebble-360-pro2"
+  },
+  "Joolz Pebble 360 Pro2": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    87
+   ],
+   "vikt": 13,
+   "alder": "0–18 månader",
+   "bak": [
+    40,
+    87
+   ],
+   "godk": "UN R129 (i-Size)",
+   "kalla": "https://www.maxi-cosi.se/bilstolar/pebble-360-pro2",
+   "not": "Samma babyskydd som Maxi-Cosi Pebble 360 Pro², gjort i samarbete med Joolz."
+  },
+  "Maxi-Cosi Pebble Pro": {
+   "typ": "babyskydd",
+   "lang": [
+    45,
+    75
+   ],
+   "alder": "0–12 månader",
+   "bak": [
+    45,
+    75
+   ],
+   "montering": "ISOFIX-bas eller bilens bälte",
+   "godk": "i-Size",
+   "kalla": "https://www.maxi-cosi.se/bilstolar/pebble-pro-i-size"
+  },
+  "Maxi-Cosi Pebble Slide Pro": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    87
+   ],
+   "vikt": 13,
+   "alder": "0–24 månader",
+   "bak": [
+    40,
+    87
+   ],
+   "godk": "i-Size",
+   "kalla": "https://www.maxi-cosi.se/bilstolar/pebble-slide-pro"
+  },
+  "Maxi-Cosi Coral 360": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    75
+   ],
+   "vikt": 12,
+   "alder": "0–12 månader",
+   "bak": [
+    40,
+    75
+   ],
+   "montering": "ISOFIX-bas eller bilens bälte",
+   "godk": "i-Size",
+   "kalla": "https://www.maxi-cosi.se/bilstolar/coral-360"
+  },
+  "Maxi-Cosi Cabriofix i-Size": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    75
+   ],
+   "vikt": 12,
+   "alder": "0–12 månader",
+   "bak": [
+    40,
+    75
+   ],
+   "godk": "i-Size",
+   "kalla": "https://www.maxi-cosi.se/bilstolar/cabriofix-i-size"
+  },
+  "Britax Römer Baby-Safe Pro": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    85
+   ],
+   "vikt": 13,
+   "alder": "upp till ca 15 månader",
+   "bak": [
+    40,
+    85
+   ],
+   "montering": "Vario Base 5Z, Flex Base 5Z, Flex Base iSense eller bilens bälte",
+   "kalla": "https://www.britax-roemer.com/car-seats/baby-car-seats/baby-safe-pro/2073.html"
+  },
+  "Britax Römer Baby-Safe 3 i-Size": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    83
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    83
+   ],
+   "godk": "i-Size",
+   "kalla": "https://www.britax-roemer.com/faq-page/faq-page.html"
+  },
+  "BeSafe iZi Go Modular i-Size": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    75
+   ],
+   "vikt": 13,
+   "alder": "0–12 månader",
+   "bak": [
+    40,
+    75
+   ],
+   "montering": "ISOFIX med bas eller bilens trepunktsbälte",
+   "godk": "i-Size",
+   "kalla": "https://www.besafe.com/gb/car-seats/baby-seats/besafe-izi-go-modular-i-size/"
+  },
+  "Axkid Minikid 4": {
+   "typ": "bilbarnstol",
+   "lang": [
+    61,
+    125
+   ],
+   "vikt": 36,
+   "alder": "ca 6 månader – 7 år",
+   "bak": [
+    61,
+    125
+   ],
+   "montering": "Bilens bälte",
+   "godk": "UN R129 (i-Size)",
+   "kalla": "https://axkid.com/product/minikid-4/"
+  },
+  "Axkid Minikid 4 Pro": {
+   "typ": "bilbarnstol",
+   "lang": [
+    61,
+    125
+   ],
+   "vikt": 36,
+   "alder": "ca 6 månader – 7 år",
+   "bak": [
+    61,
+    125
+   ],
+   "montering": "Bilens bälte",
+   "godk": "UN R129",
+   "kalla": "https://axkid.com/product/minikid-4-pro/"
+  },
+  "Axkid Minikid 4 Max": {
+   "typ": "bilbarnstol",
+   "lang": [
+    61,
+    125
+   ],
+   "vikt": 36,
+   "alder": "ca 6 månader – 7 år",
+   "bak": [
+    61,
+    125
+   ],
+   "montering": "Bilens bälte",
+   "godk": "UN R129",
+   "kalla": "https://axkid.com/sv/product/axkid-care-minikid-4-max/"
+  },
+  "Axkid Movekid": {
+   "typ": "bilbarnstol",
+   "lang": [
+    61,
+    125
+   ],
+   "vikt": 36,
+   "alder": "ca 7 månader – 7 år",
+   "bak": [
+    61,
+    125
+   ],
+   "montering": "Bilens bälte",
+   "godk": "UN R129 (i-Size)",
+   "kalla": "https://axkid.com/product/movekid/"
+  },
+  "Axkid ONE 3": {
+   "typ": "bilbarnstol",
+   "lang": [
+    61,
+    125
+   ],
+   "vikt": 23,
+   "alder": "upp till ca 7 år",
+   "bak": [
+    61,
+    125
+   ],
+   "montering": "ISOFIX",
+   "godk": "UN R129",
+   "livslangd": "15 år",
+   "kalla": "https://axkid.com/product/one-3/"
+  },
+  "Axkid Spinkid 2": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    105
+   ],
+   "vikt": 18,
+   "alder": "0–4 år",
+   "bak": [
+    40,
+    105
+   ],
+   "montering": "ISOFIX",
+   "godk": "UN R129",
+   "kalla": "https://axkid.com/product/spinkid-2/"
+  },
+  "Axkid Spinkid": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    105
+   ],
+   "vikt": 18,
+   "alder": "0–4 år",
+   "bak": [
+    40,
+    105
+   ],
+   "godk": "UN R129",
+   "kalla": "https://axkid.com/product/spinkid/"
+  },
+  "Axkid Move": {
+   "typ": "bilbarnstol",
+   "vikt": 25,
+   "vikt_min": 9,
+   "alder": "ca 6 månader – 6 år",
+   "bak_kg": [
+    9,
+    25
+   ],
+   "montering": "Bilens bälte och förankringsband",
+   "godk": "ECE R44/04",
+   "kalla": "https://axkid.com/app/uploads/1102567_rev-3_72102_Move.pdf"
+  },
+  "Britax Römer Max-Safe Pro": {
+   "typ": "bilbarnstol",
+   "lang": [
+    61,
+    125
+   ],
+   "vikt": 36,
+   "alder": "3 månader – 7 år",
+   "bak": [
+    61,
+    125
+   ],
+   "kalla": "https://www.britax-roemer.com/car-seats/toddler/max-safe-pro/1754.html"
+  },
+  "Britax Römer Dualfix Pro M": {
+   "typ": "bilbarnstol",
+   "lang": [
+    61,
+    105
+   ],
+   "vikt": 19,
+   "alder": "3 månader – 4 år",
+   "bak": [
+    61,
+    105
+   ],
+   "fram": [
+    76,
+    105
+   ],
+   "godk": "i-Size",
+   "kalla": "https://www.britax-roemer.com/car-seats/toddler/dualfix-pro-m/1084.html"
+  },
+  "Britax Römer Dualfix 5Z": {
+   "typ": "bilbarnstol",
+   "lang": [
+    61,
+    105
+   ],
+   "vikt": 18,
+   "alder": "3 månader – 4 år",
+   "bak": [
+    61,
+    105
+   ],
+   "fram": [
+    76,
+    105
+   ],
+   "montering": "Vario Base 5Z",
+   "godk": "i-Size",
+   "kalla": "https://www.britax-roemer.com/car-seats/toddler/dualfix-5z/3047.html"
+  },
+  "Cybex Sirona T i-Size": {
+   "typ": "bilbarnstol",
+   "lang": [
+    45,
+    105
+   ],
+   "vikt": 18,
+   "alder": "upp till 4 år",
+   "bak": [
+    45,
+    105
+   ],
+   "montering": "Base T eller Base Z2",
+   "godk": "UN R129/03",
+   "kalla": "https://www.cybex-online.com/en/gb/p/10099409.html"
+  },
+  "Cybex Sirona G3 i-Size": {
+   "typ": "bilbarnstol",
+   "lang": [
+    61,
+    105
+   ],
+   "vikt": 19,
+   "alder": "3 månader – ca 4 år",
+   "bak": [
+    61,
+    105
+   ],
+   "kalla": "https://www.cybex-online.com/en/cz/p/cs-go-sirona-g3.html"
+  },
+  "Cybex Anoris T2 i-Size": {
+   "typ": "bilbarnstol",
+   "lang": [
+    76,
+    125
+   ],
+   "vikt": 21,
+   "alder": "15 månader – ca 7 år",
+   "fram": [
+    76,
+    125
+   ],
+   "kalla": "https://www.cybex-online.com/en/gb/cybex-car-seats-awards.html"
+  },
+  "Cybex Pallas G3": {
+   "typ": "bilbarnstol",
+   "lang": [
+    76,
+    150
+   ],
+   "vikt": 50,
+   "vikt_min": 9,
+   "alder": "15 månader – ca 12 år",
+   "kalla": "https://www.cybex-online.com/en/gb/car-seats/toddler-car-seats/"
+  },
+  "Maxi-Cosi Emerald 360 Pro": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    150
+   ],
+   "vikt": 36,
+   "alder": "0–12 år",
+   "montering": "ISOFIX (bas inbyggd)",
+   "godk": "i-Size",
+   "kalla": "https://www.maxi-cosi.se/bilstolar/emerald-360-pro"
+  },
+  "Maxi-Cosi Mica 360 Pro": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    105
+   ],
+   "vikt": 18,
+   "alder": "0–4 år",
+   "montering": "ISOFIX (bas inbyggd)",
+   "godk": "i-Size",
+   "kalla": "https://www.maxi-cosi.se/bilstolar/mica-360-pro"
+  },
+  "Maxi-Cosi Mica": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    105
+   ],
+   "alder": "0–4 år",
+   "montering": "ISOFIX (bas inbyggd)",
+   "godk": "i-Size",
+   "kalla": "https://www.maxi-cosi.se/bilstolar/mica"
+  },
+  "Maxi-Cosi Pearl 360 Pro + FamilyFix 360 Pro": {
+   "typ": "bilbarnstol",
+   "lang": [
+    61,
+    105
+   ],
+   "vikt": 17,
+   "alder": "3 månader – 4 år (från födseln med spädbarnsinlägg, 40–60 cm)",
+   "montering": "FamilyFix 360 Pro-bas (ISOFIX)",
+   "godk": "i-Size",
+   "kalla": "https://www.maxi-cosi.se/bilstolar/pearl-360-pro"
+  },
+  "Maxi-Cosi Pearl 360 + FamilyFix 360": {
+   "typ": "bilbarnstol",
+   "lang": [
+    61,
+    105
+   ],
+   "vikt": 17.4,
+   "alder": "3 månader – 4 år",
+   "montering": "FamilyFix 360-bas (ISOFIX)",
+   "godk": "UN R129/03 (i-Size)",
+   "kalla": "https://www.maxi-cosi.se/bilstolar/pearl-360"
+  },
+  "BeSafe iZi Twist B och iZi Turn B i-Size": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    105
+   ],
+   "vikt": 18,
+   "bak": [
+    40,
+    105
+   ],
+   "godk": "i-Size",
+   "not": "Uppgiften gäller iZi Twist B i-Size.",
+   "kalla": "https://www.besafe.com/4a44f0/globalassets/inriverimages/commerce-besafe/besafe_izi_twist_b_user_manual-2024_01_29-manual-601.pdf"
+  },
+  "BeSafe Stretch² och Stretch B": {
+   "typ": "bilbarnstol",
+   "vikt": 36,
+   "alder": "Stretch B ca 0–7 år, Stretch² ca 6 månader – 7 år",
+   "bak_kg": [
+    0,
+    36
+   ],
+   "kalla": "https://www.besafe.com/sv/bilstolar/"
+  },
+  "Bugaboo Butterfly 2": {
+   "ihop": "44,8 × 24,5 × 55,5 cm",
+   "vikt_vagn": 7.3,
+   "barn_max": 22,
+   "kabin": "Ja, IATA-kompatibel enligt Bugaboo",
+   "alder": "0–4 år",
+   "kalla": "https://www.bugaboo.com/gb-en/pushchairs/bugaboo-butterfly-2/bugaboo-butterfly-2-travel-pushchair-PM007647.html",
+   "typ": "vagn"
+  },
+  "Cybex Libelle / Orfeo": {
+   "ihop": "Libelle 32 × 20 × 48 cm, Orfeo (2025) 15,5 × 47,5 × 52,5 cm",
+   "vikt_vagn": 6,
+   "barn_max": 22,
+   "kabin": "Ja, handbagage enligt Cybex",
+   "alder": "Libelle 6 månader – ca 4 år, Orfeo från födseln – ca 4 år",
+   "not": "Vikten gäller Libelle. Orfeo (2025) väger 6,3 kg.",
+   "kalla": "https://www.cybex-online.com/en/row/p/st-go-libelle-5.html",
+   "typ": "vagn"
+  },
+  "Cybex Coya": {
+   "ihop": "53,5 × 45 × 22 cm",
+   "vikt_vagn": 6.6,
+   "barn_max": 22,
+   "kabin": "Ja, handbagage enligt Cybex",
+   "alder": "upp till ca 4 år",
+   "kalla": "https://www.cybex-online.com/en/row/p/10096543.html",
+   "typ": "vagn"
+  },
+  "Joolz Aer": {
+   "ihop": "53 × 45 × 23 cm",
+   "vikt_vagn": 6,
+   "kabin": "Ja, i bagagehyllan enligt Joolz",
+   "kalla": "https://service.joolz.com/s/article/CanIbringmyJoolzAeralongascabinluggage634b038746320?language=en_US",
+   "typ": "vagn"
+  },
+  "Joolz Aer+": {
+   "ihop": "53 × 45 × 23 cm",
+   "vikt_vagn": 6,
+   "kabin": "Ja, i bagagehyllan enligt Joolz",
+   "kalla": "https://service.joolz.com/s/article/CanIbringmyJoolzAeralongascabinluggage634b038746320?language=en_US",
+   "typ": "vagn"
+  },
+  "Joolz Aer2": {
+   "ihop": "53 × 44 × 23 cm",
+   "vikt_vagn": 6.5,
+   "barn_max": 22,
+   "kabin": "Ja, IATA-kompatibel enligt Joolz",
+   "kalla": "https://www.joolz.com/au/en/strollers-1/joolz-aer2-withcot.html",
+   "typ": "vagn"
+  },
+  "Stokke YOYO 5": {
+   "ihop": "52 × 45 × 22 cm",
+   "vikt_vagn": 7,
+   "barn_max": 22,
+   "kabin": "Ja, för de flesta flygbolag enligt Stokke",
+   "not": "Stokke anger själva att vagnen är för bred för Ryanairs handbagagemått (55 × 40 × 20 cm).",
+   "kalla": "https://support.stokke.com/hc/en-us/articles/45371116881041-Versions-compatibility-Stokke-YOYO",
+   "typ": "vagn"
+  },
+  "Stokke / Babyzen YOYO": {
+   "ihop": "52 × 44 × 18 cm",
+   "vikt_vagn": 6.2,
+   "kabin": "Ja, för de flesta flygbolag enligt Stokke",
+   "not": "Vikten varierar med utförande, från 6,2 kg.",
+   "kalla": "https://support.stokke.com/hc/en-us/articles/44630770312337-General-info-Stokke-YOYO",
+   "typ": "vagn"
   }
+ }
 }
