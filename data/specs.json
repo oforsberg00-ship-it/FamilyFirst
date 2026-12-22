@@ -2065,6 +2065,57 @@
    ],
    "kalla": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Harbour/Joie-signature-i-harbour-with-i-base-manual.pdf",
    "godk": "ECE R129/03"
+  },
+  "Bugaboo Turtle Air by Nuna": {
+   "typ": "babyskydd",
+   "kalla": "https://www.bugaboo.com/gb-en/car-seat/car-seat/bugaboo-turtle-air-by-nuna-car-seat-MI002789.html",
+   "lang": [
+    40,
+    83
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    83
+   ],
+   "alder": "upp till ca 15 månader",
+   "godk": "i-Size"
+  },
+  "Bugaboo Turtle by Nuna": {
+   "typ": "babyskydd",
+   "kalla": "https://www.bugaboo.com/on/demandware.static/-/Library-Sites-BugabooSharedLibrary/default/v9eb7a8abd1a1244bd4508cd76ab51e252cbea955/PDFs/User%20guides/UG_Bugaboo_Turtle_EMEA.pdf",
+   "lang": [
+    40,
+    85
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    85
+   ],
+   "alder": "upp till ca 18 månader",
+   "godk": "UN R129"
+  },
+  "Maxi-Cosi Citi": {
+   "typ": "babyskydd",
+   "kalla": "https://images.maxi-cosi.com/dorel-public-storage-prod/manuals/MC8823_carseat_citi_014882317_manual_2016.pdf",
+   "vikt": 13,
+   "alder": "0–12 månader",
+   "livslangd": "ca 10 års användning enligt Maxi-Cosi"
+  },
+  "Maxi-Cosi Coral": {
+   "typ": "babyskydd",
+   "kalla": "https://www.maxi-cosi.co.uk/customer-service/coral",
+   "lang": [
+    40,
+    75
+   ],
+   "vikt": 12,
+   "bak": [
+    40,
+    75
+   ],
+   "alder": "0–12 månader"
   }
  }
 }
