@@ -528,7 +528,7 @@ def bygg_par(v: str, s: str, r: dict) -> None:
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{
         "@type": "Question", "name": rubrik,
         "acceptedAnswer": {"@type": "Answer", "text": f"{svar}. {s} passar på {v} med {r['a']}."}}]}
-    sida(f"passar/{slug(v)}/{slug(s)}/", f"{rubrik} – {NAMN}", desc, body,
+    sida(f"passar/{slug(v)}/{slug(s)}/", f"{rubrik} Adapter som behövs – {NAMN}", desc, body,
          [("Start", ""), ("Alla vagnar", "passar/"), (v, f"passar/{slug(v)}/"), (s, None)], ld)
 
 
@@ -553,7 +553,7 @@ def bygg_vagn(v: str) -> None:
     if marken:
         extra += f'<div class="warn">Tillverkaren anger bara märken: {e(marken[0].replace("Modeller från ", ""))}. Kontrollera er modell med tillverkaren.</div>'
     rubrik = f"Vilka babyskydd passar {v}?"
-    desc = f"{len(skydd)} babyskydd passar {v} med rätt adapter. Se listan, vilken adapter ni behöver och vad den kostar."
+    desc = f"Babyskydd som passar {v}: {len(skydd)} modeller enligt tillverkarna, bland annat " + ", ".join(skydd[:3]) + ". Se vilken adapter ni behöver och vad den kostar."
     body = f"""<h1>{e(rubrik)}</h1>
 <p>{len(skydd)} babyskydd passar {e(v)} enligt våra källor. Gäller vagnmodellerna: {e(rader[0]['m'])}.</p>
 {produktkort("vagn", v, "", "", "Vagnmodeller: " + rader[0]['m'], True)}
@@ -566,7 +566,7 @@ def bygg_vagn(v: str) -> None:
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{
         "@type": "Question", "name": rubrik,
         "acceptedAnswer": {"@type": "Answer", "text": f"Med {adaptrar[0]} passar bland annat " + ", ".join(skydd[:8]) + "."}}]}
-    sida(f"passar/{slug(v)}/", f"{rubrik} – {NAMN}", desc, body,
+    sida(f"passar/{slug(v)}/", f"{rubrik} Adapter och lista – {NAMN}", desc, body,
          [("Start", ""), ("Alla vagnar", "passar/"), (v, None)], ld)
 
 
@@ -578,7 +578,7 @@ def bygg_skydd(s: str) -> None:
         for v in sorted(vagnar, key=lambda v: kort_ordning("vagn", v))) + "</div>"
     extra = "".join(f'<div class="warn">{e(t)}</div>' for t in anm("", s) if not re.search("Otter|i-Snug|Mico", t))
     rubrik = f"Vilka barnvagnar passar {s}?"
-    desc = f"{s} passar på {len(vagnar)} barnvagnar med rätt adapter. Se vilka och vilken adapter som behövs."
+    desc = f"Barnvagnar som passar {s}: {len(vagnar)} vagnar enligt tillverkarna, bland annat " + ", ".join(vagnar[:3]) + ". Se vilken adapter som behövs."
     body = f"""<h1>{e(rubrik)}</h1>
 <p>{e(s)} passar på {len(vagnar)} {'barnvagn' if len(vagnar) == 1 else 'barnvagnar'} i vår databas. Klicka på vagnen för att se vilken adapter ni behöver.</p>
 {produktkort("skydd", s, "", "", "", True)}
@@ -586,7 +586,7 @@ def bygg_skydd(s: str) -> None:
 {lista}
 <p class="small">Saknas er vagn? Då har vi ingen källa som visar att den passar. Kontrollera med tillverkaren innan ni köper.</p>
 <a class="btn ghost" href="../../#kolla">Kolla i guiden</a>"""
-    sida(f"babyskydd/{slug(s)}/", f"{rubrik} – {NAMN}", desc, body,
+    sida(f"babyskydd/{slug(s)}/", f"{rubrik} Adapter och lista – {NAMN}", desc, body,
          [("Start", ""), ("Alla vagnar", "passar/"), (s, None)])
 
 
@@ -852,7 +852,7 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
     if ok:
         ingress = f"Enligt tillverkarnas egna listor, med rätt bas."
         desc = (f"{len(ok)} babyskydd och {len(sd['stolar'])} bilbarnstolar är godkända i {bil} enligt tillverkarnas listor: "
-                + ", ".join(ok[:4]) + ". Se bas, platser och årsmodeller.")
+                + ", ".join(ok[:4]) + ". Se Isofix-bas, platser i bilen och årsmodeller.")
     elif not sd["baser"]:
         ingress = f"Vi har inga babyskyddslistor för {e(bil)} än, men tillverkarnas listor över bilbarnstolar finns nedanför."
         desc = f"Vilka bilbarnstolar som får sitta i {bil}, och på vilka platser, enligt tillverkarens lista."
@@ -879,7 +879,7 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
         "acceptedAnswer": {"@type": "Answer", "text": (
             f"Enligt tillverkarnas listor är bland annat {', '.join(ok[:6])} godkända i {bil} med rätt bas." if ok
             else f"Ingen av baserna i tillverkarnas listor är godkänd i {bil}.")}}]}
-    sida(f"bil/{slug(mk)}/{nyckel}/", f"{rubrik} – {NAMN}", desc, body,
+    sida(f"bil/{slug(mk)}/{nyckel}/", f"Bilbarnstol och babyskydd till {bil}: vilka passar? – {NAMN}", desc, body,
          [("Start", ""), ("Bilar", "bil/"), (mk, f"bil/{slug(mk)}/"), (sd["namn"], None)], ld)
 
 
