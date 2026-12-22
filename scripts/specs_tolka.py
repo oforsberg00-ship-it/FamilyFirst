@@ -26,10 +26,10 @@ sv se sv-se se-sv en gb en-gb uk eu us en-us de fr nl no dk fi com int row globa
 bilstolar bilstol bilbarnstol bilbarnstolar babyskydd barnvagn barnvagnar barnvagnen sittvagn sittvagnar kombivagn kombivagnar
 resevagn resevagnar duovagn liggvagn syskonvagn vagn vagnar car seat seats carseat carseats infant baby toddler child children kids kid
 stroller strollers pram prams pushchair pushchairs buggy buggies travel system systems lightweight compact cabin
-spinning rotating rotation swivel reboarder rearward rear facing forward booster convertible all in one
-signature collection new nieuw neu i size isize r129 un ece r44 group 0 1 plus line edition range model
+spinning rotating rotation swivel reboarder rearward rear facing forward booster convertible in
+signature collection new nieuw neu i size isize r129 un ece r44 group plus line edition range model
 multi mode multimode suspension reversible pushbar height adjustable wheel integrated isofix lie flat cot carry
-trio duo bundle 2in1 3in1 4in1 2 in 1 st go pl cs ca ac cx si set gold platinum silver cbx
+trio duo bundle 2in1 3in1 4in1 in st go pl cs ca ac cx si set gold platinum silver cbx
 strollers-buggies car-seats baby-car-seats toddler-car-seats
 the with and for of by
 """.split())
@@ -39,6 +39,7 @@ canopy solskydd parasoll raincover regnskydd regnskydd rain sun summer bag vaska
 strap tether band base bas basen accessory accessories tillbehor cupholder mugghallare organizer mattress madrass
 seatliner liner pad pads handle wheel wheels hjul belt mirror spegel straw strohhalm befestigung appui tete headrest
 nest bassinet liggdel carrycot gondola gondel sitting board standbräda stabrada ride board kit spare parts
+accessori accesorios accessoires zubehor zubehoer akcesoria stories story about blog news guide guides compare comparison vs manual manuals
 """.split())
 
 
@@ -95,9 +96,11 @@ def matcha_en(mo, adresser):
         if not seg:
             continue
         sista = ord_av(seg[-1].rsplit(".", 1)[0])
+        if len(seg) > 1 and all(re.fullmatch(r"\d+", w) or w in ALLMANT for w in sista):
+            sista = ord_av(seg[-2])  # Britax: /dualfix-5z/3047.html
         if not all(w in sista for w in mo):
             continue
-        extra = [w for w in sista if w not in mo and w not in ALLMANT and not re.fullmatch(r"\d{4,}", w)]
+        extra = [w for w in sista if w not in mo and w not in ALLMANT and not re.fullmatch(r"\d{4,}|20\d\d", w)]
         if extra:
             continue
         if any(w in TILLBEHOR for w in ord_av(path)):
