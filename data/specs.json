@@ -1057,6 +1057,273 @@
    "alder": "4–12 år",
    "godk": "UN R129",
    "kalla": "https://axkid.com/sv/product/up/"
+  },
+  "Britax Römer Baby-Safe iSense": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    83
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    83
+   ],
+   "alder": "upp till ca 15 månader",
+   "kalla": "https://www.britax-romer.se/baby-safe-isense/3029.html"
+  },
+  "Britax Römer Safe-Way M": {
+   "typ": "bilbarnstol",
+   "lang": [
+    61,
+    125
+   ],
+   "bak": [
+    61,
+    125
+   ],
+   "kalla": "https://www.britax-roemer.com/car-seats/toddler/safe-way-m/1755.html"
+  },
+  "Britax Römer Swingfix M Plus": {
+   "typ": "bilbarnstol",
+   "lang": [
+    61,
+    105
+   ],
+   "kalla": "https://www.britax-romer.se/bilbarnstolar/smabarn/swingfix-m-plus/9237.html"
+  },
+  "Cybex Cloud G": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    87
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    87
+   ],
+   "alder": "upp till ca 2 år",
+   "godk": "i-Size",
+   "kalla": "https://www.cybex-online.com/en/gb/p/cs-go-cloud-g-i-size.html"
+  },
+  "Easywalker Rockey": {
+   "typ": "vagn",
+   "vikt_vagn": 7,
+   "ihop": "55 × 45 × 20 cm",
+   "kabin": "Ja, som handbagage enligt Easywalker",
+   "kalla": "https://easywalker.com/products/rockey-travel"
+  },
+  "Easywalker Zoey / Zoey GO": {
+   "typ": "vagn",
+   "vikt_total": 12.8,
+   "ihop": "68 × 59 × 33 cm",
+   "kalla": "https://easywalker.com/products/zoey",
+   "not": "Vikt och mått gäller Zoey med sits."
+  },
+  "Joie Chrome": {
+   "typ": "vagn",
+   "vikt_total": 11.84,
+   "kalla": "https://joiebaby.com/se/chrome-pram"
+  },
+  "Joie Elin": {
+   "typ": "vagn",
+   "vikt_total": 7.1,
+   "kalla": "https://joiebaby.com/uk/elin-compact-stroller"
+  },
+  "Joie Finiti": {
+   "typ": "vagn",
+   "vikt_total": 11.21,
+   "kalla": "https://joiebaby.com/my/signature-finiti-4in1-pushchair"
+  },
+  "Joie Litetrax 3": {
+   "typ": "vagn",
+   "vikt_total": 9.7,
+   "kalla": "https://joiebaby.com/se/litetrax-3-stroller"
+  },
+  "Joie Litetrax 4": {
+   "typ": "vagn",
+   "vikt_total": 11,
+   "kalla": "https://joiebaby.com/sg/litetrax-4-stroller"
+  },
+  "Joie Litetrax Pro Air": {
+   "typ": "vagn",
+   "vikt_total": 9.71,
+   "kalla": "https://joiebaby.com/se/litetrax-pro-air-stroller"
+  },
+  "Joie Litetrax S": {
+   "typ": "vagn",
+   "vikt_total": 9.04,
+   "kalla": "https://joiebaby.com/se/litetrax-s-stroller"
+  },
+  "Joie Mirus": {
+   "typ": "vagn",
+   "vikt_total": 9.2,
+   "kalla": "https://joiebaby.com/se/mirus-reversible-pushbar-stroller"
+  },
+  "Joie Muze LX / i-Muze LX": {
+   "typ": "vagn",
+   "vikt_total": 10.8,
+   "kalla": "https://joiebaby.com/se/muze-lx-stroller"
+  },
+  "Joie Pact Flex": {
+   "typ": "vagn",
+   "vikt_total": 6.5,
+   "kalla": "https://joiebaby.com/uk/pact-flex-lightweight-stroller"
+  },
+  "Joie Parcel": {
+   "typ": "vagn",
+   "vikt_total": 6.9,
+   "kalla": "https://joiebaby.com/uk/signature-parcel-lightweight-pushchair"
+  },
+  "Joie Parcel LX": {
+   "typ": "vagn",
+   "vikt_total": 7.72,
+   "kalla": "https://joiebaby.com/se/signature-parcel-lx-lightweight-stroller",
+   "ihop": "36 × 53 × 77,5 cm"
+  },
+  "Joie Parcel Pop": {
+   "typ": "vagn",
+   "vikt_total": 7.4,
+   "kalla": "https://joiebaby.com/se/signature-parcel-pop-lightweight-travel-stroller"
+  },
+  "Joie Tourist": {
+   "typ": "vagn",
+   "vikt_total": 6,
+   "kalla": "https://joiebaby.com/se/tourist-lightweight-pushchair"
+  },
+  "Joie Versatrax": {
+   "typ": "vagn",
+   "vikt_total": 12.98,
+   "kalla": "https://joiebaby.com/se/versatrax-4in1-multimode-pram"
+  },
+  "Joie Versatrax E": {
+   "typ": "vagn",
+   "vikt_total": 11.95,
+   "kalla": "https://joiebaby.com/se/versatrax-e-trio-multimode-pram"
+  },
+  "Joie Vinca": {
+   "typ": "vagn",
+   "vikt_total": 13.5,
+   "kalla": "https://joiebaby.com/se/signature-vinca-multi-mode-pram"
+  },
+  "Joie Sprint": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    75
+   ],
+   "bak": [
+    40,
+    75
+   ],
+   "alder": "upp till ca 12 månader",
+   "godk": "i-Size",
+   "kalla": "https://joiebaby.com/se/signature-sprint-integrated-isofix-baby-car-seat"
+  },
+  "Joie i-Harbour Pro": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    105
+   ],
+   "bak": [
+    40,
+    105
+   ],
+   "alder": "upp till ca 4 år",
+   "godk": "i-Size",
+   "kalla": "https://joiebaby.com/se/signature-i-harbour-pro-spinning-car-seat"
+  },
+  "Joie i-Jemini": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    85
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    85
+   ],
+   "alder": "upp till ca 15 månader",
+   "godk": "i-Size",
+   "kalla": "https://joiebaby.com/se/signature-i-jemini-i-size-car-seat"
+  },
+  "Joie i-Level": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    85
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    85
+   ],
+   "godk": "i-Size",
+   "kalla": "https://joiebaby.com/se/i-level-car-seat"
+  },
+  "Joie i-Plenti": {
+   "typ": "bilbarnstol",
+   "lang": [
+    76,
+    150
+   ],
+   "fram": [
+    76,
+    105
+   ],
+   "alder": "15 månader – ca 12 år",
+   "godk": "i-Size",
+   "kalla": "https://joiebaby.com/se/signature-i-plenti-toddler-car-seat",
+   "not": "Med sele 76–105 cm och under 19,5 kg, sedan som bältesstol 100–150 cm."
+  },
+  "Joie i-Spin Safe": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    105
+   ],
+   "vikt": 18.5,
+   "bak": [
+    40,
+    105
+   ],
+   "alder": "0 – ca 4 år",
+   "godk": "i-Size",
+   "kalla": "https://joiebaby.com/se/i-spin-safe-spinning-baby-car-seat"
+  },
+  "Joie spin 360 GTi": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    105
+   ],
+   "vikt": 19.5,
+   "bak": [
+    40,
+    105
+   ],
+   "fram": [
+    76,
+    105
+   ],
+   "alder": "0 – ca 4 år",
+   "godk": "i-Size",
+   "kalla": "https://joiebaby.com/se/spin-360-gti-spinning-baby-car-seat"
+  },
+  "Kinderkraft Apino": {
+   "typ": "vagn",
+   "vikt_total": 7.5,
+   "ihop": "47 × 58 × 34,5 cm",
+   "barn_max": 22,
+   "kalla": "https://kinderkraft.com/en-gb/products/apino"
+  },
+  "Silver Cross Nia": {
+   "typ": "vagn",
+   "vikt_total": 7.3,
+   "kalla": "https://www.silvercrossbaby.com/collections/nia"
   }
  }
 }
