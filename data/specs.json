@@ -1491,6 +1491,30 @@
    "alder": "upp till ca 24 månader",
    "godk": "UN R129",
    "kalla": "https://www.cybex-online.com/en/no/p/cs-si-aton-b-i-size.html"
+  },
+  "Maxi-Cosi Pebble Plus": {
+   "typ": "babyskydd",
+   "lang": [
+    45,
+    75
+   ],
+   "vikt": 12,
+   "bak": [
+    45,
+    75
+   ],
+   "alder": "upp till ca 12 månader",
+   "godk": "i-Size (R129)",
+   "montering": "Bilens bälte eller ISOFIX-bas (2wayFix)",
+   "kalla": "https://www.maxi-cosi.co.uk/car-seats/pebble-plus?color_swatch_id=5617"
+  },
+  "Maxi-Cosi Pebble": {
+   "typ": "babyskydd",
+   "vikt": 13,
+   "alder": "0–12 månader",
+   "godk": "ECE R44, grupp 0+",
+   "montering": "Bilens bälte eller ISOFIX-bas",
+   "kalla": "https://www.maxi-cosi.co.uk/customer-service/pebble"
   }
  }
 }
