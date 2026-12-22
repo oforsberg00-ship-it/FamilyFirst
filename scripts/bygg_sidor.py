@@ -203,6 +203,7 @@ main{padding:28px max(5vw,16px) 56px}
 .badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:700}
 .badge.ok{background:var(--okbg);color:var(--ok)}.badge.mid{background:var(--warnbg);color:light-dark(#8a4b00,#ffc27a)}
 .warn{background:var(--warnbg);border-radius:12px;padding:12px 14px;margin:8px 0}
+.beg-sak summary{cursor:pointer}.beg-sak ul{margin:12px 0 0;padding-left:20px}.beg-sak li{margin:6px 0}
 .small{font-size:15px;color:var(--soft)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;padding:0;list-style:none}
 .grid a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;min-height:48px}
@@ -436,7 +437,7 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 {STATS}
 </head>
 <body>
-<header><div class="w"><a class="logo" href="{up}">{LOGO}{NAMN}</a><button type="button" class="menyknapp" aria-expanded="false" aria-controls="meny" onclick="var n=document.getElementById('meny'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Meny</button><nav id="meny"><a href="{up}#kolla">Kolla passform</a><a href="{up}bil/">Bilar</a><a href="{up}bilbarnstol/">Bilbarnstol</a><a href="{up}onskelista/">Önskelista</a><a href="{up}#salj">Köp och sälj</a><a href="{up}guide/">Guide</a></nav></div></header>
+<header><div class="w"><a class="logo" href="{up}">{LOGO}{NAMN}</a><button type="button" class="menyknapp" aria-expanded="false" aria-controls="meny" onclick="var n=document.getElementById('meny'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Meny</button><nav id="meny"><a href="{up}#kolla">Kolla passform</a><a href="{up}bil/">Bilar</a><a href="{up}bilbarnstol/">Bilbarnstol</a><a href="{up}marke/">Märken</a><a href="{up}onskelista/">Önskelista</a><a href="{up}#salj">Köp och sälj</a><a href="{up}guide/">Guide</a></nav></div></header>
 <main><div class="w">
 <div class="crumbs">{c}</div>
 {body}
@@ -562,6 +563,7 @@ def bygg_vagn(v: str) -> None:
 <h2>Välj ert babyskydd</h2>
 {lista}
 <p class="small">Saknas ert babyskydd? Då har vi ingen källa som visar att det passar. Kontrollera med tillverkaren innan ni köper.</p>
+<p><a href="../../marke/{slug(marke(v))}/barnvagn/">Alla {e(marke(v))}-barnvagnar</a></p>
 <a class="btn ghost" href="../../#kolla">Kolla i guiden</a>"""
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{
         "@type": "Question", "name": rubrik,
@@ -584,7 +586,9 @@ def bygg_skydd(s: str) -> None:
 {produktkort("skydd", s, "", "", "", True)}
 {extra}
 {lista}
+{SAKERHET_BEG}
 <p class="small">Saknas er vagn? Då har vi ingen källa som visar att den passar. Kontrollera med tillverkaren innan ni köper.</p>
+<p><a href="../../marke/{slug(marke(s))}/babyskydd/">Alla {e(marke(s))}-babyskydd</a></p>
 <a class="btn ghost" href="../../#kolla">Kolla i guiden</a>"""
     sida(f"babyskydd/{slug(s)}/", f"{rubrik} Adapter och lista – {NAMN}", desc, body,
          [("Start", ""), ("Alla vagnar", "passar/"), (s, None)])
@@ -755,6 +759,19 @@ PLUSTEST = {"Axkid ONE 2": "VTI-0037", "Axkid ONE+ 2": "VTI-0037", "Axkid ONE 3"
             "Axkid Minikid 1": "VTI-0008", "Axkid Movekid": "VTI-0046", "Axkid Spinkid": "VTI-0049",
             "Axkid Spinkid 2": "VTI-0049", "Axkid Wolmax": "VTI-0018", "Britax Römer Max-Safe Pro": "VTI-0044", "Britax Römer Safe-Way M": "VTI-0044",
             "BeSafe Stretch² och Stretch B": "VTI-0040, VTI-0042", "BeSafe Beyond² med Beyond Base": "VTI-0045"}
+
+# Råd vid begagnatköp. Källor: NTF (köp av någon du litar på, aldrig krockad, prova i bilen),
+# Forbrugerrådet Tænk (kolla godkännandeetikett och sprickor), NTF via Dagens PS (R44 får användas men säljs inte nya sedan sept 2024).
+SAKERHET_BEG = (
+    '<details class="box beg-sak"><summary><b>Köper ni babyskydd eller bilbarnstol begagnat?</b> Gå igenom det här först</summary><ul>'
+    '<li><b>Fråga om stolen har varit med i en krock.</b> En stol som varit med i en krock ska inte användas, även om den ser hel ut. Köp helst av någon ni litar på.</li>'
+    '<li><b>Leta upp godkännandeetiketten.</b> Den ska visa R129 (i-Size) eller R44/04. R44-stolar får fortfarande användas, men har inte fått säljas nya i butik sedan september 2024.</li>'
+    '<li><b>Kolla tillverkningsåret.</b> Tillverkaren anger i bruksanvisningen eller på stolen hur länge den får användas. Är stolen äldre än så, köp inte.</li>'
+    '<li><b>Titta efter sprickor och skador</b>, även under klädseln. Kontrollera att selen och spännet fungerar.</li>'
+    '<li><b>Se till att den passar er bil</b> enligt tillverkarens lista, och prova den i bilen före köp. Saknas bruksanvisningen kan den oftast laddas ner från tillverkaren.</li>'
+    '</ul><p class="small">Källor: <a href="https://fyrbodal.ntf.se/media/39065/bibtipsweb.pdf" target="_blank" rel="noopener">NTF</a>, '
+    '<a href="https://taenk.dk/forbrugerliv/familieliv/brugte-autostole-er-de-sikre" target="_blank" rel="noopener">Forbrugerrådet Tænk</a>, '
+    '<a href="https://www.dagensps.se/motor/nya-regler-for-bilbarnstolar-sa-valjer-du-ratt/" target="_blank" rel="noopener">NTF via Dagens PS</a>.</p></details>')
 
 # BIL_SIDOR[(märke, nyckel)] = {"namn": visningsnamn, "baser": {bas: [rader]}}
 BIL_SIDOR: "OrderedDict[tuple[str, str], dict]" = OrderedDict()
@@ -941,8 +958,10 @@ def bygg_stol(namn: str, v: dict, typ: str) -> None:
 {pris_html("stol", namn) if typ == "bilbarnstol" else ""}
 {om_bas}
 {''.join(delar)}
+{SAKERHET_BEG}
 <div class="warn">Står er bil inte med betyder det inte att {vad} inte passar, bara att tillverkaren inte har testat den. Kolla bilens instruktionsbok: en i-Size-märkt plats fungerar för i-Size-stolar.</div>
 <p class="small">Källa: <a href="{e(v.get('kalla', ''))}" target="_blank" rel="noopener">{e(v.get('marke', ''))}s lista över bilar</a>. Uppdateras varje vecka.</p>
+<p><a href="../../marke/{slug(v.get('marke') or marke(namn))}/{'bilbarnstol' if typ == 'bilbarnstol' else 'babyskydd'}/">Alla {e(v.get('marke') or marke(namn))}-{'bilbarnstolar' if typ == 'bilbarnstol' else 'babyskydd'}</a></p>
 <p><a href="../">Alla stolar och baser</a> · <a href="../../bil/">Välj bil i stället</a></p>"""
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{
         "@type": "Question", "name": rubrik, "acceptedAnswer": {"@type": "Answer", "text":
@@ -1137,8 +1156,107 @@ rita();
 </script>"""
 
 
+def bygg_marken() -> None:
+    """Märkessidor: /marke/<märke>/ samt /babyskydd/, /bilbarnstol/ och /barnvagn/ per märke.
+    Bara produkter som redan finns i våra tillverkarkällor."""
+    stolar_ok = {n: v for n, v in BILAR.get("baser", {}).items()
+                 if v.get("typ") == "bilbarnstol" and any(r[4] for r in v.get("bilar", []))}
+    baser_ok = {n for n, v in BILAR.get("baser", {}).items() if n in SKYDD_FOR_BAS and any(r[4] for r in v.get("bilar", []))}
+    alla_skydd = sorted(set(SKYDD_MED_PAR) | set(BILBAS), key=sv_sort)
+    M: "OrderedDict[str, dict]" = OrderedDict()
+    def m_av(n, v=None):
+        return (v or {}).get("marke") or marke(n)
+    for v in VAGNAR:
+        M.setdefault(m_av(v), {"vagn": [], "skydd": [], "stol": []})["vagn"].append(v)
+    for s in alla_skydd:
+        M.setdefault(m_av(s), {"vagn": [], "skydd": [], "stol": []})["skydd"].append(s)
+    for n, v in stolar_ok.items():
+        M.setdefault(m_av(n, v), {"vagn": [], "skydd": [], "stol": []})["stol"].append(n)
+    M = OrderedDict(sorted(M.items(), key=lambda x: sv_sort(x[0])))
+
+    def antal_bilar(n):
+        return len({(r[0], r[1], r[2], r[3]) for r in BILAR["baser"].get(n, {}).get("bilar", []) if r[4]})
+
+    def skydd_info(s):
+        vagnar = sum(1 for (v, x) in PAR if x == s)
+        baser = [b for b in BILBAS.get(s, []) if b in baser_ok]
+        bilar = len({(r[0], r[1], r[2], r[3]) for b in baser for r in BILAR["baser"][b].get("bilar", []) if r[4]})
+        delar = []
+        if vagnar:
+            delar.append(f"passar {vagnar} {'vagn' if vagnar == 1 else 'vagnar'}")
+        if bilar:
+            delar.append(f"godkänd i {bilar} bilmodeller och årsmodeller")
+        return ", ".join(delar).capitalize()
+
+    def skydd_kort(s, up):
+        href = f"{up}babyskydd/{slug(s)}/" if s in SKYDD_MED_PAR else ""
+        baser = [b for b in BILBAS.get(s, []) if b in baser_ok]
+        extra = (" Baser: " + ", ".join(baser) + ".") if baser else ""
+        return produktkort("skydd", s, href, "", skydd_info(s) + "." + extra)
+
+    def stol_rad(n, up):
+        pt = ' <span class="badge ok">Plustestad</span>' if n in PLUSTEST else ""
+        return (f'<li><a href="{up}stol/{slug(n)}/">{e(n)}{pt}<small>Godkänd i {antal_bilar(n)} bilmodeller och årsmodeller enligt tillverkaren</small></a></li>')
+
+    def vagn_kort(v, up):
+        n = sum(1 for (x, _) in PAR if x == v)
+        return produktkort("vagn", v, f"{up}passar/{slug(v)}/", "", f"{n} babyskydd passar med rätt adapter")
+
+    sidor_index = []
+    for m, g in M.items():
+        ms = slug(m)
+        delsidor = []
+        if g["skydd"]:
+            up = "../../../"
+            lst = sorted(g["skydd"], key=lambda s: kort_ordning("skydd", s))
+            body = (f"<h1>{e(m)} babyskydd</h1><p class=\"ingress\">Alla {len(lst)} babyskydd från {e(m)} som finns i våra källor, "
+                    f"med vilka barnvagnar de passar på och i vilka bilar tillverkaren har godkänt dem.</p>"
+                    + SAKERHET_BEG + '<div class="pgrid">' + "".join(skydd_kort(s, up) for s in lst) + "</div>"
+                    + f'<p><a href="../">Allt från {e(m)}</a> · <a href="{up}marke/">Alla märken</a></p>')
+            sida(f"marke/{ms}/babyskydd/", f"{m} babyskydd: alla modeller, vilka vagnar och bilar de passar – {NAMN}",
+                 f"{len(lst)} babyskydd från {m}: " + ", ".join(lst[:4]) + ". Se vilka barnvagnar och bilar de passar, enligt tillverkarna.",
+                 body, [("Start", ""), ("Märken", "marke/"), (m, f"marke/{ms}/"), ("Babyskydd", None)])
+            delsidor.append(("babyskydd", "Babyskydd", len(lst)))
+        if g["stol"]:
+            up = "../../../"
+            lst = sorted(g["stol"], key=lambda n: (n not in PLUSTEST, sv_sort(n)))
+            body = (f"<h1>{e(m)} bilbarnstol</h1><p class=\"ingress\">Alla {len(lst)} bilbarnstolar från {e(m)} som finns i tillverkarens "
+                    f"egen lista över bilar. Tryck på en stol för att se i vilka bilar den är godkänd, och på vilka platser.</p>"
+                    + SAKERHET_BEG + f'<ul class="grid">{"".join(stol_rad(n, up) for n in lst)}</ul>'
+                    + f'<p><a href="{up}bilbarnstol/">Sök på er bil i stället</a> · <a href="../">Allt från {e(m)}</a></p>')
+            sida(f"marke/{ms}/bilbarnstol/", f"{m} bilbarnstol: alla modeller och vilka bilar de passar i – {NAMN}",
+                 f"{len(lst)} bilbarnstolar från {m}: " + ", ".join(lst[:4]) + ". Se i vilka bilar och på vilka platser de är godkända.",
+                 body, [("Start", ""), ("Märken", "marke/"), (m, f"marke/{ms}/"), ("Bilbarnstol", None)])
+            delsidor.append(("bilbarnstol", "Bilbarnstolar", len(lst)))
+        if g["vagn"]:
+            up = "../../../"
+            lst = sorted(g["vagn"], key=lambda v: kort_ordning("vagn", v))
+            body = (f"<h1>{e(m)} barnvagn</h1><p class=\"ingress\">Alla {len(lst)} barnvagnar från {e(m)} i våra källor, "
+                    f"och hur många babyskydd som passar på var och en.</p>"
+                    + '<div class="pgrid">' + "".join(vagn_kort(v, up) for v in lst) + "</div>"
+                    + f'<p><a href="../">Allt från {e(m)}</a> · <a href="{up}marke/">Alla märken</a></p>')
+            sida(f"marke/{ms}/barnvagn/", f"{m} barnvagn: alla modeller och vilka babyskydd som passar – {NAMN}",
+                 f"{len(lst)} barnvagnar från {m}: " + ", ".join(lst[:4]) + ". Se vilka babyskydd som passar och vilken adapter som behövs.",
+                 body, [("Start", ""), ("Märken", "marke/"), (m, f"marke/{ms}/"), ("Barnvagn", None)])
+            delsidor.append(("barnvagn", "Barnvagnar", len(lst)))
+        kort = "".join(f'<li><a href="{d}/">{e(m)} {t.lower()}<small>{n} modeller</small></a></li>' for d, t, n in delsidor)
+        body = (f"<h1>{e(m)}</h1><p class=\"ingress\">Allt från {e(m)} i våra källor: vad det passar ihop med, enligt tillverkarnas egna listor.</p>"
+                f'<ul class="grid">{kort}</ul><p><a href="../">Alla märken</a></p>')
+        vad = ", ".join(t.lower() for _, t, _ in delsidor)
+        sida(f"marke/{ms}/", f"{m}: {vad} – vad passar ihop? – {NAMN}",
+             f"Alla {vad} från {m} och vad de passar till, enligt tillverkarnas listor.",
+             body, [("Start", ""), ("Märken", "marke/"), (m, None)])
+        sidor_index.append((m, ms, delsidor))
+    li = "".join(f'<li><a href="{ms}/">{e(m)}<small>{", ".join(f"{n} {t.lower()}" for _, t, n in d)}</small></a></li>'
+                 for m, ms, d in sidor_index)
+    sida("marke/", f"Märken: babyskydd, bilbarnstolar och barnvagnar – {NAMN}",
+         "Alla märken av babyskydd, bilbarnstolar och barnvagnar i Oobilo, med vad varje modell passar till enligt tillverkarna.",
+         f"<h1>Märken</h1><p class=\"ingress\">Välj märke för att se alla modeller och vad de passar ihop med.</p><ul class=\"grid\">{li}</ul>",
+         [("Start", ""), ("Märken", None)])
+
+
 def main() -> None:
-    for d in ("passar", "babyskydd", "guide", "bil", "stol", "bilbarnstol", "onskelista"):
+    for d in ("passar", "babyskydd", "guide", "bil", "stol", "bilbarnstol", "onskelista", "marke"):
         shutil.rmtree(SITE / d, ignore_errors=True)
     URLS.append(BASE)
     bygg_oversikt()
@@ -1153,6 +1271,7 @@ def main() -> None:
     bygg_stolar()
     bygg_valj_stol()
     bygg_onskelista()
+    bygg_marken()
     idag = date.today().isoformat()
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
