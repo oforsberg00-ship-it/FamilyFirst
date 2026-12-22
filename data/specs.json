@@ -209,14 +209,14 @@
     125
    ],
    "vikt": 36,
-   "alder": "ca 6 månader – 7 år",
+   "alder": "0–7 år",
    "bak": [
     61,
     125
    ],
    "montering": "Bilens bälte",
    "godk": "UN R129",
-   "kalla": "https://axkid.com/product/minikid-4-pro/"
+   "kalla": "https://axkid.com/sv/product/minikid-4-pro/"
   },
   "Axkid Minikid 4 Max": {
    "typ": "bilbarnstol",
@@ -225,14 +225,14 @@
     125
    ],
    "vikt": 36,
-   "alder": "ca 6 månader – 7 år",
+   "alder": "0–7 år",
    "bak": [
     61,
     125
    ],
    "montering": "Bilens bälte",
    "godk": "UN R129",
-   "kalla": "https://axkid.com/sv/product/axkid-care-minikid-4-max/"
+   "kalla": "https://axkid.com/sv/product/minikid-4-max/"
   },
   "Axkid Movekid": {
    "typ": "bilbarnstol",
@@ -241,14 +241,14 @@
     125
    ],
    "vikt": 36,
-   "alder": "ca 7 månader – 7 år",
+   "alder": "0–7 år",
    "bak": [
     61,
     125
    ],
    "montering": "Bilens bälte",
-   "godk": "UN R129 (i-Size)",
-   "kalla": "https://axkid.com/product/movekid/"
+   "godk": "UN R129",
+   "kalla": "https://axkid.com/sv/product/movekid/"
   },
   "Axkid ONE 3": {
    "typ": "bilbarnstol",
@@ -257,7 +257,7 @@
     125
    ],
    "vikt": 23,
-   "alder": "upp till ca 7 år",
+   "alder": "0–7 år",
    "bak": [
     61,
     125
@@ -265,7 +265,7 @@
    "montering": "ISOFIX",
    "godk": "UN R129",
    "livslangd": "15 år",
-   "kalla": "https://axkid.com/product/one-3/"
+   "kalla": "https://axkid.com/sv/product/one-3/"
   },
   "Axkid Spinkid 2": {
    "typ": "bilbarnstol",
@@ -281,7 +281,7 @@
    ],
    "montering": "ISOFIX",
    "godk": "UN R129",
-   "kalla": "https://axkid.com/product/spinkid-2/"
+   "kalla": "https://axkid.com/sv/product/spinkid-2/"
   },
   "Axkid Spinkid": {
    "typ": "bilbarnstol",
@@ -296,7 +296,8 @@
     105
    ],
    "godk": "UN R129",
-   "kalla": "https://axkid.com/product/spinkid/"
+   "kalla": "https://axkid.com/sv/product/spinkid/",
+   "montering": "ISOFIX"
   },
   "Axkid Move": {
    "typ": "bilbarnstol",
@@ -983,6 +984,79 @@
    "alder": "0–4 år",
    "kalla": "https://www.maxi-cosi.se/barnvagnar/zelia3",
    "ram": 7.2
+  },
+  "Axkid Boostkid": {
+   "typ": "bilbarnstol",
+   "lang": [
+    100,
+    150
+   ],
+   "alder": "4–12 år",
+   "godk": "UN R129",
+   "kalla": "https://axkid.com/sv/product/boostkid/",
+   "montering": "Bilens bälte eller ISOFIX"
+  },
+  "Axkid Gokid": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    87
+   ],
+   "alder": "0–1 år",
+   "godk": "UN R129",
+   "kalla": "https://axkid.com/sv/product/gokid/",
+   "vikt": 13,
+   "montering": "Bilens bälte eller ISOFIX med bas",
+   "bak": [
+    40,
+    87
+   ]
+  },
+  "Axkid Mate 2 ISOFIX": {
+   "typ": "bilbarnstol",
+   "lang": [
+    135,
+    150
+   ],
+   "alder": "7–12 år",
+   "godk": "UN R129",
+   "kalla": "https://axkid.com/sv/product/mate-2-isofix/",
+   "vikt": 36,
+   "vikt_min": 15,
+   "montering": "Bilens bälte och ISOFIX"
+  },
+  "Axkid Nextkid": {
+   "typ": "bilbarnstol",
+   "lang": [
+    100,
+    150
+   ],
+   "alder": "4–12 år",
+   "godk": "UN R129",
+   "kalla": "https://axkid.com/sv/product/nextkid/",
+   "montering": "ISOFIX"
+  },
+  "Axkid ONE+ 3": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    125
+   ],
+   "alder": "0–7 år",
+   "godk": "UN R129",
+   "kalla": "https://axkid.com/sv/product/one-plus-3/",
+   "vikt": 23,
+   "montering": "ISOFIX"
+  },
+  "Axkid Up": {
+   "typ": "bilbarnstol",
+   "lang": [
+    100,
+    150
+   ],
+   "alder": "4–12 år",
+   "godk": "UN R129",
+   "kalla": "https://axkid.com/sv/product/up/"
   }
  }
 }
