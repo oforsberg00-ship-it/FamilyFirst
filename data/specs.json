@@ -2116,6 +2116,27 @@
     75
    ],
    "alder": "0–12 månader"
+  },
+  "Cybex Beezy": {
+   "typ": "vagn",
+   "ihop": "26 × 43 × 58 cm",
+   "vikt_vagn": 8.1,
+   "kalla": "https://mios.cybex-online.com/en-gb/strollers/beezy"
+  },
+  "Bugaboo Fox 5 / Fox 5 Renew": {
+   "typ": "vagn",
+   "ihop": "90 × 60 × 45 cm",
+   "vikt_vagn": 12.2,
+   "barn_max": 22,
+   "kalla": "https://www.bugaboo.com/ca-en/compare-strollers/",
+   "not": "Mått i ett stycke (höjd × bredd × längd). I två delar: 34 × 53 × 89 cm. Vikten gäller vagnen med sits."
+  },
+  "Bugaboo Dragonfly": {
+   "typ": "vagn",
+   "ihop": "90 × 52 × 36 cm",
+   "barn_max": 22,
+   "kalla": "https://www.bugaboo.com/ca-en/compare-strollers/",
+   "not": "Mått hopfälld i ett stycke, stående (höjd × bredd × längd)."
   }
  }
 }
