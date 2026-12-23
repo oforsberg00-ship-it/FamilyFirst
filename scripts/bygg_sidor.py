@@ -829,6 +829,10 @@ def spec_html(n: str) -> str:
         riktn.append(f"framåtvänt {cm(s['fram'])}")
     if riktn:
         rad.append(("Åkriktning", ", ".join(riktn)))
+    if s.get("egen_vikt"):
+        rad.append(("Produktens vikt", str(s["egen_vikt"]).replace(".", ",") + " kg"))
+    if s.get("matt"):
+        rad.append(("Mått", s["matt"]))
     for k, t in (("montering", "Montering"), ("godk", "Godkänd enligt"), ("livslangd", "Livslängd enligt tillverkaren")):
         if s.get(k):
             rad.append((t, s[k]))

@@ -2137,6 +2137,334 @@
    "barn_max": 22,
    "kalla": "https://www.bugaboo.com/ca-en/compare-strollers/",
    "not": "Mått hopfälld i ett stycke, stående (höjd × bredd × längd)."
+  },
+  "BeSafe Beyond² med Beyond Base": {
+   "typ": "bilbarnstol",
+   "lang": [
+    61,
+    125
+   ],
+   "vikt": 22,
+   "alder": "ca 6 månader – 6 år",
+   "bak": [
+    61,
+    125
+   ],
+   "montering": "ISOFIX med Beyond Base",
+   "godk": "UN R129 (61–105 cm i-Size, 105–125 cm bilspecifik)",
+   "not": "Monteras med ISOFIX-basen BeSafe Beyond Base.",
+   "kalla": "https://www.besafe.com/gb/car-seats/toddler-seats/besafe-beyond-2/"
+  },
+  "BeSafe iZi Go Modular X2": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    75
+   ],
+   "vikt": 13,
+   "alder": "ca 0–12 månader",
+   "bak": [
+    40,
+    75
+   ],
+   "montering": "ISOFIX med iZi Modular i-Size-bas eller bilens trepunktsbälte",
+   "godk": "UN R129 (universal / i-Size med bas)",
+   "kalla": "https://www.besafe.com/gb/car-seats/baby-seats/besafe-izi-go-modular-x2-i-size/"
+  },
+  "Nuna CARI next": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    75
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    75
+   ],
+   "alder": "ca 0–12 månader",
+   "montering": "Endast med BASE next (säljs separat), inte med BASE curv",
+   "godk": "ECE R129/03",
+   "egen_vikt": 3.6,
+   "matt": "81 × 44 × 59 cm (L × B × H)",
+   "not": "Kan också användas som liggdel: utan sele till 9 kg, med sele till 13 kg.",
+   "kalla": "https://nunababy.eu/en/cari-next-car-seat"
+  },
+  "Nuna Pipa urbn": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    75
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    75
+   ],
+   "montering": "Inbyggd ISOFIX, ingen bas behövs",
+   "godk": "ECE R129/03",
+   "egen_vikt": 3.3,
+   "matt": "65 × 43,5 × 57 cm (L × B × H)",
+   "not": "Vikten är utan sufflett och inlägg. Kontrollera att bilen finns i Nunas passningslista.",
+   "kalla": "https://nunababy.eu/en/pipa-urbn-baseless-infant-car-seat"
+  },
+  "Nuna Arra": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    85
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    85
+   ],
+   "montering": "ISOFIX-bas",
+   "godk": "ECE R129 (i-Size)",
+   "egen_vikt": 3.9,
+   "matt": "64 × 42–55 × 63 cm (L × B × H)",
+   "not": "Vikten är utan sufflett och inlägg.",
+   "kalla": "https://nunababy.eu/en/arra-baby-car-seat"
+  },
+  "Nuna Arra Flex": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    87
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    87
+   ],
+   "alder": "upp till ca 24 månader",
+   "montering": "Bilens bälte eller ISOFIX med BASE next",
+   "godk": "ECE R129/03",
+   "egen_vikt": 3.9,
+   "matt": "72–77 × 43,5 × 58,5 cm (L × B × H)",
+   "kalla": "https://nunababy.eu/en/arra-flex-infant-car-seat"
+  },
+  "Nuna Swiv": {
+   "typ": "vagn",
+   "vikt_vagn": 9.5,
+   "barn_max": 22,
+   "alder": "från födseln",
+   "ihop": "30 × 54 × 78 cm (L × B × H)",
+   "not": "Vikten är utan bygel, inlägg och regnskydd. Utfälld: 94 × 54 × 103 cm.",
+   "kalla": "https://nunababy.eu/en/swiv-pushchair"
+  },
+  "Nuna Triv next": {
+   "typ": "vagn",
+   "vikt_vagn": 8.72,
+   "barn_max": 22,
+   "alder": "från födseln",
+   "ihop": "31,5 × 57,5 × 69 cm (L × B × H)",
+   "not": "Utfälld: 85 × 57,5 × 105,5 cm.",
+   "kalla": "https://nunababy.eu/en/triv-next-lightweight-pushchair"
+  },
+  "Joolz Day5": {
+   "typ": "vagn",
+   "vikt_vagn": 12,
+   "vikt_total": 12.5,
+   "barn_max": 22,
+   "ihop": "83 × 60 × 46 cm (L × B × H) med sittdel",
+   "not": "12 kg med sittdel, 12,5 kg med liggdel. Hopfälld utan sittdel: 66,5 × 60 × 34 cm. Varukorgen tar max 10 kg.",
+   "kalla": "https://www.joolz.com/se/sv/barnvagn/joolz-day/540000-M.html"
+  },
+  "Joolz Hub2": {
+   "typ": "vagn",
+   "vikt_vagn": 9.3,
+   "barn_max": 22,
+   "ihop": "66 × 52 × 26 cm (L × B × H)",
+   "not": "Vikten gäller vagn med sittdel. Utfälld: 82 × 52 × 93 cm. Varukorgen tar max 10 kg.",
+   "kalla": "https://www.joolz.com/se/sv/barnvagn/joolz-hub2-set.html"
+  },
+  "Stokke Xplory X": {
+   "typ": "vagn",
+   "barn_max": 22,
+   "alder": "sittdel från 6 månader till ca 3–4 år",
+   "not": "Liggdelen (Xplory Carry Cot) är för barn från födseln till ca 6 månader eller max 9 kg. Uppgifterna gäller Xplory-serien enligt Stokkes support.",
+   "kalla": "https://support.stokke.com/hc/en-us/articles/44573473038737-General-info-Stokke-Xplory"
+  },
+  "Swandoo Albert": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    85
+   ],
+   "bak": [
+    40,
+    85
+   ],
+   "alder": "från födseln till ca 18 månader",
+   "godk": "i-Size, ECE R129/00",
+   "egen_vikt": 5.1,
+   "matt": "72 × 39 × 45 cm med handtag",
+   "not": "Nyföddkudden ska användas tills barnet är 60 cm eller 6 kg.",
+   "kalla": "https://swandoo.com/products/albert"
+  },
+  "Swandoo Marie": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    105
+   ],
+   "alder": "från födseln till ca 4 år",
+   "godk": "i-Size, ECE R129/03",
+   "egen_vikt": 14.9,
+   "matt": "76 × 61 × 43 cm",
+   "not": "Uppgifterna gäller Marie 5, den modell Swandoo säljer i dag.",
+   "kalla": "https://swandoo.com/products/marie-5"
+  },
+  "Swandoo Charlie": {
+   "typ": "bilbarnstol",
+   "lang": [
+    100,
+    150
+   ],
+   "vikt": 55,
+   "alder": "ca 3,5–12 år",
+   "godk": "i-Size, ECE R129/03",
+   "egen_vikt": 6.7,
+   "matt": "48 × 51 × 79 cm",
+   "kalla": "https://swandoo.com/products/charlie"
+  },
+  "Recaro Axion 1": {
+   "typ": "bilbarnstol",
+   "lang": [
+    100,
+    150
+   ],
+   "alder": "ca 3,5–12 år",
+   "montering": "Framåtvänd med ISOFIX",
+   "godk": "UN R129",
+   "egen_vikt": 5.9,
+   "matt": "Höjd 63–83 cm, bredd 52 cm, djup 39 cm",
+   "kalla": "https://www.recaro-childsafety.com/products/axion-1"
+  },
+  "Recaro Xenon 1": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    125
+   ],
+   "alder": "från födseln till ca 7 år",
+   "godk": "UN R129",
+   "egen_vikt": 11.9,
+   "matt": "Höjd 58–77 cm, bredd 44 cm, djup 58,5 cm",
+   "not": "40–105 cm med stolens egen sele, 100–125 cm med bilens bälte. Kan vridas 360°.",
+   "kalla": "https://www.recaro-childsafety.com/products/xenon-1"
+  },
+  "Recaro Xenon 1 Kid": {
+   "typ": "bilbarnstol",
+   "lang": [
+    61,
+    125
+   ],
+   "alder": "ca 3 månader – 7 år",
+   "godk": "UN R129",
+   "egen_vikt": 11.5,
+   "matt": "Höjd 58–77 cm, bredd 44 cm, djup 58,5 cm",
+   "not": "61–105 cm med stolens egen sele, 100–125 cm med bilens bälte.",
+   "kalla": "https://www.recaro-childsafety.com/products/xenon-1-kid"
+  },
+  "Klippan CarGO": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    105
+   ],
+   "vikt": 20,
+   "bak": [
+    40,
+    105
+   ],
+   "alder": "från födseln",
+   "montering": "Bakåtvänd på separat i-Size-bas (ISOFIX)",
+   "godk": "UN R129-03 (i-Size), Plus-testad",
+   "egen_vikt": 12.2,
+   "not": "Används som babyskydd 40–85 cm och som bilbarnstol 85–105 cm. Bärs bara med barn upp till 11 kg. Nyföddinlägget tas bort vid 60 cm.",
+   "kalla": "https://www.klippan.fi/product/129/klippan-cargo"
+  },
+  "Klippan Opti129": {
+   "typ": "bilbarnstol",
+   "lang": [
+    61,
+    125
+   ],
+   "vikt": 32,
+   "bak": [
+    61,
+    125
+   ],
+   "montering": "Bakåtvänd med bilens trepunktsbälte",
+   "godk": "UN R129-03 (i-Size), Plus-testad",
+   "egen_vikt": 11.6,
+   "not": "32 kg är Klippans rekommenderade maxvikt.",
+   "kalla": "https://www.klippan.fi/product/35/klippan-opti129"
+  },
+  "Klippan KISS 2 Plus": {
+   "typ": "bilbarnstol",
+   "vikt": 18,
+   "bak_kg": [
+    0,
+    18
+   ],
+   "montering": "Bakåtvänd, fram- eller baksäte, med ISOFIX eller bilens trepunktsbälte",
+   "godk": "ECE R44/04, grupp 0–1 (semi-universal), Plus-testad",
+   "not": "Klippan säljer inte längre stolen ny. R44-stolar får fortfarande användas.",
+   "kalla": "https://www.klippan.fi/product/24/klippan-kiss-2-plus"
+  },
+  "Baby Jogger City Sights": {
+   "typ": "vagn",
+   "vikt_vagn": 11.3,
+   "barn_max": 22,
+   "alder": "från födseln",
+   "ihop": "80,6 × 59 × 31,7 cm",
+   "kalla": "https://www.babyjogger.eu/en/stroller/compact-modular/city-sights"
+  },
+  "Baby Jogger City Mini GT2": {
+   "typ": "vagn",
+   "vikt_vagn": 10.3,
+   "barn_max": 22,
+   "alder": "från födseln",
+   "ihop": "78 × 65 × 26,5 cm",
+   "not": "Varukorgen tar max 4,5 kg.",
+   "kalla": "https://www.babyjogger.eu/en/stroller/all-terrain/city-mini-gt2/opulent-black"
+  },
+  "Baby Jogger City Mini GT2 Double": {
+   "typ": "vagn",
+   "vikt_vagn": 16,
+   "barn_max": 22,
+   "alder": "från födseln",
+   "ihop": "81,5 × 77,5 × 34 cm",
+   "not": "22 kg gäller per sits. Bredd 77,5 cm.",
+   "kalla": "https://www.babyjogger.eu/en/stroller/all-terrain/city-mini-gt2-double"
+  },
+  "Baby Jogger City Elite 2": {
+   "typ": "vagn",
+   "vikt_vagn": 11.7,
+   "barn_max": 22,
+   "alder": "från födseln",
+   "ihop": "82 × 68 × 36,7 cm",
+   "not": "Varukorgen tar max 4,5 kg.",
+   "kalla": "https://www.babyjogger.eu/en/stroller/all-terrain/city-elite-2"
+  },
+  "Baby Jogger City Select 2": {
+   "typ": "vagn",
+   "vikt_vagn": 12.5,
+   "barn_max": 22,
+   "ihop": "103 × 65 × 31 cm",
+   "not": "22 kg gäller per sits. Varukorgen tar max 7 kg.",
+   "kalla": "https://www.babyjogger.eu/en/stroller/grows-with-your-family/city-select-2"
+  },
+  "Emmaljunga Double SENTO": {
+   "typ": "vagn",
+   "vikt_vagn": 12.1,
+   "barn_max": 22,
+   "alder": "sittdel från 6 månader till 4 år",
+   "not": "Chassit väger från 12,1 kg och är 73,5 cm brett. 22 kg eller 4 år gäller per barn. Liggdel+: från födseln till 6 månader, max 9 kg per liggdel. Varukorgen tar max 10 kg.",
+   "kalla": "https://emmaljunga.com/sv-se/products/chassis-double-sento"
   }
  }
 }
