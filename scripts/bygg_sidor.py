@@ -411,7 +411,7 @@ def produktkort(typ: str, namn: str, href: str = "", tagg: str = "", under: str 
         if np_:
             knappar.append(f'<a class="ny" href="{e(np_["u"])}" target="_blank" rel="sponsored noopener">Köp ny hos {e(butik(np_["u"]))} ↗</a>')
     if L:
-        knappar.append(f'<a href="{BASE}?beg={quote(typ + "|" + namn)}#salj">{len(L)} begagnade</a>')
+        knappar.append(f'<a href="{BASE}?beg={quote(typ + "|" + namn)}#salj">{len(L)} {"begagnad" if len(L) == 1 else "begagnade"}</a>')
     else:
         knappar.append(f'<a href="https://www.tradera.com/search?q={quote(modell_sok(namn))}" target="_blank" rel="noopener">Sök begagnad ↗</a>')
     rubrik = f'<a href="{e(href)}">{e(namn)}</a>' if href else e(namn)
@@ -426,6 +426,12 @@ def produktkort(typ: str, namn: str, href: str = "", tagg: str = "", under: str 
 REKLAM_CSS = ('a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.se/"]::after,a.btn[href*="emmaljunga.com/"]::after,a.ny[href*="emmaljunga.com/"]::after'
               '{content:"Reklam";font-size:11px;line-height:1;font-weight:700;margin-left:8px;padding:3px 6px;border-radius:6px;border:1px solid currentColor;white-space:nowrap}'
               '.reklamrad{font-size:13px;color:#4b5d59;margin:0 0 12px}')
+LUGN_CSS = ('.fotnav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}.fotnav a{padding:8px 0}'
+            '.pkort .pknapp a.ny{background:none;border:1.5px solid #ff6b4a;color:light-dark(#b23a17,#ff8c70);box-shadow:none}.pkort .pknapp a.ny:hover{background:light-dark(#fff3ee,#2a1d18)}'
+            'a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.se/"]::after,a.btn[href*="emmaljunga.com/"]::after,a.ny[href*="emmaljunga.com/"]::after{border:0!important;padding:0!important;font-weight:600!important;font-size:12px!important}'
+            'details.allabil{margin-top:18px}details.allabil>summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px}'
+            '.filt{width:100%;max-width:520px;box-sizing:border-box;min-height:52px;border:1.5px solid #cfd8d5;border-radius:14px;padding:0 16px;font:inherit;background:transparent;color:inherit;margin:4px 0 16px}'
+            '.tankpa{border-left:3px solid #cfd8d5;padding:2px 0 2px 14px;margin:14px 0}.tankpa p{margin:4px 0}')
 REKLAM_RAD = '<p class="reklamrad">Sidan innehåller reklam genom annonslänkar till butiker.</p>'
 HAR_REKLAM = re.compile(r'(jollyroom\.se/|babyshop\.com/|babyv\.se/|(class="(btn|ny)" href="https://emmaljunga\.com))')
 
@@ -456,19 +462,19 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 <link rel="icon" href="{up}favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
 <link rel="stylesheet" href="{up}fonts/fonts.css">
-<style>{CSS}{REKLAM_CSS}</style>
+<style>{CSS}{REKLAM_CSS}{LUGN_CSS}</style>
 {'<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' if ld else ''}
 {STATS}
 </head>
 <body>
-<header><div class="w"><a class="logo" href="{up}">{LOGO}{NAMN}</a><button type="button" class="menyknapp" aria-expanded="false" aria-controls="meny" onclick="var n=document.getElementById('meny'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Meny</button><nav id="meny"><a href="{up}#kolla">Kolla passform</a><a href="{up}bil/">Bilar</a><a href="{up}bilbarnstol/">Bilbarnstol</a><a href="{up}marke/">Märken</a><a href="{up}onskelista/">Startpaket</a><a href="{up}#salj">Köp och sälj</a><a href="{up}guide/">Guide</a></nav></div></header>
+<header><div class="w"><a class="logo" href="{up}">{LOGO}{NAMN}</a><button type="button" class="menyknapp" aria-expanded="false" aria-controls="meny" onclick="var n=document.getElementById('meny'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Meny</button><nav id="meny"><a href="{up}#kolla">Kolla passform</a><a href="{up}bil/">Bilar och bilstolar</a><a href="{up}onskelista/">Startpaket</a><a href="{up}#salj">Köp begagnat</a><a href="{up}guide/">Guide</a></nav></div></header>
 <main><div class="w">
 <div class="crumbs">{c}</div>
 {REKLAM_RAD if path == "onskelista/" or HAR_REKLAM.search(body) else ""}
 {body}
 <p style="margin-top:28px"><button class="btn ghost" type="button" onclick="if(navigator.share){{navigator.share({{title:document.title,url:location.href}}).catch(function(){{}})}}else{{var b=this;navigator.clipboard.writeText(location.href).then(function(){{b.textContent='Länken är kopierad'}})}}">Dela sidan</button></p>
 </div></main>
-<footer><div class="w">{NAMN} är en guide och ersätter inte tillverkarens bruksanvisning. Följ alltid viktgränser och anvisningar för vagn, adapter och babyskydd. Uppgifterna kontrollerades {KONTROLLERAT}. Länkar till butiker kan vara annonslänkar: köper ni något kan vi få en liten provision, det påverkar aldrig vad vi visar. <a href="{up}#integritet">Integritet</a></div></footer>
+<footer><div class="w">{NAMN} är en guide och ersätter inte tillverkarens bruksanvisning. Följ alltid viktgränser och anvisningar för vagn, adapter och babyskydd. Uppgifterna kontrollerades {KONTROLLERAT}. Länkar till butiker kan vara annonslänkar: köper ni något kan vi få en liten provision, det påverkar aldrig vad vi visar. <nav class="fotnav" aria-label="Sidfot"><a href="{up}bilbarnstol/">Bilbarnstolar</a><a href="{up}marke/">Märken</a><a href="{up}passar/">Alla vagnar och babyskydd</a><a href="{up}#present">Köpa present</a><a href="{up}#sakerhet">Säkerhet</a><a href="{up}#om">Om oss</a><a href="{up}#integritet">Integritet</a></nav></div></footer>
 <script src="{up}partner.js" defer></script>
 </body>
 </html>
@@ -541,7 +547,7 @@ def bygg_par(v: str, s: str, r: dict) -> None:
     kopt = ('Sök adaptern begagnad på Tradera' if 'tradera.com/search' in kop
             else 'Se adaptern' if re.search(r"\.pdf|support\.|/faq|storyblok", kop)
             else 'Köp adaptern hos ' + butik(kop))
-    notes = "".join(f'<div class="warn">{e(t)}</div>' for t in anm(v, s)) + aterkall_html(v) + aterkall_html(s)
+    notes = "".join(f'<div class="tankpa">{e(t)}</div>' for t in anm(v, s)) + aterkall_html(v) + aterkall_html(s)
     if via_marke:
         notes = f'<div class="warn">{e(marke(s))} anger att adaptern passar {e(r["s"].lower())}. Kontrollera ändå att just er modell finns med.</div>' + notes
     andra = [x for (vv, x) in PAR if vv == v and x != s and marke(x) == marke(s)][:12]
@@ -588,9 +594,9 @@ def bygg_vagn(v: str) -> None:
     g = gruppera(skydd)
     vanlig = max(adaptrar, key=lambda a: sum(1 for x in skydd if PAR[(v, x)]["a"] == a)) if skydd else ""
     lista = '<div class="pgrid">' + "".join(
-        produktkort("skydd", x, f"{slug(x)}/", f"Passar {v}", "" if PAR[(v, x)]["a"] == vanlig else PAR[(v, x)]["a"])
+        produktkort("skydd", x, f"{slug(x)}/", "", "" if PAR[(v, x)]["a"] == vanlig else PAR[(v, x)]["a"])
         for x in sorted(skydd, key=lambda x: kort_ordning("skydd", x))) + "</div>"
-    extra = "".join(f'<div class="warn">{e(t)}</div>' for t in anm(v, ""))
+    extra = "".join(f'<div class="tankpa">{e(t)}</div>' for t in anm(v, ""))
     marken = [r["s"] for r in rader if r["s"].startswith("Modeller från")]
     if marken:
         extra += f'<div class="warn">Tillverkaren anger bara märken: {e(marken[0].replace("Modeller från ", ""))}. Kontrollera er modell med tillverkaren.</div>'
@@ -618,9 +624,9 @@ def bygg_skydd(s: str) -> None:
     vagnar = [v for (v, ss) in PAR if ss == s]
     g = gruppera(vagnar)
     lista = '<div class="pgrid">' + "".join(
-        produktkort("vagn", v, f"../../passar/{slug(v)}/{slug(s)}/", f"Passar {s}", PAR[(v, s)]["a"])
+        produktkort("vagn", v, f"../../passar/{slug(v)}/{slug(s)}/", "", PAR[(v, s)]["a"])
         for v in sorted(vagnar, key=lambda v: kort_ordning("vagn", v))) + "</div>"
-    extra = "".join(f'<div class="warn">{e(t)}</div>' for t in anm("", s) if not re.search("Otter|i-Snug|Mico", t))
+    extra = "".join(f'<div class="tankpa">{e(t)}</div>' for t in anm("", s) if not re.search("Otter|i-Snug|Mico", t))
     rubrik = f"Vilka barnvagnar passar {s}?"
     desc = f"Barnvagnar som passar {s}: {len(vagnar)} vagnar enligt tillverkarna, bland annat " + ", ".join(vagnar[:3]) + ". Se vilken adapter som behövs."
     body = f"""<h1>{e(rubrik)}</h1>
@@ -732,6 +738,11 @@ if not _bj.exists():
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bilformat import packa_upp  # noqa: E402
 BILAR = packa_upp(json.loads(_bj.read_text(encoding="utf-8"))) if _bj.exists() else {"baser": {}}
+# Tillverkarna stavar bilmärken olika. Samma lista (MARKFIX) finns i site/index.html.
+MARKFIX = json.loads(re.sub(r"([{,])(\w+):", r'\1"\2":', re.search(r"const MARKFIX=(\{.*?\});", INDEX).group(1)).replace("'", '"'))
+for _v in BILAR.get("baser", {}).values():
+    for _r in _v.get("bilar", []):
+        _r[0] = MARKFIX.get(_r[0], _r[0])
 BILBAS = json.loads(re.search(r"/\*BILBAS\*/(.*?)/\*/BILBAS\*/", INDEX, re.S).group(1))
 for _s, _bb in BILAR.get("skydd", {}).items():
     BILBAS.setdefault(_s, [])
@@ -952,7 +963,7 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
     kop = []
     for s in sorted(ok, key=lambda x: kort_ordning("skydd", x)):
         href = f"../../../babyskydd/{slug(s)}/" if s in SKYDD_MED_PAR else ""
-        kop.append(produktkort("skydd", s, href, f"Godkänd i {bil}"))
+        kop.append(produktkort("skydd", s, href))
     delar_html, forra = "", None
     for m, d in delar:
         if m != forra:
@@ -982,12 +993,12 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
                       f'<p class="small">Källa: <a href="{e(kalla)}" target="_blank" rel="noopener">{e(BILAR["baser"][stol].get("marke", ""))}s fordonslista</a> · <a href="../../../stol/{slug(stol)}/">Alla bilar för stolen</a></p></details>')
     stol_html = (f'<section class="sekt" id="stolar"><h2>Bilbarnstolar <span class="antal">{len(stolar)}</span></h2><p class="small">För barn som har vuxit ur babyskyddet. Plustestade stolar visas först. '
                  f'Tryck på en stol för årsmodeller och platser.</p><details class="info"><summary>Vad betyder Plustestad?</summary><p>Stolen har klarat VTI:s Plustest, ett frivilligt svenskt krocktest med högre krav på skydd av barnets nacke än lagkravet.</p></details>'
-                 f'<div class="radlista">' + "".join(stolar[:max(antal_pt, 6)]) + '</div>'
-                 + (f'<details class="fler"><summary>Visa {len(stolar) - max(antal_pt, 6)} stolar till</summary><div class="radlista">' + "".join(stolar[max(antal_pt, 6):]) + '</div></details>' if len(stolar) > max(antal_pt, 6) else '')
+                 f'<div class="radlista">' + "".join(stolar[:8]) + '</div>'
+                 + (f'<details class="fler"><summary>Visa {len(stolar) - 8} stolar till</summary><div class="radlista">' + "".join(stolar[8:]) + '</div></details>' if len(stolar) > 8 else '')
                  + '</section>') if stolar else ""
     rubrik = f"Vilka babyskydd och bilbarnstolar passar i {bil}?"
     if ok:
-        ingress = f"Enligt tillverkarnas egna listor, med rätt bas."
+        ingress = f"Babyskydden och stolarna nedanför är godkända i {e(bil)} enligt tillverkarnas egna listor. Kolla att det gäller er årsmodell och plats i bilen, och välj rätt bas till babyskyddet."
         desc = (f"{len(ok)} babyskydd och {len(sd['stolar'])} bilbarnstolar är godkända i {bil} enligt tillverkarnas listor: "
                 + ", ".join(ok[:4]) + ". Se Isofix-bas, platser i bilen och årsmodeller.")
     elif not sd["baser"]:
@@ -1007,7 +1018,7 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
 {('<section class="sekt" id="babyskydd"><h2>Babyskydd <span class="antal">' + str(len(kop)) + '</span></h2><div class="pgrid">' + ''.join(kop[:6]) + '</div>' + (f'<details class="fler"><summary>Visa alla {len(kop)} babyskydd</summary><div class="pgrid">' + ''.join(kop[6:]) + '</div></details>' if len(kop) > 6 else '') + '<p class="small">Basen köps oftast separat. Babyskyddet ska alltid sitta bakåtvänt, och aldrig framför en aktiverad krockkudde.</p></section>') if kop else ''}
 {stol_html}
 {('<details class="sekt fall" id="baser"><summary><h2>Baser, platser och årsmodeller</h2></summary><p class="small">Tryck på en bas för att se platser och årsmodeller.</p>' + delar_html + '</details>') if delar else ''}
-<div class="warn">Hittar ni inte ert babyskydd här betyder det inte att det inte passar, bara att vi inte har tillverkarens lista för det. Kolla bilens instruktionsbok: står det att en plats är i-Size-godkänd fungerar en i-Size-bas där.</div>
+<div class="tankpa">Hittar ni inte ert babyskydd här betyder det inte att det inte passar, bara att vi inte har tillverkarens lista för det. Kolla bilens instruktionsbok: står det att en plats är i-Size-godkänd fungerar en i-Size-bas där.</div>
 <h2>Ska babyskyddet sitta på en barnvagn också?</h2>
 <p>Kolla vilken adapter som behövs för er vagn. <a href="../../../#kolla">Kolla passform med vagnen</a></p>
 <p><a href="../">Alla {e(mk)}-modeller</a> · <a href="../../">Alla bilmärken</a></p>"""
@@ -1020,6 +1031,11 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
          [("Start", ""), ("Bilar", "bil/"), (mk, f"bil/{slug(mk)}/"), (sd["namn"], None)], ld)
 
 
+FILTER = ('<input class="filt" type="search" placeholder="Skriv modellen" aria-label="Filtrera modeller" '
+          'oninput="var q=this.value.toLowerCase();document.querySelectorAll(\'#lista li\').forEach(function(l){l.hidden=l.textContent.toLowerCase().indexOf(q)<0})">')
+VANLIGA_BILAR = ["Volvo", "Volkswagen", "Toyota", "Kia", "Tesla", "BMW", "Audi", "Skoda", "Mercedes-Benz", "Ford", "Hyundai", "Peugeot"]
+
+
 def bygg_bilar() -> None:
     marken = OrderedDict()
     for (mk, k), sd in sorted(BIL_SIDOR.items(), key=lambda x: (sv_sort(x[0][0]), sv_sort(x[1]["namn"]))):
@@ -1028,15 +1044,31 @@ def bygg_bilar() -> None:
     for mk, mods in marken.items():
         lista = "".join(f'<li><a href="{k}/">{e(sd["namn"])}<small>{len(bil_godkand(sd))} babyskydd · {len(sd["stolar"])} bilbarnstolar</small></a></li>' for k, sd in mods)
         body = (f"<h1>Vilka babyskydd och bilbarnstolar passar i {e(mk)}?</h1><p>Välj er {e(mk)}-modell. Vi visar vilka babyskydd och baser "
-                f"tillverkarna har godkänt i bilen, på vilka platser och för vilka årsmodeller.</p><ul class=\"grid\">{lista}</ul>"
+                f"tillverkarna har godkänt i bilen, på vilka platser och för vilka årsmodeller.</p>{FILTER if len(mods) > 20 else ''}<ul class=\"grid\" id=\"lista\">{lista}</ul>"
                 f'<p><a href="../">Alla bilmärken</a></p>')
         sida(f"bil/{slug(mk)}/", f"Babyskydd och bilbarnstolar som passar i {mk} – {NAMN}",
              f"Se vilka babyskydd som är godkända i {len(mods)} {mk}-modeller enligt tillverkarnas egna listor.",
              body, [("Start", ""), ("Bilar", "bil/"), (mk, None)])
     lista = "".join(f'<li><a href="{slug(mk)}/">{e(mk)}<small>{len(m)} modeller</small></a></li>' for mk, m in marken.items())
     kallor = ", ".join(sorted({marke(SKYDD_FOR_BAS[b][0]) for b in BILAR.get("baser", {}) if b in SKYDD_FOR_BAS}, key=sv_sort))
-    body = (f"<h1>Vilket babyskydd och vilken bilbarnstol passar i er bil?</h1><p>Välj bilmärke. Uppgifterna kommer från tillverkarnas egna listor "
-            f"över bilar ({e(kallor.rsplit(', ', 1)[0] + ' och ' + kallor.rsplit(', ', 1)[1] if ', ' in kallor else kallor)}) och uppdateras varje vecka. {len(BIL_SIDOR)} bilmodeller.</p><ul class=\"grid\">{lista}</ul>")
+    vanliga = "".join(f'<li><a href="{slug(mk)}/">{e(mk)}</a></li>' for mk in VANLIGA_BILAR if mk in marken)
+    sokdata = json.dumps(OrderedDict((mk, [[sd["namn"], f"{slug(mk)}/{k}"] for k, sd in m]) for mk, m in marken.items()), ensure_ascii=False, separators=(",", ":"))
+    for gammal, ny_mk in MARKFIX.items():
+        if slug(gammal) != slug(ny_mk) and ny_mk in marken:
+            d = SITE / "bil" / slug(gammal)
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "index.html").write_text(f'<!DOCTYPE html><meta charset="utf-8"><title>{e(ny_mk)}</title><link rel="canonical" href="{BASE}bil/{slug(ny_mk)}/"><meta http-equiv="refresh" content="0;url=../{slug(ny_mk)}/"><a href="../{slug(ny_mk)}/">{e(ny_mk)}</a>', encoding="utf-8")
+    body = (f"""<h1>Vad passar i er bil?</h1><p>Skriv er bil, så ser ni vilka babyskydd och bilbarnstolar tillverkarna har godkänt i den.</p>
+<div class="box"><b>Er bil</b><div class="sok" id="bilsok"></div></div>
+<h2>Vanliga märken</h2><ul class="grid">{vanliga}</ul>
+{SOK_JS}
+<script>
+const D={sokdata};const B=[];Object.keys(D).forEach(m=>D[m].forEach(([n,u])=>B.push({{t:m+' '+n,v:u,p:-D[m].length}})));
+sokruta(document.getElementById('bilsok'),B,u=>{{if(u)location.href=u+'/'}},{{placeholder:'Till exempel Volvo XC60',fokus:false}});
+</script>"""
+            f"<details class=\"allabil\"><summary>Alla {len(marken)} bilmärken</summary><p>Uppgifterna kommer från tillverkarnas egna listor "
+            f"över bilar ({e(kallor.rsplit(', ', 1)[0] + ' och ' + kallor.rsplit(', ', 1)[1] if ', ' in kallor else kallor)}) och uppdateras varje vecka. {len(BIL_SIDOR)} bilmodeller.</p><ul class=\"grid\">{lista}</ul></details>"
+            + '<p><a href="../stol/">Börja med stolen i stället</a></p>')
     sida("bil/", f"Vilket babyskydd och vilken bilbarnstol passar i er bil? – {NAMN}",
          f"Se vilka babyskydd som är godkända i {len(BIL_SIDOR)} bilmodeller enligt tillverkarnas egna listor ({kallor}).",
          body, [("Start", ""), ("Bilar", None)])
@@ -1080,7 +1112,7 @@ def bygg_stol(namn: str, v: dict, typ: str) -> None:
 {om_bas}
 {''.join(delar)}
 {SAKERHET_BEG}
-<div class="warn">Står er bil inte med betyder det inte att {vad} inte passar, bara att tillverkaren inte har testat den. Kolla bilens instruktionsbok: en i-Size-märkt plats fungerar för i-Size-stolar.</div>
+<div class="tankpa">Står er bil inte med betyder det inte att {vad} inte passar, bara att tillverkaren inte har testat den. Kolla bilens instruktionsbok: en i-Size-märkt plats fungerar för i-Size-stolar.</div>
 <p class="small">Källa: <a href="{e(v.get('kalla', ''))}" target="_blank" rel="noopener">{e(v.get('marke', ''))}s lista över bilar</a>. Uppdateras varje vecka.</p>
 <p><a href="../../marke/{slug(v.get('marke') or marke(namn))}/{'bilbarnstol' if typ == 'bilbarnstol' else 'babyskydd'}/">Alla {e(v.get('marke') or marke(namn))}-{'bilbarnstolar' if typ == 'bilbarnstol' else 'babyskydd'}</a></p>
 <p><a href="../">Alla stolar och baser</a> · <a href="../../bil/">Välj bil i stället</a></p>"""
@@ -1314,7 +1346,7 @@ def bygg_isize_stolar() -> None:
         m = s.get("marke") or marke(n)
         vad = "babyskydd" if s["typ"] == "babyskydd" else "bilbarnstol"
         body = (f"<h1>I vilka bilar passar {e(n)}?</h1>"
-                f'<div class="warn">{e(ISIZE_TEXT)}</div>'
+                f'<div class="tankpa">{e(ISIZE_TEXT)}</div>'
                 f"{aterkall_html(n)}{kop_stol(n)}{spec_html(n)}{SAKERHET_BEG}"
                 f'<p><a href="../../marke/{slug(m)}/{"babyskydd" if vad == "babyskydd" else "bilbarnstol"}/">Alla {e(m)}-{"babyskydd" if vad == "babyskydd" else "bilbarnstolar"}</a> · '
                 f'<a href="../../guide/bakatvand-bilbarnstol/">Bakåtvända bilbarnstolar</a></p>')
