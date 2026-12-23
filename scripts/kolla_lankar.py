@@ -93,6 +93,9 @@ def i_sitemap(u: str) -> bool | None:
     ren = unquote(u.split("?")[0]).lower().rstrip("/")
     if ren in adresser:
         return True
+    # Babyshops sitemap saknar produkter (tom products.xml). Då säger den inget om produktsidan.
+    if "/p/" in ren and not any("/p/" in a for a in adresser):
+        return None
     ids = [i.lower() for i in re.findall(r"_-[a-z0-9]+|\d{5,}[a-z0-9\-]*", ren)]
     return any(i in a for i in ids for a in adresser) if ids else False
 
@@ -136,9 +139,9 @@ def alla_lankar() -> dict[str, dict]:
             continue
         typ = "köp adapter" if not r.get("k") else "källa"
         ut.setdefault(r["u"], {"typ": typ, "namn": r["a"] if typ != "källa" else f"källa för {r['v']}"})
-    for typ in ("vagn", "skydd"):
-        for namn, p in prod[typ].items():
-            ut.setdefault(p["u"], {"typ": "köp " + ("vagn" if typ == "vagn" else "babyskydd"), "namn": namn})
+    for typ, ord_ in (("vagn", "vagn"), ("skydd", "babyskydd"), ("stol", "bilbarnstol")):
+        for namn, p in prod.get(typ, {}).items():
+            ut.setdefault(p["u"], {"typ": "köp " + ord_, "namn": namn})
     return ut
 
 

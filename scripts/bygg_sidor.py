@@ -502,6 +502,22 @@ def pris_html(typ: str, namn: str, kort: bool = False) -> str:
             f'<p class="small">Från butikens eget produktflöde, uppdateras varje timme. Annonslänk.</p></div>')
 
 
+def kop_stol(namn: str) -> str:
+    """Köpknapp för bilbarnstol när flödespris saknas. Länken är kontrollerad i data/kopkoll.json."""
+    p = ny_prod("stol", namn)
+    if not p or (PRISER.get("stol") or {}).get(namn):
+        return ""
+    return (f'<p class="kopstol"><a class="btn" href="{e(p["u"])}" target="_blank" rel="noopener">Köp ny hos {e(butik(p["u"]))} ↗</a>'
+            f'<br><span class="small">Säljs som {e(p["n"])}.</span></p>')
+
+
+def kop_bas(namn: str) -> str:
+    """På en bas-sida: köpknappar för babyskydden som basen används med."""
+    ut = [(x, ny_prod("skydd", x)) for x in SKYDD_FOR_BAS.get(namn, [])]
+    return "".join(f'<p class="kopstol"><a class="btn" href="{e(p["u"])}" target="_blank" rel="noopener">Köp {e(x)} hos {e(butik(p["u"]))} ↗</a>'
+                   f'<br><span class="small">Säljs som {e(p["n"])}.</span></p>' for x, p in ut if p)
+
+
 def bygg_par(v: str, s: str, r: dict) -> None:
     kl, kt = STATUS.get(r["st"], ("mid", r["st"]))
     via_marke = generisk(r["s"])
@@ -954,7 +970,7 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
         pris_txt = pris_html("stol", stol, True).replace('<span class="small">', " · ").replace("</span>", "").strip()
         ar_txt = f'{len(li)} {"årsmodell" if len(li) == 1 else "årsmodeller"} godkända'
         stolar.append(f'<details class="rad"><summary><span class="namn">{e(stol)}{pt_html}<small>{ar_txt}{pris_txt}</small></span></summary>'
-                      f'<ul class="arlista">{"".join(li)}</ul>'
+                      f'<ul class="arlista">{"".join(li)}</ul>{kop_stol(stol)}'
                       f'<p class="small">Källa: <a href="{e(kalla)}" target="_blank" rel="noopener">{e(BILAR["baser"][stol].get("marke", ""))}s fordonslista</a> · <a href="../../../stol/{slug(stol)}/">Alla bilar för stolen</a></p></details>')
     stol_html = (f'<section class="sekt" id="stolar"><h2>Bilbarnstolar <span class="antal">{len(stolar)}</span></h2><p class="small">För barn som har vuxit ur babyskyddet. Plustestade stolar visas först. '
                  f'Tryck på en stol för årsmodeller och platser.</p><details class="info"><summary>Vad betyder Plustestad?</summary><p>Stolen har klarat VTI:s Plustest, ett frivilligt svenskt krocktest med högre krav på skydd av barnets nacke än lagkravet.</p></details>'
@@ -1051,7 +1067,7 @@ def bygg_stol(namn: str, v: dict, typ: str) -> None:
     om_bas = (f"<p>Basen används med: {', '.join(e(x) for x in anvands)}.</p>" if anvands else "")
     body = f"""<h1>{e(rubrik)}{pt_html}</h1>
 <p>Enligt {e(v.get('marke', ''))}s egen lista är {e(namn)} godkänd i {antal} bilmodeller och årsmodeller från {len(per_marke)} bilmärken. Tryck på ett märke för att se modeller, årsmodeller och platser.</p>
-{pris_html("stol", namn) if typ == "bilbarnstol" else ""}
+{pris_html("stol", namn) if typ == "bilbarnstol" else ""}{kop_stol(namn) or kop_bas(namn)}
 {aterkall_html(namn)}{spec_html(namn)}
 {om_bas}
 {''.join(delar)}
@@ -1291,7 +1307,7 @@ def bygg_isize_stolar() -> None:
         vad = "babyskydd" if s["typ"] == "babyskydd" else "bilbarnstol"
         body = (f"<h1>I vilka bilar passar {e(n)}?</h1>"
                 f'<div class="warn">{e(ISIZE_TEXT)}</div>'
-                f"{aterkall_html(n)}{spec_html(n)}{SAKERHET_BEG}"
+                f"{aterkall_html(n)}{kop_stol(n)}{spec_html(n)}{SAKERHET_BEG}"
                 f'<p><a href="../../marke/{slug(m)}/{"babyskydd" if vad == "babyskydd" else "bilbarnstol"}/">Alla {e(m)}-{"babyskydd" if vad == "babyskydd" else "bilbarnstolar"}</a> · '
                 f'<a href="../../guide/bakatvand-bilbarnstol/">Bakåtvända bilbarnstolar</a></p>')
         sida(f"stol/{slug(n)}/", f"{n}: i vilka bilar passar den, längd och vikt – {NAMN}",
