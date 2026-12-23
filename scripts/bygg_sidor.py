@@ -812,7 +812,7 @@ def spec_html(n: str) -> str:
     if not s:
         return ""
     if s["typ"] == "vagn":
-        rad = [(a_, b_) for a_, b_ in (("Mått hopfälld", s.get("ihop")), ("Vagnens vikt", (str(s["vikt_vagn"]).replace(".", ",") + " kg") if s.get("vikt_vagn") else None),
+        rad = [(a_, b_) for a_, b_ in (("Gäller", s.get("galler")), ("Mått hopfälld", s.get("ihop")), ("Vagnens vikt", (str(s["vikt_vagn"]).replace(".", ",") + " kg") if s.get("vikt_vagn") else None),
                ("Total produktvikt", (str(s["vikt_total"]).replace(".", ",") + " kg") if s.get("vikt_total") else None),
                ("Ramens vikt", (str(s["ram"]).replace(".", ",") + " kg") if s.get("ram") else None),
                ("Barnets vikt", f"max {s['barn_max']} kg" if s.get("barn_max") else None), ("Ålder", s.get("alder")), ("Handbagage på flyg", s.get("kabin"))) if b_]
@@ -821,6 +821,8 @@ def spec_html(n: str) -> str:
         return (f'<div class="box fakta"><h2>Mått och vikt enligt tillverkaren</h2><table class="ftab">{tab}</table>{not_}'
                 f'<p class="small">Kolla alltid ert flygbolags mått för handbagage. Källa: <a href="{e(s["kalla"])}" target="_blank" rel="noopener">{e(marke(n))}</a>.</p></div>')
     rad = []
+    if s.get("galler"):
+        rad.append(("Gäller", s["galler"]))
     if s.get("lang"):
         rad.append(("Barnets längd", cm(s["lang"])))
     if s.get("vikt"):

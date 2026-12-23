@@ -2283,8 +2283,9 @@
    "typ": "vagn",
    "barn_max": 22,
    "alder": "sittdel från 6 månader till ca 3–4 år",
-   "not": "Liggdelen (Xplory Carry Cot) är för barn från födseln till ca 6 månader eller max 9 kg. Uppgifterna gäller Xplory-serien enligt Stokkes support.",
-   "kalla": "https://support.stokke.com/hc/en-us/articles/44573473038737-General-info-Stokke-Xplory"
+   "not": "Liggdelen (Xplory Carry Cot) är för barn från födseln till ca 6 månader eller max 9 kg.",
+   "kalla": "https://support.stokke.com/hc/en-us/articles/44573473038737-General-info-Stokke-Xplory",
+   "galler": "Xplory-serien enligt Stokkes support"
   },
   "Swandoo Albert": {
    "typ": "babyskydd",
@@ -2313,8 +2314,8 @@
    "godk": "i-Size, ECE R129/03",
    "egen_vikt": 14.9,
    "matt": "76 × 61 × 43 cm",
-   "not": "Uppgifterna gäller Marie 5, den modell Swandoo säljer i dag.",
-   "kalla": "https://swandoo.com/products/marie-5"
+   "kalla": "https://swandoo.com/products/marie-5",
+   "galler": "Marie 5, den modell som säljs i dag"
   },
   "Swandoo Charlie": {
    "typ": "bilbarnstol",
@@ -2549,7 +2550,8 @@
    "godk": "ECE R129/03",
    "egen_vikt": 4.26,
    "not": "Hopfällbar resestol.",
-   "kalla": "https://www.maxi-cosi.fr/sieges-auto/nomad-plus"
+   "kalla": "https://www.maxi-cosi.fr/sieges-auto/nomad-plus",
+   "galler": "Nomad Plus (första versionen, inte Nomad Plus²)"
   },
   "Maxi-Cosi Nomad XL Plus": {
    "typ": "bilbarnstol",
@@ -2614,8 +2616,9 @@
    ],
    "montering": "Base Z / Base Z One (ISOFIX) eller bilens trepunktsbälte",
    "godk": "UN R129/02 (i-Size)",
-   "not": "Gäller första versionen Cloud Z i-Size. Efterföljaren Cloud Z2 har samma gränser.",
-   "kalla": "https://www.cybex-online.com/on/demandware.static/-/Sites-cybex-master-catalog/default/dw3dfee6ad/pdfs/manuals/Set_ST_PL_Priam_EN/01_user-guide-cloud-z-i-size.pdf"
+   "not": "Efterföljaren Cloud Z2 har samma gränser.",
+   "kalla": "https://www.cybex-online.com/on/demandware.static/-/Sites-cybex-master-catalog/default/dw3dfee6ad/pdfs/manuals/Set_ST_PL_Priam_EN/01_user-guide-cloud-z-i-size.pdf",
+   "galler": "Cloud Z i-Size (första versionen)"
   },
   "Cybex Gazelle S": {
    "typ": "vagn",
@@ -2632,8 +2635,9 @@
    "barn_max": 22,
    "alder": "från födseln till ca 4 år",
    "ihop": "30 × 50 × 65 cm (L × B × H)",
-   "not": "Gäller nuvarande generation, vikt utan komfortinlägg. En tidigare generation väger 9,9 kg och är 29 cm hopfälld. Vagnen är 50 cm bred.",
-   "kalla": "https://www.cybex-online.com/en/row/p/st-pl-mios-5.html"
+   "not": "En tidigare generation väger 9,9 kg och är 29 cm hopfälld. Vagnen är 50 cm bred.",
+   "kalla": "https://www.cybex-online.com/en/row/p/st-pl-mios-5.html",
+   "galler": "Nuvarande generation (enligt Cybex)"
   },
   "Joie Chrome 2": {
    "typ": "vagn",
@@ -2731,7 +2735,8 @@
    "montering": "På i-Base eller med bilens trepunktsbälte",
    "godk": "ECE R44/04",
    "egen_vikt": 3.1,
-   "kalla": "https://glsupport.joiebaby.com/hc/en-us/articles/4408895088148"
+   "kalla": "https://glsupport.joiebaby.com/hc/en-us/articles/4408895088148",
+   "galler": "Juva (R44-versionen)"
   },
   "Joie i-Starter": {
    "typ": "babyskydd",
@@ -2811,7 +2816,8 @@
    "typ": "vagn",
    "barn_max": 17,
    "alder": "från födseln till 3 år",
-   "kalla": "https://www.britax-roemer.de/kinderwagen/kombikinderwagen/britax-go-big/RESFCC045.html"
+   "kalla": "https://www.britax-roemer.de/kinderwagen/kombikinderwagen/britax-go-big/RESFCC045.html",
+   "galler": "Första GO BIG (efterföljare: GO BIG 2)"
   },
   "Britax Römer Go Next 2": {
    "typ": "vagn",
@@ -2854,7 +2860,8 @@
    "alder": "0–4 år",
    "ihop": "90 × 50 × 31 cm (L × B × H) i två delar",
    "not": "Vagnen är 59 cm bred.",
-   "kalla": "https://www.bugaboo.com/gb-en/pushchairs/bugaboo-cameleon-3-plus/bugaboo-cameleon-3-plus-PM00018.html"
+   "kalla": "https://www.bugaboo.com/gb-en/pushchairs/bugaboo-cameleon-3-plus/bugaboo-cameleon-3-plus-PM00018.html",
+   "galler": "Cameleon 3 Plus"
   },
   "Kinderkraft I-Care i-Size": {
    "typ": "babyskydd",
@@ -2895,8 +2902,9 @@
    "godk": "ECE R44",
    "egen_vikt": 3.4,
    "matt": "44 × 67 × 56 cm",
-   "not": "Den första Mink-modellen, godkänd enligt R44. Får fortfarande användas men säljs inte ny.",
-   "kalla": "https://kinderkraft.com/fr/mink-isofix"
+   "not": "Får fortfarande användas men säljs inte ny.",
+   "kalla": "https://kinderkraft.com/fr/mink-isofix",
+   "galler": "Första Mink-modellen (R44)"
   },
   "Silver Cross Tide": {
    "typ": "vagn",
@@ -2912,8 +2920,9 @@
    "typ": "vagn",
    "ram": 8,
    "ihop": "71 × 61 × 30,5 cm (L × B × H)",
-   "not": "Gäller första versionen av Reef. Sittdelen väger 4,5 kg. Vagnen är 61 cm bred. Efterföljaren Reef 2 väger 13,2 kg och tar barn till 22 kg.",
-   "kalla": "https://de.silvercrossbaby.com/en/reef/"
+   "not": "Sittdelen väger 4,5 kg. Vagnen är 61 cm bred. Efterföljaren Reef 2 väger 13,2 kg och tar barn till 22 kg.",
+   "kalla": "https://de.silvercrossbaby.com/en/reef/",
+   "galler": "Första versionen av Reef"
   },
   "Kiddy Evoluna i-Size2": {
    "typ": "babyskydd",
