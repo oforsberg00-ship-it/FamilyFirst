@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-23T14:08:29+00:00",
- "aktiva_totalt": 1396,
- "avslutade_totalt": 761,
+ "uppdaterad": "2026-12-23T15:45:35+00:00",
+ "aktiva_totalt": 1398,
+ "avslutade_totalt": 763,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -184,9 +184,9 @@
    "median_dagar_till_salj": null
   },
   "kategori:adaptrar": {
-   "aktiva_nu": 49,
+   "aktiva_nu": 50,
    "median_pris_aktiva": 199,
-   "antal_priser_aktiva": 49,
+   "antal_priser_aktiva": 50,
    "avslutade": 42,
    "salda": 23,
    "andel_salda": 0.55,
@@ -220,11 +220,11 @@
    "median_dagar_till_salj": null
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 606,
+   "aktiva_nu": 607,
    "median_pris_aktiva": 180,
-   "antal_priser_aktiva": 606,
-   "avslutade": 285,
-   "salda": 77,
+   "antal_priser_aktiva": 607,
+   "avslutade": 286,
+   "salda": 78,
    "andel_salda": 0.27,
    "median_slutpris": 229,
    "slutpriser_som_ar_minstvarden": 10,
@@ -235,10 +235,10 @@
    "aktiva_nu": 499,
    "median_pris_aktiva": 400,
    "antal_priser_aktiva": 499,
-   "avslutade": 294,
-   "salda": 77,
+   "avslutade": 295,
+   "salda": 78,
    "andel_salda": 0.26,
-   "median_slutpris": 780,
+   "median_slutpris": 778,
    "slutpriser_som_ar_minstvarden": 3,
    "median_utropspris": 450,
    "median_dagar_till_salj": 3.4
@@ -496,9 +496,9 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Bugaboo Donkey 2": {
-   "aktiva_nu": 1,
-   "median_pris_aktiva": 200,
-   "antal_priser_aktiva": 1,
+   "aktiva_nu": 2,
+   "median_pris_aktiva": 3350,
+   "antal_priser_aktiva": 2,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -520,16 +520,16 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Bugaboo Donkey 5": {
-   "aktiva_nu": 5,
-   "median_pris_aktiva": 350,
-   "antal_priser_aktiva": 5,
-   "avslutade": 2,
-   "salda": 2,
+   "aktiva_nu": 4,
+   "median_pris_aktiva": 925,
+   "antal_priser_aktiva": 4,
+   "avslutade": 3,
+   "salda": 3,
    "andel_salda": 1.0,
-   "median_slutpris": 475,
+   "median_slutpris": 400,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": 475,
-   "median_dagar_till_salj": 0.6
+   "median_utropspris": 400,
+   "median_dagar_till_salj": 0.7
   },
   "tillbehor_vagn:Bugaboo Dragonfly": {
    "aktiva_nu": 6,
