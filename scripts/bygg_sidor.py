@@ -1115,7 +1115,7 @@ def bygg_onskelista() -> None:
     ut = SITE / "onskelista"
     ut.mkdir(parents=True, exist_ok=True)
     (ut / "bilar.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    body = SOK_JS + ONSKELISTA_HTML
+    body = SOK_JS + ONSKELISTA_HTML.replace("/*RECALLS*/[]", json.dumps(RECALLS, ensure_ascii=False))
     sida("onskelista/", f"Startpaket och önskelista: vagn, babyskydd och adapter som passar er bil – {NAMN}",
          "Välj barnvagn och bil så visar vi vilka babyskydd som passar båda enligt tillverkarna och vilken adapter som behövs. Dela listan med släkt och vänner.",
          body, [("Start", ""), ("Önskelista", None)])
@@ -1181,11 +1181,11 @@ function kopLankar(typ,n){
 }
 function rader(){
  const h=[];const r=L.v&&L.s?match(L.v,L.s):null;
- if(L.v)h.push(`<div class="rad"><span class="ikon ja">1</span><div><b>Barnvagn: ${esc(L.v)}</b>${kopLankar('vagn',L.v)}</div></div>`);
+ if(L.v)h.push(`<div class="rad"><span class="ikon ja">1</span><div><b>Barnvagn: ${esc(L.v)}</b>${recTxt(L.v)}${kopLankar('vagn',L.v)}</div></div>`);
  if(L.s){
   let status='';
   if(L.v)status=r?`<small>✓ Passar på ${esc(L.v)} enligt ${esc(r.st==='Tillverkare'?'tillverkaren':'källan')}.</small>`:`<small>Vi hittar inte den här kombinationen i tillverkarnas listor. Kolla med vagnens tillverkare innan ni köper.</small>`;
-  h.push(`<div class="rad"><span class="ikon ${!L.v||r?'ja':'nej'}">2</span><div><b>Babyskydd: ${esc(L.s)}</b>${status}${kopLankar('skydd',L.s)}</div></div>`);
+  h.push(`<div class="rad"><span class="ikon ${!L.v||r?'ja':'nej'}">2</span><div><b>Babyskydd: ${esc(L.s)}</b>${status}${recTxt(L.s)}${kopLankar('skydd',L.s)}</div></div>`);
  }
  if(r&&!ingenAdapter(r)){
   const lank=r.k||r.u;
@@ -1222,6 +1222,9 @@ function opt(lista,val,tom){return `<option value="">${tom}</option>`+lista.map(
 // Babyskydd som är godkända i vald bil enligt tillverkarnas billistor.
 const bilOk=()=>{if(!(L.m&&L.c&&B))return null;const b=bilarFor(L.m).find(x=>x[1]===L.c);return b?new Set(b[2].map(i=>B.s[i])):null};
 const kr=n=>n.toLocaleString('sv-SE')+' kr';
+const RECALLS=/*RECALLS*/[];
+const rec=n=>RECALLS.filter(r=>r[0]&&n&&new RegExp(r[0]).test(n));
+const recTxt=n=>rec(n).map(r=>`<small style="color:#b42318"><b>Återkallelse:</b> ${esc(r[2])} <a href="${esc(r[3])}" target="_blank" rel="noopener">Källa</a></small>`).join('');
 function paket(){
  // Startpaket: vagn + bil valda -> babyskydd som passar båda, med adapter.
  if(!L.v||!(L.m&&L.c))return '';
@@ -1232,7 +1235,7 @@ function paket(){
  if(!bada.length)return `<div class="lista paket"><h3>Startpaket för ${esc(L.v)} och ${esc(bilNamn)}</h3><p class="hint">Vi hittar inget babyskydd som finns både på vagnens och bilens listor hos tillverkarna. Det betyder inte att inget passar, bara att vi inte kan bekräfta det. Välj ett babyskydd nedan och kolla bilens instruktionsbok.</p></div>`;
  return `<div class="lista paket"><h3>Startpaket: ${bada.length} babyskydd passar både ${esc(L.v)} och ${esc(bilNamn)}</h3><p class="hint">Enligt vagnens och babyskyddets tillverkare. Välj ett så läggs det och adaptern in i listan.</p>${bada.slice(0,8).map(s=>{const r=match(L.v,s),p=nyProd('skydd',s);
   const ad=ingenAdapter(r)?'Ingen adapter behövs':medfoljer(r)?'Adaptern följer med vagnen':'Adapter: '+r.a+(r.p?' ('+kr(r.p)+')':'');
-  return `<div class="rad"><span class="ikon ja">✓</span><div><b>${esc(s)}</b><small>${esc(ad)}${p&&p.p?' · Babyskyddet från '+esc(kr(p.p)):''}</small><div class="olkop"><a href="#" data-valj="${esc(s)}" class="ny">Välj det här</a><a href="../passar/${slug(L.v)}/${slug(s)}/">Detaljer</a></div></div></div>`}).join('')}${bada.length>8?`<p class="hint">Och ${bada.length-8} till. Sök i fältet Babyskydd för att se alla.</p>`:''}</div>`;
+  return `<div class="rad"><span class="ikon ${rec(s).length?'info':'ja'}">${rec(s).length?'!':'✓'}</span><div><b>${esc(s)}</b><small>${esc(ad)}${p&&p.p?' · Babyskyddet från '+esc(kr(p.p)):''}</small>${recTxt(s)}<div class="olkop"><a href="#" data-valj="${esc(s)}" class="ny">Välj det här</a><a href="../passar/${slug(L.v)}/${slug(s)}/">Detaljer</a></div></div></div>`}).join('')}${bada.length>8?`<p class="hint">Och ${bada.length-8} till. Sök i fältet Babyskydd för att se alla.</p>`:''}</div>`;
 }
 function ritaRed(){
  const ok=bilOk();
