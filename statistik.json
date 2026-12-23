@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-23T02:24:27+00:00",
- "aktiva_totalt": 1405,
- "avslutade_totalt": 724,
+ "uppdaterad": "2026-12-23T06:04:45+00:00",
+ "aktiva_totalt": 1404,
+ "avslutade_totalt": 727,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -223,24 +223,24 @@
    "aktiva_nu": 607,
    "median_pris_aktiva": 180,
    "antal_priser_aktiva": 607,
-   "avslutade": 266,
-   "salda": 68,
+   "avslutade": 268,
+   "salda": 69,
    "andel_salda": 0.26,
-   "median_slutpris": 174,
+   "median_slutpris": 170,
    "slutpriser_som_ar_minstvarden": 10,
    "median_utropspris": 219,
    "median_dagar_till_salj": 2.8
   },
   "kategori:vagnar": {
-   "aktiva_nu": 503,
+   "aktiva_nu": 502,
    "median_pris_aktiva": 400,
-   "antal_priser_aktiva": 503,
-   "avslutade": 287,
-   "salda": 74,
+   "antal_priser_aktiva": 502,
+   "avslutade": 288,
+   "salda": 75,
    "andel_salda": 0.26,
-   "median_slutpris": 790,
+   "median_slutpris": 780,
    "slutpriser_som_ar_minstvarden": 3,
-   "median_utropspris": 449,
+   "median_utropspris": 447,
    "median_dagar_till_salj": 3.4
   },
   "tillbehor_babyskydd:BeSafe iZi Go": {
