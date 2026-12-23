@@ -2465,6 +2465,175 @@
    "alder": "sittdel från 6 månader till 4 år",
    "not": "Chassit väger från 12,1 kg och är 73,5 cm brett. 22 kg eller 4 år gäller per barn. Liggdel+: från födseln till 6 månader, max 9 kg per liggdel. Varukorgen tar max 10 kg.",
    "kalla": "https://emmaljunga.com/sv-se/products/chassis-double-sento"
+  },
+  "Maxi-Cosi Emerald": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    125
+   ],
+   "vikt": 25,
+   "alder": "från födseln till ca 7 år",
+   "montering": "ISOFIX-bas (inbyggd)",
+   "godk": "i-Size",
+   "egen_vikt": 15.3,
+   "not": "Maxi-Cosi anger att stolen används bakåtvänd upp till 4 års ålder.",
+   "kalla": "https://www.maxi-cosi.se/bilstolar/emerald"
+  },
+  "Maxi-Cosi Mica Eco I-Size": {
+   "typ": "bilbarnstol",
+   "lang": [
+    61,
+    105
+   ],
+   "vikt": 18,
+   "bak": [
+    40,
+    105
+   ],
+   "fram": [
+    76,
+    105
+   ],
+   "alder": "ca 3 månader – 4 år",
+   "montering": "ISOFIX-bas (inbyggd), roterbar 360°",
+   "godk": "i-Size",
+   "egen_vikt": 14.5,
+   "not": "Från födseln (40 cm) bara med spädbarnsinlägget som säljs separat. Framåtvänd först från 15 månader.",
+   "kalla": "https://www.maxi-cosi.se/bilstolar/mica-eco-i-size"
+  },
+  "Maxi-Cosi Titan i-Size": {
+   "typ": "bilbarnstol",
+   "lang": [
+    76,
+    150
+   ],
+   "fram": [
+    76,
+    150
+   ],
+   "alder": "ca 15 månader – 12 år",
+   "godk": "i-Size",
+   "kalla": "https://www.maxi-cosi.fr/service-clients/titan-i-size"
+  },
+  "Maxi-Cosi CabrioFix S i-Size": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    75
+   ],
+   "bak": [
+    40,
+    75
+   ],
+   "alder": "från födseln till ca 15 månader",
+   "montering": "ISOFIX-bas (FamilyFix) eller bilens bälte",
+   "godk": "i-Size",
+   "egen_vikt": 3.6,
+   "kalla": "https://www.maxi-cosi.co.uk/pushchairs/zelia-select"
+  },
+  "Maxi-Cosi Nomad Plus": {
+   "typ": "bilbarnstol",
+   "lang": [
+    76,
+    105
+   ],
+   "vikt": 18,
+   "vikt_min": 9,
+   "fram": [
+    76,
+    105
+   ],
+   "alder": "ca 15 månader – 4 år",
+   "montering": "Framåtvänd med bilens bälte (universal)",
+   "godk": "ECE R129/03",
+   "egen_vikt": 4.26,
+   "not": "Hopfällbar resestol.",
+   "kalla": "https://www.maxi-cosi.fr/sieges-auto/nomad-plus"
+  },
+  "Maxi-Cosi Nomad XL Plus": {
+   "typ": "bilbarnstol",
+   "lang": [
+    76,
+    150
+   ],
+   "fram": [
+    76,
+    150
+   ],
+   "alder": "ca 15 månader – 12 år",
+   "montering": "Med sele: ISOFIX och övre fästrem. Från 100 cm som bältesstol med bilens bälte.",
+   "godk": "i-Size",
+   "not": "Stolen är 44 cm bred.",
+   "kalla": "https://www.maxi-cosi.se/bilstolar/nomad-xl-plus"
+  },
+  "Maxi-Cosi Tinca": {
+   "typ": "babyskydd",
+   "lang": [
+    45,
+    75
+   ],
+   "vikt": 12,
+   "bak": [
+    45,
+    75
+   ],
+   "alder": "upp till ca 12 månader",
+   "montering": "Tinca-bas (ISOFIX) eller bilens bälte",
+   "godk": "i-Size (med bas)",
+   "kalla": "https://images.maxi-cosi.com/dorel-public-storage-prod/manuals/MC8558_2020_maxicosi_carseat_Tinca_scenariomanual_014855802_LR.pdf"
+  },
+  "Axkid Envirobaby": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    75
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    75
+   ],
+   "alder": "0–1 år",
+   "montering": "ISOFIX med bas (tillval) eller bilens bälte",
+   "godk": "UN R129 (i-Size)",
+   "egen_vikt": 3.7,
+   "matt": "65 × 43 × 54 cm (djup × bredd × höjd)",
+   "kalla": "https://axkid.com/product/envirobaby/"
+  },
+  "Cybex Cloud Z": {
+   "typ": "babyskydd",
+   "lang": [
+    45,
+    87
+   ],
+   "vikt": 13,
+   "bak": [
+    45,
+    87
+   ],
+   "montering": "Base Z / Base Z One (ISOFIX) eller bilens trepunktsbälte",
+   "godk": "UN R129/02 (i-Size)",
+   "not": "Gäller första versionen Cloud Z i-Size. Efterföljaren Cloud Z2 har samma gränser.",
+   "kalla": "https://www.cybex-online.com/on/demandware.static/-/Sites-cybex-master-catalog/default/dw3dfee6ad/pdfs/manuals/Set_ST_PL_Priam_EN/01_user-guide-cloud-z-i-size.pdf"
+  },
+  "Cybex Gazelle S": {
+   "typ": "vagn",
+   "vikt_vagn": 12.9,
+   "barn_max": 22,
+   "alder": "från födseln till ca 4 år",
+   "ihop": "32 × 56 × 74,5 cm (L × B × H)",
+   "not": "Kan byggas om till syskonvagn: max 22 kg per sits. Från födseln med liggdel (Gazelle S Cot, max 9 kg) eller babyskydd.",
+   "kalla": "https://www.cybex-online.com/en/row/p/10095216.html"
+  },
+  "Cybex Mios": {
+   "typ": "vagn",
+   "vikt_vagn": 9.8,
+   "barn_max": 22,
+   "alder": "från födseln till ca 4 år",
+   "ihop": "30 × 50 × 65 cm (L × B × H)",
+   "not": "Gäller nuvarande generation, vikt utan komfortinlägg. En tidigare generation väger 9,9 kg och är 29 cm hopfälld. Vagnen är 50 cm bred.",
+   "kalla": "https://www.cybex-online.com/en/row/p/st-pl-mios-5.html"
   }
  }
 }
