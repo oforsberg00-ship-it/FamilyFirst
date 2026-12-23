@@ -2634,6 +2634,227 @@
    "ihop": "30 × 50 × 65 cm (L × B × H)",
    "not": "Gäller nuvarande generation, vikt utan komfortinlägg. En tidigare generation väger 9,9 kg och är 29 cm hopfälld. Vagnen är 50 cm bred.",
    "kalla": "https://www.cybex-online.com/en/row/p/st-pl-mios-5.html"
+  },
+  "Joie Chrome 2": {
+   "typ": "vagn",
+   "barn_max": 22,
+   "alder": "från födseln",
+   "kalla": "https://glsupport.joiebaby.com/hc/en-us/articles/52078976226836",
+   "vikt_vagn": 11.6
+  },
+  "Joie Elara": {
+   "typ": "vagn",
+   "barn_max": 22,
+   "alder": "från födseln",
+   "kalla": "https://glsupport.joiebaby.com/hc/en-us/articles/52078975217684",
+   "vikt_vagn": 11.8
+  },
+  "Joie Evalite Duo": {
+   "typ": "vagn",
+   "barn_max": 15,
+   "alder": "från födseln",
+   "kalla": "https://glsupport.joiebaby.com/hc/en-us/articles/4408893511444",
+   "vikt_vagn": 11.24,
+   "not": "Syskonvagn med sitsar efter varandra. Bakre sitsen tar ett babyskydd för de första månaderna."
+  },
+  "Joie Litetrax E": {
+   "typ": "vagn",
+   "barn_max": 22,
+   "alder": "från födseln",
+   "kalla": "https://glsupport.joiebaby.com/hc/en-us/articles/4408830144020"
+  },
+  "Joie Mydrift": {
+   "typ": "vagn",
+   "barn_max": 22,
+   "alder": "från födseln",
+   "kalla": "https://glsupport.joiebaby.com/hc/en-us/articles/52079018402708",
+   "vikt_vagn": 10.7
+  },
+  "Joie Pact Pro": {
+   "typ": "vagn",
+   "barn_max": 22,
+   "alder": "från födseln",
+   "kalla": "https://glsupport.joiebaby.com/hc/en-us/articles/52078972137236",
+   "vikt_vagn": 6.3
+  },
+  "Joie Porto": {
+   "typ": "vagn",
+   "barn_max": 22,
+   "alder": "från födseln",
+   "kalla": "https://glsupport.joiebaby.com/hc/en-us/articles/52079036995988",
+   "vikt_vagn": 7.6
+  },
+  "Joie Valora": {
+   "typ": "vagn",
+   "barn_max": 22,
+   "alder": "från födseln",
+   "kalla": "https://glsupport.joiebaby.com/hc/en-us/articles/52078975899284",
+   "vikt_vagn": 8.8
+  },
+  "Joie Versadrift": {
+   "typ": "vagn",
+   "barn_max": 22,
+   "alder": "från födseln",
+   "kalla": "https://glsupport.joiebaby.com/hc/en-us/articles/52078976476948",
+   "vikt_vagn": 11.6
+  },
+  "Joie Versiti": {
+   "typ": "vagn",
+   "barn_max": 22,
+   "alder": "från födseln",
+   "kalla": "https://glsupport.joiebaby.com/hc/en-us/articles/52078973863572",
+   "vikt_vagn": 15.9,
+   "not": "22 kg framåtvänd, 15 kg vänd mot föräldern. Kan byggas om till syskonvagn med syskonsits."
+  },
+  "Joie Gemm": {
+   "typ": "babyskydd",
+   "vikt": 13,
+   "alder": "från födseln",
+   "montering": "På sin bas eller med bilens bälte",
+   "godk": "ECE R44/04, grupp 0+",
+   "egen_vikt": 4.13,
+   "not": "R44-babyskydd får fortfarande användas men säljs inte längre nya.",
+   "kalla": "https://glsupport.joiebaby.com/hc/en-us/articles/4408894681108"
+  },
+  "Joie Juva": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    75
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    75
+   ],
+   "alder": "från födseln",
+   "montering": "På i-Base eller med bilens trepunktsbälte",
+   "godk": "ECE R44/04",
+   "egen_vikt": 3.1,
+   "kalla": "https://glsupport.joiebaby.com/hc/en-us/articles/4408895088148"
+  },
+  "Joie i-Starter": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    75
+   ],
+   "bak": [
+    40,
+    75
+   ],
+   "alder": "från födseln",
+   "montering": "På sin bas eller med bilens bälte",
+   "godk": "ECE R129/03",
+   "egen_vikt": 3.3,
+   "kalla": "https://glsupport.joiebaby.com/hc/en-us/articles/52079017402004"
+  },
+  "Joie i-Irvana": {
+   "typ": "bilbarnstol",
+   "lang": [
+    76,
+    150
+   ],
+   "fram": [
+    76,
+    150
+   ],
+   "alder": "från 15 månader",
+   "montering": "Med sele: ISOFIX och övre fästrem. Som bältesstol: bilens bälte, ISOFIX valfritt.",
+   "godk": "ECE R129/03",
+   "egen_vikt": 7.2,
+   "not": "76–105 cm med fempunktssele, 100–150 cm som bältesstol.",
+   "kalla": "https://glsupport.joiebaby.com/hc/en-us/articles/52079014317204"
+  },
+  "Joie i-Soren 2": {
+   "typ": "bilbarnstol",
+   "lang": [
+    61,
+    125
+   ],
+   "vikt": 22.5,
+   "bak": [
+    61,
+    125
+   ],
+   "alder": "från 6 månader",
+   "montering": "ISOFIX och stödben, bas ingår",
+   "kalla": "https://glsupport.joiebaby.com/hc/en-us/articles/52755170293012"
+  },
+  "Britax Römer Swivel 2": {
+   "typ": "bilbarnstol",
+   "lang": [
+    40,
+    125
+   ],
+   "bak": [
+    40,
+    105
+   ],
+   "fram": [
+    76,
+    125
+   ],
+   "alder": "från födseln till ca 7 år",
+   "godk": "i-Size",
+   "egen_vikt": 14.4,
+   "not": "Kan vridas 360°. Blir bältesstol med ryggstöd för större barn. Framåtvänd tidigast från 15 månader.",
+   "kalla": "https://www.britax-roemer.com/product-support?pid=9252"
+  },
+  "Britax Römer Go Big 2": {
+   "typ": "vagn",
+   "barn_max": 17,
+   "alder": "från födseln till 3 år",
+   "kalla": "https://www.britax-roemer.com/pushchairs/prams/britax-go-big-2/4142.html"
+  },
+  "Britax Römer Go Big": {
+   "typ": "vagn",
+   "barn_max": 17,
+   "alder": "från födseln till 3 år",
+   "kalla": "https://www.britax-roemer.de/kinderwagen/kombikinderwagen/britax-go-big/RESFCC045.html"
+  },
+  "Britax Römer Go Next 2": {
+   "typ": "vagn",
+   "barn_max": 17,
+   "alder": "från födseln till 3 år",
+   "not": "Liggdel ingår.",
+   "kalla": "https://www.britax-roemer.com/pushchairs/prams/britax-go-next-2/4141.html"
+  },
+  "Bugaboo Bee 5": {
+   "typ": "vagn",
+   "vikt_vagn": 8.9,
+   "barn_max": 22,
+   "alder": "från födseln med liggdel eller babyskydd",
+   "ihop": "90 × 46,5 × 32 cm (L × B × H)",
+   "not": "Vagnen är 53 cm bred. Varukorgen tar max 4 kg.",
+   "kalla": "https://www.bugaboo.com/hu-en/strollers/bugaboo-bee-5/bugaboo-bee-5-seat-and-bassinet-stroller-PM00009.html"
+  },
+  "Bugaboo Kangaroo": {
+   "typ": "vagn",
+   "vikt_vagn": 13.05,
+   "barn_max": 22,
+   "ihop": "50 × 62 × 97 cm (L × B × H) i ett stycke",
+   "not": "13,65 kg med liggdel. I två delar: 92 × 53 × 36 cm. Kan byggas om till syskonvagn; syskonsitsen tar max 18 kg. Varukorgen tar max 13 kg.",
+   "kalla": "https://www.bugaboo.com/us-en/strollers/bugaboo-kangaroo/bugaboo-kangaroo-2-in-1-stroller-PM007376.html"
+  },
+  "Bugaboo Donkey 6": {
+   "typ": "vagn",
+   "vikt_vagn": 15.2,
+   "vikt_total": 16.2,
+   "barn_max": 22,
+   "alder": "0–4 år",
+   "ihop": "56 × 61,5 × 90 cm (L × B × H) som enkelvagn",
+   "not": "15,2 kg med sittdel, 16,2 kg med liggdel. 60 cm bred som enkelvagn, 74 cm som syskon- eller tvillingvagn. 22 kg gäller per sits. Liggdelen: max 9 kg eller 6 månader.",
+   "kalla": "https://www.bugaboo.com/gb-en/pushchairs/bugaboo-donkey-6-single/bugaboo-donkey-6-2-in-1-pushchair-PM007805.html"
+  },
+  "Bugaboo Cameleon 3 Plus": {
+   "typ": "vagn",
+   "vikt_vagn": 9.6,
+   "barn_max": 17,
+   "alder": "0–4 år",
+   "ihop": "90 × 50 × 31 cm (L × B × H) i två delar",
+   "not": "Vagnen är 59 cm bred.",
+   "kalla": "https://www.bugaboo.com/gb-en/pushchairs/bugaboo-cameleon-3-plus/bugaboo-cameleon-3-plus-PM00018.html"
   }
  }
 }
