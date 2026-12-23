@@ -95,7 +95,7 @@ def prod_rad(typ: str, n: str) -> str:
     t = "Barnvagn" if typ == "vagn" else "Babyskydd"
     info = (f'<p class="small">Säljs ny som {e(p["n"])}</p>' if p and re.sub(r"[^a-z0-9]", "", p["n"].lower()) != re.sub(r"[^a-z0-9]", "", n.lower())
             else "" if p else '<p class="small">Går inte att köpa ny i Sverige just nu</p>')
-    ny = f'<a class="btn" href="{e(p["u"])}" target="_blank" rel="noopener">Köp ny hos {e(butik(p["u"]))} ↗</a> ' if p else ""
+    ny = f'<a class="btn" href="{e(p["u"])}" target="_blank" rel="sponsored noopener">Köp ny hos {e(butik(p["u"]))} ↗</a> ' if p else ""
     return (f'<div class="row"><b>{t}: {e(n)}</b></div>{info}<p>{ny}'
             f'<a class="btn ghost" href="{e(beg_url(n))}" target="_blank" rel="noopener">Begagnad på Tradera ↗</a></p>')
 INDEX = (SITE / "index.html").read_text(encoding="utf-8")
@@ -124,7 +124,7 @@ def kop_rad(nr: int, etikett: str, typ: str, n: str) -> str:
     p = ny_prod(typ, n)
     info = (f'<span class="kmeta">Säljs ny som {e(p["n"])}</span>' if p and re.sub(r"[^a-z0-9]", "", p["n"].lower()) != re.sub(r"[^a-z0-9]", "", n.lower())
             else "" if p else '<span class="kmeta">Går inte att köpa ny i Sverige just nu. Köp begagnat.</span>')
-    ny = f'<a class="btn" href="{e(p["u"])}" target="_blank" rel="noopener">Köp ny hos {e(butik(p["u"]))} ↗</a>' if p else ""
+    ny = f'<a class="btn" href="{e(p["u"])}" target="_blank" rel="sponsored noopener">Köp ny hos {e(butik(p["u"]))} ↗</a>' if p else ""
     beg = beg_knapp(typ, n, not p)
     return (f'<div class="krad"><span class="knr">{nr}</span><div class="kinfo"><small>{etikett}</small><b>{e(n)}</b>{info}{beg_text(typ, n)}</div>'
             f'<div class="kacts">{ny}{beg}</div></div>')
@@ -423,6 +423,13 @@ def produktkort(typ: str, namn: str, href: str = "", tagg: str = "", under: str 
             f'<div class="pknapp">{"".join(knappar)}</div></div></article>')
 
 
+REKLAM_CSS = ('a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.se/"]::after,a.btn[href*="emmaljunga.com/"]::after,a.ny[href*="emmaljunga.com/"]::after'
+              '{content:"Reklam";font-size:11px;line-height:1;font-weight:700;margin-left:8px;padding:3px 6px;border-radius:6px;border:1px solid currentColor;white-space:nowrap}'
+              '.reklamrad{font-size:13px;color:#4b5d59;margin:0 0 12px}')
+REKLAM_RAD = '<p class="reklamrad">Sidan innehåller reklam genom annonslänkar till butiker.</p>'
+HAR_REKLAM = re.compile(r'(jollyroom\.se/|babyshop\.com/|babyv\.se/|(class="(btn|ny)" href="https://emmaljunga\.com))')
+
+
 def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, str]], ld: dict | None = None) -> None:
     djup = path.count("/")
     up = "../" * djup
@@ -449,7 +456,7 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 <link rel="icon" href="{up}favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
 <link rel="stylesheet" href="{up}fonts/fonts.css">
-<style>{CSS}</style>
+<style>{CSS}{REKLAM_CSS}</style>
 {'<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' if ld else ''}
 {STATS}
 </head>
@@ -457,6 +464,7 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 <header><div class="w"><a class="logo" href="{up}">{LOGO}{NAMN}</a><button type="button" class="menyknapp" aria-expanded="false" aria-controls="meny" onclick="var n=document.getElementById('meny'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Meny</button><nav id="meny"><a href="{up}#kolla">Kolla passform</a><a href="{up}bil/">Bilar</a><a href="{up}bilbarnstol/">Bilbarnstol</a><a href="{up}marke/">Märken</a><a href="{up}onskelista/">Startpaket</a><a href="{up}#salj">Köp och sälj</a><a href="{up}guide/">Guide</a></nav></div></header>
 <main><div class="w">
 <div class="crumbs">{c}</div>
+{REKLAM_RAD if path == "onskelista/" or HAR_REKLAM.search(body) else ""}
 {body}
 <p style="margin-top:28px"><button class="btn ghost" type="button" onclick="if(navigator.share){{navigator.share({{title:document.title,url:location.href}}).catch(function(){{}})}}else{{var b=this;navigator.clipboard.writeText(location.href).then(function(){{b.textContent='Länken är kopierad'}})}}">Dela sidan</button></p>
 </div></main>
@@ -483,7 +491,7 @@ STATS = ('<script data-goatcounter="https://oobilo.goatcounter.com/count" async 
          'window.goatcounter.count({path:"klick-"+h,title:location.pathname,event:true})});</script>')
 
 
-# Lägsta pris för nya produkter, från butikernas egna produktflöden (scripts/priser.py). Tomt utan flöden.
+# Priser för nya produkter, från butikernas egna produktflöden (scripts/priser.py). Tomt utan flöden.
 _pf = ROOT / "site" / "priser.json"
 PRISER = json.loads(_pf.read_text(encoding="utf-8")) if _pf.exists() else {}
 
@@ -498,8 +506,8 @@ def pris_html(typ: str, namn: str, kort: bool = False) -> str:
     if kort:
         return f' <span class="small">Ny från <b>{kr} kr</b> hos {lank}</span>'
     fler = f" Vi har priser från {antal} butiker." if antal > 1 else ""
-    return (f'<div class="box pris"><p>Lägsta pris för ny just nu: <b>{kr} kr</b> hos {lank}.{fler}</p>'
-            f'<p class="small">Från butikens eget produktflöde, uppdateras varje timme. Annonslänk.</p></div>')
+    return (f'<div class="box pris"><p>Ny från <b>{kr} kr</b> hos {lank}.{fler}</p>'
+            f'<p class="small">Från butikens eget produktflöde, uppdateras varje timme.</p></div>')
 
 
 def kop_stol(namn: str) -> str:
@@ -507,14 +515,14 @@ def kop_stol(namn: str) -> str:
     p = ny_prod("stol", namn)
     if not p or (PRISER.get("stol") or {}).get(namn):
         return ""
-    return (f'<p class="kopstol"><a class="btn" href="{e(p["u"])}" target="_blank" rel="noopener">Köp ny hos {e(butik(p["u"]))} ↗</a>'
+    return (f'<p class="kopstol"><a class="btn" href="{e(p["u"])}" target="_blank" rel="sponsored noopener">Köp ny hos {e(butik(p["u"]))} ↗</a>'
             f'<br><span class="small">Säljs som {e(p["n"])}.</span></p>')
 
 
 def kop_bas(namn: str) -> str:
     """På en bas-sida: köpknappar för babyskydden som basen används med."""
     ut = [(x, ny_prod("skydd", x)) for x in SKYDD_FOR_BAS.get(namn, [])]
-    return "".join(f'<p class="kopstol"><a class="btn" href="{e(p["u"])}" target="_blank" rel="noopener">Köp {e(x)} hos {e(butik(p["u"]))} ↗</a>'
+    return "".join(f'<p class="kopstol"><a class="btn" href="{e(p["u"])}" target="_blank" rel="sponsored noopener">Köp {e(x)} hos {e(butik(p["u"]))} ↗</a>'
                    f'<br><span class="small">Säljs som {e(p["n"])}.</span></p>' for x, p in ut if p)
 
 

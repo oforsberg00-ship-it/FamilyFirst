@@ -40,6 +40,7 @@ html[data-sida=hem] #p-hem,html[data-sida=kolla] #p-kolla,html[data-sida=sakerhe
 .btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
 .kicker{font-weight:700;color:var(--accd);margin:0 0 8px;font-size:15px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* reklam */a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.se/"]::after,a.btn[href*="emmaljunga.com/"]::after,a.ny[href*="emmaljunga.com/"]::after{content:"Reklam";font-size:11px;line-height:1;font-weight:700;margin-left:8px;padding:3px 6px;border-radius:6px;border:1px solid currentColor;white-space:nowrap}.reklamrad,.tool-head p.reklamrad{font-size:13px;color:#4b5d59;margin:0 0 12px}@media(max-width:700px){.tool-head .wrap{padding-bottom:34px}}
 </style>
 <script data-goatcounter="https://oobilo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[rel~=sponsored],a[href*=tradera]");if(!a||!window.goatcounter||!window.goatcounter.count)return;var h="";try{h=new URL(a.href).hostname.replace(/^www\./,"")}catch(x){}window.goatcounter.count({path:"klick-"+h,title:location.pathname,event:true})});</script>
 </head>
@@ -330,7 +331,7 @@ details.also summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48
 .chips button:hover{border-color:var(--acc)}
 </style>
 <section class="page" id="p-kolla">
-<div class="tool-head band"><div class="wrap"><h1>Kolla om det passar</h1><p>Några få steg. Du kan alltid gå tillbaka och ändra.</p></div></div>
+<div class="tool-head band"><div class="wrap"><p class="reklamrad">Sidan innehåller reklam genom annonslänkar till butiker.</p><h1>Kolla om det passar</h1><p>Några få steg. Du kan alltid gå tillbaka och ändra.</p></div></div>
 <div class="band tool" style="padding-top:0"><div class="wrap"><div class="panel">
 <div class="toolbar"><button type="button" class="backbtn" id="backBtn" data-back="1"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="backTxt">Tillbaka</span></button><div class="steps" id="steps" aria-label="Steg"></div></div>
 <div id="stepbody"><p class="hint">Hämtar listorna…</p></div>
@@ -845,7 +846,7 @@ const nyAdapter=r=>{const u=r.k||r.u;return !(r.ingen_ny||TRASIG[u]||arLista(u))
 const buyUrl=r=>nyAdapter(r)?(r.k||r.u):'';
 const lik=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');
 function prodRad(typ,n){const p=nyProd(typ,n);const t=typ==='vagn'?'Barnvagn':'Babyskydd';
- return `<div class="prow"><div><small>${t}</small><b>${esc(n)}</b>${p&&lik(p.n)!==lik(n)?`<span class="hint">Säljs ny som ${esc(p.n)}</span>`:p?'':'<span class="hint">Går inte att köpa ny i Sverige just nu</span>'}</div><div class="pacts">${p?`<a class="btn prod" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(shop(p.u).replace('Till produkten hos','Köp ny hos'))} ↗</a>`:''}${begKnapp(typ,n,!p)}</div>${p?'':begText(typ,n)}</div>`}
+ return `<div class="prow"><div><small>${t}</small><b>${esc(n)}</b>${p&&lik(p.n)!==lik(n)?`<span class="hint">Säljs ny som ${esc(p.n)}</span>`:p?'':'<span class="hint">Går inte att köpa ny i Sverige just nu</span>'}</div><div class="pacts">${p?`<a class="btn prod" href="${esc(p.u)}" target="_blank" rel="sponsored noopener">${esc(shop(p.u).replace('Till produkten hos','Köp ny hos'))} ↗</a>`:''}${begKnapp(typ,n,!p)}</div>${p?'':begText(typ,n)}</div>`}
 const PIL='<svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3H3v12h12v-4M10 3h5v5M15 3L8 10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 // Köplistan på svaret: det ni har redan, och det ni behöver köpa (babyskydd eller vagn, och adaptern).
 // När något inte går att köpa nytt: visa nya modeller som tillverkaren listar för samma vagn (eller samma babyskydd).
@@ -853,7 +854,7 @@ function alternativ(typ,har,nu){
  const rows=D.filter(x=>typ==='skydd'?x.v===har:x.s===har).filter(x=>{const n=typ==='skydd'?x.s:x.v;return n!==nu&&nyProd(typ,n)&&(noAd(x)||medf(x)||nyAdapter(x))});
  const sedd=new Set(),ut=[];for(const x of rows.sort((a,b)=>(noAd(b)-noAd(a))||sv(a.s,b.s))){const n=typ==='skydd'?x.s:x.v;if(!sedd.has(n)){sedd.add(n);ut.push(x)}if(ut.length>=3)break}
  if(!ut.length)return '';
- return `<div class="alt"><p class="alt-rubrik">${typ==='skydd'?'Nya babyskydd som passar er '+esc(har):'Nya vagnar som passar ert '+esc(har)}</p>${ut.map(x=>{const n=typ==='skydd'?x.s:x.v;const p=nyProd(typ,n);return `<div class="alt-rad"><div><b>${esc(n)}</b><span class="kmeta">${noAd(x)?'Ingen adapter behövs':medf(x)?'Adaptern följer med vagnen':'Adapter: '+esc(x.a)+(x.p?' · '+esc(x.p)+' kr':'')}</span></div><div class="kacts"><a class="btn ghost" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(shop(p.u).replace('Till produkten hos','Köp ny hos'))} ${PIL}</a><button type="button" class="linkbtn" data-alt="${esc(typ+'|'+n)}">Visa vad som behövs</button></div></div>`}).join('')}<p class="hint">Alla förslag är kontrollerade mot tillverkarens lista.</p></div>`}
+ return `<div class="alt"><p class="alt-rubrik">${typ==='skydd'?'Nya babyskydd som passar er '+esc(har):'Nya vagnar som passar ert '+esc(har)}</p>${ut.map(x=>{const n=typ==='skydd'?x.s:x.v;const p=nyProd(typ,n);return `<div class="alt-rad"><div><b>${esc(n)}</b><span class="kmeta">${noAd(x)?'Ingen adapter behövs':medf(x)?'Adaptern följer med vagnen':'Adapter: '+esc(x.a)+(x.p?' · '+esc(x.p)+' kr':'')}</span></div><div class="kacts"><a class="btn ghost" href="${esc(p.u)}" target="_blank" rel="sponsored noopener">${esc(shop(p.u).replace('Till produkten hos','Köp ny hos'))} ${PIL}</a><button type="button" class="linkbtn" data-alt="${esc(typ+'|'+n)}">Visa vad som behövs</button></div></div>`}).join('')}<p class="hint">Alla förslag är kontrollerade mot tillverkarens lista.</p></div>`}
 function kopLista(r){
  const harSkydd=st.har==='skydd';
  const kop=harSkydd?['vagn',st.v,'Vagnen']:['skydd',st.s,'Babyskyddet'];
@@ -863,18 +864,18 @@ function kopLista(r){
  const ph=nyProd(har[0],har[1]);
  let n=1,h=`<div class="kop"><h3>Det här behöver ni köpa</h3>`;
  h+=`<div class="krad"><span class="knr">${n++}</span><div class="kinfo"><small>${esc(kop[2])}</small><b>${esc(kop[1])}</b>${p?(lik(p.n)!==lik(kop[1])?`<span class="kmeta">Säljs ny som ${esc(p.n)}</span>`:''):'<span class="kmeta">Går inte att köpa ny i Sverige just nu. Köp begagnat.</span>'}${begText(kop[0],kop[1])}</div>
- <div class="kacts">${p?`<a class="btn" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(shop(p.u).replace('Till produkten hos','Köp ny hos'))} ${PIL}</a>`:''}${begKnapp(kop[0],kop[1],!p)}</div></div>${p?'':alternativ(kop[0],har[1],kop[1])}`;
+ <div class="kacts">${p?`<a class="btn" href="${esc(p.u)}" target="_blank" rel="sponsored noopener">${esc(shop(p.u).replace('Till produkten hos','Köp ny hos'))} ${PIL}</a>`:''}${begKnapp(kop[0],kop[1],!p)}</div></div>${p?'':alternativ(kop[0],har[1],kop[1])}`;
  if(!noAd(r)&&medf(r)){
   h+=`<div class="krad"><span class="knr ok">✓</span><div class="kinfo"><small>Adaptern</small><b>${/Swandoo/.test(r.a)?'Följer med babyskyddet':'Följer med vagnen'}</b><span class="kmeta">Ni behöver inte köpa någon adapter. Köper ni ${/Swandoo/.test(r.a)?'babyskyddet':'vagnen'} begagnad, fråga säljaren om adaptrarna finns med.</span></div></div>`;
  }else if(!noAd(r)){
   h+=`<div class="krad"><span class="knr">${n++}</span><div class="kinfo"><small>${'Adaptern'} <button type="button" class="ordk liten" data-ord="adapter" aria-label="Vad är en adapter?">Vad är det?</button></small><b>${esc(r.a)}</b>${r.p&&nyAdapter(r)?`<span class="kpris">${esc(r.p)} kr</span>`:''}${nyAdapter(r)?'':'<span class="kmeta">Går inte att köpa ny i Sverige just nu.</span>'+begText('adapter',st.v)}${r.n?`<span class="kmeta">${esc(r.n)}</span>`:''}</div>
-  <div class="kacts">${nyAdapter(r)?`<a class="btn" href="${esc(buyUrl(r))}" target="_blank" rel="noopener">${esc(buyLbl(r))} ${PIL}</a>`:begKnapp('adapter',st.v,true)}</div></div>`;
+  <div class="kacts">${nyAdapter(r)?`<a class="btn" href="${esc(buyUrl(r))}" target="_blank" rel="sponsored noopener">${esc(buyLbl(r))} ${PIL}</a>`:begKnapp('adapter',st.v,true)}</div></div>`;
  }else{
   h+=`<div class="krad"><span class="knr ok">✓</span><div class="kinfo"><small>Adapter</small><b>Behövs inte</b><span class="kmeta">Babyskyddet klickas fast direkt på vagnen.</span></div></div>`;
  }
  h+=`</div><div class="harred"><span class="knr ok" aria-hidden="true">✓</span><div><small>Det här har ni redan</small><b>${esc(har[1])}</b></div><button type="button" class="linkbtn" data-byt="${harSkydd?'1':'0'}">Har ni inte ${esc(har[2])} heller?</button></div>
  <div class="tillannons"><div><b>Vill ni köpa begagnat?</b><span>Vi visar annonserna från Tradera och märker de som passar er med en grön bock.</span></div><button type="button" class="btn ghost" data-tillsalj="1">Se annonser som passar er</button></div>
- <div class="hidden-har" id="harKop" hidden><p class="hint">Köp ${esc(har[2])} också:</p><div class="kacts">${ph?`<a class="btn ghost" href="${esc(ph.u)}" target="_blank" rel="noopener">${esc(shop(ph.u).replace('Till produkten hos','Köp ny hos'))} ${PIL}</a>`:''}${begKnapp(har[0],har[1],false)}</div>${begText(har[0],har[1])}</div>`;
+ <div class="hidden-har" id="harKop" hidden><p class="hint">Köp ${esc(har[2])} också:</p><div class="kacts">${ph?`<a class="btn ghost" href="${esc(ph.u)}" target="_blank" rel="sponsored noopener">${esc(shop(ph.u).replace('Till produkten hos','Köp ny hos'))} ${PIL}</a>`:''}${begKnapp(har[0],har[1],false)}</div>${begText(har[0],har[1])}</div>`;
  return h;
 }
 const prodBox=(v,s)=>`<div class="need prods"><h3>Vagnen och babyskyddet</h3>${prodRad('vagn',v)}${prodRad('skydd',s)}</div>`;
