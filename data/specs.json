@@ -2855,6 +2855,116 @@
    "ihop": "90 × 50 × 31 cm (L × B × H) i två delar",
    "not": "Vagnen är 59 cm bred.",
    "kalla": "https://www.bugaboo.com/gb-en/pushchairs/bugaboo-cameleon-3-plus/bugaboo-cameleon-3-plus-PM00018.html"
+  },
+  "Kinderkraft I-Care i-Size": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    87
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    87
+   ],
+   "alder": "från födseln till 15 månader",
+   "montering": "Bilens bälte eller ISOFIX-basen CARE FX",
+   "godk": "R129 i-Size",
+   "not": "Inlägget används tills barnet är 75 cm.",
+   "kalla": "https://kinderkraft.com/nl-nl/products/i-care-i-size"
+  },
+  "Kinderkraft Mink Pro i-Size": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    75
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    75
+   ],
+   "alder": "från födseln",
+   "montering": "Bakåtvänd, med bilens bälte eller ISOFIX-basen MINK FX",
+   "godk": "R129 i-Size",
+   "kalla": "https://kinderkraft.com/en-gb/products/mink-pro-i-size-mink-fx?color=gray"
+  },
+  "Kinderkraft Mink": {
+   "typ": "babyskydd",
+   "vikt": 13,
+   "godk": "ECE R44",
+   "egen_vikt": 3.4,
+   "matt": "44 × 67 × 56 cm",
+   "not": "Den första Mink-modellen, godkänd enligt R44. Får fortfarande användas men säljs inte ny.",
+   "kalla": "https://kinderkraft.com/fr/mink-isofix"
+  },
+  "Silver Cross Tide": {
+   "typ": "vagn",
+   "vikt_vagn": 10.7,
+   "vikt_total": 11.15,
+   "ram": 7.2,
+   "barn_max": 22,
+   "alder": "från födseln till ca 4 år",
+   "not": "10,7 kg med sittdel, 11,15 kg med liggdel. Liggdelen tar barn till 9 kg. Varukorgen tar max 5 kg.",
+   "kalla": "https://www.silvercrossbaby.com/products/tide-accessory-bundle-sage"
+  },
+  "Silver Cross Reef": {
+   "typ": "vagn",
+   "ram": 8,
+   "ihop": "71 × 61 × 30,5 cm (L × B × H)",
+   "not": "Gäller första versionen av Reef. Sittdelen väger 4,5 kg. Vagnen är 61 cm bred. Efterföljaren Reef 2 väger 13,2 kg och tar barn till 22 kg.",
+   "kalla": "https://de.silvercrossbaby.com/en/reef/"
+  },
+  "Kiddy Evoluna i-Size2": {
+   "typ": "babyskydd",
+   "lang": [
+    45,
+    83
+   ],
+   "vikt": 13,
+   "bak": [
+    45,
+    83
+   ],
+   "alder": "från födseln till 15 månader",
+   "montering": "Endast med Kiddy Isofix Base 2 (ingår)",
+   "godk": "ECE R129 (i-Size)",
+   "not": "Kan fällas till liggläge även i bilen.",
+   "kalla": "https://kiddy.com/en/products/evoluna-i-size-2/"
+  },
+  "Kiddy Evolution Pro2": {
+   "typ": "babyskydd",
+   "lang": [
+    45,
+    83
+   ],
+   "vikt": 13,
+   "bak": [
+    45,
+    83
+   ],
+   "alder": "från födseln till 15 månader",
+   "montering": "Bilens bälte eller Kiddy Isofix Base 2",
+   "godk": "ECE R44, grupp 0+",
+   "kalla": "https://kiddy.com/en/products/evolution-pro-2/"
+  },
+  "Hauck Drive N Care": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    87
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    87
+   ],
+   "alder": "från födseln",
+   "montering": "Drive N Care Base (ISOFIX) eller bilens trepunktsbälte",
+   "godk": "UN ECE R129-03 (i-Size)",
+   "egen_vikt": 4.4,
+   "not": "13 kg är maxvikten för Drive N Care Base.",
+   "kalla": "https://shop.hauck.de/en/products/drive-n-care-set"
   }
  }
 }
