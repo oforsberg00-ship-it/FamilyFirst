@@ -609,6 +609,8 @@ label.chk{display:flex;gap:8px;align-items:center;font-weight:500;min-height:36p
 
 
 <style>
+.tipval{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tipform+.btn{margin-top:12px}
 footer{background:var(--band);color:#cfe3de;padding:28px max(5vw,16px);font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer nav{display:flex;flex-wrap:wrap;gap:2px 4px;margin-left:-10px}
@@ -1122,15 +1124,19 @@ function tipBox(typ){
  <p>Vi visar bara kombinationer som tillverkaren eller en butik har bekräftat, och vi lägger till fler ${vagn?'vagnar':'babyskydd'} hela tiden. Skriv vilket ${vagn?'märke och modell ni har':'babyskydd ni har'}, så prioriterar vi det.</p>
  <div class="tipform"><label>Märke<input id="tip-marke-${typ}" autocomplete="off" placeholder="${vagn?'Till exempel Uppababy':'Till exempel Maxi-Cosi'}"></label>
  <label>Modell<input id="tip-modell-${typ}" autocomplete="off" placeholder="${vagn?'Till exempel Vista V3':'Till exempel Pebble 360'}"></label></div>
- <button class="btn" data-tip="${typ}">Skicka tips</button><p class="tipnote" id="tip-svar-${typ}">Knappen öppnar ett färdigt mejl i ditt mejlprogram.</p></details>`;
+ <button class="btn" data-tip="${typ}">Skapa mejlet</button><p class="tipnote" id="tip-svar-${typ}">Vi fyller i mejlet åt dig. Du väljer själv om du vill skicka det.</p></details>`;
 }
 function skickaTips(typ){
  const m=$('tip-marke-'+typ).value.trim(),mo=$('tip-modell-'+typ).value.trim(),svar=$('tip-svar-'+typ);
  if(!m&&!mo){svar.textContent='Skriv märke eller modell först.';return}
  const amne=`Tips: saknat ${typ==='vagn'?'barnvagn':'babyskydd'} – ${m} ${mo}`.trim();
  const text=`Hej!\n\nJag saknar ${typ==='vagn'?'min barnvagn':'mitt babyskydd'} i guiden.\nMärke: ${m}\nModell: ${mo}\n${typ==='babyskydd'&&st.v?'Vagn: '+st.v+'\n':''}`;
- location.href=`mailto:${TIPS_EPOST}?subject=${encodeURIComponent(amne)}&body=${encodeURIComponent(text)}`;
- svar.textContent='Tack! Om inget mejl öppnades kan du skicka tipset till '+TIPS_EPOST+'.';
+ const a=encodeURIComponent(amne),t=encodeURIComponent(text);
+ svar.innerHTML=`<b>Tipset är inte skickat än.</b> Välj hur du vill mejla det, så är texten redan ifylld:
+ <span class="tipval"><a class="btn ghost" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${TIPS_EPOST}&su=${a}&body=${t}">Gmail</a><a class="btn ghost" target="_blank" rel="noopener" href="https://outlook.live.com/mail/0/deeplink/compose?to=${TIPS_EPOST}&subject=${a}&body=${t}">Outlook.com</a><a class="btn ghost" href="mailto:${TIPS_EPOST}?subject=${a}&body=${t}">Mejlappen</a><button class="btn ghost" type="button" data-kopiera>Kopiera texten</button></span>
+ Du kan också mejla direkt till ${TIPS_EPOST}.`;
+ const k=svar.querySelector('[data-kopiera]');
+ k.onclick=()=>{navigator.clipboard.writeText(text).then(()=>{k.textContent='Kopierad'},()=>{k.textContent='Gick inte att kopiera'})};
 }
 $('p-kolla').addEventListener('change',e=>{const k=e.target.dataset.bil;if(!k)return;st.bil=st.bil||{};if(k==='m'){st.bil={m:e.target.value}}else if(k==='k'){st.bil={m:st.bil.m,k:e.target.value}}else st.bil.ar=+e.target.value||null;renderTool();const b=$('bilbox');if(b)b.scrollIntoView({block:'nearest'})});
 $('p-kolla').addEventListener('input',e=>{if(e.target.id==='toolSearch'){sok(e.target.value,e.target.dataset.search);return}const k=e.target.dataset.calc;if(!k)return;st.calc=st.calc||{};st.calc[k]=e.target.value;if(k==='v'){renderTool();return}save();raknaKalkyl()});
