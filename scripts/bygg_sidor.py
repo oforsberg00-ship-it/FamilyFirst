@@ -100,6 +100,14 @@ def prod_rad(typ: str, n: str) -> str:
             f'<a class="btn ghost" href="{e(beg_url(n))}" target="_blank" rel="noopener">Begagnad på Tradera ↗</a></p>')
 INDEX = (SITE / "index.html").read_text(encoding="utf-8")
 NOTES = json.loads(re.search(r"/\*NOTES\*/(.*?)/\*/NOTES\*/", INDEX, re.S).group(1))
+RECALLS = json.loads(re.search(r"/\*RECALLS\*/(.*?)/\*/RECALLS\*/", INDEX, re.S).group(1))
+
+
+def aterkall_html(n: str) -> str:
+    """Röd ruta för kända återkallelser som rör produkten."""
+    return "".join(f'<div class="warn"><b>Återkallelse: {e(r[1])}.</b> {e(r[2])} '
+                   f'<a href="{e(r[3])}" target="_blank" rel="noopener">Källa</a></div>'
+                   for r in RECALLS if r[0] and n and re.search(r[0], n))
 
 STATUS = {
     "Tillverkare": ("ok", "Tillverkarens egen lista"),
@@ -502,7 +510,7 @@ def bygg_par(v: str, s: str, r: dict) -> None:
     kopt = ('Sök adaptern begagnad på Tradera' if 'tradera.com/search' in kop
             else 'Se adaptern' if re.search(r"\.pdf|support\.|/faq|storyblok", kop)
             else 'Köp adaptern hos ' + butik(kop))
-    notes = "".join(f'<div class="warn">{e(t)}</div>' for t in anm(v, s))
+    notes = "".join(f'<div class="warn">{e(t)}</div>' for t in anm(v, s)) + aterkall_html(v) + aterkall_html(s)
     if via_marke:
         notes = f'<div class="warn">{e(marke(s))} anger att adaptern passar {e(r["s"].lower())}. Kontrollera ändå att just er modell finns med.</div>' + notes
     andra = [x for (vv, x) in PAR if vv == v and x != s and marke(x) == marke(s)][:12]
@@ -560,7 +568,7 @@ def bygg_vagn(v: str) -> None:
     body = f"""<h1>{e(rubrik)}</h1>
 <p>{len(skydd)} babyskydd passar {e(v)} enligt våra källor. Gäller vagnmodellerna: {e(rader[0]['m'])}.</p>
 {produktkort("vagn", v, "", "", "Vagnmodeller: " + rader[0]['m'], True)}
-{spec_html(v)}
+{aterkall_html(v)}{spec_html(v)}
 <div class="box"><h3>Adapter</h3>{''.join(f'<p>{e(a)}</p>' for a in adaptrar)}</div>
 {extra}
 <h2>Välj ert babyskydd</h2>
@@ -587,7 +595,7 @@ def bygg_skydd(s: str) -> None:
     body = f"""<h1>{e(rubrik)}</h1>
 <p>{e(s)} passar på {len(vagnar)} {'barnvagn' if len(vagnar) == 1 else 'barnvagnar'} i vår databas. Klicka på vagnen för att se vilken adapter ni behöver.</p>
 {produktkort("skydd", s, "", "", "", True)}
-{spec_html(s)}
+{aterkall_html(s)}{spec_html(s)}
 {extra}
 {lista}
 {SAKERHET_BEG}
@@ -1035,7 +1043,7 @@ def bygg_stol(namn: str, v: dict, typ: str) -> None:
     body = f"""<h1>{e(rubrik)}{pt_html}</h1>
 <p>Enligt {e(v.get('marke', ''))}s egen lista är {e(namn)} godkänd i {antal} bilmodeller och årsmodeller från {len(per_marke)} bilmärken. Tryck på ett märke för att se modeller, årsmodeller och platser.</p>
 {pris_html("stol", namn) if typ == "bilbarnstol" else ""}
-{spec_html(namn)}
+{aterkall_html(namn)}{spec_html(namn)}
 {om_bas}
 {''.join(delar)}
 {SAKERHET_BEG}
@@ -1252,7 +1260,7 @@ def bygg_isize_stolar() -> None:
         vad = "babyskydd" if s["typ"] == "babyskydd" else "bilbarnstol"
         body = (f"<h1>I vilka bilar passar {e(n)}?</h1>"
                 f'<div class="warn">{e(ISIZE_TEXT)}</div>'
-                f"{spec_html(n)}{SAKERHET_BEG}"
+                f"{aterkall_html(n)}{spec_html(n)}{SAKERHET_BEG}"
                 f'<p><a href="../../marke/{slug(m)}/{"babyskydd" if vad == "babyskydd" else "bilbarnstol"}/">Alla {e(m)}-{"babyskydd" if vad == "babyskydd" else "bilbarnstolar"}</a> · '
                 f'<a href="../../guide/bakatvand-bilbarnstol/">Bakåtvända bilbarnstolar</a></p>')
         sida(f"stol/{slug(n)}/", f"{n}: i vilka bilar passar den, längd och vikt – {NAMN}",

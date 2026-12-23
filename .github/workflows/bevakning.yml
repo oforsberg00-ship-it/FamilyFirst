@@ -1,0 +1,58 @@
+name: Bevaka källorna
+
+# En gång i veckan: hämtar adapterlistorna, faktarutornas källor och återkallelserna och
+# jämför med förra veckan. Har något ändrats öppnas (eller uppdateras) ett ärende under Issues.
+# Läget sparas på grenen "bevakning".
+
+on:
+  schedule:
+    - cron: "41 4 * * 2"    # tisdag morgon
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  bevaka:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Hämta förra veckans läge
+        run: |
+          if git ls-remote --exit-code --heads origin bevakning >/dev/null; then
+            git fetch -q --depth=1 origin +bevakning:refs/remotes/origin/bevakning
+            git show origin/bevakning:kallor.json > kallor.json 2>/dev/null || true
+          fi
+      - name: Kontrollera källorna
+        run: |
+          python scripts/bevaka_kallor.py
+          mkdir -p /tmp/ut && cp kallor.json rapport.md /tmp/ut/
+      - name: Öppna eller uppdatera ärende om något ändrats
+        if: hashFiles('rapport.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s /tmp/ut/rapport.md ]; then
+            nr=$(gh issue list --state open --label kallbevakning --json number -q '.[0].number' 2>/dev/null || true)
+            gh label create kallbevakning --color FBCA04 --description "Källor som ändrats" 2>/dev/null || true
+            if [ -n "$nr" ]; then
+              gh issue comment "$nr" --body-file /tmp/ut/rapport.md
+            else
+              gh issue create --title "Källor har ändrats – kontrollera uppgifterna" --label kallbevakning --body-file /tmp/ut/rapport.md
+            fi
+          fi
+      - name: Spara läget på grenen bevakning
+        run: |
+          git config user.name "oobilo-bevakning"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan bevakning-ny
+          git rm -rfq . >/dev/null
+          cp /tmp/ut/kallor.json .
+          git add -f kallor.json
+          git commit -qm "Källbevakning $(date +%F)"
+          git push -qf origin HEAD:bevakning
