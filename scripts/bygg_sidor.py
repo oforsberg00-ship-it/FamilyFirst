@@ -441,6 +441,13 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 <meta property="og:type" content="website">
 <meta property="og:url" content="{e(url)}">
 <meta property="og:locale" content="sv_SE">
+<meta property="og:image" content="{BASE}delning.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{up}favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
 <link rel="stylesheet" href="{up}fonts/fonts.css">
 <style>{CSS}</style>
 {'<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' if ld else ''}

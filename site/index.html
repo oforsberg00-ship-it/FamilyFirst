@@ -5,7 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Oobilo – barnutrustning som passar</title>
 <meta name="claude:search" content="En svensk sajt för småbarnsföräldrar med fem tydliga sidor: start, en guide i tre steg som visar om babyskyddet passar barnvagnen och vilken adapter som behövs, säkerhetsråd för begagnat med kända återkallelser och versionsfällor, begagnade annonser från Tradera med märkning av vad som passar samt berättelsen om varför sajten startades. Kompatibilitetsguide och adapterguide för resesystem.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://oobilo.se/">
+<meta property="og:title" content="Oobilo – barnutrustning som passar">
+<meta property="og:description" content="Se vilket babyskydd som passar er barnvagn och bil, enligt tillverkarnas egna listor.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oobilo.se/">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:image" content="https://oobilo.se/delning.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css">
+<script>/* Visar rätt sida direkt, utan att vänta på data */(function(){var S=["hem", "kolla", "sakerhet", "salj", "present", "om", "integritet"],V={hittaskydd:'kolla',hittavagn:'kolla',fraga:'kolla'};window.visaTidigt=function(){var h=location.hash.slice(1);h=V[h]||h;document.documentElement.setAttribute('data-sida',S.indexOf(h)<0?'hem':h);window.scrollTo(0,0)};visaTidigt();addEventListener('hashchange',visaTidigt)})()</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1d1b);--alt:light-dark(#f3f8f7,#102624);--ink:light-dark(#12201e,#e8f0ee);--soft:light-dark(#4d5e5b,#a9bbb7);--band:#12403c;--panel:light-dark(#ffffff,#132a27);--line:light-dark(#dfe7e5,#24403c);--acc:#ff6b4a;--accd:light-dark(#c4421f,#ff8c70);--ok:light-dark(#1f7a4d,#5fd19b);--okbg:light-dark(#e3f4ea,#16382a);--warn:light-dark(#8a4b00,#ffc27a);--warnbg:light-dark(#fff1dc,#3a2a12)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -20,6 +34,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:1160px;margin:0 auto}
 [hidden]{display:none!important}
 .page{display:none}.page.on{display:block}
+/* Rätt sida visas direkt, innan listorna har hämtats. route() tar över när allt är laddat. */
+html[data-sida=hem] #p-hem,html[data-sida=kolla] #p-kolla,html[data-sida=sakerhet] #p-sakerhet,html[data-sida=salj] #p-salj,html[data-sida=present] #p-present,html[data-sida=om] #p-om,html[data-sida=integritet] #p-integritet{display:block}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 24px;border-radius:14px;border:0;background:var(--acc);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
 .btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
 .kicker{font-weight:700;color:var(--accd);margin:0 0 8px;font-size:15px}
@@ -111,7 +127,7 @@ h2.sec{font-size:clamp(26px,3vw,36px);margin-bottom:24px}
 <a href="onskelista/" class="v3"><span class="vi" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32"><rect x="5" y="13" width="22" height="14" rx="2.5" fill="currentColor"/><rect x="4" y="9" width="24" height="6" rx="2" fill="currentColor" opacity=".55"/><path d="M16 9v18" stroke="#fff" stroke-width="2.4"/><path d="M16 9c-2-5-8-5-7-1 1 2 7 1 7 1zm0 0c2-5 8-5 7-1-1 2-7 1-7 1z" fill="currentColor"/></svg></span><b>Startpaket och önskelista</b><span>Välj vagn och bil, få babyskydd och adapter som passar</span><em>Börja <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3l6 6-6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></em></a>
 </div>
 <div class="hsok"><label for="hemSok">Eller sök på en modell</label><div class="search"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="hemSok" type="search" placeholder="Till exempel Bugaboo Fox eller Pebble" autocomplete="off"></div><div id="hemRes" aria-live="polite"></div></div>
-<div class="trust"><div><b id="tV"></b>vagnmodeller</div><div><b id="tS"></b>babyskydd</div><div><b id="tR"></b>kontrollerade kombinationer</div></div>
+<div class="trust"><div><b id="tV">156</b>vagnmodeller</div><div><b id="tS">129</b>babyskydd</div><div><b id="tR">1961</b>kontrollerade kombinationer</div></div>
 </div>
 <svg class="art" viewBox="0 0 420 340" role="img" aria-label="Barnvagn med liggdel och sufflett och en grön bock">
 <ellipse cx="210" cy="322" rx="175" ry="12" fill="#0b2e2b"/>
@@ -317,7 +333,7 @@ details.also summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48
 <div class="tool-head band"><div class="wrap"><h1>Kolla om det passar</h1><p>Några få steg. Du kan alltid gå tillbaka och ändra.</p></div></div>
 <div class="band tool" style="padding-top:0"><div class="wrap"><div class="panel">
 <div class="toolbar"><button type="button" class="backbtn" id="backBtn" data-back="1"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="backTxt">Tillbaka</span></button><div class="steps" id="steps" aria-label="Steg"></div></div>
-<div id="stepbody"></div>
+<div id="stepbody"><p class="hint">Hämtar listorna…</p></div>
 </div><p class="src-note" style="margin-top:14px">Svaret bygger på tillverkarnas egna listor, med källan angiven. Det ersätter inte bruksanvisningen. Kontrollera alltid viktgränser och montering i manualen för vagn, adapter och babyskydd innan ni använder dem.</p><p class="share" style="margin-top:18px">Hellre bläddra? <a href="passar/">Se alla vagnar och babyskydd</a></p></div></div>
 </section>
 
@@ -407,7 +423,7 @@ details.also summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48
 <select id="sort" aria-label="Sortera"><option value="new">Nyast först</option><option value="cheap">Lägst pris</option><option value="dear">Högst pris</option><option value="end">Slutar snart</option></select>
 </div>
 <div class="tabs" id="tabs"></div>
-<div class="grid" id="grid"></div>
+<div class="grid" id="grid"><p class="hint">Hämtar annonser…</p></div>
 <div class="more"><button class="btn ghost" id="moreBtn" hidden>Visa fler</button></div>
 <p class="src-note" id="srcNote"></p>
 </div>
@@ -776,10 +792,11 @@ footer nav a{min-height:44px!important;display:inline-flex!important;align-items
 </style>
 <script>
 (async()=>{
-const D=await fetch('compat.json').then(r=>r.json());
-const LD=await fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
-const PROD=await fetch('produkter.json').then(r=>r.ok?r.json():{vagn:{},skydd:{}}).catch(()=>({vagn:{},skydd:{}}));
-const LST=await fetch('lankstatus.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+const hamta=(u,o,f)=>fetch(u,o).then(r=>r.ok?r.json():f).catch(()=>f);
+const nyast={cache:'no-cache'};
+// Allt hämtas samtidigt. Sidan syns redan, det här fyller på med svar och annonser.
+const [D,LD,PROD,LST,STAT]=await Promise.all([hamta('compat.json',nyast,null),hamta('data.json',nyast,null),hamta('produkter.json',nyast,{vagn:{},skydd:{}}),hamta('lankstatus.json',nyast,{}),hamta('statistik.json',nyast,null)]);
+if(!D){document.getElementById('stepbody').innerHTML='<p class="hint">Listorna gick inte att hämta. Ladda om sidan och försök igen.</p>';document.getElementById('grid').innerHTML='<p class="hint">Annonserna gick inte att hämta. Ladda om sidan.</p>';return}
 const TRASIG=(LST&&LST.trasiga)||{};
 // Modellnamn till sökord: "Stokke / Babyzen YOYO" -> "Babyzen YOYO", "(första generationen)" tas bort.
 const modellSok=n=>n.replace(/^Stokke \/ Babyzen /,'Babyzen ').replace(/ \/ .*$/,'').replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim();
@@ -873,7 +890,7 @@ function begagnat(f){const ls=((LD&&LD.listings)||[]).filter(f);const pr=ls.map(
 const RECALLS=/*RECALLS*/[["Baby-Safe 5Z2?$", "Britax Römer Baby-Safe 5Z och 5Z2", "Alla Baby-Safe 5Z och vissa 5Z2 tillverkade före 21 oktober 2023. Bärhandtaget kan lossna. Kontrollera tillverkningsdatum.", "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/kindersitze/kindersitztest/marken/britax-roemer/britax-roemer-baby-safe-5z2-plus-flex-base-5z-id-822/", "2023"], ["Baby-Safe Pro", "Britax Römer Baby-Safe Pro", "Vissa tillverkningsserier från 26 december 2025 till 30 september 2026. Selens spänne kan lossna eller gå sönder när babyskyddet sitter på basen i bakåtlutat läge. Kontrollera ert babyskydd på baby-safe-check.com.", "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-britax-romer-baby-safe-pro-infant-carrier-2611-0130", "2026-11"], ["(Pebble|Coral|Pearl|Pearl XL) Slide Pro \\+ [Ff]amily[Ff]ix Slide Pro|^Maxi-Cosi (Pebble|Coral) Slide Pro$", "Maxi-Cosi FamilyFix Slide Pro (ISOFIX-bas)", "Gäller basen FamilyFix Slide Pro med artikelnummer 8065057110, tillverkad 6 september 2025 till 24 mars 2026. Indikatorn kan visa grönt fast babyskyddet inte sitter fast. Sluta använda basen och kontakta Maxi-Cosi.", "https://www.gov.je/stayingsafe/consumerprotection/productsafety/Pages/ProductRecallDetails.aspx?RecallId=2806", "2026-05"], ["^Joolz Aer2$", "Joolz Aer2, babyskyddsadaptern", "Gäller adaptern till Aer2 (artikel 320400) med serienummer som börjar på NL311, såld juni 2025 till maj 2026. Adaptern kan låsa fel så att babyskyddet lossnar. Sluta använda adaptern och kontakta Joolz. Själva vagnen omfattas inte.", "https://www.gov.je/stayingsafe/consumerprotection/productsafety/Pages/ProductRecallDetails.aspx?RecallId=2811", "2026-05"], ["^Joolz Hub2$", "Joolz Hub2", "Batchnummer HUB2CH-016488 till HUB2CH-016687 (står på insidan av höger bakben). Framhjulen kan lossna. Sluta använda vagnen och kontakta Joolz.", "https://www.gov.je/stayingsafe/consumerprotection/productsafety/Pages/ProductRecallDetails.aspx?RecallId=2162", "2025-10"], ["^Stokke / Babyzen YOYO$", "Stokke YOYO3", "Gäller YOYO3 med serienummer som börjar på 142AA följt av ett nummer under 0062239 (står under vagnen). Parkeringsbromsen kan släppa. Kontrollera serienumret på recall.stokke.com/yoyo3.", "https://www.gov.je/stayingsafe/consumerprotection/productsafety/Pages/ProductRecallDetails.aspx?RecallId=1595", "2025-02"], ["^Bugaboo Dragonfly$", "Bugaboo Dragonfly", "Gäller vagnar köpta före juni 2023. Ryggstödet kan glida förbi sitt stopp om det fälls ned på fel sätt i läget vänd mot föräldern. Kontakta Bugaboos kundtjänst.", "https://www.gov.je/stayingsafe/consumerprotection/productsafety/Pages/ProductRecallDetails.aspx?RecallId=1553", "2025-01"], ["^Venicci Engo$", "Venicci Engo", "Batchnummer 230530, 230617, 230727, 230824, 231102 och 231104. En skruv kan lossna så att handtaget inte fungerar eller lossnar. Sluta använda babyskyddet och kontakta säljaren.", "https://www.gov.je/stayingsafe/consumerprotection/productsafety/Pages/ProductRecallDetails.aspx?RecallId=1411", "2024-10"], ["^Kinderkraft I-Care i-Size$", "Kinderkraft I-Care i-Size", "Batchnummer 23W17 till 23W46 (står på etiketten under babyskyddet). Bärhandtagets fäste kan lossna. Sluta använda babyskyddet och följ Kinderkrafts instruktioner för byte.", "https://www.gov.je/stayingsafe/consumerprotection/productsafety/Pages/ProductRecallDetails.aspx?RecallId=1295", "2024-07"], ["", "Avionaut Dock 2 (ISOFIX-bas)", "Batchnummer 1929/24, 5711/24, 6745/24 och 8234/24, sålda 24 april till 26 juni 2024. Stolen kan lossna från basen. Sluta använda basen och kontakta Avionaut.", "https://www.gov.je/stayingsafe/consumerprotection/productsafety/Pages/ProductRecallDetails.aspx?RecallId=1442", "2024-10"], ["^Axkid Core$", "Axkid Minikid Core", "Axkid har frivilligt återkallat vissa tillverkningsserier av Minikid Core. Stolen uppfyller lagkraven och får enligt Axkid användas tills ersättningen kommer. Registrera stolens ID hos Axkid för att se om er stol omfattas.", "https://axkid.com/axkid-news/axkid-initiates-voluntary-recall-of-minikid-core/", "2026-09"]]/*/RECALLS*/;
 const RECF=(m)=>RECALLS.filter(r=>r[0]&&m&&new RegExp(r[0]).test(m));
 const NOTES=/*NOTES*/[["YOYO", "YOYO", "Bara den Babyzen-märkta versionen passar YOYO. Den vanliga BeSafe-versionen har en annan anslutning."], ["Urban Glide 3 Double", "^(?!Swandoo)", "Adaptern är godkänd för barn upp till 9 kg. Höger sufflett ska tas av."], ["^Thule Urban Glide 3$", "^(?!Swandoo)", "Adaptern är godkänd för barn upp till 9 kg."], ["^Thule Urban Glide 3$", "Mico (30|NXT)", "Med det här babyskyddet måste vagnens sufflett tas av."], ["Donkey|Bee ", "^(?!Swandoo)", "Adaptern är godkänd för barn upp till 13 kg."], ["Donkey", "^(?!Swandoo)", "Gäller Mono och Duo. Donkey Twin behöver en annan adapter."], ["^Bugaboo Donkey 5$", "Otter", "Bugaboo listar Otter bara för Donkey 5 i Duo-läge."], ["Bee [356]", "^(?!Swandoo)", "Samma adapter passar alla Bee-generationer, men vilka babyskydd som passar skiljer sig mellan dem."], ["^Thule Sleek$", "^(?!Swandoo)", "Vi visar bara babyskydd som Thule listar för både första Sleek och Sleek 2. Adaptern sitter i huvudpositionen."], ["^Cybex Priam$", "^(?!Swandoo)", "Gäller Priam tillverkad före 2022. Priam 4 (2022 och senare) har en egen adapter för alla Cybex-babyskydd."], ["^Stokke Xplory X$", "^(?!Swandoo)", "Gäller Xplory X och äldre Xplory från serienummer 24770. Babyskydd från Stokke by BeSafe och Stokke by Nuna passar utan adapter."], ["^Joie Litetrax / Mytrax Pro$", "i-Snug", "Joie listar i-Snug 2, men en kund uppger att den inte passade. Prova gärna innan ni köper."], ["^Joie Litetrax / Mytrax Pro$", "^(?!Swandoo)", "Gäller Trax-vagnar från 2023."], ["UPPAbaby", "^(?!Swandoo)", "Listan kommer från UPPAbabys europeiska kundtjänst. Gäller Vista och Cruz från 2015, inte äldre."], ["^Nuna Mixx Next$", "^(?!Swandoo)", "Ringadaptern följer med Mixx Next. Äldre Mixx2 hade en annan adapter."], ["Easywalker", "^(?!Swandoo)", "Easywalker anger max 13 kg i babyskyddet när det sitter på vagnen."], ["Charm", "^(?!Swandoo)", "Adaptern är godkänd för barn upp till 13 kg."], ["Butterfly", "^(?!Swandoo)", "Gäller första Butterfly (2022). Butterfly 2 behöver en annan adapter."], ["Day5", "^(?!Swandoo)", "Gäller Day5. Day+, Day3 och äldre behöver en annan adapter."], ["Emmaljunga", "^(?!Swandoo)", "Passar bara Sento, NXT 3.0-serien, ALU S och ALU S AIR. Inte Edge, Mondial De Luxe, Duo S, Super Viking eller Viking."]]/*/NOTES*/.map(([vr,sr,t])=>[(v,s)=>(!vr||new RegExp(vr).test(v))&&(!sr||new RegExp(sr).test(s||'')),t]);
-let st={mode:'vagn',k:1,step:3,vb:'Bugaboo',v:'Bugaboo Fox',sb:'Maxi-Cosi',s:'Maxi-Cosi Pebble Plus'};
+let st={mode:'vagn',k:1,step:1,vb:null,v:null,sb:null,s:null};
 let harValt=false;try{harValt=!!localStorage.getItem('passar-det-2');Object.assign(st,JSON.parse(localStorage.getItem('passar-det-2')||'{}'))}catch(e){}
 if(!harValt&&(st.mode==='skydd'?st.k:st.step)===1){st.vb=null;st.sb=null}
 if(!V.includes(st.v)){st.v=null;st.step=1}
@@ -1079,9 +1096,10 @@ function raknaKalkyl(){
 }
 function goBack(){if(!hist.length){location.hash='hem';return}Object.assign(st,JSON.parse(hist.pop()));renderTool();window.scrollTo({top:0,behavior:'instant'})}
 // Tips om saknade vagnar och babyskydd. Exempeladress tills företaget har en egen e-post: byt bara här.
-const TIPS_EPOST='tips@example.com';
+const TIPS_EPOST=''; // fyll i adressen, så visas tipsrutan
 function tipBox(typ){
  const vagn=typ==='vagn';
+ if(!TIPS_EPOST)return '';
  return `<details class="tip"><summary>${vagn?'Saknas er vagn? Tipsa oss':'Saknas ert babyskydd? Tipsa oss'}</summary>
  <p>Vi visar bara kombinationer som tillverkaren eller en butik har bekräftat, och vi lägger till fler ${vagn?'vagnar':'babyskydd'} hela tiden. Skriv vilket ${vagn?'märke och modell ni har':'babyskydd ni har'}, så prioriterar vi det.</p>
  <div class="tipform"><label>Märke<input id="tip-marke-${typ}" autocomplete="off" placeholder="${vagn?'Till exempel Uppababy':'Till exempel Maxi-Cosi'}"></label>
@@ -1249,7 +1267,6 @@ $('flerList').addEventListener('click',e=>{if(e.target.closest('[data-allf]')){a
 visaKalla(src);
 // FLER-KALLOR slut
 const INGAR={vagn:['Liggdel','Sittdel','Sufflett','Regnskydd','Myggnät','Åkpåse','Mugghållare','Adapter till babyskydd'],skydd:['ISOFIX-bas','Nyföddinsats','Solskydd','Regnskydd','Bruksanvisning']};
-const STAT=await fetch('statistik.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
 const sajt=()=>location.origin+location.pathname.replace(/index\.html$/,'');
 const aterkallad=(typ,m)=>RECF(m);
 const lista=(xs,n=6)=>xs.slice(0,n).join(', ')+(xs.length>n?` och ${xs.length-n} till`:'');
@@ -1310,7 +1327,7 @@ function saljForm(e){
  if(kand)rad.push(`Kontrollerat på Oobilo: ${passar?'passformen bygger på tillverkarnas egna listor':'modellen finns i vår databas'}${rec.length?'':', och modellen finns inte bland återkallelserna vi bevakar'}. Se allt den passar ihop med: ${lank}`);
  rad.push([pris?`Pris: ${Number(pris).toLocaleString('sv-SE')} kr.`:'',ort?`Hämtas i ${ort}.`:'Hämtas i [ort].'].filter(Boolean).join(' '));
  t=rad.join('\n\n');
- trygg=!kand?`<div class="trygg varn"><b>Modellen finns inte i vår databas än</b><p class="hint" style="margin:6px 0 0">Vi kan inte visa vad den passar ihop med, så annonsen får ingen märkning. Tipsa oss gärna om modellen under Kolla passform.</p></div>`:`<div class="trygg ${rec.length?'varn':''}"><b>${rec.length?'Kontrollera tillverkningsdatum':'Kontrollerat på Oobilo'}</b><ul><li><span class="tk">✓</span>Modellen finns i vår databas</li>${passar?`<li><span class="tk">✓</span>Passform enligt tillverkarnas egna listor</li>`:''}<li>${rec.length?'<span class="tk n">!</span>Modellen har en återkallelse. Kontrollera tillverkningsdatum innan ni säljer.':'<span class="tk">✓</span>Ingen återkallelse bland dem vi bevakar'}</li></ul><small>Raden "Kontrollerat på Oobilo" och länken finns med i texten, så köparen kan se själv.</small></div>`;
+ trygg=!kand?`<div class="trygg varn"><b>Modellen finns inte i vår databas än</b><p class="hint" style="margin:6px 0 0">Vi kan inte visa vad den passar ihop med, så annonsen får ingen märkning.</p></div>`:`<div class="trygg ${rec.length?'varn':''}"><b>${rec.length?'Kontrollera tillverkningsdatum':'Kontrollerat på Oobilo'}</b><ul><li><span class="tk">✓</span>Modellen finns i vår databas</li>${passar?`<li><span class="tk">✓</span>Passform enligt tillverkarnas egna listor</li>`:''}<li>${rec.length?'<span class="tk n">!</span>Modellen har en återkallelse. Kontrollera tillverkningsdatum innan ni säljer.':'<span class="tk">✓</span>Ingen återkallelse bland dem vi bevakar'}</li></ul><small>Raden "Kontrollerat på Oobilo" och länken finns med i texten, så köparen kan se själv.</small></div>`;
  $('sellTrygg').innerHTML=trygg;
  $('sellRubrik').value=rub;$('sellText').value=t;
 }
@@ -1399,8 +1416,10 @@ function route(){
  window.scrollTo(0,0);
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-alt]');if(a){const[t,n]=a.dataset.alt.split('|');if(t==='skydd'){st.s=n;st.sb=brand(n)}else{st.v=n;st.vb=brand(n)}save();renderTool();window.scrollTo(0,0);return}const b=e.target.closest('[data-beg]');if(!b)return;const[t,n]=b.dataset.beg.split('|');ls.modell={t,n};ls.n=48;modellNy=true;if(location.hash==='#salj')route();else location.hash='salj'});
+window.removeEventListener('hashchange',visaTidigt);document.documentElement.removeAttribute('data-sida');
 window.addEventListener('hashchange',route);
 route();
+if($('hemSok').value)$('hemSok').dispatchEvent(new Event('input'));
 })();
 </script>
 <style id="design2027">
