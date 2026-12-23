@@ -2965,6 +2965,101 @@
    "egen_vikt": 4.4,
    "not": "13 kg är maxvikten för Drive N Care Base.",
    "kalla": "https://shop.hauck.de/en/products/drive-n-care-set"
+  },
+  "Venicci Tiago": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    87
+   ],
+   "vikt": 13,
+   "bak": [
+    40,
+    87
+   ],
+   "montering": "Venicci ISOFIX-bas 360°",
+   "godk": "i-Size, ECE R129/03",
+   "egen_vikt": 3.8,
+   "kalla": "https://venicci.co.uk/product/venicci-tiago-car-seat-black"
+  },
+  "Venicci Upline 2": {
+   "typ": "vagn",
+   "ram": 8.7,
+   "ihop": "64 × 60 × 29 cm (L × B × H), bara chassit",
+   "not": "Chassit väger 8,7 kg med hjul och 5,9 kg utan hjul.",
+   "kalla": "https://venicci.co.uk/product/upline-2-stone-beige-pram"
+  },
+  "ABC Design Viper 4": {
+   "typ": "vagn",
+   "vikt_vagn": 16.1,
+   "vikt_total": 15.4,
+   "barn_max": 22,
+   "alder": "sittdel 6–48 månader, från födseln med liggdel",
+   "ihop": "82 × 62 × 49 cm (L × B × H)",
+   "not": "16,1 kg med sittdel och 15,4 kg med liggdel. ABC Designs blogg anger hopfällt mått 90 × 63 × 48 cm. Varukorgen tar max 5 kg.",
+   "kalla": "https://www.abc-design.de/pl/diamond-edition/viper-4/"
+  },
+  "ABC Design Condor 4": {
+   "typ": "vagn",
+   "barn_max": 22,
+   "alder": "sittdel 6–48 månader, från födseln med liggdel",
+   "ihop": "83,5 × 59,5 × 38 cm (L × B × H)",
+   "not": "Det hopfällda måttet kommer från ABC Designs blogg.",
+   "kalla": "https://www.abc-design.de/media/34/41/c0/1714739193/1200151.pdf"
+  },
+  "Hartan Racer GTS": {
+   "typ": "vagn",
+   "ram": 10.8,
+   "ihop": "84 × 59 × 31 cm (L × B × H), bara chassit",
+   "not": "Sittdelen väger 4,9 kg och liggdelen 4,2 kg. Hopfälld sittdel: 78 × 40 × 24 cm.",
+   "kalla": "https://hartan.de/en/products/racer-gts-with-trend-folding-carrycot-2"
+  },
+  "Hauck Shop N Care": {
+   "typ": "vagn",
+   "vikt_vagn": 8.9,
+   "barn_max": 22,
+   "alder": "0–48 månader",
+   "not": "Hauck anger 8,9 kg på produktsidan och 8,5 kg på sidan för Trio-paketet. Varukorgen tar max 3 kg.",
+   "kalla": "https://www.hauck.de/en/products/shop-n-care"
+  },
+  "ABC Design Tulip": {
+   "typ": "babyskydd",
+   "lang": [
+    45,
+    85
+   ],
+   "vikt": 13,
+   "bak": [
+    45,
+    85
+   ],
+   "alder": "från födseln till ca 15 månader",
+   "montering": "ISOFIX-bas eller bilens trepunktsbälte",
+   "godk": "ECE R129 (i-Size)",
+   "egen_vikt": 3.95,
+   "matt": "64 × 44 × 59 cm (L × B × H)",
+   "kalla": "https://www.abc-design.com/en/car-seats/tulip-i-size"
+  },
+  "Hauck Atlantic Twin": {
+   "typ": "vagn",
+   "alder": "från födseln till 3 år",
+   "not": "Tvillingvagn. Hauck anger en total maxlast på 36 kg.",
+   "kalla": "https://www.hauck.de/en/products/atlantic-twin"
+  },
+  "Venicci Engo": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    87
+   ],
+   "bak": [
+    40,
+    87
+   ],
+   "montering": "Engo ISOFIX-bas",
+   "godk": "ECE R129 (i-Size)",
+   "not": "Engo-basen passar inte Cosmo, Ultralite eller i-Size Aerofix.",
+   "kalla": "https://www.venicci.co.uk/product/isofix-base-engo"
   }
  }
 }
