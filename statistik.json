@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-23T08:12:18+00:00",
- "aktiva_totalt": 1402,
- "avslutade_totalt": 735,
+ "uppdaterad": "2026-12-23T08:58:38+00:00",
+ "aktiva_totalt": 1401,
+ "avslutade_totalt": 736,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -196,15 +196,15 @@
    "median_dagar_till_salj": 3.7
   },
   "kategori:babyskydd": {
-   "aktiva_nu": 240,
+   "aktiva_nu": 239,
    "median_pris_aktiva": 500,
-   "antal_priser_aktiva": 240,
-   "avslutade": 133,
+   "antal_priser_aktiva": 239,
+   "avslutade": 134,
    "salda": 35,
    "andel_salda": 0.26,
    "median_slutpris": 750,
    "slutpriser_som_ar_minstvarden": 2,
-   "median_utropspris": 600,
+   "median_utropspris": 625,
    "median_dagar_till_salj": 2.7
   },
   "kategori:ovrigt": {
