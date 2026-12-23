@@ -83,9 +83,13 @@ LISTOR = [
     {"id": "easywalker-adapter", "bas": "Easywalker adapterlista", "marke": "Easywalker", "format": "inspektera", "typ": "bilbarnstol",
      "url": "https://cdn.shopify.com/s/files/1/0260/1749/7140/files/Car_seat_compatibility_EN_V06.pdf?v=1792508519"},
     # Nuna (nunababy.com / dl.nunababy.eu), samma upplägg som Joies listor
-    {"id": "nuna-pipa-next", "bas": "Nuna Base next (PIPA next)", "marke": "Nuna", "format": "joie",
+    # Nunas listor har ett avsnitt per sätt att fästa stolen. "avsnitt" säger vad varje avsnitt heter hos oss.
+    {"id": "nuna-pipa-next", "marke": "Nuna", "format": "joie",
+     "avsnitt": {"PIPA next base/No SIP": "Nuna PIPA next + PIPA next base", "PIPA next base/With SIP": "Nuna PIPA next + PIPA next base",
+                 "Belt fit": "Nuna PIPA next (med bilens bälte)", "BASE next": "Nuna Base next (PIPA next)"},
      "url": "https://nunababy.com/media/catalog/product/N/u/Nuna_PIPAnext_Fitting_List_FL_000034A_3222.pdf"},
-    {"id": "nuna-arra-next", "bas": "Nuna Base next (ARRA next)", "marke": "Nuna", "format": "joie",
+    {"id": "nuna-arra-next", "marke": "Nuna", "format": "joie",
+     "avsnitt": {"with ARRA base": "Nuna ARRA next + ARRA base", "with Base next": "Nuna Base next (ARRA next)"},
      "url": "https://nunababy.com/media/catalog/product/N/u/Nuna_ARRAnext_fitting_list_GL_de84.pdf"},
     {"id": "nuna-cari-next", "bas": "Nuna CARI next", "marke": "Nuna", "format": "joie", "typ": "bilbarnstol",
      "url": "https://dl.nunababy.eu/Instruction_Manual/GL/CARI-next/Nuna_CARInext_FitGuide_GL.pdf"},
@@ -94,52 +98,23 @@ LISTOR = [
     # Egna listor för babyskydd som inte står på basens vanliga lista.
     {"id": "joie-i-level-pro-encore", "bas": "Joie i-Base Encore (i-Level Pro)", "marke": "Joie", "format": "joie", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Level-Pro/Joie-signature-i-base-encore-fitting-list.pdf"},
     {"id": "joie-i-level-pro-lx-2", "bas": "Joie i-Base LX 2 (i-Level Pro)", "marke": "Joie", "format": "joie", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Level-Pro/Joie-signature-i-base-lx-2-fitting-list.pdf"},
-    {"id": "nuna-pipa-urbn", "bas": "Nuna PIPA urbn", "marke": "Nuna", "format": "joie", "url": "https://dl.nunababy.eu/Instruction_Manual/GL/Nuna_PIPAurbn_FitGuide.pdf"},
-    {"id": "nuna-arra-flex", "bas": "Nuna ARRA flex", "marke": "Nuna", "format": "joie", "url": "https://nunababy.com/media/catalog/product/F/L/FL_000105A_GL_ARRAflex_Fitting_List_3679.pdf"},
-    {"id": "uppababy-mesa-i-size", "bas": "UPPAbaby Mesa i-Size Base", "marke": "UPPAbaby", "format": "inspektera", "url": "https://uppababy.com/tw/wp-content/uploads/sites/20/2023/07/MESAiSIZE_CarFitList.pdf", "typ": "bilbarnstol"},
-    # PROB
-    {"id": "prob-i-Level-Recline-encore-signature", "bas": "prob-i-Level-Recline-encore-signature", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Level-Recline/Joie-signature-i-base-encore-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-i-Level-Recline-encore-carseat", "bas": "prob-i-Level-Recline-encore-carseat", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Level-Recline/Joie-carseat-i-base-encore-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-i-Level-Recline-lx-2-signature", "bas": "prob-i-Level-Recline-lx-2-signature", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Level-Recline/Joie-signature-i-base-lx-2-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-i-Level-Recline-lx-2-carseat", "bas": "prob-i-Level-Recline-lx-2-carseat", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Level-Recline/Joie-carseat-i-base-lx-2-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-i-Level-encore-signature", "bas": "prob-i-Level-encore-signature", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Level/Joie-signature-i-base-encore-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-i-Level-encore-carseat", "bas": "prob-i-Level-encore-carseat", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Level/Joie-carseat-i-base-encore-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-i-Level-lx-2-signature", "bas": "prob-i-Level-lx-2-signature", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Level/Joie-signature-i-base-lx-2-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-i-Level-lx-2-carseat", "bas": "prob-i-Level-lx-2-carseat", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Level/Joie-carseat-i-base-lx-2-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-Sprint-encore-signature", "bas": "prob-Sprint-encore-signature", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/Sprint/Joie-signature-i-base-encore-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-Sprint-encore-carseat", "bas": "prob-Sprint-encore-carseat", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/Sprint/Joie-carseat-i-base-encore-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-Sprint-lx-2-signature", "bas": "prob-Sprint-lx-2-signature", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/Sprint/Joie-signature-i-base-lx-2-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-Sprint-lx-2-carseat", "bas": "prob-Sprint-lx-2-carseat", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/Sprint/Joie-carseat-i-base-lx-2-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-calmi-R129-encore-signature", "bas": "prob-calmi-R129-encore-signature", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/calmi-R129/Joie-signature-i-base-encore-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-calmi-R129-encore-carseat", "bas": "prob-calmi-R129-encore-carseat", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/calmi-R129/Joie-carseat-i-base-encore-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-calmi-R129-lx-2-signature", "bas": "prob-calmi-R129-lx-2-signature", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/calmi-R129/Joie-signature-i-base-lx-2-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-calmi-R129-lx-2-carseat", "bas": "prob-calmi-R129-lx-2-carseat", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/calmi-R129/Joie-carseat-i-base-lx-2-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-Calmi-R129-encore-signature", "bas": "prob-Calmi-R129-encore-signature", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/Calmi-R129/Joie-signature-i-base-encore-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-Calmi-R129-encore-carseat", "bas": "prob-Calmi-R129-encore-carseat", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/Calmi-R129/Joie-carseat-i-base-encore-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-Calmi-R129-lx-2-signature", "bas": "prob-Calmi-R129-lx-2-signature", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/Calmi-R129/Joie-signature-i-base-lx-2-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-Calmi-R129-lx-2-carseat", "bas": "prob-Calmi-R129-lx-2-carseat", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/Calmi-R129/Joie-carseat-i-base-lx-2-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-i-Gemm-Recline-encore-signature", "bas": "prob-i-Gemm-Recline-encore-signature", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Gemm-Recline/Joie-signature-i-base-encore-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-i-Gemm-Recline-encore-carseat", "bas": "prob-i-Gemm-Recline-encore-carseat", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Gemm-Recline/Joie-carseat-i-base-encore-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-i-Gemm-Recline-lx-2-signature", "bas": "prob-i-Gemm-Recline-lx-2-signature", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Gemm-Recline/Joie-signature-i-base-lx-2-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-i-Gemm-Recline-lx-2-carseat", "bas": "prob-i-Gemm-Recline-lx-2-carseat", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Gemm-Recline/Joie-carseat-i-base-lx-2-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-i-Starter-encore-signature", "bas": "prob-i-Starter-encore-signature", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Starter/Joie-signature-i-base-encore-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-i-Starter-encore-carseat", "bas": "prob-i-Starter-encore-carseat", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Starter/Joie-carseat-i-base-encore-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-i-Starter-lx-2-signature", "bas": "prob-i-Starter-lx-2-signature", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Starter/Joie-signature-i-base-lx-2-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-i-Starter-lx-2-carseat", "bas": "prob-i-Starter-lx-2-carseat", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Starter/Joie-carseat-i-base-lx-2-fitting-list.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-man-istarter", "bas": "prob-man-istarter", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/i-Starter/Joie-signature-i-starter-instruction-manual.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-man-sprint", "bas": "prob-man-sprint", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/Sprint/Joie-signature-sprint-with-i-base-encore-instruction-manual.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-man-sprint2", "bas": "prob-man-sprint2", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/Sprint/Joie-signature-sprint-with-i-base-lx-2-instruction-manual.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-man-adapter", "bas": "prob-man-adapter", "marke": "Prob", "format": "inspektera", "url": "https://dl.joiebaby.com/Instruction_Manual/GL/Adapter/Joie-assessories-adapters-instruction-manual.pdf", "typ": "bilbarnstol"},
-    {"id": "prob-uppa-nu", "bas": "prob-uppa-nu", "marke": "Prob", "format": "inspektera", "url": "https://www.uppababy.nu/wp-content/uploads/2020/08/1018-MSB-CarFitList_V6.pdf", "typ": "bilbarnstol"},
-    # SLUT PROB
+    {"id": "nuna-pipa-urbn", "marke": "Nuna", "format": "joie",
+     "avsnitt": {"PIPA urbn - Belt - Fit": "Nuna PIPA urbn (med bilens bälte)", "PIPA urbn - Belt Fit": "Nuna PIPA urbn (med bilens bälte)",
+                 "PIPA urbn - ISOFIX": "Nuna PIPA urbn (Isofix i babyskyddet, ingen bas)"},
+     "url": "https://nunababy.com/media/catalog/product/Nuna_PIPAurbn_FitGuide_GL.pdf"},
+    {"id": "nuna-arra-flex", "marke": "Nuna", "format": "joie",
+     "avsnitt": {"ARRA flex - Belt Fit": "Nuna ARRA flex (med bilens bälte)", "ARRA flex on Base": "Nuna ARRA flex + Base next eller Base curv"},
+     "url": "https://nunababy.com/media/catalog/product/F/L/FL_000105A_GL_ARRAflex_Fitting_List_3679.pdf"},
 ]
 
 # Kända bilmärken, för att dela "Volkswagen Golf VII" i märke och modell. Längsta först.
-MARKEN = sorted("""Abarth|Aiways|Alfa Romeo|Alpine|Aston Martin|Audi|Bentley|BMW|BYD|Cadillac|Chevrolet|Chrysler|Citroën|Citroen|Cupra|Dacia|Daewoo|Daihatsu|Dodge|DS|DS Automobiles|Ferrari|Fiat|Fisker|Ford|Genesis|Honda|Hongqi|Hyundai|Infiniti|Isuzu|Jaguar|Jeep|Kia|Lada|Lamborghini|Lancia|Land Rover|Range Rover|Lexus|Lotus|Lucid|Lynk & Co|Maserati|Maxus|Mazda|Mercedes-Benz|Mercedes|MG|Mini|MINI|Mitsubishi|NIO|Nissan|Opel|Vauxhall|Peugeot|Polestar|Porsche|Renault|Rover|Saab|Seat|SEAT|Skoda|Škoda|Smart|smart|SsangYong|KGM|Subaru|Suzuki|Tesla|Toyota|VW|Volkswagen|Volvo|Xpeng|Zeekr|Leapmotor|Omoda|Jaecoo|Ora|GWM|Voyah|Lucid""".split("|"), key=len, reverse=True)
+MARKEN = sorted("""Aston|Land-Rover|Huyndai|Abarth|Aiways|Alfa Romeo|Alpine|Aston Martin|Audi|Bentley|BMW|BYD|Cadillac|Chevrolet|Chrysler|Citroën|Citroen|Cupra|Dacia|Daewoo|Daihatsu|Dodge|DS|DS Automobiles|Ferrari|Fiat|Fisker|Ford|Genesis|Honda|Hongqi|Hyundai|Infiniti|Isuzu|Jaguar|Jeep|Kia|Lada|Lamborghini|Lancia|Land Rover|Range Rover|Lexus|Lotus|Lucid|Lynk & Co|Maserati|Maxus|Mazda|Mercedes-Benz|Mercedes|MG|Mini|MINI|Mitsubishi|NIO|Nissan|Opel|Vauxhall|Peugeot|Polestar|Porsche|Renault|Rover|Saab|Seat|SEAT|Skoda|Škoda|Smart|smart|SsangYong|KGM|Subaru|Suzuki|Tesla|Toyota|VW|Volkswagen|Volvo|Xpeng|Zeekr|Leapmotor|Omoda|Jaecoo|Ora|GWM|Voyah|Lucid""".split("|"), key=len, reverse=True)
 NORM_MARKE = {"VW": "Volkswagen", "Citroen": "Citroën", "Mercedes": "Mercedes-Benz", "MINI": "Mini", "SEAT": "Seat",
               "Škoda": "Skoda", "smart": "Smart", "DS Automobiles": "DS", "Vauxhall": "Opel",
-              "Opel/Vauxhall": "Opel", "Landrover": "Land Rover", "CHERY": "Chery", "ZEEKR": "Zeekr",
+              "Opel/Vauxhall": "Opel", "Landrover": "Land Rover", "Land-Rover": "Land Rover", "Huyndai": "Hyundai", "Aston": "Aston Martin", "CHERY": "Chery", "ZEEKR": "Zeekr",
               "Saic Maxus": "Maxus"}
+
+JOIE_LX2_OVRIGA = "Joie i-Base LX 2 (övriga babyskydd)"
 
 AR = r"(?:19|20)\d\d"
 # En rad i Joies lista: "SB! C4 Picasso (2014>) • ! X ! XXX" eller "Golf VII (2012 - 2020) • • X • - - -"
@@ -160,7 +135,8 @@ def ar(text: str):
 def tolka_joie_rader(rader_text, marke=None, satt="isofix"):
     rader, okanda = [], []
     for rad in rader_text:
-        rad = rad.strip()
+        # Märket kan stå på samma rad som platsnumren: "Volkswagen 1 2 3 4 5 6 7".
+        rad = re.sub(r"\s*1 2 3 4 5 6 7\s*$", "", rad.strip()).strip(" /")
         if not rad:
             continue
         if rad.lower() in MARKE_LC:
@@ -182,6 +158,9 @@ def tolka_joie_rader(rader_text, marke=None, satt="isofix"):
             continue
         platser = [i + 1 for i, c in enumerate(symb[:7]) if c in "•●"]
         modell = m["modell"].strip()
+        # "Aston" och "Martin DB11" på två rader, och "Opel Crossland X" under rubriken Opel.
+        for borta in ([marke.split(" ")[-1]] if marke == "Aston Martin" else [marke] if marke else []):
+            modell = re.sub(rf"^/?{re.escape(borta)}\s+(?=\S)", "", modell)
         if not marke:
             okanda.append(rad)
             continue
@@ -190,9 +169,24 @@ def tolka_joie_rader(rader_text, marke=None, satt="isofix"):
     return rader, okanda, marke
 
 
+AVSNITT_RAD = re.compile(r"^(?:\d+\s*-\s*\d+\s*(?:cm)?\s*)?(?:(?:RF|FF|Rear\w*[- ]Facing|Forward\w*[- ]Facing)\b.*)?$", re.I)
+
+
+def avsnittsrubrik(halva) -> str:
+    """Rubriken för avsnittet: antingen lodrät text i kanten (Nuna) eller första raden (Joie: "FF with SIP")."""
+    lodrat = "".join(c["text"] for c in halva.chars if not c["upright"]).strip()
+    if lodrat:
+        return re.sub(r"\s+", " ", lodrat)
+    for rad in (halva.extract_text() or "").splitlines()[:4]:
+        rad = rad.strip()
+        if rad and re.search(r"[a-z]", rad, re.I) and AVSNITT_RAD.match(rad):
+            return rad
+    return ""
+
+
 def tolka_joie_pdf(pdf):
-    """Varje sida har två spalter. Läs vänster spalt, sedan höger, och följ märkesrubrikerna."""
-    alla, okanda, marke, satt = [], [], None, "isofix"
+    """Varje sida har två spalter. Läs vänster spalt, sedan höger, och följ märkes- och avsnittsrubrikerna."""
+    alla, okanda, marke, satt, avsnitt = [], [], None, "isofix", ""
     for sida in pdf.pages:
         hela = (sida.extract_text() or "").lower()
         for rubrik, s in AVSNITT.items():
@@ -200,11 +194,74 @@ def tolka_joie_pdf(pdf):
                 satt = s
         w = sida.width
         for x0, x1 in ((0, w / 2), (w / 2, w)):
-            text = sida.crop((x0, 0, x1, sida.height)).extract_text() or ""
-            r, o, marke = tolka_joie_rader(text.splitlines(), marke, satt)
+            halva = sida.crop((x0, 0, x1, sida.height))
+            ny = avsnittsrubrik(halva)
+            if ny and ny != avsnitt:
+                avsnitt, marke = ny, None if marke is None else marke
+            r, o, marke = tolka_joie_rader((halva.extract_text() or "").splitlines(), marke, satt)
+            for x in r:
+                x["avsnitt"] = avsnitt
             alla += r
             okanda += o
     return alla, okanda
+
+
+def dela_avsnitt(L: dict, rader: list) -> dict[str, list]:
+    """Nuna: varje avsnitt är ett eget sätt att fästa stolen. Okänd rubrik stoppar listan hellre än att gissa."""
+    ut: dict[str, list] = {}
+    for r in rader:
+        namn = [b for rubrik, b in L["avsnitt"].items() if r["avsnitt"].lower().startswith(rubrik.lower())]
+        if not namn:
+            raise ValueError(f"okänt avsnitt i {L['id']}: {r['avsnitt']!r}")
+        ut.setdefault(namn[0], []).append(r)
+    return {b: sla_ihop_sip(rs) for b, rs in ut.items()}
+
+
+def sla_ihop_sip(rader: list) -> list:
+    """Utfällbart sidoskydd (SIP): en plats som bara är godkänd utan utfällt skydd får det som anmärkning."""
+    per: dict = {}
+    for r in rader:
+        per.setdefault((r["marke"], r["modell"], r["fran"], r["till"], r["golvfack"]), {}).setdefault(
+            "med" if re.search(r"with\s*sip|(?<!no )\bsip", r["avsnitt"], re.I) and not re.search(r"no\s*sip", r["avsnitt"], re.I) else "utan", r)
+    ut = []
+    for d in per.values():
+        r = dict(d.get("utan") or d["med"])
+        if "utan" in d and "med" in d:
+            fler = sorted(set(d["utan"]["platser"]) | set(d["med"]["platser"]))
+            r["platser"] = sorted(set(d["utan"]["platser"]) & set(d["med"]["platser"]))
+            if fler and not r["platser"]:
+                r["platser"], r["anm"] = fler, ("bara med sidoskyddet infällt" if d["utan"]["platser"] else "bara med sidoskyddet utfällt")
+        ut.append(r)
+    return ut
+
+
+def riktning(avsnitt: str) -> str:
+    a = avsnitt.lower()
+    v = "bakåtvänd" if re.search(r"\brf\b|rear", a) else "framåtvänd" if re.search(r"\bff\b|forward", a) else ""
+    m = re.search(r"(\d+)\s*-\s*(\d+)", a)
+    return " ".join(x for x in (v, f"{m.group(1)}–{m.group(2)} cm" if m else "") if x)
+
+
+def stolrader(rader: list) -> list:
+    """Bilbarnstolar: håll isär bakåtvänt och framåtvänt, och slå ihop dem när samma platser gäller."""
+    per: dict = {}
+    for r in rader:
+        per.setdefault(riktning(r["avsnitt"]), []).append(r)
+    if set(per) <= {""}:
+        return rader
+    grupper: dict = {}
+    for rikt, rs in per.items():
+        for r in sla_ihop_sip(rs):
+            if not r["platser"]:
+                continue
+            anm = r.get("anm", "")
+            grupper.setdefault((r["marke"], r["modell"], r["fran"], r["till"], r["golvfack"], tuple(r["platser"]), anm), (r, []))[1].append(rikt)
+    ut = []
+    for (*_, anm), (r, rikt) in grupper.items():
+        r = dict(r)
+        r["anm"] = "; ".join(x for x in (", ".join(dict.fromkeys(x for x in rikt if x)), anm) if x)
+        ut.append(r)
+    return ut
 
 
 def tolka_besafe_pdf(pdf):
@@ -436,7 +493,16 @@ def main():
                 (UT / "ra" / f"{L['id']}.tabeller.json").write_text(json.dumps(
                     [t for p in pdf.pages[:6] for t in p.extract_tables()], ensure_ascii=False, indent=0), encoding="utf-8")
         (UT / "ra" / f"{L['id']}.txt").write_text(text, encoding="utf-8")
-        resultat["baser"][L["bas"]] = {"marke": L["marke"], "kalla": L["url"], "bilar": rader,
+        if L.get("avsnitt"):
+            try:
+                delar = dela_avsnitt(L, rader)
+            except ValueError as fel:
+                print("STOPP", fel)
+                continue
+        else:
+            delar = {L["bas"]: stolrader(rader) if L["format"] == "joie" and L.get("typ") == "bilbarnstol" else rader}
+        for bas, rs in delar.items():
+            resultat["baser"][bas] = {"marke": L["marke"], "kalla": L["url"], "bilar": rs,
                                       **({"typ": L["typ"]} if L.get("typ") else {})}
         print(f"{L['id']}: {len(rader)} bilar, {len(okanda)} rader utan känt märke")
         for o in okanda[:25]:
@@ -458,6 +524,17 @@ def main():
                 rader.append(rad)
         kompakt["baser"][bas] = {"marke": v["marke"], "kalla": v["kalla"], "bilar": rader,
                                  **({"typ": v["typ"]} if v.get("typ") else {})}
+    # Joies kompatibilitetstabell (nov 2026) säger att fler babyskydd passar i-Base LX 2 än de som står på bilistan.
+    # Joies två listor för LX 2 (vanliga och i-Level Pro) är lika rad för rad, så listan gäller basen. Vi skriver ut villkoret.
+    lx = kompakt["baser"].get("Joie i-Base LX 2")
+    if lx:
+        kompakt["baser"][JOIE_LX2_OVRIGA] = {**lx, "bilar": [
+            r[:6] + ["; ".join(x for x in (r[6] if len(r) > 6 else "", "Joies billista gäller basen, men nämner inte det här babyskyddet. Fråga butiken eller Joie") if x)]
+            for r in lx["bilar"]]}
+    # Go Beyond² fästs på Beyond Base enligt BeSafes bruksanvisning, så basens billista gäller även babyskyddet.
+    bb = kompakt["baser"].get("BeSafe Beyond² med Beyond Base")
+    if bb:
+        kompakt["baser"]["BeSafe Beyond Base"] = {k: v for k, v in bb.items() if k != "typ"}
     # Britax hämtas av scripts/hamta_britax.py till britax.json (samma kompakta format).
     bx = UT / "britax.json"
     if bx.exists():
