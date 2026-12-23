@@ -11,7 +11,7 @@ import sys
 
 ROT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROT / "scripts"))
-from bilformat import packa, packa_upp  # noqa: E402
+from bilformat import packa, packa_upp, rensa  # noqa: E402
 
 ALLA = ROT / "data" / "bilar_alla.json"
 ny = packa_upp(json.load(open(sys.argv[1], encoding="utf-8")))
@@ -36,6 +36,7 @@ OGILTIGA_MARKEN = {"Gerrys Car", "Sm"}
 for v in ny["baser"].values():
     if v.get("bilar"):
         v["bilar"] = [r for r in v["bilar"] if r[0] not in OGILTIGA_MARKEN]
+rensa(ny)
 ALLA.parent.mkdir(exist_ok=True)
 json.dump(packa(ny), open(ALLA, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 guide = dict(ny, baser={b: v for b, v in ny["baser"].items() if v.get("typ") != "bilbarnstol"})

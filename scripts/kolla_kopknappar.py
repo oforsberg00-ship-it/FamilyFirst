@@ -10,7 +10,7 @@ for r in D:
     if re.search(r'\.pdf|scene7\.com|support\.|/faq|storyblok|googleapis\.com|tradera\.com', u):
         continue
     if u not in ok: fel.append(('adapter', r['a'], u))
-for t in ('vagn', 'skydd', 'stol'):
+for t in ('vagn', 'skydd', 'stol', 'bas'):
     for n, p in P.get(t, {}).items():
         if p['u'] not in ok: fel.append((t, n, p['u']))
 for f in sorted(set(fel)): print('OKONTROLLERAD KÖPLÄNK:', *f)

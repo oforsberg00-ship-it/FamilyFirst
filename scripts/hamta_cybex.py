@@ -22,6 +22,7 @@ HDR = {"User-Agent": "Mozilla/5.0 (passar-det bilistor; kontakt via github.com/o
 STOLAR = {
     "CS_PL_Cloud_T_i-Size_EN": ("babyskydd", "Cybex Cloud T"),
     "CS_GO_Cloud_G_i-Size_EN": ("babyskydd", "Cybex Cloud G"),
+    "CS_GO_Base_G_EN": ("babyskydd", "Cybex Cloud G"),  # basens egna listor, vi tar bara Base G3 (se BARA)
     "cs-pl-cloud-s": ("babyskydd", None),
     "CS_PL_Sirona_T_i-Size_EN": ("bilbarnstol", None),
     "cs-go-sirona-g3": ("bilbarnstol", None),
@@ -30,6 +31,8 @@ STOLAR = {
     "cs-pl-anoris-s": ("bilbarnstol", None),
     "cs-go-pallas-g3": ("bilbarnstol", None),
 }
+# Cybex skriver på Base G3-sidan att basen passar Cloud G i-Size. Bilarna står på basens egen lista.
+BARA = {"CS_GO_Base_G_EN": {"Base G3"}}
 KALLA = "https://www.cybex-online.com/sv/se/bilbarnstolar/"
 NORM = {"VW": "Volkswagen", "Mercedes": "Mercedes-Benz", "KIA": "Kia", "CHERY": "Chery", "Ssang Yong": "SsangYong",
         "DS Automobiles": "DS", "ZEEKR": "Zeekr", "Lynk Co": "Lynk & Co", "Lucid Motors": "Lucid"}
@@ -59,6 +62,8 @@ def main():
     baser, skydd = {}, {}
     for kod, (typ, vart) in STOLAR.items():
         for k in hamta(f"compatibilities/{SPRAK}/{kod}") or []:
+            if kod in BARA and k["name"].strip() not in BARA[kod]:
+                continue
             namn = "Cybex " + k["name"].strip()
             post = {"marke": "Cybex", "kalla": KALLA, "bilar": []}
             if typ == "bilbarnstol":

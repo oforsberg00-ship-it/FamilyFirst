@@ -139,7 +139,7 @@ def alla_lankar() -> dict[str, dict]:
             continue
         typ = "köp adapter" if not r.get("k") else "källa"
         ut.setdefault(r["u"], {"typ": typ, "namn": r["a"] if typ != "källa" else f"källa för {r['v']}"})
-    for typ, ord_ in (("vagn", "vagn"), ("skydd", "babyskydd"), ("stol", "bilbarnstol")):
+    for typ, ord_ in (("vagn", "vagn"), ("skydd", "babyskydd"), ("stol", "bilbarnstol"), ("bas", "bas")):
         for namn, p in prod.get(typ, {}).items():
             ut.setdefault(p["u"], {"typ": "köp " + ord_, "namn": namn})
     return ut
