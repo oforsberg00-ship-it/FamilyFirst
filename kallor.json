@@ -1,0 +1,1784 @@
+{
+ "https://a.storyblok.com/f/137473/x/af7c868d0b/joolz-pos-car-seat-compatibility-overview-int.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Joolz Aer",
+  "fp": "pdf:a0e231a675822d022d9ef7456c52c4de3fe653edef79fc40af56f479c4a03705"
+ },
+ "https://axkid.com/app/uploads/1102567_rev-3_72102_Move.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Axkid Move",
+  "fp": "pdf:6d9fdb71159319e616d8c198dfc1c6d954eed26936a2e386473c4f7af680cdd3"
+ },
+ "https://axkid.com/axkid-news/axkid-initiates-voluntary-recall-of-minikid-core/": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Återkallelse: Axkid Minikid Core",
+  "fp": "txt:9d825e86d01806054acd2008641ce70a65e9da9726c6e126d98c3686d6d845e3:3"
+ },
+ "https://axkid.com/product/envirobaby/": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Axkid Envirobaby",
+  "fp": "txt:a0dc455847ea13e0fe6cea7e833b7d4c385fa7b8f8cd7e9a700bfd7de6142c16:19"
+ },
+ "https://axkid.com/product/minikid-4/": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Axkid Minikid 4",
+  "fp": "txt:5273698e0dccf4fdee5ccc65a02a0925c2ccabf2aec6d938c9be37da1c8d4916:24"
+ },
+ "https://axkid.com/sv/product/boostkid/": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Axkid Boostkid",
+  "fp": "txt:aef22b8c88dd42800e04d34135d996239002490b62b3aa0f5b96d2fff9dd0340:15"
+ },
+ "https://axkid.com/sv/product/gokid/": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Axkid Gokid",
+  "fp": "txt:9ae04a55396318919f45a0d21ed4ecab9d7a9f54432f3fdd1f2934b0911bc54d:24"
+ },
+ "https://axkid.com/sv/product/mate-2-isofix/": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Axkid Mate 2 ISOFIX",
+  "fp": "txt:bb8374380290b94609d834af43ac1ad8ce8eb645a60e9b79eddf51dab5ade95c:20"
+ },
+ "https://axkid.com/sv/product/minikid-4-max/": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Axkid Minikid 4 Max",
+  "fp": "txt:92d2d49d764baf005fa172c822ac6476bdbc76a26f3a5989ca77b9f41efad450:27"
+ },
+ "https://axkid.com/sv/product/minikid-4-pro/": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Axkid Minikid 4 Pro",
+  "fp": "txt:e344b0db90f7271da07569e37ee1a9171b2875020656cddabda2273851b6c42f:25"
+ },
+ "https://axkid.com/sv/product/movekid/": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Axkid Movekid",
+  "fp": "txt:7525dd2a544ee0e83d90ca4c73ed7954d6853fbdbcffb603e11952f0e308278b:20"
+ },
+ "https://axkid.com/sv/product/nextkid/": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Axkid Nextkid",
+  "fp": "txt:fa8c29257f176380b268045974137b8254fcc71491dc611767add6439b430074:17"
+ },
+ "https://axkid.com/sv/product/one-3/": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Axkid ONE 3",
+  "fp": "txt:3e572bb7532edfdab36a9b1f90561e62af233cd86997010d38316f0d474c8d87:28"
+ },
+ "https://axkid.com/sv/product/one-plus-3/": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Axkid ONE+ 3",
+  "fp": "txt:983e9249c9f8ccfc7c8ed369954ba0bb6a990679d6f7ba946b2dea1db0244bf6:28"
+ },
+ "https://axkid.com/sv/product/spinkid-2/": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Axkid Spinkid 2",
+  "fp": "txt:7b267e9a16caafc0f4befaa644ee6931f63a9b024e639c4bad1f70243eda565f:21"
+ },
+ "https://axkid.com/sv/product/spinkid/": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Axkid Spinkid",
+  "fp": "txt:2d9a6adfd0c9f9ff3ff8d16bd8d8afe16fd486229a113a8280a5127532c17e77:24"
+ },
+ "https://axkid.com/sv/product/up/": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Axkid Up",
+  "fp": "txt:b3fc6bb0a109bd31c7e9200647ad519a51cd18e0e23e068ece89604788671789:21"
+ },
+ "https://britax-roemer.com/car-seats/baby-car-seats/baby-safe-5z2/3054.html": {
+  "status": 0,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Britax Römer Baby-Safe 5Z2"
+ },
+ "https://cdn.shopify.com/s/files/1/0260/1749/7140/files/Car_seat_compatibility_EN_V06.pdf?v=1792508519": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Easywalker Rockey",
+  "fp": "pdf:aa2111c03f177f3feb5274cd2813cd426a52159539e7ef0556f1229b00014136"
+ },
+ "https://cdn.shopify.com/s/files/1/0653/9545/8315/files/car_seat_adapter_v1.2.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Emmaljunga NXT 3.0 / Sento",
+  "fp": "pdf:e93315135b40a2a31dade7c6331ec3daf8a874d04faa077250eab26bb6317f63"
+ },
+ "https://cybex-online.com/en-lv/car-seats/cloudq/21": {
+  "status": 404,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Cybex Cloud Q"
+ },
+ "https://de.silvercrossbaby.com/en/reef/": {
+  "status": 0,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Silver Cross Reef"
+ },
+ "https://dl.joiebaby.com/Instruction_Manual/GL/S2966_GEN_CompatibilityCharts_GL.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Joie Litetrax / Mytrax Pro",
+  "fp": "pdf:a69cae6dafdf2104ce0ff744537313edf4979ab7be2e92fbbb84059f04c0a7fb"
+ },
+ "https://dl.joiebaby.com/Instruction_Manual/GL/i-Gemm-2/Joie-carseat-i-gemm-2-instruction-manual.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie i-Gemm 2",
+  "fp": "pdf:f272bb1ca15f6c8e2758c122fef939e477ed8b52f7c8a2337c2c5b0d1836c476"
+ },
+ "https://dl.joiebaby.com/Instruction_Manual/GL/i-Gemm-3/Joie-carseat-i-gemm-3-instruction-manual-832C.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie i-Gemm 3",
+  "fp": "pdf:32150251a7e5fe3de7c05ef3e84b4a51180c108364381d2966bf4ae8527e6483"
+ },
+ "https://dl.joiebaby.com/Instruction_Manual/GL/i-Harbour/Joie-signature-i-harbour-with-i-base-manual.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Calmi R129",
+  "fp": "pdf:2ed12125094386b719940fd2c7ac3d89fc8076727f59921dda235dde10afef86"
+ },
+ "https://dl.joiebaby.com/Instruction_Manual/GL/i-Juva/Joie-carseat-i-juva-with-i-base-2-manual.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie i-Juva",
+  "fp": "pdf:9386fa0762b344f1d512a9d74df4ceaa4527cee07b8d35c5d1231c47257204ff"
+ },
+ "https://dl.joiebaby.com/Instruction_Manual/GL/i-Pivot-360/Joie-carseat-i-pivot-360-instruction-manual.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie i-Pivot 360",
+  "fp": "pdf:9a242405851412641bbf830d2c869cddfd014a8ba853e3784d466d268b853fb1"
+ },
+ "https://dl.joiebaby.com/Instruction_Manual/GL/i-Spin-360-Max/Joie-carseat-i-spin-360-Max-instruction-manual.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie i-Spin 360 Max",
+  "fp": "pdf:1badc2a6a9bd2e0f707fddf163e419d4daa85f68d0a9a59084e3ee8d5a4e17ad"
+ },
+ "https://dl.joiebaby.com/Instruction_Manual/GL/i-Spin-XL/Joie-signature-i-spin-xl-instruction-manual.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie i-Spin XL",
+  "fp": "pdf:b24726c7dc7a6fddfcb35f14cc178337b5a53b3032431db48bdf1b2a41bb4b64"
+ },
+ "https://easywalker.com/products/rockey-travel": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Easywalker Rockey",
+  "fp": "txt:f40c2f771daa7e63baeec3febe1b6ea0df0e14cee849088d5f4f9edbc9ef5f3b:9"
+ },
+ "https://easywalker.com/products/zoey": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Easywalker Zoey / Zoey GO",
+  "fp": "txt:30702c8670102acfeab55153560758d8af29d045d88d2da40cf9c4299bb3d3e8:11"
+ },
+ "https://emmaljunga.com/sv-se/products/carseat-adapter-double-sento": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Emmaljunga Double SENTO",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://emmaljunga.com/sv-se/products/chassis-double-sento": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Emmaljunga Double SENTO",
+  "fp": "txt:ed5789d8b0dc8c245fc6bca52661d1ec574a81a179c28a04ded07cc75359f54b:4"
+ },
+ "https://ensupport.nunababy.com/hc/en-us/articles/4409207230356-ARRA-next-Features": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Nuna Arra Next"
+ },
+ "https://glsupport.joiebaby.com/hc/en-us/articles/18345039449236-i-Harbour-manual-and-specifications": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie i-Harbour"
+ },
+ "https://glsupport.joiebaby.com/hc/en-us/articles/4408830144020": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Litetrax E"
+ },
+ "https://glsupport.joiebaby.com/hc/en-us/articles/4408893511444": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Evalite Duo"
+ },
+ "https://glsupport.joiebaby.com/hc/en-us/articles/4408894681108": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Gemm"
+ },
+ "https://glsupport.joiebaby.com/hc/en-us/articles/4408895088148": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Juva"
+ },
+ "https://glsupport.joiebaby.com/hc/en-us/articles/52078972137236": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Pact Pro"
+ },
+ "https://glsupport.joiebaby.com/hc/en-us/articles/52078973863572": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Versiti"
+ },
+ "https://glsupport.joiebaby.com/hc/en-us/articles/52078975217684": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Elara"
+ },
+ "https://glsupport.joiebaby.com/hc/en-us/articles/52078975899284": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Valora"
+ },
+ "https://glsupport.joiebaby.com/hc/en-us/articles/52078976226836": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Chrome 2"
+ },
+ "https://glsupport.joiebaby.com/hc/en-us/articles/52078976476948": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Versadrift"
+ },
+ "https://glsupport.joiebaby.com/hc/en-us/articles/52079014317204": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie i-Irvana"
+ },
+ "https://glsupport.joiebaby.com/hc/en-us/articles/52079017402004": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie i-Starter"
+ },
+ "https://glsupport.joiebaby.com/hc/en-us/articles/52079018402708": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Mydrift"
+ },
+ "https://glsupport.joiebaby.com/hc/en-us/articles/52079036995988": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Porto"
+ },
+ "https://glsupport.joiebaby.com/hc/en-us/articles/52755170293012": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie i-Soren 2"
+ },
+ "https://hartan.de/en/products/racer-gts-with-trend-folding-carrycot-2": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Hartan Racer GTS",
+  "fp": "txt:072501a9b55058bb34ed887f09f62df7d3ed44fe72f70b6e1de00d4f4276467d:13"
+ },
+ "https://images.maxi-cosi.co.uk/dorel-public-storage-prod/manuals/MC8052_CRS_Pebble360Pro_UM_LR.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Pebble 360 Pro",
+  "fp": "pdf:e6931378e301ef3101219f06f34008d6d21f4dc45d341b2aaa7d99ee2c50280f"
+ },
+ "https://images.maxi-cosi.com/dorel-public-storage-prod/manuals/MC8558_2020_maxicosi_carseat_Tinca_scenariomanual_014855802_LR.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Tinca",
+  "fp": "pdf:a7d61190690489a1566a55988585deec27988073bd69c6fadbd1a4e5921ea3c2"
+ },
+ "https://images.maxi-cosi.com/dorel-public-storage-prod/manuals/MC8604_2018_maxicosi_carseat_titan_pro_manual.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Titan Pro",
+  "fp": "pdf:6e26bdf56c80f446f023ef13525f7cbd0213277c27ecf67572d4f2e2d37daf4f"
+ },
+ "https://images.maxi-cosi.com/dorel-public-storage-prod/manuals/MC8797_2018_maxicosi_carseat_Pearl_Pro_i-Size_scenariomanual_014879606_LR.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Pearl Pro i-Size + 2wayFix",
+  "fp": "pdf:1680e025230bc21682aabe5c9661457fd121b461deadb41272822bfbe00f8433"
+ },
+ "https://images.maxi-cosi.com/dorel-public-storage-prod/manuals/MC8823_carseat_citi_014882317_manual_2016.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Citi",
+  "fp": "pdf:d4087d2168b1278bb13f15f7fe59af0ddaef00e2b155796fe69fc43af8b15d17"
+ },
+ "https://joiebaby.com/en/i-spin-360-spinning-baby-car-seat": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie i-Spin 360",
+  "fp": "txt:fd1e9a3ed6c46d25b3945b2d816bdf6b4513fac0c38d307055baeaaa50d1f08b:11"
+ },
+ "https://joiebaby.com/eu/carseats/accessories/trax-adapters": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Joie Litetrax / Mytrax Pro",
+  "fp": "txt:fc0129a131bd1629f6534328032fb27361349a6ce0b46865b4b44538b5c080e1:4"
+ },
+ "https://joiebaby.com/eu/i-spin-multiway-spinning-car-seat": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie i-Spin Multiway",
+  "fp": "txt:be424c8f56d802e64141bbe0422c42e88b18a9bd1360743caee1e8aaebca4bfc:15"
+ },
+ "https://joiebaby.com/my/signature-finiti-4in1-pushchair": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Finiti",
+  "fp": "txt:05168d53cb9cd396216c6a416fbe7dece9f917cf15c3bd4fcb9d350ed018e32f:5"
+ },
+ "https://joiebaby.com/se/chrome-pram": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Chrome",
+  "fp": "txt:a283a54e0999ad6da57dd1351e12fcf68d106a046650e800b26bf640327f09a0:5"
+ },
+ "https://joiebaby.com/se/i-level-car-seat": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie i-Level",
+  "fp": "txt:530771bf2e68ff7e051f1379da9f370c33822ae48fd621ffe2439f56c7d285c5:10"
+ },
+ "https://joiebaby.com/se/i-spin-safe-spinning-baby-car-seat": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie i-Spin Safe",
+  "fp": "txt:369c28488f2febadd8cca5a3f67cdca13016c1b59a4ef67872f998bf672ff463:9"
+ },
+ "https://joiebaby.com/se/litetrax-3-stroller": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Litetrax 3",
+  "fp": "txt:b10c1c412dd5295703714b1da378bf68d668201de4d60357cba253f08b4cb204:5"
+ },
+ "https://joiebaby.com/se/litetrax-pro-air-stroller": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Litetrax Pro Air",
+  "fp": "txt:8155c540a41da072ada1a4fef3e69fff5a3719b483f8590267725f2aad504f19:4"
+ },
+ "https://joiebaby.com/se/litetrax-s-stroller": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Litetrax S",
+  "fp": "txt:cdfa126b4b64067f22e9d24c95bdaaba8535b6f083adc3109ad7cabfe582fd42:4"
+ },
+ "https://joiebaby.com/se/mirus-reversible-pushbar-stroller": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Mirus",
+  "fp": "txt:529a82f96331543fcc92cdd7917053d1bc81f202fd966fbd4a5efb12065767de:6"
+ },
+ "https://joiebaby.com/se/muze-lx-stroller": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Muze LX / i-Muze LX",
+  "fp": "txt:e64b64aa1e599c0950fd4f78d4623b0285dab29120d9da4f5c6e0d8a80d2bbf3:6"
+ },
+ "https://joiebaby.com/se/signature-i-harbour-pro-spinning-car-seat": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie i-Harbour Pro",
+  "fp": "txt:0f169e4a367e9a2c297a05574f810c3c471f36e10a7ac82e23c4cf7463880187:13"
+ },
+ "https://joiebaby.com/se/signature-i-jemini-i-size-car-seat": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie i-Jemini",
+  "fp": "txt:0a1809d0c7f4b789c952db622aa05fc20cf672708208726761320050b1622d91:8"
+ },
+ "https://joiebaby.com/se/signature-i-plenti-toddler-car-seat": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie i-Plenti",
+  "fp": "txt:966fc4c2ef3d666f77e8c3b3e7aeeb295fb253a35810591d23e07d3c1406617a:13"
+ },
+ "https://joiebaby.com/se/signature-parcel-lx-lightweight-stroller": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Parcel LX",
+  "fp": "txt:18a61794f3ef801c848209b166c07129d146e59ae4eed675e393d4fa4c83b5c8:5"
+ },
+ "https://joiebaby.com/se/signature-parcel-pop-lightweight-travel-stroller": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Parcel Pop",
+  "fp": "txt:0cd209aa2dfe720c7348f86ddc1d49ca24ed7ca5a1a728251dafe0c9b76f2ca0:8"
+ },
+ "https://joiebaby.com/se/signature-sprint-integrated-isofix-baby-car-seat": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Sprint",
+  "fp": "txt:74bd410b39d892e2cae2bf64548fed77aa99cac2579b7ed008ec51023ea96536:10"
+ },
+ "https://joiebaby.com/se/signature-vinca-multi-mode-pram": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Vinca",
+  "fp": "txt:32dfd6387ee0c70d9b7c9597138324605c0dd0505a0ad22ef3a4fe0a3e28c873:7"
+ },
+ "https://joiebaby.com/se/spin-360-gti-spinning-baby-car-seat": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie spin 360 GTi",
+  "fp": "txt:ee75f1cb741c646c6b6b480f5c57d97eb2408f37cf96acfd4fab632d47b926ab:9"
+ },
+ "https://joiebaby.com/se/tourist-lightweight-pushchair": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Tourist",
+  "fp": "txt:ea6268d7d4ddbc6b5c0031dac69c1050f4877d0a04c07160b490a454420a0e35:6"
+ },
+ "https://joiebaby.com/se/versatrax-4in1-multimode-pram": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Versatrax",
+  "fp": "txt:4072f2cb18b15a2d2a099257ac4a2cd72edca749a137a862b3591aaa0b419457:5"
+ },
+ "https://joiebaby.com/se/versatrax-e-trio-multimode-pram": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Versatrax E",
+  "fp": "txt:e6f045bbb8117b1c03b2a89f19a8cb2ac422504c6852a4a56576a6dbcfbff139:11"
+ },
+ "https://joiebaby.com/sg/litetrax-4-stroller": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Litetrax 4",
+  "fp": "txt:5ea22d25f13ad7bcd891b877f0cde05aeaf5c2ef4c014417748621ad41dc9fe5:8"
+ },
+ "https://joiebaby.com/uk/elin-compact-stroller": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Elin",
+  "fp": "txt:6bbdfb9e6c68bd3fe3c084a8096e54cc787f2a2662acb27451fa2701f0748954:5"
+ },
+ "https://joiebaby.com/uk/i-spin-360-compact-spinning-car-seat": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie i-Spin 360 Compact",
+  "fp": "txt:974168cb1c0afd2df4a59c94d34fc41e4207272068d6ec94041892c3f969262c:13"
+ },
+ "https://joiebaby.com/uk/pact-flex-lightweight-stroller": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Pact Flex",
+  "fp": "txt:deb7ae453ebc7ed739a3869fb826372f3fd4b30f0adef22060424437f74d0ce0:5"
+ },
+ "https://joiebaby.com/uk/signature-parcel-lightweight-pushchair": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joie Parcel",
+  "fp": "txt:36a71201cabc51a685e7eca39e87c15049c47dc03cfcac0790e3c15b6679b84d:6"
+ },
+ "https://kiddy.com/en/products/evoluna-i-size-2/": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Kiddy Evoluna i-Size2",
+  "fp": "txt:bd14e4c3700208153a4090f68ef5098392241dbe50af8ac42deca55b26dbdcc9:23"
+ },
+ "https://kiddy.com/en/products/evolution-pro-2/": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Kiddy Evolution Pro2",
+  "fp": "txt:3dfe5ac6db6369f87c4e84fa2a6def346907d60ee17f3e75c717007b57ca55b8:23"
+ },
+ "https://kinderkraft.com/en-gb/products/adapters-apino": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Kinderkraft Apino",
+  "fp": "txt:2c0c7e1a25af7e36ecbe9c9defc6b36c30314f74e1b1e67fe00fa82f6575f26b:8"
+ },
+ "https://kinderkraft.com/en-gb/products/apino": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Kinderkraft Apino",
+  "fp": "txt:e0fbc915fffa17c841067e8c3aa5e815dd83424190ceba24a67e9ad0c7cfae50:18"
+ },
+ "https://kinderkraft.com/en-gb/products/mink-pro-i-size-mink-fx?color=gray": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Kinderkraft Mink Pro i-Size",
+  "fp": "txt:63f94f7c55e73fabfece3661eb11a510f2f35825edac59e2a3d4283a49005349:13"
+ },
+ "https://kinderkraft.com/en-gb/products/mitzy-adapters": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Kinderkraft Mitzy",
+  "fp": "txt:a01dff08dd0169e41b3a43ff9a7e405a9539df71ed089f8552387de0b5bacc0a:10"
+ },
+ "https://kinderkraft.com/fr/mink-isofix": {
+  "status": 404,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Kinderkraft Mink"
+ },
+ "https://kinderkraft.com/nl-nl/products/i-care-i-size": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Kinderkraft I-Care i-Size",
+  "fp": "txt:2fa30fa0ee3c1b49227e493185736303648b7f9f591bf9d999e64b9889dbe653:18"
+ },
+ "https://kinderkraft.pl/media/wysiwyg/manual/Kinderkraft-COMFORT-UP-I-SIZE-manual-PL.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Kinderkraft Comfort Up i-Size",
+  "fp": "pdf:f9b50a8632ece5b84728f56949f3d3946261188b87edced85e857fcd4e688724"
+ },
+ "https://kinderkraft.pl/media/wysiwyg/manual/Kinderkraft-I-FIX-manual-PL.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Kinderkraft I-Fix i-Size",
+  "fp": "pdf:16858216b2568189d143eedb0df1e978bdeddd728c7de871d689ab1fef681543"
+ },
+ "https://kinderkraft.pl/media/wysiwyg/manual/Kinderkraft-I-LITE-I-SIZE-manual-PL.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Kinderkraft I-Lite",
+  "fp": "pdf:8b6c8b5f435a1ee737361dbf301f0f2516141e25729d35eec7f91ddf02dc6cb5"
+ },
+ "https://kinderkraft.pl/media/wysiwyg/manual/Kinderkraft-JUNIOR-FIX-I-SIZE-manual-PL.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Kinderkraft Junior Fix 2 i-Size",
+  "fp": "pdf:aad8fb88690a2b78e63c0d6ab7e30994525233373b489168183f72e187f612fa"
+ },
+ "https://kinderkraft.pl/media/wysiwyg/manual/Kinderkraft-SAFETY-FIX-2-I-SIZE-manual-PL.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Kinderkraft Safety Fix 2 i-Size",
+  "fp": "pdf:7ad4ac1ca98b85c84d223b5559e3ff0c8ae5cb094f59483bcfa88d584c1ce712"
+ },
+ "https://kinderkraft.pl/media/wysiwyg/manual/Kinderkraft-XPEDITION-2-I-SIZE-manual-EN.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Kinderkraft Xpedition 2 i-Size",
+  "fp": "pdf:62ca73f97c4190f52a2b8e5f18725c47de3224535ba31444e9d01af023af929f"
+ },
+ "https://kinderkraft.pl/produkty/xpedition-3-i-size": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Kinderkraft Xpedition 3 i-Size",
+  "fp": "txt:5bc31dece0a222655c2729cc400b00f2bdc483a8229bfa431cb30b8aa26adb76:32"
+ },
+ "https://maxi-cosi.co.uk/sale-2025/titan-s-i-size?bvstate=pg%3A2%2Fct%3Ar&color_swatch_id=5972": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Titan S i-Size",
+  "fp": "txt:0e94a57bcbd95a8b2b789a4592eb7f18d88349f91ed53b18eaf2bfe4414fa2f7:12"
+ },
+ "https://mios.cybex-online.com/en-gb/strollers/beezy": {
+  "status": 0,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Cybex Beezy"
+ },
+ "https://mios.cybex-online.com/en-lv/car-seats/atonq": {
+  "status": 0,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Cybex Aton Q"
+ },
+ "https://nunababy.com/en/swiv-pushchair": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Nuna Swiv",
+  "fp": "txt:5a2b9ba193381e2fabd1df41f1ae6f7fc78d54e160bf2a900f3489bdb272b041:7"
+ },
+ "https://nunababy.eu/en/arra-baby-car-seat": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Nuna Arra",
+  "fp": "txt:9d481b461d5f76505b5645db605f8167a9613cd71a33234e276c705b26b82029:5"
+ },
+ "https://nunababy.eu/en/arra-flex-infant-car-seat": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Nuna Arra Flex",
+  "fp": "txt:b833b11177d8d7d4cbb3621746e5b13f6bf8cbacf8694d20c13883578cae64c5:8"
+ },
+ "https://nunababy.eu/en/cari-next-car-seat": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Nuna CARI next",
+  "fp": "txt:6b6c3065de5eb690f252127a6f9479de22ce831e93c9b62d07bb538c7971f8b8:8"
+ },
+ "https://nunababy.eu/en/mixx-ring-adaptor": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Nuna Mixx Next",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://nunababy.eu/en/pipa-next-infant-car-seat-next-system": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Nuna Pipa Next",
+  "fp": "txt:7f2fc34138931fa2b5755985fa45d389e4fb7475d17cc07f64951903e736fdbd:6"
+ },
+ "https://nunababy.eu/en/pipa-urbn-baseless-infant-car-seat": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Nuna Pipa urbn",
+  "fp": "txt:6163fe42bfafe033635c8466eea1ac2c6bf070c88a27afdb9d2dd1b4b72f6674:5"
+ },
+ "https://nunababy.eu/en/swiv-pushchair": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Nuna Swiv",
+  "fp": "txt:5a2b9ba193381e2fabd1df41f1ae6f7fc78d54e160bf2a900f3489bdb272b041:7"
+ },
+ "https://nunababy.eu/en/triv-next-lightweight-pushchair": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Nuna Triv next",
+  "fp": "txt:9b216f052cf1b84bc8c679dd8feefa78496d55ff85da55a4008b0f722af42718:4"
+ },
+ "https://nunababy.eu/uk/car-seats/pipa-lite-infant-car-seat": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Nuna Pipa Lite",
+  "fp": "txt:152a605b62b9efaddfd00ec910611e43b1c239dca93d9c6178fb44f7472239aa:6"
+ },
+ "https://s7d1.scene7.com/is/content/NewellBrands/bbj-compatibility-chart-emea-pre-2019_v2pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Baby Jogger City Mini (före 2019)",
+  "fp": "pdf:7a552f6248469e56bc83f721c9c2d1765c54ed91d66dbebe1f15571b781babd7"
+ },
+ "https://s7d1.scene7.com/is/content/NewellBrands/dc-28358-bbj-compatibility-chart-2023-emea-v3pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Baby Jogger City Sights",
+  "fp": "pdf:be10a979e1ad6e0032fb70c6248f481b383a7390243e3064a56fc6e47a85e7e5"
+ },
+ "https://service.joolz.com/s/article/CanIbringmyJoolzAeralongascabinluggage634b038746320?language=en_US": {
+  "status": 0,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joolz Aer"
+ },
+ "https://shop.hauck.de/en/products/drive-n-care-set": {
+  "status": 0,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Hauck Drive N Care"
+ },
+ "https://silvercrossbaby.com/products/dunereef-universal-car-seat-adaptors": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Silver Cross Reef",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://storage.googleapis.com/dorel-public-storage-prod/maxicosi/2026-11/STR_CompatibilityOverview_October_2026_SE.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Maxi-Cosi Fame Cabin",
+  "fp": "pdf:28a96ccd7ca51aabf5051a66920281296d53ac9cba12c75077a29f9a238c9348"
+ },
+ "https://support.stokke.com/hc/en-us/articles/44573473038737-General-info-Stokke-Xplory": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Stokke Xplory X"
+ },
+ "https://support.stokke.com/hc/en-us/articles/44630770312337-General-info-Stokke-YOYO": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Stokke / Babyzen YOYO"
+ },
+ "https://support.stokke.com/hc/en-us/articles/45371116881041-Versions-compatibility-Stokke-YOYO": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Stokke YOYO 5"
+ },
+ "https://support.stokke.com/hc/en-us/articles/46411591067153-Versions-compatibility-Stokke-iZi-Go-series-by-BeSafe": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Stokke Crusi"
+ },
+ "https://support.uppababy.com/hc/en-gb/articles/115009714928-What-infant-car-seat-adapters-are-available-for-the-Vista": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: UPPAbaby Vista / Cruz"
+ },
+ "https://support.uppababy.com/hc/en-gb/articles/360002755994-What-infant-car-seat-adapters-are-available-for-the-MINU": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: UPPAbaby Minu"
+ },
+ "https://swandoo.com/pages/stroller-compatibility-checker": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: ABC Design Condor 4",
+  "fp": "txt:6e9b2fdb6c2583c7dcfc2ce377b60607fbe793a35ef65f9f857d944e900d8e1c:8"
+ },
+ "https://swandoo.com/products/albert": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Swandoo Albert",
+  "fp": "txt:bf6cdf7f2e9bf8a7a9d0e1b269a7cc615a51f4a0ca79f3b024c2718c8d6e4d73:17"
+ },
+ "https://swandoo.com/products/charlie": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Swandoo Charlie",
+  "fp": "txt:3b26d93841e3aa0a7faea6867f21a1697f1b16e300e3453ed7ee41193c4917d8:17"
+ },
+ "https://swandoo.com/products/marie-5": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Swandoo Marie",
+  "fp": "txt:9269bed240c165c392598a6ffef9378a86d99e2ceadbf9dd842267a61ee61955:14"
+ },
+ "https://venicci.co.uk/product/adapters-tinum": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Venicci Tinum 2.0 / Tinum Edge / Claro",
+  "fp": "txt:8a3215765ef853a76cf186dedaa1163708a3d0fe8bcf6a81658a168dc260f0d2:1"
+ },
+ "https://venicci.co.uk/product/adapters-tinum-upline": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Venicci Upline",
+  "fp": "txt:8a3215765ef853a76cf186dedaa1163708a3d0fe8bcf6a81658a168dc260f0d2:1"
+ },
+ "https://venicci.co.uk/product/upline-2-car-seat-adapters": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Venicci Upline 2",
+  "fp": "txt:8a3215765ef853a76cf186dedaa1163708a3d0fe8bcf6a81658a168dc260f0d2:1"
+ },
+ "https://venicci.co.uk/product/upline-2-stone-beige-pram": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Venicci Upline 2",
+  "fp": "txt:f1d864274c6bb3754fe5c39e837e220655bdc9fc014d022da2c44ccad1ebc5bf:16"
+ },
+ "https://venicci.co.uk/product/venicci-tiago-car-seat-black": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Venicci Tiago",
+  "fp": "txt:dc74c8886d14dd1d029752663c3acb90cfceaa3886d52b77b38355ac86cc4913:4"
+ },
+ "https://www.abc-design.com/en/car-seats/tulip-i-size": {
+  "status": 404,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: ABC Design Tulip"
+ },
+ "https://www.abc-design.de/en/infant-car-seat-adapter-samba-salsa-4-air-zoom": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: ABC Design Salsa / Samba / Zoom",
+  "fp": "txt:a7a25fc1e508be3aa5dcf90e1573fdd5f32de7b6fbd719b0d0f44de118f92157:8"
+ },
+ "https://www.abc-design.de/media/34/41/c0/1714739193/1200151.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: ABC Design Condor 4",
+  "fp": "pdf:1e5df9037c4842a541371c8e828afd0c8a816f20c20da5afe60d283d0faeb1ef"
+ },
+ "https://www.abc-design.de/pl/diamond-edition/viper-4/": {
+  "status": 404,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: ABC Design Viper 4"
+ },
+ "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/kindersitze/kindersitztest/marken/britax-roemer/britax-roemer-baby-safe-5z2-plus-flex-base-5z-id-822/": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Återkallelse: Britax Römer Baby-Safe 5Z och 5Z2",
+  "fp": "txt:0d52da8559f716238bc61b38e29cfed831640debcbc45e24a73a80732e13062f:6"
+ },
+ "https://www.babyjogger.eu/en/stroller/all-terrain/city-elite-2": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Baby Jogger City Elite 2",
+  "fp": "txt:5558c63e2181c9cd01b51a209f5c700740dd05de18d284b28e664cebdb9f360a:6"
+ },
+ "https://www.babyjogger.eu/en/stroller/all-terrain/city-mini-gt2-double": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Baby Jogger City Mini GT2 Double",
+  "fp": "txt:761f6737e42c2b43c4a1d39e1098c2d7903bd7472841acf0d921badfdb2c9444:7"
+ },
+ "https://www.babyjogger.eu/en/stroller/all-terrain/city-mini-gt2/opulent-black": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Baby Jogger City Mini GT2",
+  "fp": "txt:1bc451b8f6412420f3588d5690b27495626f003f40613f53feb5baee8011879b:6"
+ },
+ "https://www.babyjogger.eu/en/stroller/compact-modular/city-sights": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Baby Jogger City Sights",
+  "fp": "txt:3da56c068e5024112abd2f497d0b068a0bf131f21d5c030cff6aa46caff671c4:5"
+ },
+ "https://www.babyjogger.eu/en/stroller/grows-with-your-family/city-select-2": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Baby Jogger City Select 2",
+  "fp": "txt:0304c248d06ca0364c372d4c397879488416d99304cdfc22ec65ed85eb10e8ba:6"
+ },
+ "https://www.besafe.com/492519/globalassets/inriverimages/commerce-besafe/besafe_izi_go_modular_x1_quick_guide_2020_01_31-web-manual-602.pdf": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: BeSafe iZi Go Modular X1"
+ },
+ "https://www.besafe.com/4a44a4/globalassets/inriverimages/commerce-besafe/user-manual-besafe-izi-go-modular_2024-03-12-manual-601.pdf.pdf": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: BeSafe iZi Go Modular"
+ },
+ "https://www.besafe.com/4a44f0/globalassets/inriverimages/commerce-besafe/besafe_izi_twist_b_user_manual-2024_01_29-manual-601.pdf": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: BeSafe iZi Twist B och iZi Turn B i-Size"
+ },
+ "https://www.besafe.com/gb/car-seats/baby-seats/besafe-izi-go-modular-i-size/": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: BeSafe iZi Go Modular i-Size"
+ },
+ "https://www.besafe.com/gb/car-seats/baby-seats/besafe-izi-go-modular-x2-i-size/": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: BeSafe iZi Go Modular X2"
+ },
+ "https://www.besafe.com/gb/car-seats/toddler-seats/besafe-beyond-2/": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: BeSafe Beyond² med Beyond Base"
+ },
+ "https://www.besafe.com/sv/bilstolar/": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: BeSafe Stretch² och Stretch B"
+ },
+ "https://www.britax-roemer.com/baby-safe-2-i-size/3011.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Britax Römer Baby-Safe 2 i-Size"
+ },
+ "https://www.britax-roemer.com/baby-safe-5z/2000036979.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Britax Römer Baby-Safe 5Z"
+ },
+ "https://www.britax-roemer.com/baby-safe-i-size/3005.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Britax Römer Baby-Safe i-Size"
+ },
+ "https://www.britax-roemer.com/car-seats/baby-car-seats/baby-safe-core/2071.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Britax Römer Baby-Safe Core"
+ },
+ "https://www.britax-roemer.com/car-seats/baby-car-seats/baby-safe-pro/2073.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Britax Römer Baby-Safe Pro"
+ },
+ "https://www.britax-roemer.com/car-seats/toddler/dualfix-5z/3047.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Britax Römer Dualfix 5Z"
+ },
+ "https://www.britax-roemer.com/car-seats/toddler/dualfix-m-plus/9234.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Britax Römer Dualfix M Plus"
+ },
+ "https://www.britax-roemer.com/car-seats/toddler/dualfix-pro-m/1084.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Britax Römer Dualfix Pro M"
+ },
+ "https://www.britax-roemer.com/car-seats/toddler/max-safe-pro/1754.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Britax Römer Max-Safe Pro"
+ },
+ "https://www.britax-roemer.com/car-seats/toddler/safe-way-m/1755.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Britax Römer Safe-Way M"
+ },
+ "https://www.britax-roemer.com/faq-page/faq-page.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Britax Römer Baby-Safe 3 i-Size"
+ },
+ "https://www.britax-roemer.com/product-support?pid=1500": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Britax Römer Baby-Safe Plus SHR II"
+ },
+ "https://www.britax-roemer.com/product-support?pid=9252": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Britax Römer Swivel 2"
+ },
+ "https://www.britax-roemer.com/pushchairs/prams/britax-go-big-2/4142.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Britax Römer Go Big 2"
+ },
+ "https://www.britax-roemer.com/pushchairs/prams/britax-go-next-2/4141.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Britax Römer Go Next 2"
+ },
+ "https://www.britax-roemer.de/kinderwagen/kombikinderwagen/britax-go-big/RESFCC045.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Britax Römer Go Big"
+ },
+ "https://www.britax-romer.se/baby-safe-isense/3029.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Britax Römer Baby-Safe iSense"
+ },
+ "https://www.britax-romer.se/bilbarnstolar/smabarn/swingfix-m-plus/9237.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Britax Römer Swingfix M Plus"
+ },
+ "https://www.britax-romer.se/tillbehor/barnvagnstillbehor/adaptrar/adapter-for-babyskydd-%E2%80%93-smile-%2F-venna/SPSFCC425.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Britax Römer Smile III / 4 / 5Z"
+ },
+ "https://www.britax-romer.se/tillbehor/barnvagnstillbehor/click-and-go-adaptrar-%E2%80%93-b-agile-m%2Fr/ACCSFCC177.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Britax Römer B-Agile M / R"
+ },
+ "https://www.britax-romer.se/tillbehor/barnvagnstillbehor/click-and-go-adaptrar-till-babyskydd-%E2%80%93-b-agile-double/ACCSFCC199.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Britax Römer B-Agile Double"
+ },
+ "https://www.britax-romer.se/tillbehor/barnvagnstillbehor/click-and-go-adaptrar-till-babyskydd-%E2%80%93-b-agile-m%2Fr/ACCSFCC192.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Britax Römer B-Agile M / R"
+ },
+ "https://www.bugaboo.com/ca-en/compare-strollers/": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Bugaboo Fox 5 / Fox 5 Renew"
+ },
+ "https://www.bugaboo.com/gb-en/car-seat/car-seat/bugaboo-turtle-air-by-nuna-car-seat-MI002789.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Bugaboo Turtle Air by Nuna"
+ },
+ "https://www.bugaboo.com/gb-en/pushchairs/bugaboo-bee-6/": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Bugaboo Bee 6"
+ },
+ "https://www.bugaboo.com/gb-en/pushchairs/bugaboo-butterfly-2/bugaboo-butterfly-2-travel-pushchair-PM007647.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Bugaboo Butterfly 2"
+ },
+ "https://www.bugaboo.com/gb-en/pushchairs/bugaboo-cameleon-3-plus/bugaboo-cameleon-3-plus-PM00018.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Bugaboo Cameleon 3 Plus"
+ },
+ "https://www.bugaboo.com/gb-en/pushchairs/bugaboo-donkey-6-single/bugaboo-donkey-6-2-in-1-pushchair-PM007805.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Bugaboo Donkey 6"
+ },
+ "https://www.bugaboo.com/hu-en/strollers/bugaboo-bee-5/bugaboo-bee-5-seat-and-bassinet-stroller-PM00009.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Bugaboo Bee 5"
+ },
+ "https://www.bugaboo.com/on/demandware.static/-/Library-Sites-BugabooSharedLibrary/default/v9eb7a8abd1a1244bd4508cd76ab51e252cbea955/PDFs/User%20guides/UG_Bugaboo_Turtle_EMEA.pdf": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Bugaboo Turtle by Nuna"
+ },
+ "https://www.bugaboo.com/sv-se/barnvagn/bugaboo-donkey-3-duo/": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Bugaboo Donkey 3"
+ },
+ "https://www.bugaboo.com/sv-se/bugaboo-donkey-2/": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Bugaboo Donkey 2"
+ },
+ "https://www.bugaboo.com/sv-se/donkey-5/": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Bugaboo Donkey 5"
+ },
+ "https://www.bugaboo.com/sv-se/outlet/bugaboo-bee-adapters-maxi-cosi-car-seat-85510MC01.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Bugaboo Bee 6"
+ },
+ "https://www.bugaboo.com/sv-se/support/bugaboo-fox/": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Bugaboo Fox"
+ },
+ "https://www.bugaboo.com/sv-se/tillbehor/adaptrar/adapter-for-bugaboo-donkey-singel-och-syskon-for-maxi-cosi-babyskydd-MI000615.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Bugaboo Donkey 5"
+ },
+ "https://www.bugaboo.com/sv-se/tillbehor/adaptrar/babyskyddsadapter-for-bugaboo-butterfly-100045MI.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Bugaboo Butterfly (första generationen)"
+ },
+ "https://www.bugaboo.com/sv-se/tillbehor/adaptrar/bugaboo-butterfly-2-car-seat-adapters-400018003.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Bugaboo Butterfly 2"
+ },
+ "https://www.bugaboo.com/sv-se/tillbehor/adaptrar/bugaboo-cameleon-3-plus-adaptrar-for-maxi-cosi-babyskydd-MI000016A.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Bugaboo Cameleon 3 Plus"
+ },
+ "https://www.bugaboo.com/sv-se/tillbehor/adaptrar/bugaboo-donkey-car-seat-adapters---black-200074001.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Bugaboo Donkey 6"
+ },
+ "https://www.bugaboo.com/sv-se/tillbehor/adaptrar/bugaboo-dragonfly-adaptrar-for-babyskydd-100434MI.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Bugaboo Dragonfly"
+ },
+ "https://www.bugaboo.com/sv-se/tillbehor/adaptrar/bugaboo-fox-5-renew-babyskyddsadaptrar-400019MI.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Bugaboo Fox 5 / Fox 5 Renew"
+ },
+ "https://www.bugaboo.com/sv-se/tillbehor/adaptrar/bugaboo-fox-adapter-for-maxi-cosi-babyskydd-MI000962.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Bugaboo Fox"
+ },
+ "https://www.bugaboo.com/sv-se/tillbehor/adaptrar/bugaboo-fox-kangaroo-car-seat-adapters-black-400019001.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Bugaboo Kangaroo"
+ },
+ "https://www.bugaboo.com/us-en/strollers/bugaboo-kangaroo/bugaboo-kangaroo-2-in-1-stroller-PM007376.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Bugaboo Kangaroo"
+ },
+ "https://www.cybex-online.com/en/cz/p/cs-go-aton-5.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Cybex Aton 5",
+  "fp": "txt:2191159d326d6b5188d676937417350fd9d4d405ecf9cf7e3b87840513a6c8c0:20"
+ },
+ "https://www.cybex-online.com/en/cz/p/cs-go-sirona-g3.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Cybex Sirona G3 i-Size",
+  "fp": "txt:3f861e438aeebe53bcf8d965bd261c278a5976edca413a176d9db29a6cba36ca:20"
+ },
+ "https://www.cybex-online.com/en/de/p/cs-go-aton-s2-i-size.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Cybex Aton S2 i-Size",
+  "fp": "txt:87b79f79b525740319fb095f191e5ea6af31ed0e284a97146791d80dbfa80922:19"
+ },
+ "https://www.cybex-online.com/en/gb/car-seats/toddler-car-seats/": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Cybex Pallas G3",
+  "fp": "txt:c7cf924b6e95b626d7b587266906e9cd69dfa7586645968e2372c50cf9dd3c9f:20"
+ },
+ "https://www.cybex-online.com/en/gb/cybex-car-seats-awards.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Cybex Anoris T2 i-Size",
+  "fp": "txt:0c68bc04f44debb39bcc20b99379cc61e79c0df917c902598028143b86cd8202:27"
+ },
+ "https://www.cybex-online.com/en/gb/p/10084760.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Cybex Aton M i-Size",
+  "fp": "txt:800f28c4d4300215074abd788e06c51771fa2f44a8dbd4f7ff4cc7345b2ec50f:20"
+ },
+ "https://www.cybex-online.com/en/gb/p/10099409.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Cybex Sirona T i-Size",
+  "fp": "txt:aea993b4e8b181c95405015bb35c84ad0f51037073bf7dec72f1d884c302960a:21"
+ },
+ "https://www.cybex-online.com/en/gb/p/CS_SI_Aton_EN.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Cybex Aton",
+  "fp": "txt:f166b3acd21257776e029e64e105a0d73f7991897e898a02fcc756137242f8ef:18"
+ },
+ "https://www.cybex-online.com/en/gb/p/cs-go-cloud-g-i-size.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Cybex Cloud G",
+  "fp": "txt:8732a10679c2227baecd1e4bef5d48b7af417e4cd70796138dc3091cb20f6800:21"
+ },
+ "https://www.cybex-online.com/en/jp/p/cs-pl-cloud-z2-i-size.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Cybex Cloud Z2 i-Size",
+  "fp": "txt:705fff81865b3e5a7a40f91dc668cca311015b93418f79c65518632e2d990cd6:22"
+ },
+ "https://www.cybex-online.com/en/no/p/cs-si-aton-b-i-size.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Cybex Aton B i-Size",
+  "fp": "txt:4810aa94d9f8cc6dbfbc83597d7fce2db1addccc0dcc47a2e9460a1c2b4e2a68:20"
+ },
+ "https://www.cybex-online.com/en/row/p/10095216.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Cybex Gazelle S",
+  "fp": "txt:14356ea2cf9bceaf2c0b229f2c59805037429d6d2b29d9e0711b4f4a9a815625:20"
+ },
+ "https://www.cybex-online.com/en/row/p/10096543.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Cybex Coya",
+  "fp": "txt:af3a914e4dcb197b1e797c4d98b902f3c7dcc6a081fd3bfe75dd8b392f2bf619:17"
+ },
+ "https://www.cybex-online.com/en/row/p/cs-cx-aton-b2-i-size.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Cybex Aton B2 i-Size",
+  "fp": "txt:3b65e32a35a3574cb84bdb6d2747435bd4ab649483b5df97f9e9d518a356341c:23"
+ },
+ "https://www.cybex-online.com/en/row/p/st-go-libelle-5.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Cybex Libelle / Orfeo",
+  "fp": "txt:38c93f2d6097ba2b5d2f256f0e3b6bc7f45a5e10dcf0afc6618241d394ffa4ac:24"
+ },
+ "https://www.cybex-online.com/en/row/p/st-pl-mios-5.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Cybex Mios",
+  "fp": "txt:5369f03e1dad6db22577ecd9215842705f94179c8ba0aef8cb4fd707697dac39:18"
+ },
+ "https://www.cybex-online.com/en/us/p/10088120.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Cybex Mios",
+  "fp": "txt:f6c103161ab722c3015cd4336671c792f958f16c7f4adbb088f9ba92b92b3a83:5"
+ },
+ "https://www.cybex-online.com/on/demandware.static/-/Sites-cybex-master-catalog/default/dw3dfee6ad/pdfs/manuals/Set_ST_PL_Priam_EN/01_user-guide-cloud-z-i-size.pdf": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Cybex Cloud Z i-Size",
+  "fp": "pdf:ecd65c6124630119bc01880403c8a1f7ab33c34439d94a6f97cac3fca136264f"
+ },
+ "https://www.cybex-online.com/sv/se/p/ac-go-adapter-cs-avi.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Cybex Avi / Avi Spin",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.cybex-online.com/sv/se/p/ac-go-adapter-cs-balios-s-talos-s-line.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Cybex Balios S / Talos S",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.cybex-online.com/sv/se/p/ac-go-adapter-cs-beezy.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Cybex Beezy",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.cybex-online.com/sv/se/p/ac-go-adapter-cs-eezy-s-line.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Cybex Eezy S",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.cybex-online.com/sv/se/p/ac-go-adapter-cs-eos-lux.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Cybex Eos Lux",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.cybex-online.com/sv/se/p/ac-go-adapter-cs-gazelle-s.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Cybex Gazelle S",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.cybex-online.com/sv/se/p/ac-go-adapter-cs-melio-line.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Cybex Melio",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.cybex-online.com/sv/se/p/ac-go-adapter-cs-orfeo-libelle.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Cybex Libelle / Orfeo",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.cybex-online.com/sv/se/p/ac-pl-adapter-cs-coya.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Cybex Coya",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.cybex-online.com/sv/se/p/cs-pl-cloud-t-i-size.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Cybex Cloud T",
+  "fp": "txt:1daa9ec9a72df8970a0093e168950c1d850666683b0248a65702fdfe3a000841:16"
+ },
+ "https://www.cybex-online.com/sv/se/p/st-pl-priam-frame-5-style.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Cybex Priam / e-Priam",
+  "fp": "txt:6f61c6e28472cc6afb0066fb52cd91256a227a5484fcbc62f51ba36e6cffdee4:12"
+ },
+ "https://www.elodiedetails.com/products/car-seat-adapter": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Elodie Mondo",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.gov.je/stayingsafe/consumerprotection/productsafety/Pages/ProductRecallDetails.aspx?RecallId=1295": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Återkallelse: Kinderkraft I-Care i-Size",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.gov.je/stayingsafe/consumerprotection/productsafety/Pages/ProductRecallDetails.aspx?RecallId=1411": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Återkallelse: Venicci Engo",
+  "fp": "txt:dce40377e3cf9818d99b8cd3bc785c829caef4d1988fc790a3b43a817b23cee5:1"
+ },
+ "https://www.gov.je/stayingsafe/consumerprotection/productsafety/Pages/ProductRecallDetails.aspx?RecallId=1442": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Återkallelse: Avionaut Dock 2 (ISOFIX-bas)",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.gov.je/stayingsafe/consumerprotection/productsafety/Pages/ProductRecallDetails.aspx?RecallId=1553": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Återkallelse: Bugaboo Dragonfly",
+  "fp": "txt:8a88d884791ddc00cb311b55b41b4d23657395bc92a9d32d56f1fdb6cd7087d6:1"
+ },
+ "https://www.gov.je/stayingsafe/consumerprotection/productsafety/Pages/ProductRecallDetails.aspx?RecallId=1595": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Återkallelse: Stokke YOYO3",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.gov.je/stayingsafe/consumerprotection/productsafety/Pages/ProductRecallDetails.aspx?RecallId=2162": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Återkallelse: Joolz Hub2",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.gov.je/stayingsafe/consumerprotection/productsafety/Pages/ProductRecallDetails.aspx?RecallId=2806": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Återkallelse: Maxi-Cosi FamilyFix Slide Pro (ISOFIX-bas)",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.gov.je/stayingsafe/consumerprotection/productsafety/Pages/ProductRecallDetails.aspx?RecallId=2811": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Återkallelse: Joolz Aer2, babyskyddsadaptern",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-britax-romer-baby-safe-pro-infant-carrier-2611-0130": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Återkallelse: Britax Römer Baby-Safe Pro",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.hauck.de/en/products/atlantic-twin": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Hauck Atlantic Twin",
+  "fp": "txt:b56b0ee50743cd6e5fd89737f1415138e9e2bfb2d1320416c17c0eacdd3ef9fc:10"
+ },
+ "https://www.hauck.de/en/products/shop-n-care": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Hauck Shop N Care",
+  "fp": "txt:69b2b0610b4d6bc0e3eb0fa769fb91413a90d86e76e9f7fa5245eca2f7b0abbd:13"
+ },
+ "https://www.hauck.de/en/products/shop-n-care-universal-adapter": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Hauck Shop N Care",
+  "fp": "txt:d0cd76be0e7442e573d47e436f57b52574ea96de346711b40e63be4c1f0abde2:2"
+ },
+ "https://www.hauck.de/en/products/travel-n-care-plus-universal-adapter": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Hauck Travel N Care / Plus",
+  "fp": "txt:108d9447eadf132be062363d94ffd592073b09351f0ed850b1f96c167dad6f78:2"
+ },
+ "https://www.hauck.de/products/duett-universal-adapter": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Hauck Duett 2 / Duett 4",
+  "fp": "txt:fe725c4fbb48b1d7104b9d6d2db0fc96282876053de74b4b4aecfd299eb0df4e:2"
+ },
+ "https://www.hauck.de/products/universal-adapter-atlantic-twin": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Hauck Atlantic Twin",
+  "fp": "txt:dbb7e251c3e711ccada88e3fe786cb7d66578ab26eb8337c59d71cb5cc4f27fa:2"
+ },
+ "https://www.hauck.de/products/universal-adapter-visionx-saturn-apollo": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Hauck Vision X / Saturn R / Apollo",
+  "fp": "txt:68ba78ec3382ed4c27876c5ff1ba6de4aee6180d623ce14d9703a7eac1c3d983:1"
+ },
+ "https://www.joolz.com/au/en/strollers-1/joolz-aer2-withcot.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joolz Aer2"
+ },
+ "https://www.joolz.com/se/sv/barnvagn/joolz-day/540000-M.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joolz Day5"
+ },
+ "https://www.joolz.com/se/sv/barnvagn/joolz-hub2-set.html": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Joolz Hub2"
+ },
+ "https://www.klippan.fi/product/129/klippan-cargo": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Klippan CarGO",
+  "fp": "txt:fd43cde8f96abeb020339865f939d738166feeae19fa93683c6c98f5e4bd42a4:12"
+ },
+ "https://www.klippan.fi/product/24/klippan-kiss-2-plus": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Klippan KISS 2 Plus",
+  "fp": "txt:10c222dbb5a5ea0cea64636719b1e7b1359879e3c617f16b8d80637eccaee787:2"
+ },
+ "https://www.klippan.fi/product/35/klippan-opti129": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Klippan Opti129",
+  "fp": "txt:88ab8464fcc5c58f13ade92e4ec5e415155e2e67fe81c1c8aa22088108639caf:8"
+ },
+ "https://www.maxi-cosi.co.uk/car-seats/pebble-plus?color_swatch_id=5617": {
+  "status": 404,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Pebble Plus"
+ },
+ "https://www.maxi-cosi.co.uk/catalog/product/view/id/3451/s/pearl-pro-2-i-size/category/129/?color_swatch_id=5516&bvstate=pg:7/ct:r": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Pearl Pro2 i-Size + Familyfix 2",
+  "fp": "txt:a98493d457981043b9b972600a9e23da9d8416a540c577117b897b82b9476f78:12"
+ },
+ "https://www.maxi-cosi.co.uk/catalog/product/view/id/3455/s/titan-pro-i-size/?color_swatch_id=5513&bvstate=pg:2/ct:r": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Titan Pro i-Size",
+  "fp": "txt:b2e116ed6e8d59ad8b208307a8b49ab52855efa733cfd966bfba6ecb7bedfe71:15"
+ },
+ "https://www.maxi-cosi.co.uk/customer-service/coral": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Coral",
+  "fp": "txt:f2413d665539aa802b3562b63b8d270f07baa3cf0898fae3e93343db2d38e594:12"
+ },
+ "https://www.maxi-cosi.co.uk/customer-service/pebble": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Pebble",
+  "fp": "txt:56ff8a5843493b76a4baf240abc6d5cfa1ce2f5a5a7525a1d1275530f34b5ea4:2"
+ },
+ "https://www.maxi-cosi.co.uk/pushchairs/zelia-select": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi CabrioFix S i-Size",
+  "fp": "txt:9a1bc883cbd62314fde9e29f77e42fbf0f7383dc4f3de87ebb699f79e6479a4a:12"
+ },
+ "https://www.maxi-cosi.com/international/car-seats/titan-plus-i-size?color_swatch_id=5516&bvstate=pg:8/ct:r": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Titan Plus i-Size",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.com/international/catalog/product/view/_use_parent_category/1/id/1577/s/pearl-smart/category/38/": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Pearl Smart i-Size + 2wayFix",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.fr/service-clients/titan-i-size": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Titan i-Size",
+  "fp": "txt:ae2c6936c0a5bd824bc0fa6d5249f74825305714e6f771031899f2ab894148ee:4"
+ },
+ "https://www.maxi-cosi.fr/sieges-auto/nomad-plus": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Nomad Plus",
+  "fp": "txt:cd9106de0bbdb65cba48e18571672ba5d44386d949b5d5bcc046b60166f37c50:5"
+ },
+ "https://www.maxi-cosi.se/barnvagnar/eva3": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Eva3",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/barnvagnar/fame-cabin": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Fame Cabin",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/barnvagnar/lara-select": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Lara Select",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/barnvagnar/lara2": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Lara2",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/barnvagnar/leona2": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Leona2",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/barnvagnar/oxford-cabin": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Oxford Cabin",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/barnvagnar/oxford-flex": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Oxford Flex",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/barnvagnar/soho": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Soho",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/barnvagnar/zelia3": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Zelia3",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/bilstolar/cabriofix-i-size": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Cabriofix i-Size",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/bilstolar/coral-360": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Coral 360",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/bilstolar/coral-slide-pro": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Coral Slide Pro",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/bilstolar/emerald": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Emerald",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/bilstolar/emerald-360-pro": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Emerald 360 Pro",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/bilstolar/emerald-360-s": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Emerald 360 S",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/bilstolar/mica": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Mica",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/bilstolar/mica-360-pro": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Mica 360 Pro",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/bilstolar/mica-eco-i-size": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Mica Eco I-Size",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/bilstolar/mica-pro-eco-i-size": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Mica Pro Eco",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/bilstolar/mica-slide-pro": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Mica Slide Pro",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/bilstolar/nomad-xl-plus": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Nomad XL Plus",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/bilstolar/pearl-360": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Pearl 360 + FamilyFix 360",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/bilstolar/pearl-360-pro": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Pearl 360 Pro + FamilyFix 360 Pro",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/bilstolar/pearl-s": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Pearl S + Familyfix S",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/bilstolar/pearl-slide-pro": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Pearl Slide Pro + FamilyFix Slide Pro",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/bilstolar/pearl-xl-slide-pro": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Pearl XL Slide Pro + Familyfix Slide Pro",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/bilstolar/pebble-360": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Pebble 360",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/bilstolar/pebble-360-pro2": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Pebble 360 Pro2",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/bilstolar/pebble-pro-i-size": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Pebble Pro",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/bilstolar/pebble-s": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Pebble S",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.maxi-cosi.se/bilstolar/pebble-slide-pro": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Maxi-Cosi Pebble Slide Pro",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.recaro-childsafety.com/products/axion-1": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Recaro Axion 1",
+  "fp": "txt:7e03560c3d30e51e389f34ce256acf1be9564e2b0b6246c62432b5d872e6609c:12"
+ },
+ "https://www.recaro-childsafety.com/products/xenon-1": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Recaro Xenon 1",
+  "fp": "txt:b1b4410f3d085596830b9915c94ff627b9538ec9882a9ba620571c9d12b0fca8:11"
+ },
+ "https://www.recaro-childsafety.com/products/xenon-1-kid": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Recaro Xenon 1 Kid",
+  "fp": "txt:c034d9a070f31be809b998aa2a50131a3b1d7a126359a91ea62c8f88d3eb4ad7:12"
+ },
+ "https://www.silvercrossbaby.com/collections/nia": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Silver Cross Nia",
+  "fp": "txt:54600903e95e37bf7460963c76cf4b2b18ee341cc4aeb8dd42c740fa0dd32bed:5"
+ },
+ "https://www.silvercrossbaby.com/products/nia-universal-car-seat-adaptors": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Silver Cross Nia",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.silvercrossbaby.com/products/tide-accessory-bundle-sage": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Silver Cross Tide",
+  "fp": "txt:c7514cccdc59dcf682129ebfd81ca344c2b3dc543fa9e7936f4ea31b5185b4f7:28"
+ },
+ "https://www.silvercrossbaby.com/products/tide-car-seat-adaptors": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Silver Cross Tide",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.stokke.com/EUR/en-ee/accessories/yoyo-stroller-accessories/6555.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Stokke / Babyzen YOYO",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.stokke.com/GBR/en-gb/yoyo-prams-pushchairs/7175.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Stokke YOYO 5",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.stokke.com/SWE/sv-se/customer-service/faq/faq-xplory-x/faq-xplory-x-q-13.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Stokke Beat",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.stokke.com/en-ba/customer-service/faq/faq-xplory-x/faq-xplory-x-q-13.html": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Stokke Xplory X",
+  "fp": "txt:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:0"
+ },
+ "https://www.thule.com/-/s/approved/std.lang.all/03/75/1760375.pdf?rev=4.1": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Thule Charm"
+ },
+ "https://www.thule.com/-/s/approved/std.lang.all/07/21/1380721.pdf?rev=7.1": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Thule Sleek"
+ },
+ "https://www.thule.com/-/s/approved/std.lang.all/38/58/783858.pdf?rev=11.1": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Thule Spring (första generationen)"
+ },
+ "https://www.thule.com/-/s/approved/std.lang.all/51/49/1205149.pdf?rev=2.1": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Thule Shine"
+ },
+ "https://www.thule.com/en-gb/strollers/compact-strollers/thule-spring-2-_-11300252": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Thule Spring 2"
+ },
+ "https://www.thule.com/en-gb/strollers/double-jogging-strollers/thule-urban-glide-3-double-_-10101998": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Thule Urban Glide 3 Double"
+ },
+ "https://www.thule.com/en-gb/strollers/full-size-strollers/thule-charm-bundle-_-11500502": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Thule Charm"
+ },
+ "https://www.thule.com/en-gb/strollers/full-size-strollers/thule-sleek-2-_-11000037": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Thule Sleek 2"
+ },
+ "https://www.thule.com/en-gb/strollers/full-size-strollers/thule-sleek-_-11000011": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Thule Sleek"
+ },
+ "https://www.thule.com/en-gb/strollers/jogging-strollers/thule-urban-glide-3-_-10101710": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Thule Urban Glide 3"
+ },
+ "https://www.thule.com/en-me/car-seats/infant-car-seats/thule-maple-infant-seat-_-14000039": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Thule Maple"
+ },
+ "https://www.thule.com/sv-se/strollers/strollers-accessories/thule-urban-glide-3-car-seat-adapter-double-maxi-cosi-_-20110763": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Thule Urban Glide 3 Double"
+ },
+ "https://www.thule.com/sv-se/strollers/strollers-accessories/thule-urban-glide-3-car-seat-adapter-single-maxi-cosi-_-20110761": {
+  "status": 403,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Adapterlista: Thule Urban Glide 3"
+ },
+ "https://www.venicci.co.uk/product/isofix-base-engo": {
+  "status": 200,
+  "kontrollerad": "2026-12-23",
+  "anvands": "Faktaruta: Venicci Engo",
+  "fp": "txt:1ccbb26fa8fd2281aaddb2f7d18b4980b442be6523e55f38c42b3936bcf9d453:2"
+ }
+}
