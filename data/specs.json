@@ -533,18 +533,19 @@
    "typ": "vagn"
   },
   "Joolz Aer": {
-   "ihop": "53 × 45 × 23 cm",
+   "ihop": "53 × 45 × 23 cm (L × B × H)",
    "vikt_vagn": 6,
    "kabin": "Ja, i bagagehyllan enligt Joolz",
-   "kalla": "https://service.joolz.com/s/article/CanIbringmyJoolzAeralongascabinluggage634b038746320?language=en_US",
+   "kalla": "https://www.joolz.com/us/en/strollers/310117.html",
    "typ": "vagn"
   },
   "Joolz Aer+": {
-   "ihop": "53 × 45 × 23 cm",
+   "ihop": "53 × 45 × 23 cm (L × B × H)",
    "vikt_vagn": 6,
-   "kabin": "Ja, i bagagehyllan enligt Joolz",
-   "kalla": "https://service.joolz.com/s/article/CanIbringmyJoolzAeralongascabinluggage634b038746320?language=en_US",
-   "typ": "vagn"
+   "kabin": "Ja, flygplanskompatibel enligt Joolz",
+   "kalla": "https://www.joolz.com/us/en/strollers/310117.html",
+   "typ": "vagn",
+   "not": "Joolz anger höjden både som 23 cm och som 8,5 tum (cirka 21,6 cm) på samma sida. Vi visar det större måttet."
   },
   "Joolz Aer2": {
    "ihop": "53 × 44 × 23 cm",
