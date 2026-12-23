@@ -119,15 +119,19 @@ BUTIKER = {"jollyroom": "Jollyroom", "babyshop": "Babyshop", "babyv": "BabyV", "
            "uppababy": "UPPAbaby", "britax": "Britax Römer", "nunababy": "Nuna", "naturalbabyshower": "Natural Baby Shower", "mypram": "MyPram", "kindermaxx": "Kindermaxx", "samueljohnston": "Samuel Johnston", "myfavouritethingsshop": "My Favourite Things", "joolz": "Joolz", "elodiedetails": "Elodie", "hauck": "Hauck"}
 
 
-def kop_rad(nr: int, etikett: str, typ: str, n: str) -> str:
-    """En rad i listan "Det här behövs": vagnen eller babyskyddet med köpknappar."""
+def s_rad(etikett: str, namn: str, meta: str, akt: str) -> str:
+    return (f'<div class="srad"><div><small>{etikett}</small><b>{namn}</b>{f"<span>{meta}</span>" if meta else ""}</div>{akt}</div>')
+
+
+def kop_rad(etikett: str, typ: str, n: str, tyst: bool = False) -> str:
+    """En rad i köplistan: vagnen eller babyskyddet med en knapp."""
     p = ny_prod(typ, n)
-    info = (f'<span class="kmeta">Säljs ny som {e(p["n"])}</span>' if p and re.sub(r"[^a-z0-9]", "", p["n"].lower()) != re.sub(r"[^a-z0-9]", "", n.lower())
-            else "" if p else '<span class="kmeta">Går inte att köpa ny i Sverige just nu. Köp begagnat.</span>')
-    ny = f'<a class="btn" href="{e(p["u"])}" target="_blank" rel="sponsored noopener">Köp ny hos {e(butik(p["u"]))} ↗</a>' if p else ""
-    beg = beg_knapp(typ, n, not p)
-    return (f'<div class="krad"><span class="knr">{nr}</span><div class="kinfo"><small>{etikett}</small><b>{e(n)}</b>{info}{beg_text(typ, n)}</div>'
-            f'<div class="kacts">{ny}{beg}</div></div>')
+    if p:
+        lika = re.sub(r"[^a-z0-9]", "", p["n"].lower()) == re.sub(r"[^a-z0-9]", "", n.lower())
+        return s_rad(etikett, e(n), "" if lika else "Säljs som " + e(p["n"]),
+                     f'<a class="btn{" ghost" if tyst else ""}" href="{e(p["u"])}" target="_blank" rel="sponsored noopener">Köp hos {e(butik(p["u"]))} ↗</a>')
+    beg = beg_knapp(typ, n, False)
+    return s_rad(etikett, e(n), "Finns bara begagnad" if beg else "Finns inte att köpa just nu", beg)
 
 
 ORD_ADAPTER = ('<details class="ord"><summary>Vad är en adapter?</summary><p>En adapter är två små fästen som sätts på vagnens ram. '
@@ -431,6 +435,15 @@ LUGN_CSS = ('.fotnav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}.f
             'a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.se/"]::after,a.btn[href*="emmaljunga.com/"]::after,a.ny[href*="emmaljunga.com/"]::after{border:0!important;padding:0!important;font-weight:600!important;font-size:12px!important}'
             'details.allabil{margin-top:18px}details.allabil>summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px}'
             '.filt{width:100%;max-width:520px;box-sizing:border-box;min-height:52px;border:1.5px solid #cfd8d5;border-radius:14px;padding:0 16px;font:inherit;background:transparent;color:inherit;margin:4px 0 16px}'
+            '.svarhuvud{text-align:center;max-width:640px;margin:0 auto;padding:6px 0 28px}.svarhuvud h1{font-size:clamp(22px,4vw,28px);margin:0 0 22px;color:light-dark(#4d5e5b,#a9bbb7);font-weight:700}'
+            '.svarhuvud .mark{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;background:#1f7a4d;display:grid;place-items:center}.svarhuvud h2{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:0}'
+            '.slista{max-width:640px;margin:0 auto;box-sizing:border-box;background:light-dark(#fff,#132a27);border:1px solid light-dark(#e6ebe9,#24403c);border-radius:20px;padding:4px 24px}'
+            '.srad{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding:20px 0}.srad+.srad,.slista .slas{border-top:1px solid light-dark(#e6ebe9,#24403c)}'
+            '.srad>div{display:grid;gap:2px;min-width:0}.srad small,.srad span{color:light-dark(#5b6b68,#a9bbb7);font-size:15.5px}.srad b{font:800 20px/1.25 Nunito,sans-serif}.srad .btn{flex:none;margin:0;white-space:nowrap;justify-content:center;text-align:center}'
+            '.sbock{flex:none;width:32px;height:32px;border-radius:50%;background:light-dark(#e3f4ea,#16382a);color:light-dark(#1f7a4d,#6fd3a0);display:grid;place-items:center;font-style:normal;font-weight:800}'
+            '.slas{padding:16px 0}.slas>summary{cursor:pointer;font-weight:600;min-height:28px}.slas p{margin:8px 0 0}.slas.mer{max-width:640px;margin:0 auto;padding:16px 24px;box-sizing:border-box}'
+            '.svarfot{text-align:center;font-size:15px;color:light-dark(#5b6b68,#a9bbb7);margin:16px auto}.svarfot>a:not(.btn){color:inherit}'
+            '@media(max-width:560px){.slista{padding:2px 18px}.srad{flex-wrap:wrap}.srad>div{flex:1 1 180px}.srad>.btn{width:100%;box-sizing:border-box}}'
             '.tankpa{border-left:3px solid #cfd8d5;padding:2px 0 2px 14px;margin:14px 0}.tankpa p{margin:4px 0}')
 REKLAM_RAD = '<p class="reklamrad">Sidan innehåller reklam genom annonslänkar till butiker.</p>'
 HAR_REKLAM = re.compile(r'(jollyroom\.se/|babyshop\.com/|babyv\.se/|(class="(btn|ny)" href="https://emmaljunga\.com))')
@@ -533,6 +546,7 @@ def kop_bas(namn: str) -> str:
 
 
 def bygg_par(v: str, s: str, r: dict) -> None:
+    from urllib.parse import quote
     kl, kt = STATUS.get(r["st"], ("mid", r["st"]))
     via_marke = generisk(r["s"])
     rubrik = f"Passar {s} på {v}?"
@@ -542,14 +556,10 @@ def bygg_par(v: str, s: str, r: dict) -> None:
     medf = bool(re.match(r'(?i)medföljande', r['a'])) or 'följer med' in r['a'].lower()
     kop = r.get('k') or r['u']
     if r.get('ingen_ny') or kop in TRASIG or re.search(r"\.pdf|scene7\.com|support\.|/faq|storyblok|googleapis\.com", kop):
-        from urllib.parse import quote
         kop = 'https://www.tradera.com/search?q=' + quote(modell_sok(v) + ' adapter')
     kopt = ('Sök adaptern begagnad på Tradera' if 'tradera.com/search' in kop
             else 'Se adaptern' if re.search(r"\.pdf|support\.|/faq|storyblok", kop)
             else 'Köp adaptern hos ' + butik(kop))
-    notes = "".join(f'<div class="tankpa">{e(t)}</div>' for t in anm(v, s)) + aterkall_html(v) + aterkall_html(s)
-    if via_marke:
-        notes = f'<div class="warn">{e(marke(s))} anger att adaptern passar {e(r["s"].lower())}. Kontrollera ändå att just er modell finns med.</div>' + notes
     andra = [x for (vv, x) in PAR if vv == v and x != s and marke(x) == marke(s)][:12]
     andra_html = ""
     if andra:
@@ -557,22 +567,48 @@ def bygg_par(v: str, s: str, r: dict) -> None:
                       + "".join(f'<li><a href="../{slug(x)}/">{e(x)}</a></li>' for x in andra) + "</ul>")
     desc = (f"{svar}: {s} passar på {v} med {r['a']}. "
             f"Se vilken adapter ni behöver, vad den kostar och var uppgiften kommer ifrån.")
-    body = f"""<h1>{e(rubrik)}</h1>
-<div class="answer"><div class="mark">{BOCK}</div><div><h2>{svar}</h2><p>{'Babyskyddet klickas fast direkt på vagnen, utan adapter.' if utan else f'Med rätt adapter klickar ni fast {e(s)} direkt på {e(v)}.'}</p></div></div>
-<div class="kop"><h3>Det här behövs</h3><p class="small" style="margin:0 0 4px">Har ni redan vagnen eller babyskyddet? Hoppa över den raden.</p>
-{kop_rad(1, 'Barnvagnen', 'vagn', v)}
-{kop_rad(2, 'Babyskyddet', 'skydd', s)}
-<div class="krad"><span class="knr{' ok' if utan else ''}">{'✓' if utan else '3'}</span><div class="kinfo"><small>{'Adapter' if utan else 'Adaptern, som behövs för att babyskyddet ska sitta på vagnen'}</small><b>{'Behövs inte' if utan else e(r['a'])}</b>{f'<span class="kpris">{e(pris)}</span>' if pris and not utan and 'tradera.com' not in kop else ''}{('<span class="kmeta">Går inte att köpa ny i Sverige just nu.</span>' + beg_text('adapter', v)) if not utan and not medf and 'tradera.com' in kop else ''}{f'<span class="kmeta">{e(r["n"])}</span>' if r.get('n') else ''}</div>
-{'' if utan else '<div class="kacts"><span class="kmeta">' + ("Följer med babyskyddet" if "Swandoo" in r["a"] else "Följer med vagnen") + ', behöver inte köpas</span></div>' if medf else (f'<div class="kacts">{beg_knapp("adapter", v, True)}</div>' if 'tradera.com' in kop else f'<div class="kacts"><a class="btn" href="{e(kop)}" target="_blank" rel="noopener">{e(kopt)} ↗</a></div>')}</div>
-{'' if utan else ORD_ADAPTER}
+    n_text = r.get("n") or ""
+    m_pris = re.match(r"(\d[\d ]*) kr på \S+?\.\s*", n_text) if not pris else None
+    if m_pris:
+        pris, n_text = m_pris.group(1) + " kr", n_text[m_pris.end():]
+    alla_n = [n_text] + anm(v, s)
+    kg = next((m.group(1) for t in alla_n for m in [re.search(r"(?:[Mm]ax|upp till) (\d+) kg", t)] if m), "")
+    maxkg = f"Max {kg} kg" if kg else ""
+    las = [t for t in alla_n if t and not re.fullmatch(r"Max \d+ kg\.?|(?:Adaptern är godkänd för barn upp till|Easywalker anger max) \d+ kg[^.]*\.", t.strip())]
+    if medf:
+        las.append(f"Köper ni {'babyskyddet' if 'Swandoo' in r['a'] else 'vagnen'} begagnad, fråga säljaren om adaptrarna finns med.")
+    bock = '<i class="sbock" aria-hidden="true">✓</i>'
+    if utan:
+        a_rad = s_rad("Adapter", "Behövs inte", "", bock)
+    elif medf:
+        a_rad = s_rad("Adapter", "Följer med babyskyddet" if "Swandoo" in r["a"] else "Följer med vagnen", maxkg, bock)
+    elif 'tradera.com' in kop:
+        a_rad = s_rad("Adapter", e(r["a"]), " · ".join(x for x in (maxkg, "Finns bara begagnad") if x),
+                      beg_knapp("adapter", v, True) or f'<a class="btn ghost" href="{e(kop)}" target="_blank" rel="noopener">Sök begagnad ↗</a>')
+    else:
+        a_rad = s_rad("Adapter", e(r["a"]), " · ".join(x for x in (e(pris), maxkg) if x),
+                      f'<a class="btn" href="{e(kop)}" target="_blank" rel="sponsored noopener">{e(kopt.replace("Köp adaptern hos", "Köp hos"))} ↗</a>')
+    varning = aterkall_html(v) + aterkall_html(s)
+    if via_marke:
+        varning += f'<div class="warn">{e(marke(s))} anger att adaptern passar {e(r["s"].lower())}. Kontrollera ändå att just er modell finns med.</div>'
+    body = f"""<div class="svarhuvud"><h1>{e(rubrik)}</h1><div class="mark">{BOCK}</div><h2>{svar}{', utan adapter' if utan else ''}</h2></div>
+{varning}
+<div class="slista">
+{kop_rad('Babyskydd', 'skydd', s)}
+{a_rad}
+{kop_rad('Barnvagn', 'vagn', v, True)}
+{('<details class="slas"><summary>Läs innan ni köper</summary>' + ''.join(f'<p>{e(t)}</p>' for t in las) + '</details>') if las else ''}
 </div>
-<p class="small">Gäller vagnmodellerna: {e(r['m'])}. Uppgiften om att det passar kommer från: <span class="badge {kl}">{e(kt)}</span> · <a href="{e(r['u'])}" target="_blank" rel="noopener">{'Se tillverkarens lista' if r.get('k') else 'Se källan'}</a></p>
-<p><a class="btn ghost" href="../../../#salj">Se begagnade annonser med märkning av vad som passar</a></p>
-{('<h2>Bra att veta</h2>' + notes) if notes else ''}
+<details class="slas mer"><summary>Mer</summary>
+<p>Gäller vagnmodellerna: {e(r['m'])}.</p>
+<p><a href="../../../?beg=vagn%7C{quote(v)}#salj">Begagnade annonser</a></p>
+<p><a href="../">Alla babyskydd som passar {e(v)}</a></p>
+<p><a href="../../../babyskydd/{slug(s)}/">Alla vagnar som passar {e(s)}</a></p>
 {andra_html}
-<h2>Har ni en annan vagn eller ett annat babyskydd?</h2>
-<p><a href="../">Alla babyskydd som passar {e(v)}</a> · <a href="../../../babyskydd/{slug(s)}/">Alla vagnar som passar {e(s)}</a></p>
-<a class="btn ghost" href="../../../#kolla">Kolla en annan kombination</a>"""
+{'' if utan else ORD_ADAPTER}
+</details>
+<p class="svarfot">Källa: <a href="{e(r['u'])}" target="_blank" rel="noopener">{'tillverkarens egen lista' if r['st'] == 'Tillverkare' else e(kt)}</a>. Följ alltid bruksanvisningen och viktgränserna.</p>
+<p class="svarfot"><a class="btn ghost" href="../../../#kolla">Kolla en annan kombination</a></p>"""
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{
         "@type": "Question", "name": rubrik,
         "acceptedAnswer": {"@type": "Answer", "text": f"{svar}. {s} passar på {v} med {r['a']}."}}]}
