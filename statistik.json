@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-23T07:38:23+00:00",
- "aktiva_totalt": 1405,
- "avslutade_totalt": 732,
+ "uppdaterad": "2026-12-23T08:12:18+00:00",
+ "aktiva_totalt": 1402,
+ "avslutade_totalt": 735,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -124,16 +124,16 @@
    "median_dagar_till_salj": null
   },
   "babyskydd:Cybex Cloud T": {
-   "aktiva_nu": 3,
-   "median_pris_aktiva": 1675,
-   "antal_priser_aktiva": 2,
-   "avslutade": 1,
-   "salda": 0,
-   "andel_salda": 0.0,
-   "median_slutpris": null,
+   "aktiva_nu": 2,
+   "median_pris_aktiva": 2150,
+   "antal_priser_aktiva": 1,
+   "avslutade": 2,
+   "salda": 1,
+   "andel_salda": 0.5,
+   "median_slutpris": 1200,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": 1296,
-   "median_dagar_till_salj": null
+   "median_utropspris": 1248,
+   "median_dagar_till_salj": 3.4
   },
   "babyskydd:Cybex Cloud Z": {
    "aktiva_nu": 1,
@@ -196,15 +196,15 @@
    "median_dagar_till_salj": 3.7
   },
   "kategori:babyskydd": {
-   "aktiva_nu": 243,
+   "aktiva_nu": 240,
    "median_pris_aktiva": 500,
-   "antal_priser_aktiva": 243,
-   "avslutade": 130,
-   "salda": 32,
-   "andel_salda": 0.25,
-   "median_slutpris": 650,
+   "antal_priser_aktiva": 240,
+   "avslutade": 133,
+   "salda": 35,
+   "andel_salda": 0.26,
+   "median_slutpris": 750,
    "slutpriser_som_ar_minstvarden": 2,
-   "median_utropspris": 550,
+   "median_utropspris": 600,
    "median_dagar_till_salj": 2.7
   },
   "kategori:ovrigt": {
@@ -340,16 +340,16 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_babyskydd:Cybex Cloud T": {
-   "aktiva_nu": 1,
-   "median_pris_aktiva": 3001,
-   "antal_priser_aktiva": 1,
-   "avslutade": 0,
-   "salda": 0,
-   "andel_salda": null,
-   "median_slutpris": null,
+   "aktiva_nu": 0,
+   "median_pris_aktiva": null,
+   "antal_priser_aktiva": 0,
+   "avslutade": 1,
+   "salda": 1,
+   "andel_salda": 1.0,
+   "median_slutpris": 3001,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": null,
-   "median_dagar_till_salj": null
+   "median_utropspris": 3001,
+   "median_dagar_till_salj": 7.5
   },
   "tillbehor_babyskydd:Cybex Cloud Z2 i-Size": {
    "aktiva_nu": 1,
