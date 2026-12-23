@@ -195,12 +195,12 @@ CSS = """
 --ok:light-dark(#1f7a4d,#5fd19b);--okbg:light-dark(#e3f4ea,#16382a);--warnbg:light-dark(#fff4e0,#3a2a10)}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.6 'DM Sans',Arial,sans-serif}
-h1,h2,h3{font-family:Nunito,'DM Sans',sans-serif;line-height:1.15;margin:0 0 12px}
+h1,h2,h3{font-family:Familjen Grotesk,'DM Sans',sans-serif;line-height:1.15;margin:0 0 12px}
 h1{font-size:clamp(28px,4.5vw,42px)}h2{font-size:24px;margin-top:32px}
 a{color:inherit}
 header{background:var(--band);padding:12px max(5vw,16px)}
 header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font:800 22px Nunito,sans-serif;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo{font:800 22px Familjen Grotesk,sans-serif;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}
 header nav a{color:#cfe3de;text-decoration:none;padding:8px 12px;font-weight:500}
 .w{max-width:860px;margin:0 auto}
 main{padding:28px max(5vw,16px) 56px}
@@ -227,17 +227,17 @@ main{padding:28px max(5vw,16px) 56px}
 .ingress{font-size:20px;color:var(--soft)}
 ul.punkter{padding-left:22px}ul.punkter li{margin:8px 0}
 .kort{display:block;padding:18px;border:1px solid var(--line);border-radius:16px;text-decoration:none;margin:12px 0}
-.kort:hover{border-color:var(--acc)}.kort b{font:800 20px Nunito,sans-serif;display:block;margin-bottom:4px}
+.kort:hover{border-color:var(--acc)}.kort b{font:800 20px Familjen Grotesk,sans-serif;display:block;margin-bottom:4px}
 .kort span{color:var(--soft)}
 .faq h3{font-size:19px;margin:26px 0 6px}.faq p{margin:0 0 6px}
 footer{background:var(--alt);padding:24px max(5vw,16px);font-size:15px;color:var(--soft)}
 .kop{border:2px solid var(--band);border-radius:20px;padding:20px;margin:18px 0}
 .kop h3{font-size:24px;margin:0 0 4px}
 .krad{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
-.knr{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--band);color:#fff;font:800 18px Nunito,sans-serif;align-self:start}
+.knr{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--band);color:#fff;font:800 18px Familjen Grotesk,sans-serif;align-self:start}
 .knr.ok{background:var(--ok)}
-.kinfo{display:grid;gap:2px}.kinfo small{color:var(--soft);font-size:15px}.kinfo b{font:800 21px/1.25 Nunito,sans-serif}
-.kmeta{color:var(--soft);font-size:16px}.kpris{font:800 20px Nunito,sans-serif;color:var(--accd)}
+.kinfo{display:grid;gap:2px}.kinfo small{color:var(--soft);font-size:15px}.kinfo b{font:800 21px/1.25 Familjen Grotesk,sans-serif}
+.kmeta{color:var(--soft);font-size:16px}.kpris{font:800 20px Familjen Grotesk,sans-serif;color:var(--accd)}
 .kacts{display:flex;flex-direction:column;gap:8px}.kacts .btn{margin:0;justify-content:center;white-space:nowrap}
 @media(max-width:700px){.krad{grid-template-columns:auto minmax(0,1fr)}.kacts{grid-column:1/-1}.kacts .btn{width:100%;white-space:normal;text-align:center}}
 details.ord{margin-top:8px;border-top:1px solid var(--line);padding-top:10px}
@@ -276,7 +276,7 @@ main{padding:20px max(5vw,16px) 64px}
 footer{background:transparent;border-top:1px solid var(--line);font-size:14px}
 .hopp{display:flex;gap:8px;overflow-x:auto;margin:0 -4px 22px;padding:2px 4px;scrollbar-width:none}
 .hopp a{flex:none;display:flex;align-items:baseline;gap:6px;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:15px;color:var(--soft);box-shadow:var(--sh)}
-.hopp b{font:800 17px Nunito,sans-serif;color:var(--ink)}
+.hopp b{font:800 17px Familjen Grotesk,sans-serif;color:var(--ink)}
 .sekt{margin:28px 0;scroll-margin-top:80px}
 .sekt h2{display:flex;align-items:center;gap:10px}
 .antal{font:700 14px 'DM Sans',sans-serif;background:var(--alt);color:var(--soft);border-radius:999px;padding:2px 10px}
@@ -318,6 +318,13 @@ LOGO = ('<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><cir
 BOCK = ('<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 21l7 7 14-15" stroke="#fff" '
         'stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 e = html.escape
+VAGNBILD = (ROOT / "scripts/vagnbild.svg").read_text(encoding="utf-8")
+FOT = """<footer class="sidfot"><div class="fotw">
+<div class="fotom"><a class="logo" href="{u}#hem">""" + LOGO + """Oobilo</a><p>Vi visar vilka babyskydd som passar på vagnen och i bilen, enligt tillverkarnas egna listor.</p><p><a href="mailto:oscar@oobilo.com">oscar@oobilo.com</a></p></div>
+<nav aria-label="Kolla"><b>Kolla</b><a href="{u}#kolla">Vagn och babyskydd</a><a href="{u}bil/">Babyskydd i bilen</a><a href="{u}bilbarnstol/">Bilbarnstolar</a><a href="{u}passar/">Alla vagnar och babyskydd</a><a href="{u}marke/">Alla märken</a></nav>
+<nav aria-label="Köpa"><b>Köpa</b><a href="{u}onskelista/">Bygg ett startpaket</a><a href="{u}#salj">Köp begagnat</a><a href="{u}#present">Köpa present</a><a href="{u}#sakerhet">Säkerhet och återkallelser</a><a href="{u}guide/">Guide</a></nav>
+<nav aria-label="Om Oobilo"><b>Om Oobilo</b><a href="{u}#om">Om oss</a><a href="{u}kontakt/">Kontakt</a><a href="{u}#integritet">Integritet</a><a href="{u}cookies/">Cookies</a></nav>
+</div><p class="fotfin">Oobilo ersätter inte bruksanvisningen. Följ alltid viktgränser och anvisningar för vagn, adapter och babyskydd. Uppgifterna kontrollerades december 2026. Länkar till butiker kan vara annonslänkar: köper ni något kan vi få en liten provision. Det påverkar aldrig vad vi visar.</p></footer>"""
 
 
 CSS += """
@@ -432,7 +439,7 @@ details.fler .pgrid{margin-top:12px}
 .vrad{display:flex;align-items:center;gap:14px 20px;padding:16px 20px;border-top:1px solid var(--line)}.vrad:first-child{border-top:0}
 .vrad.ensam{background:var(--panel);border:1px solid var(--line);border-radius:20px;margin:18px 0}
 .vrad>img{width:64px;height:64px;object-fit:contain;border-radius:12px;background:#fff;flex:none}
-.vrad>div{flex:1;min-width:0}.vrad h3{font:800 18.5px/1.25 Nunito,sans-serif;margin:0}.vrad h3 a{color:inherit;text-decoration:none}.vrad h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.vrad>div{flex:1;min-width:0}.vrad h3{font:800 18.5px/1.25 Familjen Grotesk,sans-serif;margin:0}.vrad h3 a{color:inherit;text-decoration:none}.vrad h3 a:hover{text-decoration:underline;text-underline-offset:4px}
 .vrad p{margin:3px 0 0;font-size:15.5px;line-height:1.4;color:var(--soft)}.vrad p a{color:inherit;text-underline-offset:3px}
 .vrad>a.ny,.vrad>a.beg{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:46px;box-sizing:border-box;padding:8px 18px;border-radius:13px;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
 .vrad>a.ny{background:#ff6b4a;color:#fff}.vrad>a.ny:hover{background:#f05a38}.vrad>a.beg{border:1.5px solid var(--line);color:var(--ink);font-weight:600}.vrad>a.beg:hover{border-color:var(--ink)}
@@ -445,7 +452,7 @@ details.fler .pgrid{margin-top:12px}
 .valda .nu{background:light-dark(#e3f4ea,#16382a)}.valda .nu::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:#0f3b37}
 .vallista{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .valrad{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:16px 20px;border-top:1px solid var(--line)}.valrad:first-child{border-top:0}
-.valrad:hover{background:light-dark(#f1f5f3,#102624)}.valrad:focus-visible{outline:3px solid #0f3b37;outline-offset:-3px}.valrad span{display:grid;gap:1px;min-width:0}.valrad b{font:800 19px/1.25 Nunito,sans-serif}.valrad small{font-size:15.5px;color:var(--soft)}.valrad .rc{color:var(--ink);font-weight:600}
+.valrad:hover{background:light-dark(#f1f5f3,#102624)}.valrad:focus-visible{outline:3px solid #0f3b37;outline-offset:-3px}.valrad span{display:grid;gap:1px;min-width:0}.valrad b{font:800 19px/1.25 Familjen Grotesk,sans-serif}.valrad small{font-size:15.5px;color:var(--soft)}.valrad .rc{color:var(--ink);font-weight:600}
 .valrad i{flex:none;font-style:normal;font-weight:700;font-size:16px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--line)}
 .tvaval{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:20px 0 22px;background:light-dark(#edf2f0,#102624);border-radius:16px}
 .tvaval button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:52px;display:grid;place-items:center;padding:8px 10px;border-radius:13px;font:700 17px/1.25 'DM Sans',sans-serif;color:var(--soft)}
@@ -464,7 +471,7 @@ LUGN_CSS = LISTA_CSS + ('.fotnav{display:flex;flex-wrap:wrap;gap:4px 18px;margin
             '.svarhuvud .mark{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;background:#1f7a4d;display:grid;place-items:center}.svarhuvud h2{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:0}'
             '.slista{max-width:640px;margin:0 auto;box-sizing:border-box;background:light-dark(#fff,#132a27);border:1px solid light-dark(#e6ebe9,#24403c);border-radius:20px;padding:4px 24px}'
             '.srad{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding:20px 0}.srad+.srad,.slista .slas{border-top:1px solid light-dark(#e6ebe9,#24403c)}'
-            '.srad>div{display:grid;gap:2px;min-width:0}.srad small,.srad span{color:light-dark(#5b6b68,#a9bbb7);font-size:15.5px}.srad b{font:800 20px/1.25 Nunito,sans-serif}.srad .btn{flex:none;margin:0;white-space:nowrap;justify-content:center;text-align:center}'
+            '.srad>div{display:grid;gap:2px;min-width:0}.srad small,.srad span{color:light-dark(#5b6b68,#a9bbb7);font-size:15.5px}.srad b{font:800 20px/1.25 Familjen Grotesk,sans-serif}.srad .btn{flex:none;margin:0;white-space:nowrap;justify-content:center;text-align:center}'
             '.sbock{flex:none;width:32px;height:32px;border-radius:50%;background:light-dark(#e3f4ea,#16382a);color:light-dark(#1f7a4d,#6fd3a0);display:grid;place-items:center;font-style:normal;font-weight:800}'
             '.slas{padding:16px 0}.slas>summary{cursor:pointer;font-weight:600;min-height:28px}.slas p{margin:8px 0 0}.slas.mer{max-width:640px;margin:0 auto;padding:16px 24px;box-sizing:border-box}'
             '.svarfot{text-align:center;font-size:15px;color:light-dark(#5b6b68,#a9bbb7);margin:16px auto}.svarfot>a:not(.btn){color:inherit}'
@@ -501,6 +508,7 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
 <link rel="stylesheet" href="{up}fonts/fonts.css">
 <style>{CSS}{REKLAM_CSS}{LUGN_CSS}</style>
+<link rel="stylesheet" href="{up}stil.css">
 {'<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' if ld else ''}
 {STATS}
 </head>
@@ -512,7 +520,7 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 {body}
 <p style="margin-top:28px"><button class="btn ghost" type="button" onclick="if(navigator.share){{navigator.share({{title:document.title,url:location.href}}).catch(function(){{}})}}else{{var b=this;navigator.clipboard.writeText(location.href).then(function(){{b.textContent='Länken är kopierad'}})}}">Dela sidan</button></p>
 </div></main>
-<footer><div class="w">{NAMN} är en guide och ersätter inte tillverkarens bruksanvisning. Följ alltid viktgränser och anvisningar för vagn, adapter och babyskydd. Uppgifterna kontrollerades {KONTROLLERAT}. Länkar till butiker kan vara annonslänkar: köper ni något kan vi få en liten provision, det påverkar aldrig vad vi visar. <nav class="fotnav" aria-label="Sidfot"><a href="{up}bilbarnstol/">Bilbarnstolar</a><a href="{up}marke/">Märken</a><a href="{up}passar/">Alla vagnar och babyskydd</a><a href="{up}#present">Köpa present</a><a href="{up}#sakerhet">Säkerhet</a><a href="{up}#om">Om oss</a><a href="{up}#integritet">Integritet</a><a href="{up}cookies/">Cookies</a><a href="{up}kontakt/">Kontakt</a></nav></div></footer>
+{FOT.replace("{u}", up)}
 <script src="{up}partner.js" defer></script>
 </body>
 </html>
@@ -646,7 +654,7 @@ def bygg_par(v: str, s: str, r: dict) -> None:
     varning = aterkall_html(v) + aterkall_html(s)
     if via_marke:
         varning += f'<div class="warn">{e(marke(s))} anger att adaptern passar {e(r["s"].lower())}. Kontrollera ändå att just er modell finns med.</div>'
-    body = f"""<div class="svarhuvud"><h1>{e(rubrik)}</h1><div class="mark">{BOCK}</div><h2>{svar}{', utan adapter' if utan else ''}</h2></div>
+    body = f"""<div class="svarhuvud ja"><div class="svt"><h1>{e(rubrik)}</h1><div class="mark">{BOCK}</div><h2>{svar}{', utan adapter' if utan else ''}</h2></div><div class="tb ja">{VAGNBILD}</div></div>
 {varning}
 <div class="slista">
 {kop_rad('Babyskydd', 'skydd', s)}
@@ -1843,6 +1851,14 @@ EPOST = "oscar@oobilo.com"          # publik kontaktadress; samma adress står i
 TRADEDOUBLER_ID = "3516552"         # visas tills Tradedoubler har godkänt sajten, töm sedan
 
 
+def bygg_bilval() -> None:
+    """Liten lista med bilmärken och modeller till valet på startsidan."""
+    ut: dict = {}
+    for (mk, k), sd in sorted(BIL_SIDOR.items(), key=lambda x: (sv_sort(x[0][0]), sv_sort(x[1]["namn"]))):
+        ut.setdefault(mk, [slug(mk), []])[1].append([sd["namn"], k])
+    (SITE / "bilval.json").write_text(json.dumps(ut, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 def bygg_kontakt() -> None:
     mejl = f'<a href="mailto:{EPOST}">{EPOST}</a>'
     sajtid = f"<p>Tradedoubler sajt-ID: {TRADEDOUBLER_ID}</p>" if TRADEDOUBLER_ID else ""
@@ -1891,6 +1907,7 @@ def main() -> None:
     bygg_faktasidor()
     bygg_resevagnar()
     bygg_kontakt()
+    bygg_bilval()
     idag = date.today().isoformat()
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
