@@ -29,8 +29,10 @@ for bas, v in gammal.get("baser", {}).items():
     if v.get("bilar") and not (ny["baser"].get(bas) or {}).get("bilar"):
         ny["baser"][bas] = v
         print("behåller tidigare rader för", bas)
+# En bas som behölls ovan måste också behålla kopplingen till sitt babyskydd.
 for k, v in gammal.get("skydd", {}).items():
-    ny.setdefault("skydd", {}).setdefault(k, v)
+    nu = ny.setdefault("skydd", {}).setdefault(k, [])
+    nu += [b for b in v if b not in nu and b in ny["baser"]]
 # Cybex databas innehåller två testmärken med alla modeller från andra märken. De är inga riktiga bilar.
 OGILTIGA_MARKEN = {"Gerrys Car", "Sm"}
 for v in ny["baser"].values():
