@@ -447,7 +447,7 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 {STATS}
 </head>
 <body>
-<header><div class="w"><a class="logo" href="{up}">{LOGO}{NAMN}</a><button type="button" class="menyknapp" aria-expanded="false" aria-controls="meny" onclick="var n=document.getElementById('meny'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Meny</button><nav id="meny"><a href="{up}#kolla">Kolla passform</a><a href="{up}bil/">Bilar</a><a href="{up}bilbarnstol/">Bilbarnstol</a><a href="{up}marke/">Märken</a><a href="{up}onskelista/">Önskelista</a><a href="{up}#salj">Köp och sälj</a><a href="{up}guide/">Guide</a></nav></div></header>
+<header><div class="w"><a class="logo" href="{up}">{LOGO}{NAMN}</a><button type="button" class="menyknapp" aria-expanded="false" aria-controls="meny" onclick="var n=document.getElementById('meny'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Meny</button><nav id="meny"><a href="{up}#kolla">Kolla passform</a><a href="{up}bil/">Bilar</a><a href="{up}bilbarnstol/">Bilbarnstol</a><a href="{up}marke/">Märken</a><a href="{up}onskelista/">Startpaket</a><a href="{up}#salj">Köp och sälj</a><a href="{up}guide/">Guide</a></nav></div></header>
 <main><div class="w">
 <div class="crumbs">{c}</div>
 {body}
@@ -1114,8 +1114,8 @@ def bygg_onskelista() -> None:
     ut.mkdir(parents=True, exist_ok=True)
     (ut / "bilar.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     body = SOK_JS + ONSKELISTA_HTML
-    sida("onskelista/", f"Önskelista för bebisen, där allt passar ihop – {NAMN}",
-         "Gör en önskelista med vagn, babyskydd och adapter som passar ihop enligt tillverkarna, och dela den med släkt och vänner.",
+    sida("onskelista/", f"Startpaket och önskelista: vagn, babyskydd och adapter som passar er bil – {NAMN}",
+         "Välj barnvagn och bil så visar vi vilka babyskydd som passar båda enligt tillverkarna och vilken adapter som behövs. Dela listan med släkt och vänner.",
          body, [("Start", ""), ("Önskelista", None)])
 
 
@@ -1139,6 +1139,7 @@ ONSKELISTA_HTML = r"""<style>
 #ol~p{display:none}
 #ol .olkop a.ny{font-weight:600}
 #ol .hint{color:#5b6475;font-size:14px}
+#ol .paket{border-color:#1f9d55;background:#f3fbf6}#ol .paket h3{margin:12px 0 4px}
 </style>
 <div id="ol"><p class="hint">Hämtar listan…</p></div>
 <script type="module">
@@ -1216,24 +1217,42 @@ function dela(btn){
  navigator.clipboard.writeText(url).then(()=>{btn.textContent='Länken är kopierad'}).catch(()=>prompt('Kopiera länken:',url));
 }
 function opt(lista,val,tom){return `<option value="">${tom}</option>`+lista.map(x=>`<option ${x===val?'selected':''}>${esc(x)}</option>`).join('')}
+// Babyskydd som är godkända i vald bil enligt tillverkarnas billistor.
+const bilOk=()=>{if(!(L.m&&L.c&&B))return null;const b=bilarFor(L.m).find(x=>x[1]===L.c);return b?new Set(b[2].map(i=>B.s[i])):null};
+const kr=n=>n.toLocaleString('sv-SE')+' kr';
+function paket(){
+ // Startpaket: vagn + bil valda -> babyskydd som passar båda, med adapter.
+ if(!L.v||!(L.m&&L.c))return '';
+ const ok=bilOk(),bilNamn=L.m+' '+(bilarFor(L.m).find(x=>x[1]===L.c)||[''])[0];
+ const bada=S.filter(s=>match(L.v,s)&&ok&&ok.has(s));
+ const prisAv=s=>{const p=nyProd('skydd',s);return p&&p.p?p.p:1e9};
+ bada.sort((a,b)=>prisAv(a)-prisAv(b)||sv(a,b));
+ if(!bada.length)return `<div class="lista paket"><h3>Startpaket för ${esc(L.v)} och ${esc(bilNamn)}</h3><p class="hint">Vi hittar inget babyskydd som finns både på vagnens och bilens listor hos tillverkarna. Det betyder inte att inget passar, bara att vi inte kan bekräfta det. Välj ett babyskydd nedan och kolla bilens instruktionsbok.</p></div>`;
+ return `<div class="lista paket"><h3>Startpaket: ${bada.length} babyskydd passar både ${esc(L.v)} och ${esc(bilNamn)}</h3><p class="hint">Enligt vagnens och babyskyddets tillverkare. Välj ett så läggs det och adaptern in i listan.</p>${bada.slice(0,8).map(s=>{const r=match(L.v,s),p=nyProd('skydd',s);
+  const ad=ingenAdapter(r)?'Ingen adapter behövs':medfoljer(r)?'Adaptern följer med vagnen':'Adapter: '+r.a+(r.p?' ('+kr(r.p)+')':'');
+  return `<div class="rad"><span class="ikon ja">✓</span><div><b>${esc(s)}</b><small>${esc(ad)}${p&&p.p?' · Babyskyddet från '+esc(kr(p.p)):''}</small><div class="olkop"><a href="#" data-valj="${esc(s)}" class="ny">Välj det här</a><a href="../passar/${slug(L.v)}/${slug(s)}/">Detaljer</a></div></div></div>`}).join('')}${bada.length>8?`<p class="hint">Och ${bada.length-8} till. Sök i fältet Babyskydd för att se alla.</p>`:''}</div>`;
+}
 function ritaRed(){
+ const ok=bilOk();
  const passar=L.v?S.filter(s=>match(L.v,s)):[],ovriga=S.filter(s=>!passar.includes(s));
  
- $('ol').innerHTML=`<h1>Gör en önskelista där allt passar ihop</h1><p>Välj vagn, babyskydd och bil. Vi visar direkt om allt passar enligt tillverkarnas egna listor och vilken adapter som behövs. Sedan delar ni listan med släkt och vänner.</p>
+ $('ol').innerHTML=`<h1>Startpaket och önskelista där allt passar ihop</h1><p>Välj vagn och bil, så visar vi vilka babyskydd som passar båda och vilken adapter som behövs. Vi visar direkt om allt passar enligt tillverkarnas egna listor och vilken adapter som behövs. Sedan delar ni listan med släkt och vänner.</p>
 <div class="falt"><label>Listans namn<input id="t" maxlength="80" placeholder="Till exempel Saras och Johans bebis" value="${esc(L.t)}"></label>
 <div><b class="lbl">Barnvagn</b><div class="sok" id="sv"></div></div>
+<div><b class="lbl">Bil (frivilligt, men då får ni ett färdigt startpaket)</b><div class="sok" id="sb"></div></div>
+${paket()}
 <div><b class="lbl">Babyskydd</b><div class="sok" id="ss"></div></div>
-<div><b class="lbl">Bil (frivilligt)</b><div class="sok" id="sb"></div></div>
 <label>Egna önskningar, en per rad (frivilligt)<textarea id="e" placeholder="Skötväska&#10;Regnskydd till vagnen">${esc(L.e.join('\n'))}</textarea></label></div>
 <h2>Så här ser listan ut</h2><div class="lista">${rader()||'<p class="hint">Välj något ovanför.</p>'}</div>
 <div class="knappar"><button class="btn" id="klar">Klar, visa listan att dela</button></div>
 <p class="hint">Vi sparar ingenting om er. Hela listan finns i länken ni delar.</p>`;
  const nasta=id=>{F=id;ritaRed()};
- sokruta($('sv'),V.map(v=>({t:v,v})),x=>{L.v=x||'';if(!x)L.s=L.s;nasta(x?'ss':'sv')},{placeholder:'Sök vagn, t.ex. Bugaboo Fox',valt:L.v,fokus:F==='sv'});
- sokruta($('ss'),[...passar.map(x=>({t:x,v:x,s:'Passar vagnen',p:0})),...ovriga.map(x=>({t:x,v:x,s:L.v?'Passform okänd':'',p:1}))],x=>{L.s=x||'';nasta(x?'sb':'ss')},{placeholder:'Sök babyskydd, t.ex. Pebble eller Cloud',valt:L.s,valtSub:L.v&&L.s?(match(L.v,L.s)?'✓ Passar vagnen':'Passform okänd'):'',fokus:F==='ss',tomma:L.v?(x=>x.p===0):null,max:L.v&&passar.length?12:8});
+ sokruta($('sv'),V.map(v=>({t:v,v})),x=>{L.v=x||'';if(!x)L.s=L.s;nasta(x?(L.m?'ss':'sb'):'sv')},{placeholder:'Sök vagn, t.ex. Bugaboo Fox',valt:L.v,fokus:F==='sv'});
+ sokruta($('ss'),[...passar.map(x=>({t:x,v:x,s:ok&&ok.has(x)?'Passar vagnen och bilen':'Passar vagnen',p:ok&&ok.has(x)?-1:0})).sort((a,b)=>a.p-b.p),...ovriga.map(x=>({t:x,v:x,s:L.v?'Passform okänd':'',p:1}))],x=>{L.s=x||'';nasta(x?'sb':'ss')},{placeholder:'Sök babyskydd, t.ex. Pebble eller Cloud',valt:L.s,valtSub:L.v&&L.s?(match(L.v,L.s)?'✓ Passar vagnen':'Passform okänd'):'',fokus:F==='ss',tomma:L.v?(x=>x.p<=0):null,max:L.v&&passar.length?12:8});
  const bilar=Object.keys(B?B.b:{}).flatMap(m=>B.b[m].map(x=>({t:m+' '+x[0],v:m+'|'+x[1],p:-B.b[m].length})));
  const bilNamn=L.m&&L.c?L.m+' '+(bilarFor(L.m).find(x=>x[1]===L.c)||[''])[0]:'';
- sokruta($('sb'),bilar,x=>{if(x){[L.m,L.c]=x.split('|')}else{L.m='';L.c=''}nasta(x?'':'sb')},{placeholder:'Sök bil, t.ex. Volvo XC60',valt:bilNamn,fokus:F==='sb'});
+ sokruta($('sb'),bilar,x=>{if(x){[L.m,L.c]=x.split('|')}else{L.m='';L.c=''}nasta(x?(L.s?'':'ss'):'sb')},{placeholder:'Sök bil, t.ex. Volvo XC60',valt:bilNamn,fokus:F==='sb'});
+ document.querySelectorAll('[data-valj]').forEach(a=>a.onclick=ev=>{ev.preventDefault();L.s=a.dataset.valj;nasta('')});
  $('t').oninput=()=>L.t=$('t').value.slice(0,80);
  $('e').oninput=()=>L.e=$('e').value.split('\n').map(x=>x.slice(0,120)).slice(0,30);
  $('klar').onclick=()=>{L.e=L.e.filter(x=>x.trim());history.replaceState(null,'','#l='+koda(L));redigera=false;rita();scrollTo(0,0)};
