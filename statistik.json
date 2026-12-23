@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-23T13:36:27+00:00",
- "aktiva_totalt": 1399,
- "avslutade_totalt": 757,
+ "uppdaterad": "2026-12-23T14:08:29+00:00",
+ "aktiva_totalt": 1396,
+ "avslutade_totalt": 761,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -196,16 +196,16 @@
    "median_dagar_till_salj": 3.7
   },
   "kategori:babyskydd": {
-   "aktiva_nu": 238,
+   "aktiva_nu": 237,
    "median_pris_aktiva": 500,
-   "antal_priser_aktiva": 238,
-   "avslutade": 138,
-   "salda": 35,
-   "andel_salda": 0.25,
-   "median_slutpris": 750,
+   "antal_priser_aktiva": 237,
+   "avslutade": 139,
+   "salda": 36,
+   "andel_salda": 0.26,
+   "median_slutpris": 775,
    "slutpriser_som_ar_minstvarden": 2,
    "median_utropspris": 650,
-   "median_dagar_till_salj": 2.7
+   "median_dagar_till_salj": 2.8
   },
   "kategori:ovrigt": {
    "aktiva_nu": 5,
@@ -220,11 +220,11 @@
    "median_dagar_till_salj": null
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 608,
+   "aktiva_nu": 606,
    "median_pris_aktiva": 180,
-   "antal_priser_aktiva": 608,
-   "avslutade": 282,
-   "salda": 75,
+   "antal_priser_aktiva": 606,
+   "avslutade": 285,
+   "salda": 77,
    "andel_salda": 0.27,
    "median_slutpris": 229,
    "slutpriser_som_ar_minstvarden": 10,
@@ -544,13 +544,13 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Bugaboo Fox": {
-   "aktiva_nu": 15,
-   "median_pris_aktiva": 150,
-   "antal_priser_aktiva": 15,
-   "avslutade": 13,
-   "salda": 7,
-   "andel_salda": 0.54,
-   "median_slutpris": 400,
+   "aktiva_nu": 14,
+   "median_pris_aktiva": 175,
+   "antal_priser_aktiva": 14,
+   "avslutade": 14,
+   "salda": 8,
+   "andel_salda": 0.57,
+   "median_slutpris": 314,
    "slutpriser_som_ar_minstvarden": 0,
    "median_utropspris": 449,
    "median_dagar_till_salj": 3.4
