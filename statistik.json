@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-23T10:42:38+00:00",
- "aktiva_totalt": 1402,
- "avslutade_totalt": 746,
+ "uppdaterad": "2026-12-23T11:03:18+00:00",
+ "aktiva_totalt": 1400,
+ "avslutade_totalt": 749,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -115,12 +115,12 @@
    "aktiva_nu": 2,
    "median_pris_aktiva": 925,
    "antal_priser_aktiva": 2,
-   "avslutade": 0,
+   "avslutade": 1,
    "salda": 0,
-   "andel_salda": null,
+   "andel_salda": 0.0,
    "median_slutpris": null,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": null,
+   "median_utropspris": 700,
    "median_dagar_till_salj": null
   },
   "babyskydd:Cybex Cloud T": {
@@ -199,7 +199,7 @@
    "aktiva_nu": 238,
    "median_pris_aktiva": 500,
    "antal_priser_aktiva": 238,
-   "avslutade": 135,
+   "avslutade": 136,
    "salda": 35,
    "andel_salda": 0.26,
    "median_slutpris": 750,
@@ -232,12 +232,12 @@
    "median_dagar_till_salj": 2.8
   },
   "kategori:vagnar": {
-   "aktiva_nu": 501,
+   "aktiva_nu": 499,
    "median_pris_aktiva": 400,
-   "antal_priser_aktiva": 501,
-   "avslutade": 290,
+   "antal_priser_aktiva": 499,
+   "avslutade": 292,
    "salda": 77,
-   "andel_salda": 0.27,
+   "andel_salda": 0.26,
    "median_slutpris": 780,
    "slutpriser_som_ar_minstvarden": 3,
    "median_utropspris": 450,
