@@ -799,12 +799,12 @@ const nyProd=(typ,n)=>{const p=(PROD[typ]||{})[n];return p&&!TRASIG[p.u]?p:null}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ST={"Tillverkare":["b0","Tillverkare"],"Återförsäljare – verifiera":["b1","Återförsäljare, kontrollera"],"Bara märke – verifiera modell":["b2","Bara märke, kontrollera modell"]};
-const FLERORD=['Bébé Confort','Silver Cross','Baby Jogger'];const brand=x=>x.startsWith('Britax')?'Britax Römer':FLERORD.find(b=>x.startsWith(b+' '))||x.split(' ')[0];
+const FLERORD=['Bébé Confort','Silver Cross','Baby Jogger','Baby Monsters','ABC Design'];const brand=x=>x.startsWith('Britax')?'Britax Römer':FLERORD.find(b=>x.startsWith(b+' '))||x.split(' ')[0];
 const vb=v=>v.startsWith('Stokke')?'Stokke':brand(v);
 const vm=v=>v.startsWith('Stokke / Babyzen')?'YOYO':v.replace(vb(v),'').trim();
 const sb=s=>brand(s);
 const sm=s=>s.replace(/^Britax( Römer)?/,'').replace(sb(s),'').trim()||s;
-const SHOPS={jollyroom:'Jollyroom',babyshop:'Babyshop',babyv:'BabyV','maxi-cosi':'Maxi-Cosi',bugaboo:'Bugaboo',cybex:'Cybex',thule:'Thule',stokke:'Stokke',emmaljunga:'Emmaljunga',silvercross:'Silver Cross',joiebaby:'Joie',nunababy:'Nuna',uppababy:'UPPAbaby',britax:'Britax Römer',naturalbabyshower:'Natural Baby Shower',mypram:'MyPram',kindermaxx:'Kindermaxx',samueljohnston:'Samuel Johnston',myfavouritethingsshop:'My Favourite Things',joolz:'Joolz',elodiedetails:'Elodie',hauck:'Hauck'};
+const SHOPS={jollyroom:'Jollyroom',babyshop:'Babyshop',babyv:'BabyV','maxi-cosi':'Maxi-Cosi',bugaboo:'Bugaboo',cybex:'Cybex',thule:'Thule',stokke:'Stokke',emmaljunga:'Emmaljunga',silvercross:'Silver Cross',joiebaby:'Joie',nunababy:'Nuna',uppababy:'UPPAbaby',britax:'Britax Römer',naturalbabyshower:'Natural Baby Shower',mypram:'MyPram',kindermaxx:'Kindermaxx',samueljohnston:'Samuel Johnston',myfavouritethingsshop:'My Favourite Things',joolz:'Joolz',elodiedetails:'Elodie',hauck:'Hauck',easywalker:'Easywalker',kinderkraft:'Kinderkraft'};
 const shop=u=>{if(/\.pdf|scene7\.com|support\.|\/faq|storyblok/.test(u))return 'Se tillverkarens lista';const h=(u.match(/\/\/([^/]+)/)||[])[1]||'';const k=Object.keys(SHOPS).find(k=>h.includes(k));return k?'Till produkten hos '+SHOPS[k]+(/\/en\/us\//.test(u)?' (USA)':''):'Till produkten hos återförsäljaren'};
 const generic=s=>/^Alla |^Modeller från/.test(s);
 const slug=s=>s.replace(/\+/g,' plus ').replace(/&/g,' och ').normalize('NFKD').replace(/[^\x00-\x7f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
@@ -843,22 +843,33 @@ function prodRad(typ,n){const p=nyProd(typ,n);const t=typ==='vagn'?'Barnvagn':'B
 const PIL='<svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3H3v12h12v-4M10 3h5v5M15 3L8 10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 // Köplistan på svaret: det ni har redan, och det ni behöver köpa (babyskydd eller vagn, och adaptern).
 // När något inte går att köpa nytt: visa nya modeller som tillverkaren listar för samma vagn (eller samma babyskydd).
+const adKlar=x=>noAd(x)||medf(x)||(nyAdapter(x)&&!/tradera\.com/.test(buyUrl(x)));
+// Allt som går att köpa nytt och passar det ni har. Först det där även adaptern är klar, sist det med återkallelse.
+function kopbara(typ,har,nu){
+ const f=x=>typ==='skydd'?x.s:x.v,sedd=new Set();
+ return D.filter(x=>(typ==='skydd'?x.v:x.s)===har&&f(x)!==nu&&!generic(x.s)&&nyProd(typ,f(x)))
+  .sort((a,b)=>(!!RECF(f(a)).length-!!RECF(f(b)).length)||(adKlar(b)-adKlar(a))||((noAd(b)||medf(b))-(noAd(a)||medf(a)))||sv(f(a),f(b)))
+  .filter(x=>!sedd.has(f(x))&&sedd.add(f(x)));
+}
+const adText=x=>noAd(x)?'Ingen adapter behövs':medf(x)?(/Swandoo/.test(x.a)?'Adaptern följer med babyskyddet':'Adaptern följer med vagnen'):adKlar(x)?'Behöver en adapter'+(x.p?', '+esc(x.p)+' kr':'')+' hos '+esc(shop(buyUrl(x)).replace('Till produkten hos ','')):'Behöver en adapter, finns bara begagnad';
+const valRad=(typ,x)=>{const n=typ==='skydd'?x.s:x.v,p=nyProd(typ,n),rc=RECF(n).length;
+ return `<button type="button" class="valrad" data-${typ==='skydd'?'kop':'visa'}="${esc(n)}"><span><b>${esc(n)}</b><small>Säljs hos ${esc(shop(p.u).replace('Till produkten hos ',''))}</small><small>${adText(x)}</small>${rc?'<small class="rc">Återkallelse, läs mer i nästa steg</small>':''}</span><i>Välj</i></button>`};
+function begRader(typ,namn){const L=namn.map(n=>{const e=exakt(typ,n),pr=e.map(l=>l.price).filter(x=>x>0).sort((a,b)=>a-b);return{n,c:e.length,min:pr[0]}}).filter(x=>x.c).sort((a,b)=>b.c-a.c);
+ return {n:L.length,h:L.map(x=>`<button type="button" class="valrad" data-${typ==='skydd'?'kop':'visa'}="${esc(x.n)}"><span><b>${esc(x.n)}</b><small>${x.c} ${x.c===1?'annons':'annonser'}${x.min?', från '+kronor(x.min):''}</small></span><i>Välj</i></button>`).join('')}}
 function alternativ(typ,har,nu){
- const rows=D.filter(x=>typ==='skydd'?x.v===har:x.s===har).filter(x=>{const n=typ==='skydd'?x.s:x.v;return n!==nu&&nyProd(typ,n)&&(noAd(x)||medf(x)||nyAdapter(x))});
- const sedd=new Set(),ut=[];for(const x of rows.sort((a,b)=>(noAd(b)-noAd(a))||sv(a.s,b.s))){const n=typ==='skydd'?x.s:x.v;if(!sedd.has(n)){sedd.add(n);ut.push(x)}if(ut.length>=3)break}
- if(!ut.length)return '';
- return `<div class="alt"><p class="alt-rubrik">${typ==='skydd'?'Nya babyskydd som passar er '+esc(har):'Nya vagnar som passar ert '+esc(har)}</p>${ut.map(x=>{const n=typ==='skydd'?x.s:x.v;const p=nyProd(typ,n);return `<div class="alt-rad"><div><b>${esc(n)}</b><span class="kmeta">${noAd(x)?'Ingen adapter behövs':medf(x)?'Adaptern följer med vagnen':'Adapter: '+esc(x.a)+(x.p?' · '+esc(x.p)+' kr':'')}</span></div><div class="kacts"><a class="btn ghost" href="${esc(p.u)}" target="_blank" rel="sponsored noopener">${esc(shop(p.u).replace('Till produkten hos','Köp ny hos'))} ${PIL}</a><button type="button" class="linkbtn" data-alt="${esc(typ+'|'+n)}">Visa vad som behövs</button></div></div>`}).join('')}<p class="hint">Alla förslag är kontrollerade mot tillverkarens lista.</p></div>`}
+ const ut=kopbara(typ,har,nu).slice(0,3);if(!ut.length)return '';
+ return `<div class="saljs"><h3>${typ==='skydd'?'Säljs nya och passar er vagn':'Säljs nya och passar ert babyskydd'}</h3>${ut.map(x=>{const n=typ==='skydd'?x.s:x.v;return kopRad(typ==='skydd'?'Babyskydd':'Barnvagn',`<button type="button" class="namnlank" data-alt="${esc(typ+'|'+n)}">${esc(n)}</button>`,adText(x),kopKnapp(nyProd(typ,n)))}).join('')}</div>`}
 // Svarssidan: bara det som ska köpas syns. En rad = en sak = en knapp.
 function kopRad(typ,namn,meta,akt){return `<div class="srad"><div><small>${typ}</small><b>${namn}</b>${meta?`<span>${meta}</span>`:''}</div>${akt}</div>`}
 const kopKnapp=(q,ghost)=>`<a class="btn${ghost?' ghost':''}" href="${esc(q.u)}" target="_blank" rel="sponsored noopener">${esc(shop(q.u).replace('Till produkten hos','Köp hos'))} ${PIL}</a>`;
 function kopLista(r){
  const harSkydd=st.har==='skydd',kop=harSkydd?['vagn',st.v,'Barnvagn']:['skydd',st.s,'Babyskydd'],har=harSkydd?st.s:st.v;
  const p=nyProd(kop[0],kop[1]),beg=exakt(kop[0],kop[1]).length;
- const alt=p||beg?'':alternativ(kop[0],har,kop[1]);
  let h='<div class="slista">';
- h+=kopRad(kop[2],esc(kop[1]),p?(lik(p.n)!==lik(kop[1])?'Säljs som '+esc(p.n):''):beg?'Finns bara begagnad':'Finns inte att köpa just nu',
-  p?kopKnapp(p):beg?begKnapp(kop[0],kop[1],true):alt?`<button type="button" class="btn ghost" data-fall="altBox" aria-expanded="false">Visa liknande</button>`:'');
- if(alt)h+=`<div id="altBox" hidden>${alt}</div>`;
+ const agd='<i class="sbock" aria-hidden="true">✓</i>';
+ if(st.agd)h+=kopRad(kop[2],esc(kop[1]),`Har ni redan. <button type="button" class="linkbtn" data-agd="0">Ändra</button>`,agd);
+ else h+=kopRad(kop[2],esc(kop[1]),(p?(lik(p.n)!==lik(kop[1])?'Säljs som '+esc(p.n)+'. ':''):beg?'Säljs inte ny, finns begagnad. ':'Finns inte att köpa just nu. ')+`<button type="button" class="linkbtn" data-agd="1">Vi har redan ${harSkydd?'den':'det'}</button>`,
+  p?kopKnapp(p):beg?begKnapp(kop[0],kop[1],true):'');
  const kg=(String(r.n||'').match(/[Mm]ax (\d+) kg/)||NOTES.filter(([f])=>f(st.v,st.s)).map(([,n])=>n.match(/upp till (\d+) kg|max (\d+) kg/)).find(Boolean)||[]).slice(1).find(Boolean);
  const max=kg?`Max ${kg} kg`:'';let notKr=null,rn=r.n||'';
  if(noAd(r))h+=kopRad('Adapter','Behövs inte','','<i class="sbock" aria-hidden="true">✓</i>');
@@ -867,7 +878,9 @@ function kopLista(r){
  const las=[...(rn&&!/^Max \d+ kg\.?$/.test(rn.trim())?[rn]:[]),...NOTES.filter(([f])=>f(st.v,st.s)).map(([,n])=>n)].filter(n=>!/^(Adaptern är godkänd för barn upp till|Easywalker anger max) \d+ kg[^.]*\.$/.test(n));
  if(medf(r))las.push(`Köper ni ${/Swandoo/.test(r.a)?'babyskyddet':'vagnen'} begagnad, fråga säljaren om adaptrarna finns med.`);
  if(las.length)h+=`<details class="slas"><summary>Läs innan ni köper</summary>${las.map(n=>`<p>${esc(n)}</p>`).join('')}</details>`;
- return h+'</div>';
+ h+='</div>';
+ if(!p&&!st.agd)h+=alternativ(kop[0],har,kop[1]);
+ return h;
 }
 const prodBox=(v,s)=>`<div class="need prods"><h3>Vagnen och babyskyddet</h3>${prodRad('vagn',v)}${prodRad('skydd',s)}</div>`;
 const buyLbl=r=>/tradera\.com\/search/.test(buyUrl(r))?'Sök adaptern begagnad på Tradera':shop(buyUrl(r)).replace('Till produkten hos','Köp adaptern hos').replace('Se tillverkarens lista','Se adaptern');
@@ -890,20 +903,13 @@ if(!S.includes(st.s)){st.s=null;if(st.step===3)st.step=st.v?2:1}
 if(st.mode!=='skydd')st.mode='vagn';if(!st.s)st.k=1;st.annons=false;
 const save=()=>{try{localStorage.setItem('passar-det-2',JSON.stringify(st))}catch(e){}};
 function stepsBar(){
- // Visar "Steg X av 3" med namn, och en stegrad där man kan gå tillbaka till tidigare steg.
- let it,cur,attr;
- if(st.mode==='skydd'){
-  cur=st.s&&st.k===2?2:1;attr='k';
-  it=[[1,'Ert babyskydd',st.s,true],[2,'Välj vagn','',!!st.s],[3,'Vad ni behöver köpa','',false]];
- }else if(st.har==='skydd'&&st.step===3&&st.v&&st.s){
-  cur=3;attr='sk';
-  it=[[1,'Ert babyskydd',st.s,true],[2,'Välj vagn',st.v,true],[3,'Vad ni behöver köpa','',true]];
- }else{
-  cur=st.step;attr='go';
-  it=[[1,'Er vagn',st.v,true],[2,'Babyskydd',st.s,!!st.v],[3,'Vad ni behöver köpa','',!!(st.v&&st.s)]];
- }
- const namn=it[cur-1][1];
- $('steps').innerHTML=`<div class="prog-top"><span class="prog-lbl">Steg ${cur} av 3</span><span class="prog-name">${esc(namn)}</span></div><ol class="prog-bar">${it.map(([n,t,val,can])=>{const cls=n===cur?'cur':(n<cur?'done':'');return `<li class="${cls}"><button type="button" data-${attr}="${n}" ${can&&n!==cur?'':'disabled'} aria-current="${n===cur?'step':'false'}"><i>${n<cur?'✓':n}</i><span>${esc(t)}</span>${val&&n<cur?`<small>${esc(val)}</small>`:''}</button></li>`}).join('')}</ol>`;
+ // Alltid synligt: vad ni valt, vilket steg ni är på och vad som kommer sen. Tryck på ett val för att ändra det.
+ const sk=st.mode==='skydd',franSkydd=sk||(st.har==='skydd'&&st.step===3);
+ const cur=sk?(st.s&&st.k===2?2:1):st.step;
+ const it=franSkydd?[['Babyskydd',st.s,'data-sk="1"'],['Barnvagn',sk?'':st.v,'data-sk="2"'],['Svar','','']]
+  :[['Barnvagn',st.v,'data-go="1"'],['Babyskydd',cur>2?st.s:'','data-go="2"'],['Svar','','']];
+ $('steps').innerHTML=`<p class="vh" aria-live="polite">Steg ${cur} av 3: ${esc(it[cur-1][0])}</p><ol class="valda">${it.map(([t,val,a],i)=>{const n=i+1,klar=n<cur&&val;
+  return `<li class="${n===cur?'nu':klar?'klar':''}"${n===cur?' aria-current="step"':''}>${klar?`<button type="button" ${a}><small>${esc(t)}</small><b>${esc(val)}</b><em>Ändra</em></button>`:`<div><small>${esc(t)}</small><b>${n===3?(n===cur?'Så här blir det':'Vad ni behöver'):n===cur?'Välj här nedanför':'Nästa steg'}</b></div>`}</li>`}).join('')}</ol>`;
 }
 const tiles=(list,sel,attr,count)=>`<div class="tiles">${list.map(b=>`<button data-${attr}="${esc(b)}" aria-pressed="${b===sel}">${esc(b)}<small>${count(b)}</small></button>`).join('')}</div>`;
 const modeSw=()=>st.mode==='skydd'?`<p class="byt-lage">Har ni en vagn i stället? <button type="button" data-mode="vagn">Börja med vagnen</button></p>`:`<p class="byt-lage">Har ni ett babyskydd i stället? <button type="button" data-mode="skydd">Börja med babyskyddet</button></p>`;
@@ -926,11 +932,13 @@ function bodySkydd(){
  const us=Object.fromEntries(vs.map(v=>{const L=exakt('vagn',v);const pr=L.map(l=>l.price).filter(x=>x>0).sort((a,b)=>a-b);return [v,{n:L.length,min:pr[0]}]}));
  const sorted=[...vs].sort((a,b)=>us[b].n-us[a].n||sv(a,b));
  const show=st.allv?sorted:sorted.slice(0,8);
- h=`<h2 class="q">${vs.length?`${vs.length} ${vs.length===1?'vagn passar':'vagnar passar'} ${esc(s)}`:`Vi hittar ingen vagn för ${esc(s)} än`}</h2><p class="hint">${vs.length?'Välj den vagn ni vill ha. I nästa steg ser ni allt som behöver köpas, adaptern också.':'Ingen tillverkare har listat det här babyskyddet för någon av vagnarna i guiden.'}</p>`;
- h+=`<div id="opt1">`;
- if(vs.length){
-  h+=`<div class="vkort-lista">${show.map(v=>{const r=match(v,s);const u=us[v];const p=nyProd('vagn',v);const adOk=nyAdapter(r);return `<button type="button" class="vkort" data-visa="${esc(v)}"><span class="vk-typ">Barnvagn</span><span class="vk-namn">${esc(v)}</span><span class="vk-kop"><span class="vk-rad"><b>Ny:</b> ${p?'finns hos '+esc(shop(p.u).replace(/^Köp hos |^Till produkten hos /,'')):'går inte att köpa ny i Sverige just nu'}</span><span class="vk-rad"><b>Begagnad:</b> ${u.n?`${u.n} annonser just nu${u.min?', från '+kronor(u.min):''}`:'inga annonser just nu'}</span></span><span class="vk-ad">${noAd(r)?'✓ Babyskyddet passar direkt, ingen adapter behövs':(medf(r)?'✓ Adaptern följer med vagnen':'+ Behöver en adapter'+(r.p&&adOk?' (cirka '+esc(r.p)+' kr)':''))}</span><span class="vk-go">Välj den här vagnen <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`}).join('')}</div>${vs.length>8?`<div class="actions"><button class="btn ghost" data-allv="1">${st.allv?'Visa färre':'Visa alla '+vs.length+' vagnar'}</button></div>`:''}`;
- }
+ const kb=kopbara('vagn',s),bg=begRader('vagn',vs.filter(v=>!nyProd('vagn',v))),max=st.allv?99:6;
+ h=`<h2 class="q">${vs.length?'Vilken vagn vill ni ha?':`Vi hittar ingen vagn för ${esc(s)} än`}</h2>${vs.length?'':'<p class="hint">Ingen tillverkare har listat det här babyskyddet för någon av vagnarna i guiden.</p>'}<div id="opt1">`;
+ if(kb.length){h+=`<h3 class="vrub">${kb.length===1?'En vagn':kb.length+' vagnar'} som säljs nu passar ert babyskydd</h3><div class="vallista">${kb.slice(0,max).map(x=>valRad('vagn',x)).join('')}</div>${kb.length>max?`<button type="button" class="btn ghost visafler" data-allv="1">Visa alla ${kb.length}</button>`:''}`;
+  if(bg.n)h+=`<details class="begdel"><summary>Köp begagnat i stället (${bg.n})</summary><div class="vallista">${bg.h}</div></details>`}
+ else if(bg.n)h+=`<h3 class="vrub">De här finns begagnade och passar</h3><p class="hint">Ingen vagn som säljs ny i Sverige är godkänd för ${esc(s)}.</p><div class="vallista">${bg.h}</div>`;
+ const ovr=vs.filter(v=>!nyProd('vagn',v)&&!exakt('vagn',v).length);
+ if(ovr.length)h+=`<details class="begdel"><summary>${kb.length||bg.n?'Vagnar som passar men inte säljs just nu':'Vagnar som passar'} (${ovr.length})</summary><div class="chips">${ovr.map(v=>`<button type="button" data-visa="${esc(v)}">${esc(v)}</button>`).join('')}</div></details>`;
  h+=`</div><div class="sharebar"><button class="btn sharebtn" data-share="babyskydd/${slug(s)}/" data-sharetext="${esc(`Vagnarna som passar ${s}, enligt tillverkarna:`)}">${SHARE_IC} Dela listan</button><span>Skicka listan till den som ska köpa vagnen.</span></div>`;
  h+=`<details class="opt" id="opt2"${st.annons||(st.calc&&(st.calc.vp||st.calc.pp))?' open':''}><summary><b>Funderar ni på att sälja babyskyddet i stället?</b><span>Många säljer babyskyddet och köper ett paket med vagn, babyskydd och adapter.</span></summary><h3>Sälj babyskyddet och köp ett paket</h3><p class="lead">Många säljer babyskyddet när de köper vagn och tar ett paket med vagn, babyskydd och adapter. Då kan ni få tillbaka en del av pengarna.</p>`;
  h+=eg.n?`<div class="stat"><div><b>${eg.n}</b>${esc(sm(s))} till salu just nu</div>${eg.med?`<div><b>${kronor(eg.med)}</b>mittenpris på Tradera</div>`:''}</div><p class="hint">Priserna är vad säljarna begär eller budar just nu, inte vad de faktiskt sålts för.</p>`:'';
@@ -957,7 +965,6 @@ function bodySkydd(){
  h+=`</details>`;
  h+=bilBox(s);
  if(notes)h+=`<div class="know"><h3>Bra att veta om ${esc(s)}</h3>${notes}</div>`;
- h+=`<div class="actions"><button class="btn ghost" data-k="1">Byt babyskydd</button></div>`;
  $('stepbody').innerHTML=h;
 }
 // Passar babyskyddet i bilen? Tillverkarens bilistor per bas (bilar.json hämtas av scripts/hamta_bilistor.py).
@@ -1024,19 +1031,21 @@ function body(){
   }
   h+=tipBox('vagn');
  }else if(st.step===2){
-  h=`<div class="chosen"><span>Vagn: <b>${esc(st.v)}</b></span></div><h2 class="q">Vilket babyskydd har ni, eller funderar på?</h2><p class="hint">Sök på modellen eller välj märke. Märket och modellen står på en etikett på babyskyddet.</p><div class="search"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="toolSearch" data-search="s" type="search" placeholder="Sök babyskydd, t.ex. Pebble eller Aton" autocomplete="off" aria-label="Sök modell"></div><div id="searchRes" class="models"></div>`;
-  const F=fits(st.v),ja=SB.filter(b=>F.some(s=>sb(s)===b)),nej=SB.filter(b=>!ja.includes(b)),vbn=esc(vb(st.v));
-  h+=`<div class="fitbox"><h3>${F.length?`${vbn} godkänner ${F.length} babyskydd för ${esc(vm(st.v))}`:`Vi hittar inga babyskydd som ${vbn} har godkänt för ${esc(vm(st.v))}`}</h3>`;
-  if(F.length&&F.length<=8)h+=`<div class="models">${F.map(s=>`<button data-s="${esc(s)}" class="ok">${esc(s)}<small>${YES}Passar er vagn</small></button>`).join('')}</div>`;
-  else if(F.length)h+=`<p class="or">Välj märke</p>`+tiles(ja,st.sb,'sb',b=>{const n=F.filter(s=>sb(s)===b).length;return n+' passar'});
-  h+=`</div>`;
-  if(st.sb&&ja.includes(st.sb)&&F.length>8){h+=`<div class="sub"><h3>Vilken ${esc(st.sb)}-modell?</h3><div class="models">${S.filter(s=>sb(s)===st.sb).sort((a,b)=>!!match(st.v,b)-!!match(st.v,a)).map(s=>`<button data-s="${esc(s)}" class="${match(st.v,s)?'ok':'no'}">${esc(sm(s))}<small>${match(st.v,s)?YES+'Passar er vagn':NO+notOn(st.v)}</small></button>`).join('')}</div></div>`;}
-  const fler=F.length>8?nej:SB;
-  if(fler.length){const open=st.sb&&fler.includes(st.sb);
-   h+=`<details class="others"${open?' open':''}><summary>${F.length>8?'Har ni ett babyskydd från ett annat märke?':'Har ni ett annat babyskydd?'}</summary><p class="hint">${F.length>8?`${vbn} har inte godkänt några babyskydd från ${nej.length===1?'det här märket':'de här märkena'} för ${esc(vm(st.v))}. Välj ändå så ser ni svaret för er modell och vad ni kan göra.`:`Välj märke så ser ni svaret för just er modell. Alla modeller som inte står i den gröna rutan är inte godkända av ${vbn} för ${esc(vm(st.v))}.`}</p>${tiles(fler,st.sb,'sb',b=>{const n=F.filter(s=>sb(s)===b).length;return n?n+' passar':'inte godkänt'})}`;
-   if(open)h+=`<div class="sub"><h3>Vilken ${esc(st.sb)}-modell?</h3><div class="models">${S.filter(s=>sb(s)===st.sb).sort((a,b)=>!!match(st.v,b)-!!match(st.v,a)).map(s=>`<button data-s="${esc(s)}" class="${match(st.v,s)?'ok':'no'}">${esc(sm(s))}<small>${match(st.v,s)?YES+'Passar er vagn':NO+notOn(st.v)}</small></button>`).join('')}</div></div>`;
-   h+=`</details>`;}
-  if(F.length>8)h+=`<div class="actions"><button class="btn ghost" data-all="1">Visa alla babyskydd som passar ${esc(st.v)}</button></div>`;
+  const F=fits(st.v),vbn=esc(vb(st.v)),kb=kopbara('skydd',st.v);
+  const lage=st.skv||(kb.length?'kop':F.length?'kop':'har');
+  h=`<h2 class="q">Behöver ni köpa ett babyskydd?</h2><div class="tvaval" role="group" aria-label="Köpa eller har redan"><button type="button" data-skv="kop" aria-pressed="${lage==='kop'}">Ja, vi ska köpa</button><button type="button" data-skv="har" aria-pressed="${lage==='har'}">Nej, vi har ett</button></div>`;
+  if(lage==='kop'){
+   const bg=begRader('skydd',F.filter(s=>!nyProd('skydd',s))),max=st.allv?99:6;
+   if(kb.length){
+    h+=`<h3 class="vrub">${kb.length===1?'Ett babyskydd':kb.length+' babyskydd'} som säljs nu passar er vagn</h3><div class="vallista">${kb.slice(0,max).map(x=>valRad('skydd',x)).join('')}</div>${kb.length>max?`<button type="button" class="btn ghost visafler" data-allv="1">Visa alla ${kb.length}</button>`:''}`;
+    if(bg.n)h+=`<details class="begdel"><summary>Köp begagnat i stället (${bg.n})</summary><div class="vallista">${bg.h}</div></details>`;
+   }else if(bg.n)h+=`<h3 class="vrub">De här finns begagnade och passar er vagn</h3><p class="hint">Inget babyskydd som säljs nytt i Sverige är godkänt för ${esc(st.v)}. Fråga alltid säljaren om babyskyddet har varit med i en krock.</p><div class="vallista">${bg.h}</div>`;
+   else h+=`<p class="hint">Just nu säljs inget babyskydd som är godkänt för ${esc(st.v)}, varken nytt eller begagnat.${F.length?` Det här är de ${F.length} som passar om ni hittar ett någon annanstans:`:''}</p>${F.length?`<div class="chips">${F.map(s=>`<button type="button" data-kop="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:''}`;
+  }else{
+   h+=`<h3 class="vrub">Vilket babyskydd har ni?</h3>${SOK}<input id="toolSearch" data-search="s" type="search" placeholder="Till exempel Pebble eller Aton" autocomplete="off" aria-label="Sök babyskydd"></div><div id="searchRes" class="models"></div>`;
+   if(st.sb)h+=`<div class="sub">${TILL.replace('{a}','sb')}<div class="models stor">${S.filter(s=>sb(s)===st.sb).sort((a,b)=>!!match(st.v,b)-!!match(st.v,a)).map(s=>`<button data-s="${esc(s)}" class="${match(st.v,s)?'ok':'no'}">${esc(sm(s))}<small>${match(st.v,s)?YES+'Passar er vagn':NO+notOn(st.v)}</small></button>`).join('')}</div></div>`;
+   else h+=`<p class="or">eller välj märke</p>`+tiles([...SB].sort((a,b)=>F.some(s=>sb(s)===b)-F.some(s=>sb(s)===a)||sv(a,b)),null,'sb',b=>{const n=F.filter(s=>sb(s)===b).length;return n?n+' passar':'inget godkänt'});
+  }
   h+=tipBox('babyskydd');
  }else{
   const r=match(st.v,st.s);
@@ -1055,7 +1064,6 @@ function body(){
    <button type="button" class="linkbtn" data-tillsalj="1">Begagnade annonser som passar</button>
    ${ph?`<a class="linkbtn" href="${esc(ph.u)}" target="_blank" rel="sponsored noopener">Köp ${esc(harN)} hos ${esc(shop(ph.u).replace('Till produkten hos ',''))}</a>`:''}
    ${web?`<a class="linkbtn" href="passar/${slug(st.v)}/${slug(st.s)}/">Svaret som egen sida</a>`:''}
-   <button type="button" class="linkbtn" data-go="1">Byt vagn</button><button type="button" class="linkbtn" data-go="2">Byt babyskydd</button>
    ${alsoBox()}</div></details>
    </div>
    <p class="svarfot">Källa: <a href="${esc(r.u)}" target="_blank" rel="noopener">${r.st==='Tillverkare'?'tillverkarens egen lista':esc(t)}</a>. Följ alltid bruksanvisningen och viktgränserna.</p>
@@ -1071,7 +1079,7 @@ function body(){
    <p class="varfor">${m?`Babyskyddet finns inte på ${V0}s lista. Använd det inte på vagnen förrän ${V0} eller babyskyddets tillverkare har godkänt det.`:`Vi har ingen lista från ${V0} att kontrollera mot. Fråga ${V0} innan ni köper.`}</p>
    <button class="btn" data-go="2">${fler?'Visa babyskydd som passar':'Välj ett annat babyskydd'}</button></div>
    ${near.length?`<div class="slista nara"><small>${esc(sb(st.s))}-modeller som passar</small><div class="chips">${near.map(s=>`<button data-pick="${esc(s)}">${esc(sm(s))}</button>`).join('')}</div></div>`:''}
-   <p class="svarfot">${KALLA(st.v)?`Källa: <a href="${esc(KALLA(st.v))}" target="_blank" rel="noopener">${V0}s egen lista</a> · `:''}<button type="button" class="linkbtn" data-go="1">Byt vagn</button>${m?` · <button type="button" class="linkbtn" data-share="passar/${slug(st.v)}/" data-sharetext="${esc(`${st.s} finns inte på ${vb(st.v)}s lista för ${st.v}. Här är babyskydden som finns med:`)}">Dela</button>`:''}</p>`;
+   <p class="svarfot">${KALLA(st.v)?`Källa: <a href="${esc(KALLA(st.v))}" target="_blank" rel="noopener">${V0}s egen lista</a>`:''}${m?` <button type="button" class="linkbtn" data-share="passar/${slug(st.v)}/" data-sharetext="${esc(`${st.s} finns inte på ${vb(st.v)}s lista för ${st.v}. Här är babyskydden som finns med:`)}">Dela</button>`:''}</p>`;
    $('stepbody').innerHTML=h;return;
   }
  }
@@ -1080,10 +1088,16 @@ function body(){
 }
 // Historik över stegen i guiden, så att Tillbaka går till exakt där man var innan.
 const hist=[];
+const HK='passar-det-hist';
+try{const H=JSON.parse(sessionStorage.getItem(HK)||'[]');if(history.state&&history.state.steg===H.length)hist.push(...H)}catch(e){}
+const sparaHist=()=>{try{sessionStorage.setItem(HK,JSON.stringify(hist))}catch(e){}};
+// Varje val blir ett steg i webbläsarens historik, så att telefonens bakåtknapp går ett steg tillbaka.
+function minns(){const snap=JSON.stringify(st);if(hist[hist.length-1]===snap)return;if(!history.state||history.state.steg==null)history.replaceState({steg:hist.length},'');hist.push(snap);sparaHist();history.pushState({steg:hist.length},'')}
+addEventListener('popstate',e=>{const n=e.state&&e.state.steg;if(n==null||n>=hist.length)return;let s;while(hist.length>n)s=hist.pop();sparaHist();Object.assign(st,{sb:null,vb:null,skv:null,agd:false,allv:false},JSON.parse(s));renderTool();window.scrollTo({top:0,behavior:'instant'})});
 let fragaFran=null;try{fragaFran=new URLSearchParams(location.search).get('fran');if(fragaFran)sessionStorage.setItem('passar-det-fran',fragaFran);else fragaFran=sessionStorage.getItem('passar-det-fran')}catch(e){}
 function fragaBanner(){if(!fragaFran)return;const n=esc(fragaFran.slice(0,30));const klar=st.mode==='vagn'&&st.step===3&&st.v&&st.s;
  $('stepbody').insertAdjacentHTML('afterbegin',`<div class="fragabanner"><b>${n} vill köpa något till er</b>${klar?`Tryck på <b style="display:inline;font:inherit;color:inherit">Dela svaret</b> här nedanför och skicka det till ${n}. Då ser ${n} vilken adapter och vilka babyskydd som passar.`:`Välj er vagn och ert babyskydd, så får ni ett svar som ni kan skicka tillbaka till ${n}.`}</div>`)}
-function renderTool(){stepsBar();$('p-kolla').classList.toggle('svar',st.mode!=='skydd'&&st.step===3);body();fragaBanner();save();if($('calcRes'))raknaKalkyl();const t=$('backTxt');if(t)t.textContent=hist.length?'Tillbaka':'Till startsidan'}
+function renderTool(){stepsBar();$('p-kolla').classList.add('svar');body();const steg=[st.mode,st.step,st.k,st.vb,st.sb,st.skv].join();if(steg!==renderTool.f){renderTool.f=steg;const sb0=$('stepbody');sb0.classList.remove('in');void sb0.offsetWidth;sb0.classList.add('in')}fragaBanner();save();if($('calcRes'))raknaKalkyl();const t=$('backTxt');if(t)t.textContent=hist.length?'Tillbaka':'Till startsidan'}
 const norm=t=>String(t).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9+]+/g,' ').trim();
 function sok(q,kind){
  const el=$('searchRes');if(!el)return;const ord=norm(q).split(' ').filter(Boolean);
@@ -1103,7 +1117,9 @@ function raknaKalkyl(){
  const v1=vp+ap,v2=pp-sp,d=Math.abs(v1-v2);
  el.innerHTML=`<div class="crow ${v1<=v2?'win':''}"><span>Väg 1: behåll babyskyddet</span><b>${kronor(v1)}</b></div><div class="crow ${v2<v1?'win':''}"><span>Väg 2: sälj och köp paket</span><b>${kronor(v2)}</b></div><p class="cverd">${d<200?'Ungefär lika dyrt. Välj det som känns smidigast.':(v1<v2?`Att behålla babyskyddet är ${kronor(d)} billigare.`:`Paketet blir ${kronor(d)} billigare om babyskyddet säljs för ${kronor(sp)}.`)}</p>`;
 }
-function goBack(){if(!hist.length){location.hash='hem';return}Object.assign(st,JSON.parse(hist.pop()));renderTool();window.scrollTo({top:0,behavior:'instant'})}
+function goBack(){if(!hist.length){location.hash='hem';return}
+ if(history.state&&history.state.steg===hist.length){history.back();return}
+ Object.assign(st,JSON.parse(hist.pop()));sparaHist();renderTool();window.scrollTo({top:0,behavior:'instant'})}
 // Tips om saknade vagnar och babyskydd. Exempeladress tills företaget har en egen e-post: byt bara här.
 const TIPS_EPOST=''; // fyll i adressen, så visas tipsrutan
 function tipBox(typ){
@@ -1128,18 +1144,21 @@ $('p-kolla').addEventListener('input',e=>{if(e.target.id==='toolSearch'){sok(e.t
 $('p-kolla').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  if(d.back){goBack();return}
- if(d.sk){st.mode='skydd';st.k=+d.sk;renderTool();window.scrollTo({top:0,behavior:'instant'});return}
+ if(d.sk){minns();st.mode='skydd';st.sb=null;st.agd=false;st.allv=false;st.k=+d.sk;renderTool();window.scrollTo({top:0,behavior:'instant'});return}
  if('tillsalj' in d){harValt=true;ls.match=true;ls.only=false;ls.sec='stora';ls.q='';ls.n=48;$('q').value='';visaKalla('tradera');location.hash='salj';return}
  if('fall' in d){const x=$(d.fall);if(x){x.hidden=!x.hidden;b.setAttribute('aria-expanded',String(!x.hidden))}return}
  if('byt' in d){const x=$('harKop');if(x){x.hidden=!x.hidden;b.setAttribute('aria-expanded',String(!x.hidden))}return}
  if(d.share){dela(d.share,d.sharetext||'',b);return}
- if(['go','vb','v','sb','s','all','pick','mode','k','visa','allv'].some(k=>k in d)){const snap=JSON.stringify(st);if(hist[hist.length-1]!==snap){hist.push(snap);if(hist.length>40)hist.shift()}}
+ if(d.agd){st.agd=d.agd==='1';renderTool();return}
+ if('allv' in d){st.allv=!st.allv;renderTool();return}
+ if(d.skv){st.skv=d.skv;st.sb=null;st.allv=false;renderTool();return}
+ if(['go','vb','v','sb','s','all','pick','mode','k','visa','kop','alt'].some(k=>k in d))minns();
  if(d.mode){st.mode=d.mode;if(d.mode==='skydd')st.k=1;else st.step=st.v?(st.step||1):1;st.annons=false;renderTool();return}
  if(st.mode==='skydd'){
   if(d.k){st.k=+d.k;st.annons=false}
   else if('sb' in d){st.sb=d.sb||null}
   else if(d.s){st.s=d.s;st.sb=sb(d.s);st.k=2;st.annons=false;st.allv=false}
-  else if(d.visa){st.mode='vagn';st.v=d.visa;st.vb=vb(d.visa);st.step=3;st.all=false;st.har='skydd'}
+  else if(d.visa){st.mode='vagn';st.v=d.visa;st.vb=vb(d.visa);st.step=3;st.all=false;st.har='skydd';st.agd=false}
   else if(d.salj){ls.q=d.salj;ls.sec='alla';ls.only=false;ls.match=true;ls.n=48;$('q').value=ls.q;visaKalla('tradera');location.hash='salj';return}
   else if(d.paket){ls.q='';ls.sec=SECS.some(x=>x.id==='vagnar')?'vagnar':'alla';ls.only=false;ls.match=true;ls.n=48;$('q').value='';visaKalla('tradera');location.hash='salj';return}
   else if(d.annons){st.annons=!st.annons;renderTool();$('opt2').scrollIntoView({block:'start'});return}
@@ -1150,18 +1169,19 @@ $('p-kolla').addEventListener('click',e=>{
   else return;
   renderTool();if(d.sb){const m=document.querySelector('#stepbody .sub');if(m)m.scrollIntoView({behavior:'smooth',block:'start'})}else window.scrollTo({top:0,behavior:'instant'});return;
  }
- if(d.go){st.step=+d.go;st.all=false;if(st.step===1)st.vb=null;if(st.step===2)st.sb=null}
+ if(d.go){if(d.go==='2')st.skv=st.s&&!match(st.v,st.s)?'kop':st.skv;st.step=+d.go;st.all=false;if(st.step===1)st.vb=null;st.agd=false;st.allv=false;st.har='vagn';if(st.step===2)st.sb=null}
  else if('vb' in d){st.vb=d.vb||null}
- else if(d.v){st.v=d.v;st.vb=vb(d.v);st.step=2;st.sb=null;st.all=false;st.har='vagn'}
+ else if(d.v){st.v=d.v;st.vb=vb(d.v);st.step=2;st.sb=null;st.all=false;st.har='vagn';st.skv=null;st.agd=false;st.allv=false}
+ else if(d.kop){st.s=d.kop;st.sb=null;st.step=3;st.agd=false}
  else if('sb' in d){st.sb=d.sb||null}
- else if(d.s){st.s=d.s;st.sb=sb(d.s);st.step=3}
+ else if(d.s){st.s=d.s;st.sb=null;st.step=3;st.agd=true}
  else if(d.all){st.all=true;st.step=3;if(!st.s||!match(st.v,st.s))st.s=fits(st.v)[0]||st.s;renderTool();window.scrollTo({top:0,behavior:'instant'});return}
- else if(d.pick){st.s=d.pick;st.sb=sb(d.pick);st.step=3;st.all=false}
+ else if(d.pick){st.s=d.pick;st.sb=null;st.step=3;st.all=false;st.agd=false;st.har='vagn'}
  else if(d.tip){skickaTips(d.tip);return}
  else return;
  renderTool();
- if(d.v||d.s||d.pick||d.go)window.scrollTo({top:0,behavior:'instant'});
- else if(d.vb||d.sb){const m=document.querySelector('#stepbody .sub');if(m)m.scrollIntoView({behavior:'smooth',block:'start'})}
+ if(d.v||d.s||d.pick||d.go||d.kop||'vb' in d||('sb' in d&&!d.sb))window.scrollTo({top:0,behavior:'instant'});
+ else if(d.sb){const m=document.querySelector('#stepbody .sub');if(m)m.scrollIntoView({behavior:'smooth',block:'start'})}
 });
 const TRAPS=[
  ...RECALLS.map(r=>["Återkallelse",r[1],r[2],r[3]]),
@@ -1425,7 +1445,7 @@ function route(){
  if(id==='salj'){if(!modellNy)ls.modell=null;modellNy=false;renderSalj()}
  window.scrollTo(0,0);
 }
-document.addEventListener('click',e=>{const a=e.target.closest('[data-alt]');if(a){const[t,n]=a.dataset.alt.split('|');if(t==='skydd'){st.s=n;st.sb=brand(n)}else{st.v=n;st.vb=brand(n)}save();renderTool();window.scrollTo(0,0);return}const b=e.target.closest('[data-beg]');if(!b)return;const[t,n]=b.dataset.beg.split('|');ls.modell={t,n};ls.n=48;modellNy=true;if(location.hash==='#salj')route();else location.hash='salj'});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-alt]');if(a){const[t,n]=a.dataset.alt.split('|');if(t==='skydd'){st.s=n;st.sb=null}else{st.v=n;st.vb=brand(n)}st.agd=false;save();renderTool();window.scrollTo(0,0);return}const b=e.target.closest('[data-beg]');if(!b)return;const[t,n]=b.dataset.beg.split('|');ls.modell={t,n};ls.n=48;modellNy=true;if(location.hash==='#salj')route();else location.hash='salj'});
 window.removeEventListener('hashchange',visaTidigt);document.documentElement.removeAttribute('data-sida');
 window.addEventListener('hashchange',route);
 route();
@@ -1702,7 +1722,7 @@ footer{border-top:1px solid var(--line)}
 a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.se/"]::after,a.btn[href*="emmaljunga.com/"]::after{border:0!important;padding:0!important;font-weight:600!important;font-size:12px!important}
 
 /* ===== Svarssidan: ett svar, det ni ska köpa, klart ===== */
-#p-kolla.svar .tool-head h1,#p-kolla.svar #steps,#p-kolla.svar .src-note,#p-kolla.svar .panel~.share{display:none!important}
+#p-kolla.svar .tool-head h1,#p-kolla.svar .src-note,#p-kolla.svar .panel~.share{display:none!important}
 #p-kolla.svar .tool-head{padding-block:18px 0!important;background:none!important}#p-kolla.svar .tool-head .wrap{padding-bottom:0}
 #p-kolla.svar .reklamrad{margin:0 auto;max-width:640px}
 #p-kolla.svar .tool{margin-top:0;padding-bottom:64px}
@@ -1732,6 +1752,43 @@ a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.s
 .svarfot{font-size:15px;color:var(--soft);text-align:center;margin:22px 0 14px}.svarfot a{color:inherit}
 #p-kolla.svar .panel>#stepbody>.sharebtn{display:flex;margin:0 auto}
 @media(max-width:560px){.slista{padding:2px 18px}.srad{flex-wrap:wrap;padding:18px 0}.srad>div{flex:1 1 180px}.srad>.btn{width:100%}.merlista>details>summary{padding-inline:18px}}
+#p-kolla.svar .backbtn{justify-self:start;border:0;background:none;box-shadow:none;padding:4px 8px 4px 0;min-height:44px}
+/* Valraden: syns alltid, visar vad ni valt, var ni är och vad som kommer sen */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#p-kolla.svar .toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0 0 30px}
+#p-kolla.svar .toolbar .steps{display:block;padding:0;margin:0}
+.valda{list-style:none;display:grid;grid-template-columns:1.25fr 1.25fr 1fr;margin:0;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.valda li{min-width:0;position:relative;border-left:1px solid var(--line)}.valda li:first-child{border-left:0}
+.valda li>*{all:unset;box-sizing:border-box;display:grid;align-content:start;gap:1px;width:100%;height:100%;padding:12px 14px 13px;font:inherit}
+.valda li>button{cursor:pointer}.valda li>button:hover{background:var(--alt)}.valda li>button:focus-visible{outline:3px solid var(--band);outline-offset:-3px}
+.valda small{display:block!important;position:static;font-size:14px;color:var(--soft)}
+.valda b{font:700 16px/1.3 'DM Sans',sans-serif;color:var(--soft);overflow-wrap:anywhere}
+.valda .klar b{color:var(--ink)}.valda em{font-style:normal;font-size:14px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.valda .nu{background:var(--okbg)}.valda .nu small,.valda .nu b{color:var(--ink)}
+.valda .nu::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--band)}
+#p-kolla.svar h2.q{font-size:clamp(28px,5.6vw,38px);line-height:1.12;margin:0 0 12px}
+#p-kolla.svar .hint{font-size:17px}
+#stepbody.in{animation:stegin .22s ease-out}
+@keyframes stegin{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){#stepbody.in{animation:none}}
+.tvaval{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:20px 0 28px;background:var(--alt);border-radius:16px}
+.tvaval button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:52px;display:grid;place-items:center;padding:8px 10px;border-radius:13px;font:700 17px/1.25 'DM Sans',sans-serif;color:var(--soft)}
+.tvaval button[aria-pressed=true]{background:var(--band);color:#fff}.tvaval button:focus-visible{outline:3px solid var(--acc,#ff6b4a);outline-offset:2px}
+.vrub{font-size:20px;margin:0 0 12px}
+.vallista{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.valrad{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:16px 20px;border-top:1px solid var(--line)}
+.valrad:first-child{border-top:0}.valrad:hover{background:var(--alt)}.valrad:focus-visible{outline:3px solid var(--band);outline-offset:-3px}
+.valrad span{min-width:0;display:grid;gap:1px}.valrad b{font:800 19px/1.25 Nunito,sans-serif}.valrad small{font-size:15.5px;color:var(--soft)}
+.valrad .rc{color:var(--ink);font-weight:600}
+.valrad i{flex:none;font-style:normal;font-weight:700;font-size:16px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--line);color:var(--ink)}
+.valrad:hover i{background:var(--band);border-color:var(--band);color:#fff}
+.visafler{margin-top:14px;width:100%;justify-content:center}
+.begdel{margin-top:22px}.begdel>summary{cursor:pointer;font-weight:600;font-size:17px;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}.begdel>summary::-webkit-details-marker{display:none}
+.saljs{margin-top:30px}.saljs h3{font-size:20px;margin:0 0 12px}.saljs{background:none}
+.saljs .srad{background:var(--panel);border:1px solid var(--line)!important;border-bottom:0!important;padding:18px 24px}.saljs h3+.srad{border-radius:20px 20px 0 0}.saljs .srad:last-child{border-bottom:1px solid var(--line)!important;border-radius:0 0 20px 20px}.saljs h3+.srad:last-child{border-radius:20px}
+.namnlank{all:unset;cursor:pointer;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}.namnlank:focus-visible{outline:3px solid var(--band)}
+.srad .linkbtn{padding:0;min-height:0;color:var(--ink);font-size:16px;display:inline}
+@media(max-width:560px){.valda li>*{padding:10px 10px 12px}.valda b{font-size:14.5px}.valda small,.valda em{font-size:13.5px}.valrad{padding:15px 16px}.valrad i{padding:10px 14px}.saljs .srad{padding:16px 18px}}
 </style>
 </body>
 </html>

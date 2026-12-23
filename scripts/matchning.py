@@ -27,7 +27,8 @@ VAGNAR = [
     ("Bugaboo Butterfly (första generationen)", r"bugaboo", r"butterfly", r"butterfly\s?2"),
     ("Bugaboo Dragonfly", r"bugaboo", r"dragonfly", None),
     ("Bugaboo Fox 5 / Fox 5 Renew", r"bugaboo", r"\bfox\s?5", None),
-    ("Bugaboo Fox", r"bugaboo", r"\bfox\b|\bbuffalo\b|\blynx\b", r"fox\s?5"),
+    ("Bugaboo Fox Cub", r"bugaboo", r"\bfox\s?cub\b", None),
+    ("Bugaboo Fox", r"bugaboo", r"\bfox\b|\bbuffalo\b|\blynx\b", r"fox\s?(5|cub)"),
     ("Bugaboo Cameleon 3 Plus", r"bugaboo|cameleon", r"cameleon\s?3\s?(\+|plus)", None),
     ("Bugaboo Cameleon 3", r"bugaboo|cameleon", r"cameleon\s?3", r"cameleon\s?3\s?(\+|plus)"),
     ("Thule Urban Glide 3 Double", r"thule", r"urban\s?glide.*(double|dubbel|syskon)", None),
@@ -157,6 +158,8 @@ def skydd(rubrik: str) -> str | None:
     # En annons för bara basen är inte ett babyskydd.
     if re.search(r"\b(bas|base|isofixbas)\b", rubrik, re.I) and not re.search(r"babyskydd|bilbarnstol|barnstol|\+|\bmed\b|\boch\b|inkl|\b&\b", rubrik, re.I):
         return None
+    if re.search(r"be[\s\-]?safe.*go\s?beyond\s?(2\b|²)", rubrik, re.I):
+        return "BeSafe Go Beyond²"
     for namn, marke, modell in _SKYDD:
         if marke.search(rubrik) and modell.search(rubrik):
             return namn

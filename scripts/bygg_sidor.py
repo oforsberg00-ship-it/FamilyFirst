@@ -116,7 +116,7 @@ STATUS = {
 }
 BUTIKER = {"jollyroom": "Jollyroom", "babyshop": "Babyshop", "babyv": "BabyV", "maxi-cosi": "Maxi-Cosi", "bugaboo": "Bugaboo", "cybex": "Cybex", "thule": "Thule", "stokke": "Stokke", "emmaljunga": "Emmaljunga",
            "silvercross": "Silver Cross", "joiebaby": "Joie",
-           "uppababy": "UPPAbaby", "britax": "Britax Römer", "nunababy": "Nuna", "naturalbabyshower": "Natural Baby Shower", "mypram": "MyPram", "kindermaxx": "Kindermaxx", "samueljohnston": "Samuel Johnston", "myfavouritethingsshop": "My Favourite Things", "joolz": "Joolz", "elodiedetails": "Elodie", "hauck": "Hauck"}
+           "uppababy": "UPPAbaby", "britax": "Britax Römer", "nunababy": "Nuna", "naturalbabyshower": "Natural Baby Shower", "mypram": "MyPram", "kindermaxx": "Kindermaxx", "samueljohnston": "Samuel Johnston", "myfavouritethingsshop": "My Favourite Things", "joolz": "Joolz", "elodiedetails": "Elodie", "hauck": "Hauck", "easywalker": "Easywalker", "kinderkraft": "Kinderkraft"}
 
 
 def s_rad(etikett: str, namn: str, meta: str, akt: str) -> str:
@@ -545,6 +545,29 @@ def kop_bas(namn: str) -> str:
                    f'<br><span class="small">Säljs som {e(p["n"])}.</span></p>' for x, p in ut if p)
 
 
+def adapter_klar(r: dict) -> int:
+    """2 = ingen adapter att köpa, 1 = adaptern säljs ny, 0 = adaptern finns bara begagnad."""
+    if r["a"].startswith("Ingen adapter") or re.match(r"(?i)medföljande", r["a"]) or "följer med" in r["a"].lower():
+        return 2
+    u = r.get("k") or r["u"]
+    return 0 if (r.get("ingen_ny") or u in TRASIG or re.search(r"\.pdf|scene7\.com|support\.|/faq|storyblok|googleapis\.com|tradera\.com", u)) else 1
+
+
+def saljs_nu(v: str, s: str) -> str:
+    """När babyskyddet inte säljs nytt: upp till tre babyskydd som säljs nu och står på tillverkarens lista för vagnen."""
+    if ny_prod("skydd", s):
+        return ""
+    kand = [(x, r) for (vv, x), r in PAR.items() if vv == v and x != s and not generisk(r["s"]) and ny_prod("skydd", x)]
+    kand.sort(key=lambda k: (bool(aterkall_html(k[0])), -adapter_klar(k[1]), sv_sort(k[0])))
+    if not kand:
+        return ""
+    text = {2: "Ingen extra adapter", 1: "Behöver en adapter", 0: "Adaptern finns bara begagnad"}
+    rader = "".join(s_rad("Babyskydd", f'<a href="../{slug(x)}/">{e(x)}</a>', text[adapter_klar(r)],
+                          f'<a class="btn" href="{e(ny_prod("skydd", x)["u"])}" target="_blank" rel="sponsored noopener">Köp hos {e(butik(ny_prod("skydd", x)["u"]))} ↗</a>')
+                    for x, r in kand[:3])
+    return f'<h2 style="margin-top:34px">Säljs nya och passar {e(v)}</h2><div class="slista">{rader}</div>'
+
+
 def bygg_par(v: str, s: str, r: dict) -> None:
     from urllib.parse import quote
     kl, kt = STATUS.get(r["st"], ("mid", r["st"]))
@@ -599,6 +622,7 @@ def bygg_par(v: str, s: str, r: dict) -> None:
 {kop_rad('Barnvagn', 'vagn', v, True)}
 {('<details class="slas"><summary>Läs innan ni köper</summary>' + ''.join(f'<p>{e(t)}</p>' for t in las) + '</details>') if las else ''}
 </div>
+{saljs_nu(v, s)}
 <details class="slas mer"><summary>Mer</summary>
 <p>Gäller vagnmodellerna: {e(r['m'])}.</p>
 <p><a href="../../../?beg=vagn%7C{quote(v)}#salj">Begagnade annonser</a></p>

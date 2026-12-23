@@ -1,6 +1,6 @@
 {
  "om": "Länk till en sida där modellen går att köpa ny i Sverige: tillverkarens webbutik eller en svensk butik. Varje länk är kontrollerad i webbläsaren: sidan har en köpknapp och varan fanns i lager vid kontrollen. Saknas modellen här visar sajten begagnade på Tradera i stället.",
- "kontrollerad": "2026-12-17",
+ "kontrollerad": "2026-12-23",
  "vagn": {
   "Bugaboo Dragonfly": {
    "u": "https://www.babyshop.com/sv-se/p/dragonfly-plus-sittvagn-heritage-black/BGB-100514003",
@@ -371,6 +371,14 @@
   "Kinderkraft I-Lite": {
    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/kinderkraft-i-lite-babyskydd-graphite-black",
    "n": "Kinderkraft I-Lite"
+  },
+  "BeSafe Go Beyond²": {
+   "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/besafe-go-beyond-2-babyskydd-dark-grey-melange",
+   "n": "BeSafe Go Beyond 2"
+  },
+  "UPPAbaby Mesa i-Size": {
+   "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/uppababy-mesa-i-size-babyskydd-jordan-grey",
+   "n": "UPPAbaby MESA i-Size"
   }
  },
  "stol": {
