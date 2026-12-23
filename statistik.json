@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-23T08:58:38+00:00",
+ "uppdaterad": "2026-12-23T09:43:24+00:00",
  "aktiva_totalt": 1401,
- "avslutade_totalt": 736,
+ "avslutade_totalt": 740,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -220,21 +220,21 @@
    "median_dagar_till_salj": null
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 608,
+   "aktiva_nu": 607,
    "median_pris_aktiva": 180,
-   "antal_priser_aktiva": 608,
-   "avslutade": 271,
-   "salda": 70,
+   "antal_priser_aktiva": 607,
+   "avslutade": 275,
+   "salda": 71,
    "andel_salda": 0.26,
-   "median_slutpris": 174,
+   "median_slutpris": 179,
    "slutpriser_som_ar_minstvarden": 10,
    "median_utropspris": 225,
    "median_dagar_till_salj": 2.8
   },
   "kategori:vagnar": {
-   "aktiva_nu": 501,
+   "aktiva_nu": 502,
    "median_pris_aktiva": 400,
-   "antal_priser_aktiva": 501,
+   "antal_priser_aktiva": 502,
    "avslutade": 289,
    "salda": 76,
    "andel_salda": 0.26,
@@ -688,16 +688,16 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:UPPAbaby Vista / Cruz": {
-   "aktiva_nu": 5,
+   "aktiva_nu": 4,
    "median_pris_aktiva": 150,
-   "antal_priser_aktiva": 5,
-   "avslutade": 0,
-   "salda": 0,
-   "andel_salda": null,
-   "median_slutpris": null,
+   "antal_priser_aktiva": 4,
+   "avslutade": 1,
+   "salda": 1,
+   "andel_salda": 1.0,
+   "median_slutpris": 500,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": null,
-   "median_dagar_till_salj": null
+   "median_utropspris": 500,
+   "median_dagar_till_salj": 0.7
   },
   "vagn:Baby Jogger City Elite 2": {
    "aktiva_nu": 1,
