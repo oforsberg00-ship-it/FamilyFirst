@@ -512,7 +512,7 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 {body}
 <p style="margin-top:28px"><button class="btn ghost" type="button" onclick="if(navigator.share){{navigator.share({{title:document.title,url:location.href}}).catch(function(){{}})}}else{{var b=this;navigator.clipboard.writeText(location.href).then(function(){{b.textContent='Länken är kopierad'}})}}">Dela sidan</button></p>
 </div></main>
-<footer><div class="w">{NAMN} är en guide och ersätter inte tillverkarens bruksanvisning. Följ alltid viktgränser och anvisningar för vagn, adapter och babyskydd. Uppgifterna kontrollerades {KONTROLLERAT}. Länkar till butiker kan vara annonslänkar: köper ni något kan vi få en liten provision, det påverkar aldrig vad vi visar. <nav class="fotnav" aria-label="Sidfot"><a href="{up}bilbarnstol/">Bilbarnstolar</a><a href="{up}marke/">Märken</a><a href="{up}passar/">Alla vagnar och babyskydd</a><a href="{up}#present">Köpa present</a><a href="{up}#sakerhet">Säkerhet</a><a href="{up}#om">Om oss</a><a href="{up}#integritet">Integritet</a></nav></div></footer>
+<footer><div class="w">{NAMN} är en guide och ersätter inte tillverkarens bruksanvisning. Följ alltid viktgränser och anvisningar för vagn, adapter och babyskydd. Uppgifterna kontrollerades {KONTROLLERAT}. Länkar till butiker kan vara annonslänkar: köper ni något kan vi få en liten provision, det påverkar aldrig vad vi visar. <nav class="fotnav" aria-label="Sidfot"><a href="{up}bilbarnstol/">Bilbarnstolar</a><a href="{up}marke/">Märken</a><a href="{up}passar/">Alla vagnar och babyskydd</a><a href="{up}#present">Köpa present</a><a href="{up}#sakerhet">Säkerhet</a><a href="{up}#om">Om oss</a><a href="{up}#integritet">Integritet</a><a href="{up}cookies/">Cookies</a><a href="{up}kontakt/">Kontakt</a></nav></div></footer>
 <script src="{up}partner.js" defer></script>
 </body>
 </html>
@@ -1839,8 +1839,39 @@ def bygg_resevagnar() -> None:
          body, [("Start", ""), ("Guide", "guide/"), ("Resevagn handbagage", None)], faq_ld(faq))
 
 
+EPOST = "oscar@oobilo.com"          # publik kontaktadress; samma adress står i site/index.html (TIPS_EPOST)
+TRADEDOUBLER_ID = "3516552"         # visas tills Tradedoubler har godkänt sajten, töm sedan
+
+
+def bygg_kontakt() -> None:
+    mejl = f'<a href="mailto:{EPOST}">{EPOST}</a>'
+    sajtid = f"<p>Tradedoubler sajt-ID: {TRADEDOUBLER_ID}</p>" if TRADEDOUBLER_ID else ""
+    sida("kontakt/", f"Kontakta oss – {NAMN}", f"Mejla {NAMN} om du har en fråga, hittat ett fel eller saknar en barnvagn eller ett babyskydd.",
+         f"""<h1>Kontakta oss</h1>
+<p>Mejla oss på {mejl}. Vi är två kollegor i Göteborg som driver {NAMN}.</p>
+<h2>Hör gärna av dig om</h2>
+<ul><li>du har hittat en uppgift som inte stämmer</li><li>du saknar en barnvagn, ett babyskydd eller en bil</li><li>du representerar en butik eller tillverkare</li></ul>
+<p>Hittar du ett fel om vad som passar får du gärna skicka med en länk till tillverkarens uppgift, så rättar vi det först.</p>
+<p>Läs mer <a href="{BASE}#om">om oss</a>, om <a href="{BASE}#integritet">integritet</a> och om <a href="{BASE}cookies/">cookies</a>.</p>
+{sajtid}""", [("Kontakt", "")])
+    sida("cookies/", f"Cookiepolicy – {NAMN}", f"{NAMN} sätter inga egna cookies. Här står vad som sparas i din webbläsare och vad som gäller när du klickar vidare till en butik.",
+         f"""<h1>Cookiepolicy</h1>
+<p>Senast uppdaterad 23 december 2026.</p>
+<p><b>{NAMN} sätter inga cookies.</b> Därför visar vi ingen ruta där du ska godkänna något.</p>
+<h2>Vad är en cookie?</h2>
+<p>En cookie, eller kaka, är en liten textfil som en webbplats sparar i din webbläsare. Den kan användas för att komma ihåg dig eller följa vad du gör.</p>
+<h2>Det här sparas i din webbläsare</h2>
+<p>Dina val i guiden, filtren under Köp och sälj, länet du väljer och annonsutkast sparas i webbläsarens egen lagring, så att de finns kvar nästa gång. Det är inte cookies, och vi kan inte se innehållet. Du tar bort det genom att rensa webbplatsdata i webbläsaren.</p>
+<h2>Besöksstatistik</h2>
+<p>Vi räknar besök med GoatCounter, som inte använder cookies.</p>
+<h2>När du klickar vidare till en butik</h2>
+<p>Butikerna har egna cookies och egna regler. Vissa länkar kan vara annonslänkar. Då kan klicket gå via ett annonsnätverk, till exempel Tradedoubler, Awin eller Adtraction. Nätverket och butiken kan då sätta en cookie för att se att köpet kom från oss. Det sker först när du klickar på länken. Du kan blockera eller ta bort cookies i webbläsarens inställningar.</p>
+<h2>Frågor</h2>
+<p>Mejla {mejl}. Läs också om <a href="{BASE}#integritet">integritet</a>.</p>""", [("Cookies", "")])
+
+
 def main() -> None:
-    for d in ("passar", "babyskydd", "guide", "bil", "stol", "bilbarnstol", "onskelista", "marke"):
+    for d in ("passar", "babyskydd", "guide", "bil", "stol", "bilbarnstol", "onskelista", "marke", "kontakt", "cookies"):
         shutil.rmtree(SITE / d, ignore_errors=True)
     URLS.append(BASE)
     bygg_oversikt()
@@ -1859,6 +1890,7 @@ def main() -> None:
     bygg_marken()
     bygg_faktasidor()
     bygg_resevagnar()
+    bygg_kontakt()
     idag = date.today().isoformat()
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
