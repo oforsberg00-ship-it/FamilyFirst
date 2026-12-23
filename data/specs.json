@@ -1443,7 +1443,7 @@
    "alder": "upp till ca 18 månader",
    "godk": "UN R44/04, grupp 0+",
    "montering": "Bilens bälte eller ISOFIX-bas (Base Q, Base Q-Fix)",
-   "kalla": "https://mios.cybex-online.com/en-lv/car-seats/atonq"
+   "kalla": "https://cybex-online.com/lt-lt/car-seats/atonq"
   },
   "Cybex Aton": {
    "typ": "babyskydd",
@@ -1458,7 +1458,7 @@
    "vikt": 13,
    "alder": "upp till ca 18 månader",
    "godk": "ECE R44, grupp 0+",
-   "kalla": "https://cybex-online.com/en-lv/car-seats/cloudq/21"
+   "kalla": "https://lemo.cybex-online.com/en-lv/car-seats/cloudq"
   },
   "Cybex Aton B i-Size": {
    "typ": "babyskydd",
@@ -1489,7 +1489,7 @@
    "alder": "upp till ca 12 månader",
    "godk": "i-Size (R129)",
    "montering": "Bilens bälte eller ISOFIX-bas (2wayFix)",
-   "kalla": "https://www.maxi-cosi.co.uk/car-seats/pebble-plus?color_swatch_id=5617"
+   "kalla": "https://images.maxi-cosi.com/dorel-public-storage-prod/manuals/MC8798_2018_maxicosi_carseat_Pebble_Plus_scenariomanual_014879819_LR.pdf"
   },
   "Maxi-Cosi Pebble": {
    "typ": "babyskydd",
@@ -1860,8 +1860,9 @@
     40,
     85
    ],
-   "kalla": "https://britax-roemer.com/car-seats/baby-car-seats/baby-safe-5z2/3054.html",
-   "alder": "upp till ca 15 månader"
+   "kalla": "https://www.britax-roemer.de/en/car-seats/baby/baby-safe-5z2/3054.html",
+   "alder": "upp till ca 15 månader",
+   "egen_vikt": 3.9
   },
   "Britax Römer Baby-Safe Core": {
    "typ": "babyskydd",
@@ -2119,9 +2120,12 @@
   },
   "Cybex Beezy": {
    "typ": "vagn",
-   "ihop": "26 × 43 × 58 cm",
+   "ihop": "26 × 43 × 58 cm (L × B × H)",
    "vikt_vagn": 8.1,
-   "kalla": "https://mios.cybex-online.com/en-gb/strollers/beezy"
+   "kalla": "https://www.cybex-online.com/en/row/p/st-go-beezy-3.html",
+   "barn_max": 22,
+   "galler": "Beezy 2023",
+   "not": "Den nyare Beezy (2025) väger 8,5 kg och är 27 × 48,5 × 64,5 cm hopfälld."
   },
   "Bugaboo Fox 5 / Fox 5 Renew": {
    "typ": "vagn",
@@ -2896,16 +2900,6 @@
    "godk": "R129 i-Size",
    "kalla": "https://kinderkraft.com/en-gb/products/mink-pro-i-size-mink-fx?color=gray"
   },
-  "Kinderkraft Mink": {
-   "typ": "babyskydd",
-   "vikt": 13,
-   "godk": "ECE R44",
-   "egen_vikt": 3.4,
-   "matt": "44 × 67 × 56 cm",
-   "not": "Får fortfarande användas men säljs inte ny.",
-   "kalla": "https://kinderkraft.com/fr/mink-isofix",
-   "galler": "Första Mink-modellen (R44)"
-  },
   "Silver Cross Tide": {
    "typ": "vagn",
    "vikt_vagn": 10.7,
@@ -2915,14 +2909,6 @@
    "alder": "från födseln till ca 4 år",
    "not": "10,7 kg med sittdel, 11,15 kg med liggdel. Liggdelen tar barn till 9 kg. Varukorgen tar max 5 kg.",
    "kalla": "https://www.silvercrossbaby.com/products/tide-accessory-bundle-sage"
-  },
-  "Silver Cross Reef": {
-   "typ": "vagn",
-   "ram": 8,
-   "ihop": "71 × 61 × 30,5 cm (L × B × H)",
-   "not": "Sittdelen väger 4,5 kg. Vagnen är 61 cm bred. Efterföljaren Reef 2 väger 13,2 kg och tar barn till 22 kg.",
-   "kalla": "https://de.silvercrossbaby.com/en/reef/",
-   "galler": "Första versionen av Reef"
   },
   "Kiddy Evoluna i-Size2": {
    "typ": "babyskydd",
@@ -2971,9 +2957,8 @@
    "alder": "från födseln",
    "montering": "Drive N Care Base (ISOFIX) eller bilens trepunktsbälte",
    "godk": "UN ECE R129-03 (i-Size)",
-   "egen_vikt": 4.4,
-   "not": "13 kg är maxvikten för Drive N Care Base.",
-   "kalla": "https://shop.hauck.de/en/products/drive-n-care-set"
+   "not": "Hauck anger att babyskyddet väger 4,4 kg men 5,28 kg netto i den tekniska beskrivningen. 13 kg är maxlasten.",
+   "kalla": "https://www.hauck.de/en/products/drive-n-care"
   },
   "Venicci Tiago": {
    "typ": "babyskydd",
@@ -3000,13 +2985,10 @@
   },
   "ABC Design Viper 4": {
    "typ": "vagn",
-   "vikt_vagn": 16.1,
-   "vikt_total": 15.4,
    "barn_max": 22,
    "alder": "sittdel 6–48 månader, från födseln med liggdel",
-   "ihop": "82 × 62 × 49 cm (L × B × H)",
-   "not": "16,1 kg med sittdel och 15,4 kg med liggdel. ABC Designs blogg anger hopfällt mått 90 × 63 × 48 cm. Varukorgen tar max 5 kg.",
-   "kalla": "https://www.abc-design.de/pl/diamond-edition/viper-4/"
+   "not": "Varukorgen tar max 5 kg.",
+   "kalla": "https://www.abc-design.de/media/7f/27/dc/1714739466/1200153.pdf"
   },
   "ABC Design Condor 4": {
    "typ": "vagn",
@@ -3045,9 +3027,8 @@
    "alder": "från födseln till ca 15 månader",
    "montering": "ISOFIX-bas eller bilens trepunktsbälte",
    "godk": "ECE R129 (i-Size)",
-   "egen_vikt": 3.95,
-   "matt": "64 × 44 × 59 cm (L × B × H)",
-   "kalla": "https://www.abc-design.com/en/car-seats/tulip-i-size"
+   "kalla": "https://www.abc-design.de/en/infant-car-seat-tulip-i-size-for-newborn-babys-nature",
+   "not": "ABC Design anger både 3,95 kg och 4,1 kg för babyskyddets vikt."
   },
   "Hauck Atlantic Twin": {
    "typ": "vagn",
