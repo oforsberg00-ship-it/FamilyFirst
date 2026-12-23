@@ -394,34 +394,28 @@ details.also summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48
 .src-note{color:var(--soft);font-size:14px;margin-top:20px}
 </style>
 <section class="page" id="p-salj">
-<div class="tool-head band"><div class="wrap"><h1>Köp och sälj</h1><p>Begagnade vagnar, babyskydd och adaptrar. Har ni valt er vagn eller ert babyskydd under <a href="#kolla" style="color:#fff;font-weight:700">Kolla passform</a> märker vi annonserna som passar er med en grön bock. Köpet sker hos säljaren på Tradera, Blocket eller Marketplace.</p></div></div>
-<div class="band" style="padding-top:0"><div class="wrap">
-<div class="mine" id="mine"></div>
-<details class="beg-sak" style="border:1px solid #d9e3e0;border-radius:16px;padding:14px 16px;margin:0 0 16px;background:#fff"><summary><b>Köper ni babyskydd eller bilbarnstol begagnat?</b> Gå igenom det här först</summary><ul style="margin:10px 0 0;padding-left:20px"><li><b>Fråga om stolen har varit med i en krock.</b> En stol som varit med i en krock ska inte användas, även om den ser hel ut. Köp helst av någon ni litar på.</li><li><b>Leta upp godkännandeetiketten.</b> Den ska visa R129 (i-Size) eller R44/04. R44-stolar får fortfarande användas, men har inte fått säljas nya i butik sedan september 2024.</li><li><b>Kolla tillverkningsåret.</b> Tillverkaren anger i bruksanvisningen eller på stolen hur länge den får användas. Är stolen äldre än så, köp inte.</li><li><b>Titta efter sprickor och skador</b>, även under klädseln. Kontrollera att selen och spännet fungerar.</li><li><b>Se till att den passar er bil</b> enligt tillverkarens lista, och prova den i bilen före köp. Saknas bruksanvisningen kan den oftast laddas ner från tillverkaren.</li></ul><p class="small">Källor: <a href="https://fyrbodal.ntf.se/media/39065/bibtipsweb.pdf" target="_blank" rel="noopener">NTF</a>, <a href="https://taenk.dk/forbrugerliv/familieliv/brugte-autostole-er-de-sikre" target="_blank" rel="noopener">Forbrugerrådet Tænk</a>, <a href="https://www.dagensps.se/motor/nya-regler-for-bilbarnstolar-sa-valjer-du-ratt/" target="_blank" rel="noopener">NTF via Dagens PS</a>.</p></details>
-<!-- FLER-KALLOR start: flik för Blocket och Marketplace. Ta bort allt mellan start och slut (här, i stilen och i skriptet) för att plocka bort den. -->
-<div class="modesw" id="srcSw" role="group" aria-label="Var vill ni leta?" hidden><button data-src="tradera" aria-pressed="true">Annonser från Tradera</button><button data-src="fler" aria-pressed="false">Blocket och Marketplace</button></div>
-<div id="srcFler" hidden>
-<div class="extern-info"><b>Det här är Blockets och Facebooks egen sökning</b><p>Knapparna nedan öppnar sökningen hos Blocket eller Facebook Marketplace. Vi kan inte se eller kontrollera deras annonser, så där kan även andra modeller och reservdelar komma upp. Läs rubriken noga och kontrollera att det är exakt rätt modell innan ni köper.</p><p>Vill ni bara se annonser för exakt rätt modell? Välj ”Annonser från Tradera”, där har vi gått igenom annonserna åt er.</p></div>
-<div class="filters ortrad"><label class="ortlbl">Var vill ni leta?<select id="flerOrt" aria-label="Välj län"></select></label><button class="btn ghost" id="flerNara" type="button">Närmast mig</button></div>
-<p class="hint" id="flerOrtInfo"></p>
-<div class="filters"><input id="flerQ" type="search" placeholder="Sök modell, till exempel Bugaboo Fox eller Cloud T" aria-label="Sök modell"></div>
-<div class="vlist" id="flerList"></div>
-<p class="src-note">Köpet sker direkt mellan er och säljaren. Vi har inget samarbete med Blocket eller Meta och ser inte vad ni gör där. <a href="#sakerhet">Så köper ni begagnat tryggt</a>.</p>
+<div class="band begsida"><div class="wrap">
+<button type="button" class="backbtn" id="begBak" hidden><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Tillbaka</button>
+<h1 id="begRub">Köp begagnat</h1>
+<p class="ingress" id="begIng"></p>
+<div class="begfilter" id="begFilter">
+<div class="search"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Sök, till exempel Pebble eller Fox" aria-label="Sök bland annonserna"></div>
+<div class="katrad" id="tabs" role="group" aria-label="Kategori"></div>
+<div id="mine"></div>
 </div>
-<!-- FLER-KALLOR slut -->
-<div id="srcTradera">
-<div class="filters">
-<input id="q" type="search" placeholder="Sök, till exempel Pebble eller Fox-adapter" aria-label="Sök bland annonserna">
-<select id="sort" aria-label="Sortera"><option value="new">Nyast först</option><option value="cheap">Lägst pris</option><option value="dear">Högst pris</option><option value="end">Slutar snart</option></select>
-</div>
-<div class="tabs" id="tabs"></div>
+<div class="begtopp" id="begTopp"><span id="begAntal" aria-live="polite"></span><label>Sortera <select id="sort"><option value="new">Nyast</option><option value="cheap">Lägst pris</option><option value="dear">Högst pris</option><option value="end">Slutar snart</option></select></label></div>
 <div class="grid" id="grid"><p class="hint">Hämtar annonser…</p></div>
 <div class="more"><button class="btn ghost" id="moreBtn" hidden>Visa fler</button></div>
-<p class="src-note" id="srcNote"></p>
+<div class="merlista begmer">
+<details id="begTrygg"><summary>Tänk på det här när ni köper begagnat babyskydd</summary><div class="inne"><ul><li><b>Fråga om stolen har varit med i en krock.</b> En stol som varit med i en krock ska inte användas, även om den ser hel ut. Köp helst av någon ni litar på.</li><li><b>Leta upp godkännandeetiketten.</b> Den ska visa R129 (i-Size) eller R44/04. R44-stolar får fortfarande användas, men har inte fått säljas nya i butik sedan september 2024.</li><li><b>Kolla tillverkningsåret.</b> Tillverkaren anger i bruksanvisningen eller på stolen hur länge den får användas. Är stolen äldre än så, köp inte.</li><li><b>Titta efter sprickor och skador</b>, även under klädseln. Kontrollera att selen och spännet fungerar.</li><li><b>Se till att den passar er bil</b> enligt tillverkarens lista, och prova den i bilen före köp. Saknas bruksanvisningen kan den oftast laddas ner från tillverkaren.</li></ul><p class="small">Källor: <a href="https://fyrbodal.ntf.se/media/39065/bibtipsweb.pdf" target="_blank" rel="noopener">NTF</a>, <a href="https://taenk.dk/forbrugerliv/familieliv/brugte-autostole-er-de-sikre" target="_blank" rel="noopener">Forbrugerrådet Tænk</a>, <a href="https://www.dagensps.se/motor/nya-regler-for-bilbarnstolar-sa-valjer-du-ratt/" target="_blank" rel="noopener">NTF via Dagens PS</a>.</p></div></details>
+<details id="begAndra"><summary><span id="andraRub">Leta på Blocket och Marketplace</span></summary><div class="inne">
+<label class="ortval">Var?<select id="flerOrt"></select></label>
+<div class="andra" id="flerList"></div>
+<p class="hint" id="flerOrtInfo"></p></div></details>
 </div>
+<p class="svarfot" id="srcNote"></p>
 </div></div>
-<div class="band" style="background:var(--alt)"><div class="wrap">
-<h2 class="sec" id="salj-sjalv">Sälj er vagn eller ert babyskydd</h2>
+<div class="band begsalj" id="salj-sjalv"><div class="wrap"><details><summary><h2 class="sec">Sälja er vagn eller ert babyskydd?</h2><span>Vi skriver annonsen åt er</span></summary>
 <p class="hint" style="max-width:44em">Fyll i några uppgifter, så skriver vi annonsen åt er. Den visar vad grejerna passar ihop med, vad som ingår och ett pris som bygger på riktiga annonser. Sedan säljer ni den hos oss, eller lägger ut den på Tradera, Blocket och Marketplace.</p>
 <div class="sellform">
 <label>Det här säljer vi<select id="sellTyp"><option value="vagn">Barnvagn</option><option value="skydd">Babyskydd</option></select></label>
@@ -450,7 +444,7 @@ details.also summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48
 <button class="btn ghost" id="saljHosOss" type="button">Spara min annons tills det öppnar</button>
 <div class="hososs-info" id="hosOssInfo" hidden role="status"></div>
 </div>
-</div></div>
+</details></div></div>
 </section>
 
 <!-- PRESENT -->
@@ -514,14 +508,6 @@ blockquote{margin:22px 0;padding:18px 22px;border-left:4px solid var(--acc);back
 .promise p{margin:0;color:var(--soft)}
 .legend{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
 /* FLER-KALLOR */
-#srcFler .vrow .acts{flex-direction:row}
-#srcFler .vrow .acts a.buy.fb{background:#1b4fa0}
-#p-salj.fler #mine .switch{display:none}
-#srcFler .ortrad{align-items:end}
-#srcFler .ortlbl{display:grid;gap:4px;font-weight:700;font-size:14px;flex:1 1 220px}
-#srcFler .ortlbl select{min-height:48px}
-#srcFler #flerNara{min-height:48px}
-#srcFler .ok{color:var(--band);font-weight:700}
 .linkbtn{background:none;border:0;padding:4px 0;min-height:44px;color:var(--accd);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:inherit}
 .fitbox{background:var(--okbg);border-radius:18px;padding:18px 20px;margin:20px 0 6px}
 .fitbox h3{margin:0 0 12px;font:800 19px/1.3 Nunito,sans-serif;color:var(--ok)}
@@ -791,6 +777,7 @@ const nyast={cache:'no-cache'};
 // Allt hämtas samtidigt. Sidan syns redan, det här fyller på med svar och annonser.
 const [D,LD,PROD,LST,STAT]=await Promise.all([hamta('compat.json',nyast,null),hamta('data.json',nyast,null),hamta('produkter.json',nyast,{vagn:{},skydd:{}}),hamta('lankstatus.json',nyast,{}),hamta('statistik.json',nyast,null)]);
 if(!D){document.getElementById('stepbody').innerHTML='<p class="hint">Listorna gick inte att hämta. Ladda om sidan och försök igen.</p>';document.getElementById('grid').innerHTML='<p class="hint">Annonserna gick inte att hämta. Ladda om sidan.</p>';return}
+if(LD&&LD.listings)LD.listings=LD.listings.filter(l=>!l.endDate||new Date(l.endDate)>Date.now());
 const TRASIG=(LST&&LST.trasiga)||{};
 // Modellnamn till sökord: "Stokke / Babyzen YOYO" -> "Babyzen YOYO", "(första generationen)" tas bort.
 const modellSok=n=>n.replace(/^Stokke \/ Babyzen /,'Babyzen ').replace(/ \/ .*$/,'').replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim();
@@ -869,12 +856,12 @@ function kopLista(r){
  const agd='<i class="sbock" aria-hidden="true">✓</i>';
  if(st.agd)h+=kopRad(kop[2],esc(kop[1]),`Har ni redan. <button type="button" class="linkbtn" data-agd="0">Ändra</button>`,agd);
  else h+=kopRad(kop[2],esc(kop[1]),(p?(lik(p.n)!==lik(kop[1])?'Säljs som '+esc(p.n)+'. ':''):beg?'Säljs inte ny, finns begagnad. ':'Finns inte att köpa just nu. ')+`<button type="button" class="linkbtn" data-agd="1">Vi har redan ${harSkydd?'den':'det'}</button>`,
-  p?kopKnapp(p):beg?begKnapp(kop[0],kop[1],true):'');
+  p?kopKnapp(p):beg?begKnapp(kop[0],kop[1]):'');
  const kg=(String(r.n||'').match(/[Mm]ax (\d+) kg/)||NOTES.filter(([f])=>f(st.v,st.s)).map(([,n])=>n.match(/upp till (\d+) kg|max (\d+) kg/)).find(Boolean)||[]).slice(1).find(Boolean);
  const max=kg?`Max ${kg} kg`:'';let notKr=null,rn=r.n||'';
  if(noAd(r))h+=kopRad('Adapter','Behövs inte','','<i class="sbock" aria-hidden="true">✓</i>');
  else if(medf(r))h+=kopRad('Adapter',/Swandoo/.test(r.a)?'Följer med babyskyddet':'Följer med vagnen',max,'<i class="sbock" aria-hidden="true">✓</i>');
- else{const ny=nyAdapter(r);notKr=!r.p&&String(r.n||'').match(/^(\d[\d ]*) kr på \S+?\.\s*/);if(notKr)rn=r.n.slice(notKr[0].length);h+=kopRad('Adapter',esc(r.a),[r.p&&ny?esc(r.p)+' kr':ny&&notKr?notKr[1]+' kr':'',max,ny?'':'Finns bara begagnad'].filter(Boolean).join(' · '),ny?`<a class="btn" href="${esc(buyUrl(r))}" target="_blank" rel="sponsored noopener">${esc(buyLbl(r).replace('Köp adaptern hos','Köp hos'))} ${PIL}</a>`:begKnapp('adapter',st.v,true)||`<a class="btn ghost" href="#salj">Sök begagnad</a>`)}
+ else{const ny=nyAdapter(r);notKr=!r.p&&String(r.n||'').match(/^(\d[\d ]*) kr på \S+?\.\s*/);if(notKr)rn=r.n.slice(notKr[0].length);h+=kopRad('Adapter',esc(r.a),[r.p&&ny?esc(r.p)+' kr':ny&&notKr?notKr[1]+' kr':'',max,ny?'':'Finns bara begagnad'].filter(Boolean).join(' · '),ny?`<a class="btn" href="${esc(buyUrl(r))}" target="_blank" rel="sponsored noopener">${esc(buyLbl(r).replace('Köp adaptern hos','Köp hos'))} ${PIL}</a>`:begKnapp('adapter',st.v,true)||`<button type="button" class="btn ghost" data-beg="${esc('adapter|'+st.v)}">Sök begagnad</button>`)}
  const las=[...(rn&&!/^Max \d+ kg\.?$/.test(rn.trim())?[rn]:[]),...NOTES.filter(([f])=>f(st.v,st.s)).map(([,n])=>n)].filter(n=>!/^(Adaptern är godkänd för barn upp till|Easywalker anger max) \d+ kg[^.]*\.$/.test(n));
  if(medf(r))las.push(`Köper ni ${/Swandoo/.test(r.a)?'babyskyddet':'vagnen'} begagnad, fråga säljaren om adaptrarna finns med.`);
  if(las.length)h+=`<details class="slas"><summary>Läs innan ni köper</summary>${las.map(n=>`<p>${esc(n)}</p>`).join('')}</details>`;
@@ -984,6 +971,8 @@ function platsTxt(p){const h=n=>p.includes(n),t=[];
  if(h(5)&&h(7))t.push('båda ytterplatserna i tredje raden');else if(h(5)||h(7))t.push('en av ytterplatserna i tredje raden');
  if(h(6))t.push('mittplatsen i tredje raden');
  return t.length>1?t.slice(0,-1).join(', ')+' och '+t.at(-1):t[0]||''}
+// Bara när vi har tillverkarens billista. Annars visas ingen rad om bilen.
+const harBil=s=>BIL?[...(BILBAS[s]||[]),...((BIL.skydd||{})[s]||[])].some(b=>((BIL.baser[b]||{}).bilar||[]).length):!!BILBAS[s];
 function bilBox(s){
  const alla=[...new Set([...(BILBAS[s]||[]),...((BIL&&BIL.skydd||{})[s]||[])])];
  const baser=alla.filter(b=>!BIL||((BIL.baser[b]||{}).bilar||[]).length);
@@ -1059,7 +1048,7 @@ function body(){
    ${aterk}
    ${kopLista(r)}
    <div class="merlista">
-   <details id="bilD"${st.bilOpen||(st.bil&&st.bil.m)?' open':''}><summary>Passar det i er bil?</summary><div class="inne">${bilBox(st.s)}</div></details>
+   <details id="bilD"${harBil(st.s)?'':' hidden'}${st.bilOpen||(st.bil&&st.bil.m)?' open':''}><summary>Passar det i er bil?</summary><div class="inne">${bilBox(st.s)}</div></details>
    <details id="merD"${st.all?' open':''}><summary>Mer</summary><div class="inne merval">
    <button type="button" class="linkbtn" data-tillsalj="1">Begagnade annonser som passar</button>
    ${ph?`<a class="linkbtn" href="${esc(ph.u)}" target="_blank" rel="sponsored noopener">Köp ${esc(harN)} hos ${esc(shop(ph.u).replace('Till produkten hos ',''))}</a>`:''}
@@ -1145,7 +1134,7 @@ $('p-kolla').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  if(d.back){goBack();return}
  if(d.sk){minns();st.mode='skydd';st.sb=null;st.agd=false;st.allv=false;st.k=+d.sk;renderTool();window.scrollTo({top:0,behavior:'instant'});return}
- if('tillsalj' in d){harValt=true;ls.match=true;ls.only=false;ls.sec='stora';ls.q='';ls.n=48;$('q').value='';visaKalla('tradera');location.hash='salj';return}
+ if('tillsalj' in d){harValt=true;ls.match=true;ls.only=true;ls.sec='stora';ls.q='';ls.n=48;$('q').value='';location.hash='salj';return}
  if('fall' in d){const x=$(d.fall);if(x){x.hidden=!x.hidden;b.setAttribute('aria-expanded',String(!x.hidden))}return}
  if('byt' in d){const x=$('harKop');if(x){x.hidden=!x.hidden;b.setAttribute('aria-expanded',String(!x.hidden))}return}
  if(d.share){dela(d.share,d.sharetext||'',b);return}
@@ -1159,8 +1148,8 @@ $('p-kolla').addEventListener('click',e=>{
   else if('sb' in d){st.sb=d.sb||null}
   else if(d.s){st.s=d.s;st.sb=sb(d.s);st.k=2;st.annons=false;st.allv=false}
   else if(d.visa){st.mode='vagn';st.v=d.visa;st.vb=vb(d.visa);st.step=3;st.all=false;st.har='skydd';st.agd=false}
-  else if(d.salj){ls.q=d.salj;ls.sec='alla';ls.only=false;ls.match=true;ls.n=48;$('q').value=ls.q;visaKalla('tradera');location.hash='salj';return}
-  else if(d.paket){ls.q='';ls.sec=SECS.some(x=>x.id==='vagnar')?'vagnar':'alla';ls.only=false;ls.match=true;ls.n=48;$('q').value='';visaKalla('tradera');location.hash='salj';return}
+  else if(d.salj){ls.q=d.salj;ls.sec='stora';ls.only=false;ls.n=48;$('q').value=ls.q;location.hash='salj';return}
+  else if(d.paket){ls.q='';ls.sec='vagnar';ls.only=true;ls.n=48;$('q').value='';location.hash='salj';return}
   else if(d.annons){st.annons=!st.annons;renderTool();$('opt2').scrollIntoView({block:'start'});return}
   else if(d.allv){st.allv=!st.allv;renderTool();return}
   else if(d.jump){$(d.jump).scrollIntoView({behavior:'smooth',block:'start'});return}
@@ -1194,7 +1183,6 @@ const TRAPS=[
 $('traps').innerHTML=TRAPS.map(([t,p,x,u])=>`<div class="li"><div><span class="tag ${t==='Återkallelse'?'':'v'}">${esc(t)}</span><br><b>${esc(p)}</b></div><span>${esc(x)} <a href="${esc(u)}" target="_blank" rel="noopener">Källa</a></span></div>`).join('');
 
 const L=(LD&&LD.listings)||[];
-const SECS=(LD&&LD.sections)||[];
 let ls={sec:'stora',q:'',sort:'new',only:false,match:false,n:48,modell:null};let modellNy=false;
 try{const b=new URLSearchParams(location.search).get('beg');if(b&&b.includes('|')){const[t,n]=b.split('|');if(SEKT[t]){ls.modell={t,n};modellNy=true}}}catch(e){}
 try{Object.assign(ls,JSON.parse(localStorage.getItem('passar-det-salj2')||'{}'));ls.n=48}catch(e){}
@@ -1216,85 +1204,63 @@ function fitOf(l){
  return null;
 }
 function left(d){if(!d)return'';const ms=new Date(d)-Date.now();if(ms<=0)return'Avslutad';const h=Math.floor(ms/36e5);return h<24?'Slutar om '+h+' tim':(Math.floor(h/24)===1?'Slutar om 1 dag':'Slutar om '+Math.floor(h/24)+' dagar')}
+const annonsKort=(l,passar)=>`<a class="ad" href="${esc(l.url)}" target="_blank" rel="noopener"><div class="img">${l.image?`<img src="${esc(l.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</div><div class="b"><span class="pr">${esc(kr(l.price))}</span><h3>${esc(l.title)}</h3>${passar?`<span class="passar">✓ ${esc(passar)}</span>`:''}<span class="meta">${[l.source&&l.source!=='Tradera'?esc(l.source):'',l.buyNow?'':l.bids?l.bids+' bud':'',esc(left(l.endDate))].filter(Boolean).join(' · ')}</span></div></a>`;
+const sortera=rows=>rows.sort(ls.sort==='cheap'?(a,b)=>(a.price??1e9)-(b.price??1e9):ls.sort==='dear'?(a,b)=>(b.price??-1)-(a.price??-1):ls.sort==='end'?(a,b)=>new Date(a.endDate||8e15)-new Date(b.endDate||8e15):(a,b)=>(b.id>a.id?1:-1));
+const KATEG=[['stora','Alla'],['vagnar','Barnvagnar'],['babyskydd','Babyskydd'],['adaptrar','Adaptrar'],['tillbehor','Tillbehör']];
+const antalTxt=n=>n===1?'1 annons':n.toLocaleString('sv-SE')+' annonser';
 function renderSalj(){
  try{localStorage.setItem('passar-det-salj2',JSON.stringify({sec:ls.sec,q:ls.q,sort:ls.sort,only:ls.only,match:ls.match}))}catch(e){}
- $('mine').innerHTML=ls.match&&st.v?`<span>Matchar mot: <b>${esc(st.v)}</b>${st.s?' och <b>'+esc(st.s)+'</b>':''}</span><a href="#kolla">Ändra</a><label class="switch"><input type="checkbox" id="only" ${ls.only?'checked':''}>Visa bara det som passar</label><button class="linkbtn" data-match="0">Sluta matcha</button>`:`<span>Bläddra fritt bland allt. Har ni redan en vagn eller ett babyskydd?</span><button class="linkbtn" data-match="1">Visa vad som passar det ni har</button>`;
- if(ls.modell){const{t,n}=ls.modell;let rows=exakt(t,n);
-  $('mine').innerHTML=`<span>Visar bara begagnade <b>${t==='adapter'?'adaptrar till '+esc(n):esc(n)}</b>. Vi visar bara annonser där rubriken anger just den modellen.${(()=>{const m=t!=='skydd'&&(D.find(x=>x.v===n&&x.m)||{}).m;return m&&m.includes(',')?' Hit räknas '+esc(m)+', som tillverkaren listar tillsammans.':''})()}</span><button class="linkbtn" data-modellav="1">Visa alla annonser</button>`;
-  $('tabs').innerHTML='';
-  rows.sort(ls.sort==='cheap'?(a,b)=>(a.price??1e9)-(b.price??1e9):ls.sort==='dear'?(a,b)=>(b.price??-1)-(a.price??-1):(a,b)=>(b.id>a.id?1:-1));
-  if(!rows.length){$('grid').innerHTML=`<div class="empty">Ingen begagnad ${t==='adapter'?'adapter till '+esc(n):esc(n)} är till salu just nu. Vi hämtar nya annonser flera gånger per dygn.</div>`;$('moreBtn').hidden=true;return}
-  $('grid').innerHTML=rows.slice(0,ls.n).map(l=>`<a class="ad" href="${esc(l.url)}" target="_blank" rel="noopener"><div class="img">${l.image?`<img src="${esc(l.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'Ingen bild'}</div><div class="b"><span class="fit yes">Rätt modell</span><h3>${esc(l.title)}</h3><span class="pr">${l.price!=null?kronor(l.price):''}</span></div></a>`).join('');
-  $('moreBtn').hidden=rows.length<=ls.n;return}
- const q=ls.q.toLowerCase().trim();
- let rows=L.filter(l=>(!q||l.title.toLowerCase().includes(q))&&(!(ls.match&&ls.only)||(fitOf(l)||[])[0]==='yes'));
- const counts={};rows.forEach(l=>counts[l.section]=(counts[l.section]||0)+1);
- const STORA=['vagnar','babyskydd','adaptrar'],nStora=rows.filter(l=>STORA.includes(l.section)).length;
- if(q&&ls.sec!=='alla'&&!(ls.sec==='stora'?nStora:counts[ls.sec]))ls.sec='alla';
- const ordn=[...SECS].sort((a,b)=>(a.id==='tillbehor')-(b.id==='tillbehor'));
- $('tabs').innerHTML=[['stora','Vagnar, babyskydd och adaptrar',nStora],...ordn.map(s=>[s.id,s.name,counts[s.id]||0]).filter(x=>x[2]||x[0]===ls.sec),['alla','Allt',rows.length]].map(([id,n,c])=>`<button data-sec="${esc(id)}" aria-pressed="${id===ls.sec}">${esc(n)}<small>${c}</small></button>`).join('');
- if(ls.sec==='stora')rows=rows.filter(l=>STORA.includes(l.section));else if(ls.sec!=='alla')rows=rows.filter(l=>l.section===ls.sec);
- rows.sort(ls.sort==='cheap'?(a,b)=>(a.price??1e9)-(b.price??1e9):ls.sort==='dear'?(a,b)=>(b.price??-1)-(a.price??-1):ls.sort==='end'?(a,b)=>new Date(a.endDate||8e15)-new Date(b.endDate||8e15):(a,b)=>(b.id>a.id?1:-1));
- rows.sort((a,b)=>((fitOf(b)||[])[0]==='yes')-((fitOf(a)||[])[0]==='yes'));
- if(!L.length){$('grid').innerHTML=location.protocol==='file:'?'<div class="empty">Annonserna visas bara på webbsidan, inte i en sparad fil. Öppna <a href="https://oobilo.se/#salj">oobilo.se</a>.</div>':'<div class="empty">Annonserna hämtas flera gånger per dygn. Kom tillbaka om en stund.</div>';$('moreBtn').hidden=true;return}
- if(!rows.length){$('grid').innerHTML='<div class="empty">Inga annonser matchar just nu. Prova att ta bort filtret eller söka på något annat.</div>';$('moreBtn').hidden=true;return}
- $('grid').innerHTML=rows.slice(0,ls.n).map(l=>{const f=fitOf(l);return `<a class="ad" href="${esc(l.url)}" target="_blank" rel="noopener"><div class="img">${l.image?`<img src="${esc(l.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'Ingen bild'}</div><div class="b">${f?`<span class="fit ${f[0]}">${esc(f[1])}</span>`:''}<h3>${esc(l.title)}</h3><span class="pr">${esc(kr(l.price))}</span><span class="meta">${l.buyNow?'Köp nu':'Auktion'+(l.bids?' · '+l.bids+' bud':'')}${l.endDate?' · '+esc(left(l.endDate)):''}</span><span class="go">${l.source==='Tradera'?'Till annonsen på Tradera':'Till butiken '+esc(l.source)} ↗</span></div></a>`}).join('');
+ const mod=ls.modell;$('begBak').hidden=!mod;$('begFilter').hidden=!!mod;$('salj-sjalv').hidden=!!mod;
+ $('begTrygg').hidden=mod?mod.t!=='skydd':!['stora','babyskydd'].includes(ls.sec);
+ let rows,alt=null;
+ if(mod){const{t,n}=mod;rows=sortera(exakt(t,n));
+  const m=t!=='skydd'&&(D.find(x=>x.v===n&&x.m)||{}).m;
+  $('begRub').textContent=t==='adapter'?'Begagnad adapter till '+n:n+', begagnad';
+  $('begIng').textContent=rows.length?(m&&m.includes(',')?`Gäller ${m}.`:''):'Ingen annons just nu. Vi hämtar nya flera gånger per dygn.';
+  $('begAntal').textContent=rows.length?antalTxt(rows.length)+' på Tradera':'';$('begTopp').hidden=!rows.length;$('begTopp').classList.toggle('ensam',rows.length<4);
+ }else{
+  if(!KATEG.some(k=>k[0]===ls.sec))ls.sec='stora';
+  $('begRub').textContent='Köp begagnat';$('begIng').textContent='Vagnar, babyskydd och adaptrar från Tradera, samlade på ett ställe.';
+  const q=norm(ls.q).split(' ').filter(Boolean),bas=L.filter(l=>{const x=norm(l.title);return q.every(o=>x.includes(o))}),i=(l,k)=>k==='stora'?['vagnar','babyskydd','adaptrar'].includes(l.section):k==='tillbehor'?!['vagnar','babyskydd','adaptrar'].includes(l.section):l.section===k;
+  if(q.length&&!bas.some(l=>i(l,ls.sec))){const k=KATEG.find(k=>bas.some(l=>i(l,k[0])));if(k)ls.sec=k[0]}
+  $('tabs').innerHTML=KATEG.map(([id,n])=>`<button type="button" data-sec="${id}" aria-pressed="${id===ls.sec}">${n}</button>`).join('');
+  const egna=[st.v,st.s].filter(Boolean);
+  if(!egna.length||ls.sec==='tillbehor')ls.only=false;
+  $('mine').innerHTML=egna.length&&ls.sec!=='tillbehor'?`<label class="switch"><input type="checkbox" id="only" ${ls.only?'checked':''}><span>Visa bara det som passar ${egna.map(esc).join(' eller ')}</span></label>`:'';
+  ls.match=ls.only;
+  rows=sortera(bas.filter(l=>i(l,ls.sec)&&(!ls.only||(fitOf(l)||[])[0]==='yes')));
+  $('begAntal').textContent=antalTxt(rows.length);$('begTopp').hidden=!rows.length;$('begTopp').classList.remove('ensam');
+ }
+ $('grid').classList.toggle('fa',rows.length>0&&rows.length<4);
+ $('grid').innerHTML=rows.length?rows.slice(0,ls.n).map(l=>annonsKort(l,!mod&&ls.only?(fitOf(l)||[])[1]:'')).join(''):mod?'':`<p class="empty">${L.length?'Inga annonser just nu. Prova ett kortare sökord eller en annan kategori.':'Annonserna hämtas flera gånger per dygn. Kom tillbaka om en stund.'}</p>`;
  $('moreBtn').hidden=rows.length<=ls.n;
+ $('begAndra').open=!!mod&&!rows.length;
+ renderFler();
 }
-$('p-salj').addEventListener('click',e=>{if(e.target.closest('[data-modellav]')){ls.modell=null;renderSalj();return}const m=e.target.closest('button[data-match]');if(m){ls.match=m.dataset.match==='1';if(ls.match&&(!st.v||!harValt)){renderSalj();location.hash='kolla';return}if(!ls.match)ls.only=false;renderSalj();if(typeof renderFler==='function'&&!$('srcFler').hidden)renderFler();return}const b=e.target.closest('button[data-sec]');if(b){ls.sec=b.dataset.sec;ls.n=48;renderSalj()}});
-$('p-salj').addEventListener('change',e=>{if(e.target.id==='only'){ls.only=e.target.checked;renderSalj()}if(e.target.id==='sort'){ls.sort=e.target.value;renderSalj()}});
+$('p-salj').addEventListener('click',e=>{if(e.target.closest('#begBak')){if(history.length>1)history.back();else location.hash='kolla';return}const b=e.target.closest('button[data-sec]');if(b){ls.sec=b.dataset.sec;ls.n=48;renderSalj()}});
+$('p-salj').addEventListener('change',e=>{if(e.target.id==='only'){ls.only=e.target.checked;ls.n=48;renderSalj()}if(e.target.id==='sort'){ls.sort=e.target.value;renderSalj()}});
 $('q').addEventListener('input',e=>{ls.q=e.target.value;ls.n=48;renderSalj()});
 $('moreBtn').addEventListener('click',()=>{ls.n+=48;renderSalj()});
 $('q').value=ls.q;$('sort').value=ls.sort;
-if(LD&&LD.updated)$('srcNote').textContent=`Annonserna kommer från Tradera och uppdaterades ${new Date(LD.updated).toLocaleString('sv-SE',{dateStyle:'short',timeStyle:'short'})}. Märkningen ”passar” bygger på annonsens rubrik, så kontrollera alltid modellen med säljaren.`;
+if(LD&&LD.updated)$('srcNote').textContent=`Annonserna kommer från Tradera, uppdaterade ${new Date(LD.updated).toLocaleString('sv-SE',{dateStyle:'short',timeStyle:'short'})}. Vi läser modellen i rubriken, så stäm av med säljaren innan ni köper.`;
 // Sälj: färdig annonstext för vagn eller babyskydd
 // FLER-KALLOR start: länkar till sökningen hos Blocket och Marketplace. Sätt till false för att dölja fliken.
 const FLER_KALLOR=true;
-let src='tradera';try{src=localStorage.getItem('passar-det-kalla')||'tradera'}catch(e){}
 const ORTER=[['Hela Sverige','',0,0,''],['Blekinge','0.300010',56.16,15.59,''],['Dalarna','0.300020',60.61,15.63,''],['Gotland','0.300009',57.64,18.29,''],['Gävleborg','0.300021',60.67,17.14,''],['Halland','0.300013',56.67,12.86,''],['Jämtland','0.300023',63.18,14.64,''],['Jönköping','0.300006',57.78,14.16,'jonkoping'],['Kalmar','0.300008',56.66,16.36,'kalmar'],['Kronoberg','0.300007',56.88,14.81,''],['Norrbotten','0.300025',65.58,22.15,''],['Skåne','0.300012',55.60,13.00,''],['Stockholm','0.300001',59.33,18.07,'stockholm'],['Södermanland','0.300004',59.37,16.51,''],['Uppsala','0.300003',59.86,17.64,'uppsala'],['Värmland','0.300017',59.40,13.51,''],['Västerbotten','0.300024',63.83,20.26,''],['Västernorrland','0.300022',62.39,17.31,''],['Västmanland','0.300019',59.61,16.55,''],['Västra Götaland','0.300014',57.71,11.97,'gothenburg'],['Örebro','0.300018',59.27,15.21,'orebro'],['Östergötland','0.300005',58.41,15.62,'']];
 let ort=0;try{ort=+localStorage.getItem('passar-det-ort')||0}catch(e){}
 const O=()=>ORTER[ort]||ORTER[0];
 const sokord=n=>n.replace(/^Stokke \/ Babyzen /,'Babyzen ').replace(/ \/ .*$/,'').replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim();
 const blocketUrl=n=>'https://www.blocket.se/recommerce/forsale/search?q='+encodeURIComponent(sokord(n))+(O()[1]?'&location='+O()[1]:'');
 const fbUrl=n=>'https://www.facebook.com/marketplace/'+(O()[4]?O()[4]+'/':'')+'search/?query='+encodeURIComponent(sokord(n))+(O()[4]?'&radius=60':'');
-let allf=0;
-const KAT=[['Barnvagnar','barnvagn'],['Syskonvagnar','syskonvagn'],['Sittvagnar och sulkys','sittvagn'],['Babyskydd','babyskydd'],['Bilbarnstolar','bilbarnstol'],['Adaptrar till babyskydd','babyskydd adapter'],['Åkpåsar','åkpåse'],['Babysitters','babysitter'],['Spjälsängar','spjälsäng'],['Bärselar','bärsele']];
-function flerRad(n,meta,q){q=q||n;return `<div class="vrow"><b>${esc(n)}</b><span class="meta">${meta}</span><span class="acts"><a class="buy" href="${esc(blocketUrl(q))}" target="_blank" rel="noopener nofollow">Blocket ↗</a><a class="buy fb" href="${esc(fbUrl(q))}" target="_blank" rel="noopener nofollow">Marketplace ↗</a></span></div>`}
 function renderFler(){
- const o=O();$('flerOrt').value=ort;$('flerOrtInfo').textContent=!ort?'Sök i hela Sverige, eller välj län så ser ni annonser i närheten. Då kan ni hämta själva och titta på grejerna innan ni köper.':`Blocket visar annonser i ${o[0]}. `+(o[4]?`Marketplace visar annonser inom 6 mil från ${o[0]==='Västra Götaland'?'Göteborg':o[0]}.`:'Marketplace använder orten som är inställd i ert Facebook-konto.')+' I Blocket kan ni även sortera på Närmaste eller visa annonserna på en karta.';
- const q=norm($('flerQ').value);let h='';
- const tag=(n,typ)=>{if(!ls.match)return typ==='v'?'Barnvagn':'Babyskydd';if(typ==='v'&&st.s&&n!==st.v)return match(n,st.s)?'Barnvagn · <span class="ok">passar ert '+esc(st.s)+'</span>':'Barnvagn';if(typ==='s'&&st.v&&n!==st.s)return match(st.v,n)?'Babyskydd · <span class="ok">passar er '+esc(st.v)+'</span>':'Babyskydd';return typ==='v'?'Barnvagn':'Babyskydd'};
- if(q){
-  const hv=V.filter(v=>norm(v).includes(q)),hs=S.filter(s=>norm(s).includes(q));
-  const all=[...hv.map(v=>[v,'v']),...hs.map(s=>[s,'s'])].sort((a,b)=>/passar/.test(tag(...b))-/passar/.test(tag(...a))).slice(0,30);
-  h+=all.map(([n,t])=>flerRad(n,tag(n,t))).join('');
-  h+=flerRad($('flerQ').value.trim(),'Er egen sökning');
- }else if(!ls.match){
-  h+='<h4>Bläddra efter kategori</h4>'+KAT.map(([n,s])=>flerRad(n,'Kategori',s)).join('');
-  h+=`<h4>Barnvagnar vi har koll på</h4>`+V.slice(0,allf?V.length:12).map(v=>flerRad(v,'Barnvagn')).join('')+(allf?'':`<div class="actions"><button class="btn ghost" data-allf="1">Visa alla ${V.length} vagnar</button></div>`);
- }else if(st.s&&st.mode==='skydd'||st.s&&!st.v){
-  h+=`<h4>Vagnar som passar ert ${esc(st.s)}</h4>`+vagnarFor(st.s).map(v=>flerRad(v,'Barnvagn · <span class="ok">passar</span>')).join('');
- }else if(st.v){
-  h+=`<h4>Babyskydd som passar er ${esc(st.v)}</h4>`+fits(st.v).map(s=>flerRad(s,'Babyskydd · <span class="ok">passar</span>')).join('');
- }else{
-  h+='<h4>Börja med en sökning, eller välj er utrustning under <a href="#kolla">Kolla passform</a> så visar vi bara det som passar.</h4>'+flerRad('barnvagn','Alla barnvagnar')+flerRad('babyskydd','Alla babyskydd')+flerRad('bilbarnstol adapter','Adaptrar');
- }
- $('flerList').innerHTML=h;
+ if(!FLER_KALLOR){$('begAndra').hidden=true;return}
+ const o=O(),m=ls.modell,q=m?(m.t==='adapter'?modellSok(m.n)+' adapter':m.n):ls.q.trim()||{vagnar:'barnvagn',babyskydd:'babyskydd',adaptrar:'babyskydd adapter',tillbehor:'barnvagn tillbehör'}[ls.sec]||'barnvagn';
+ $('andraRub').textContent='Leta på Blocket och Marketplace';$('flerOrt').value=ort;
+ $('flerList').innerHTML=`<a class="btn ghost" href="${esc(blocketUrl(q))}" target="_blank" rel="noopener nofollow">Sök på Blocket ${PIL}</a><a class="btn ghost" href="${esc(fbUrl(q))}" target="_blank" rel="noopener nofollow">Sök på Marketplace ${PIL}</a>`;
+ $('flerOrtInfo').textContent=`Vi söker efter ”${sokord(q)}”. De annonserna har vi inte kontrollerat, så läs modellnamnet noga.${ort&&!o[4]?' Marketplace använder orten i ert Facebook-konto.':''}`;
 }
-function visaKalla(k){
- if(!FLER_KALLOR)k='tradera';src=k;try{localStorage.setItem('passar-det-kalla',k)}catch(e){}
- $('srcSw').hidden=!FLER_KALLOR;$('p-salj').classList.toggle('fler',k==='fler');$('srcTradera').hidden=k!=='tradera';$('srcFler').hidden=k!=='fler';
- $('srcSw').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.src===k));
- if(k==='fler')renderFler();
-}
-$('srcSw').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(b)visaKalla(b.dataset.src)});
-$('flerQ').addEventListener('input',renderFler);
 $('flerOrt').innerHTML=ORTER.map((o,i)=>`<option value="${i}">${esc(o[0])}</option>`).join('');
 $('flerOrt').addEventListener('change',e=>{ort=+e.target.value;try{localStorage.setItem('passar-det-ort',ort)}catch(_){}renderFler()});
-// Närmast mig: positionen används bara i webbläsaren för att välja närmaste län och skickas aldrig någonstans.
-$('flerNara').addEventListener('click',()=>{const b=$('flerNara');if(!navigator.geolocation){b.textContent='Går inte i den här webbläsaren';return}b.textContent='Letar…';navigator.geolocation.getCurrentPosition(p=>{const{latitude:a,longitude:g}=p.coords;let best=1,bd=1e9;ORTER.forEach((o,i)=>{if(!i)return;const d=(o[2]-a)**2+((o[3]-g)*Math.cos(a*Math.PI/180))**2;if(d<bd){bd=d;best=i}});ort=best;try{localStorage.setItem('passar-det-ort',ort)}catch(_){}b.textContent='Närmast mig';renderFler()},()=>{b.textContent='Fick ingen plats, välj län';},{timeout:8000,maximumAge:6e5})});
-$('flerList').addEventListener('click',e=>{if(e.target.closest('[data-allf]')){allf=1;renderFler()}});
-visaKalla(src);
 // FLER-KALLOR slut
 const INGAR={vagn:['Liggdel','Sittdel','Sufflett','Regnskydd','Myggnät','Åkpåse','Mugghållare','Adapter till babyskydd'],skydd:['ISOFIX-bas','Nyföddinsats','Solskydd','Regnskydd','Bruksanvisning']};
 const sajt=()=>location.origin+location.pathname.replace(/index\.html$/,'');
@@ -1789,6 +1755,30 @@ a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.s
 .namnlank{all:unset;cursor:pointer;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}.namnlank:focus-visible{outline:3px solid var(--band)}
 .srad .linkbtn{padding:0;min-height:0;color:var(--ink);font-size:16px;display:inline}
 @media(max-width:560px){.valda li>*{padding:10px 10px 12px}.valda b{font-size:14.5px}.valda small,.valda em{font-size:13.5px}.valrad{padding:15px 16px}.valrad i{padding:10px 14px}.saljs .srad{padding:16px 18px}}
+/* Köp begagnat: samma lugn som svaret */
+#p-salj .begsida{padding-block:26px 40px}#p-salj .begsida>.wrap{max-width:1000px}
+#p-salj h1{font-size:clamp(32px,5.4vw,46px);line-height:1.08;margin:0}#p-salj .backbtn{border:0;background:none;box-shadow:none;padding:4px 8px 4px 0;min-height:44px;margin-bottom:10px}
+#p-salj [hidden]{display:none!important}
+.ingress{font-size:18px;color:var(--soft);margin:10px 0 0;max-width:38em}.ingress:empty{display:none}
+.begfilter{margin-top:24px;display:grid;gap:16px}.begfilter .search{max-width:none;box-shadow:none}
+#p-salj .katrad{display:flex;gap:4px;overflow-x:auto;padding:4px;background:var(--alt);border-radius:16px;scrollbar-width:none}
+.katrad button{all:unset;box-sizing:border-box;cursor:pointer;flex:1 0 auto;text-align:center;padding:11px 16px;border-radius:12px;font:600 16px/1.3 'DM Sans',sans-serif;color:var(--soft)}
+.katrad button[aria-pressed=true]{background:var(--band);color:#fff}.katrad button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+#mine:empty{display:none}#mine .switch input{flex:none}#mine .switch{margin:0;font-weight:500;font-size:16.5px;min-height:36px}
+.begtopp{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:28px 0 0;color:var(--soft);font-size:16px;min-height:44px}
+.begtopp label{display:flex;align-items:center;gap:6px}.begtopp select{font:600 16px 'DM Sans',sans-serif;border:0;background:transparent;color:var(--ink);min-height:44px;padding:0 4px;cursor:pointer}.begtopp.ensam label{display:none}
+#p-salj .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px 20px;margin-top:8px}#p-salj .grid.fa{grid-template-columns:repeat(auto-fill,minmax(240px,300px))}
+#p-salj .ad{background:none;border:0;box-shadow:none;border-radius:0;overflow:visible;color:var(--ink)}
+#p-salj .ad .img{aspect-ratio:1;border-radius:18px;overflow:hidden;background:var(--alt)}#p-salj .ad img{transition:transform .25s}#p-salj .ad:hover img{transform:scale(1.03)}
+#p-salj .ad .b{padding:12px 2px 0;gap:2px;align-content:start}#p-salj .ad .pr{font-size:20px}#p-salj .ad h3{font:500 16px/1.4 'DM Sans',sans-serif}#p-salj .ad:hover h3{text-decoration:underline;text-underline-offset:3px}
+#p-salj .ad .meta{font-size:14.5px}#p-salj .ad .meta:empty{display:none}.passar{font-size:14.5px;font-weight:600;color:var(--ok)}
+#p-salj .empty{border:0;background:none;grid-column:1/-1;text-align:left;padding:12px 0;font-size:17px;margin:0}
+.begmer{margin-top:44px}.begmer ul{margin:0;padding-left:20px;display:grid;gap:8px}.begmer .small{font-size:14.5px;color:var(--soft)}
+.ortval{display:flex;align-items:center;gap:10px;font-weight:600}.ortval select{font:16px 'DM Sans',sans-serif;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:0 1 260px}
+.andra{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}.andra .btn{min-height:50px}.begmer .hint{font-size:15.5px;margin:12px 0 0}
+.begsalj{border-top:1px solid var(--line);padding-block:0}.begsalj>.wrap{max-width:1000px}.begsalj details>summary{cursor:pointer;list-style:none;padding:28px 0;display:grid;gap:2px;position:relative}.begsalj summary::-webkit-details-marker{display:none}
+.begsalj summary h2{font-size:24px;margin:0!important}.begsalj summary span{color:var(--soft)}.begsalj summary::after{content:"";position:absolute;right:6px;top:42px;width:11px;height:11px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg)}.begsalj details[open]>summary::after{transform:rotate(-135deg)}.begsalj details[open]{padding-bottom:44px}
+@media(max-width:560px){#p-salj .grid,#p-salj .grid.fa{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}#p-salj .ad .img{border-radius:14px}#p-salj .ad h3{font-size:15px}.andra .btn{width:100%;justify-content:center}.katrad button{padding:11px 13px;font-size:15.5px}}
 </style>
 </body>
 </html>
