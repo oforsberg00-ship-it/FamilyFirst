@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-24T18:45:58+00:00",
- "aktiva_totalt": 1361,
- "avslutade_totalt": 875,
+ "uppdaterad": "2026-12-24T23:28:47+00:00",
+ "aktiva_totalt": 1345,
+ "avslutade_totalt": 903,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -196,16 +196,16 @@
    "median_dagar_till_salj": 3.8
   },
   "kategori:babyskydd": {
-   "aktiva_nu": 232,
+   "aktiva_nu": 233,
    "median_pris_aktiva": 500,
-   "antal_priser_aktiva": 232,
-   "avslutade": 157,
-   "salda": 41,
+   "antal_priser_aktiva": 233,
+   "avslutade": 162,
+   "salda": 42,
    "andel_salda": 0.26,
-   "median_slutpris": 800,
-   "slutpriser_som_ar_minstvarden": 2,
-   "median_utropspris": 600,
-   "median_dagar_till_salj": 3.4
+   "median_slutpris": 775,
+   "slutpriser_som_ar_minstvarden": 3,
+   "median_utropspris": 624,
+   "median_dagar_till_salj": 3.5
   },
   "kategori:ovrigt": {
    "aktiva_nu": 5,
@@ -220,26 +220,26 @@
    "median_dagar_till_salj": null
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 594,
+   "aktiva_nu": 587,
    "median_pris_aktiva": 179,
-   "antal_priser_aktiva": 594,
-   "avslutade": 346,
-   "salda": 92,
-   "andel_salda": 0.27,
-   "median_slutpris": 240,
+   "antal_priser_aktiva": 587,
+   "avslutade": 357,
+   "salda": 94,
+   "andel_salda": 0.26,
+   "median_slutpris": 250,
    "slutpriser_som_ar_minstvarden": 12,
-   "median_utropspris": 227,
+   "median_utropspris": 229,
    "median_dagar_till_salj": 2.9
   },
   "kategori:vagnar": {
-   "aktiva_nu": 482,
-   "median_pris_aktiva": 400,
-   "antal_priser_aktiva": 482,
-   "avslutade": 324,
-   "salda": 89,
+   "aktiva_nu": 472,
+   "median_pris_aktiva": 399,
+   "antal_priser_aktiva": 472,
+   "avslutade": 336,
+   "salda": 91,
    "andel_salda": 0.27,
-   "median_slutpris": 780,
-   "slutpriser_som_ar_minstvarden": 3,
+   "median_slutpris": 775,
+   "slutpriser_som_ar_minstvarden": 4,
    "median_utropspris": 460,
    "median_dagar_till_salj": 3.7
   },
@@ -460,12 +460,12 @@
    "median_dagar_till_salj": 1.1
   },
   "tillbehor_vagn:Bugaboo Bee 5": {
-   "aktiva_nu": 2,
-   "median_pris_aktiva": 357,
-   "antal_priser_aktiva": 2,
-   "avslutade": 4,
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 399,
+   "antal_priser_aktiva": 1,
+   "avslutade": 5,
    "salda": 1,
-   "andel_salda": 0.25,
+   "andel_salda": 0.2,
    "median_slutpris": 399,
    "slutpriser_som_ar_minstvarden": 0,
    "median_utropspris": 399,
@@ -640,15 +640,15 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Stokke Trailz": {
-   "aktiva_nu": 1,
-   "median_pris_aktiva": 400,
-   "antal_priser_aktiva": 1,
-   "avslutade": 0,
+   "aktiva_nu": 0,
+   "median_pris_aktiva": null,
+   "antal_priser_aktiva": 0,
+   "avslutade": 1,
    "salda": 0,
-   "andel_salda": null,
+   "andel_salda": 0.0,
    "median_slutpris": null,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": null,
+   "median_utropspris": 400,
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Stokke Xplory X": {
