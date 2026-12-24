@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-24T11:56:57+00:00",
- "aktiva_totalt": 1372,
- "avslutade_totalt": 845,
+ "uppdaterad": "2026-12-24T14:18:19+00:00",
+ "aktiva_totalt": 1368,
+ "avslutade_totalt": 851,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -196,15 +196,15 @@
    "median_dagar_till_salj": 3.7
   },
   "kategori:babyskydd": {
-   "aktiva_nu": 234,
+   "aktiva_nu": 233,
    "median_pris_aktiva": 500,
-   "antal_priser_aktiva": 234,
-   "avslutade": 152,
+   "antal_priser_aktiva": 233,
+   "avslutade": 153,
    "salda": 41,
    "andel_salda": 0.27,
    "median_slutpris": 800,
    "slutpriser_som_ar_minstvarden": 2,
-   "median_utropspris": 575,
+   "median_utropspris": 600,
    "median_dagar_till_salj": 3.4
   },
   "kategori:ovrigt": {
@@ -220,25 +220,25 @@
    "median_dagar_till_salj": null
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 601,
+   "aktiva_nu": 598,
    "median_pris_aktiva": 179,
-   "antal_priser_aktiva": 601,
-   "avslutade": 328,
+   "antal_priser_aktiva": 598,
+   "avslutade": 331,
    "salda": 88,
    "andel_salda": 0.27,
    "median_slutpris": 229,
    "slutpriser_som_ar_minstvarden": 11,
-   "median_utropspris": 230,
+   "median_utropspris": 229,
    "median_dagar_till_salj": 2.8
   },
   "kategori:vagnar": {
    "aktiva_nu": 484,
    "median_pris_aktiva": 400,
    "antal_priser_aktiva": 484,
-   "avslutade": 318,
-   "salda": 88,
+   "avslutade": 320,
+   "salda": 89,
    "andel_salda": 0.28,
-   "median_slutpris": 778,
+   "median_slutpris": 780,
    "slutpriser_som_ar_minstvarden": 3,
    "median_utropspris": 450,
    "median_dagar_till_salj": 3.7
@@ -292,15 +292,15 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_babyskydd:Bugaboo Turtle Air by Nuna": {
-   "aktiva_nu": 2,
-   "median_pris_aktiva": 1470,
-   "antal_priser_aktiva": 2,
-   "avslutade": 0,
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 1990,
+   "antal_priser_aktiva": 1,
+   "avslutade": 1,
    "salda": 0,
-   "andel_salda": null,
+   "andel_salda": 0.0,
    "median_slutpris": null,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": null,
+   "median_utropspris": 950,
    "median_dagar_till_salj": null
   },
   "tillbehor_babyskydd:Cybex Aton 5": {
