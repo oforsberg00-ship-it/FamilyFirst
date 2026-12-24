@@ -1848,7 +1848,7 @@ def bygg_resevagnar() -> None:
 
 
 EPOST = "oscar@oobilo.com"          # publik kontaktadress; samma adress står i site/index.html (TIPS_EPOST)
-TRADEDOUBLER_ID = "3516552"         # visas tills Tradedoubler har godkänt sajten, töm sedan
+TRADEDOUBLER_ID = ""                # sajten godkänd 2026-12-24, behövs inte längre
 
 
 def bygg_bilval() -> None:
