@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-25T11:47:43+00:00",
- "aktiva_totalt": 1357,
- "avslutade_totalt": 920,
+ "uppdaterad": "2026-12-25T13:51:28+00:00",
+ "aktiva_totalt": 1360,
+ "avslutade_totalt": 924,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -220,28 +220,28 @@
    "median_dagar_till_salj": null
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 602,
+   "aktiva_nu": 608,
    "median_pris_aktiva": 179,
-   "antal_priser_aktiva": 602,
-   "avslutade": 364,
+   "antal_priser_aktiva": 608,
+   "avslutade": 365,
    "salda": 99,
    "andel_salda": 0.27,
    "median_slutpris": 250,
    "slutpriser_som_ar_minstvarden": 13,
-   "median_utropspris": 230,
+   "median_utropspris": 229,
    "median_dagar_till_salj": 3.2
   },
   "kategori:vagnar": {
-   "aktiva_nu": 471,
+   "aktiva_nu": 468,
    "median_pris_aktiva": 400,
-   "antal_priser_aktiva": 471,
-   "avslutade": 342,
-   "salda": 94,
-   "andel_salda": 0.27,
-   "median_slutpris": 720,
+   "antal_priser_aktiva": 468,
+   "avslutade": 345,
+   "salda": 95,
+   "andel_salda": 0.28,
+   "median_slutpris": 724,
    "slutpriser_som_ar_minstvarden": 4,
    "median_utropspris": 450,
-   "median_dagar_till_salj": 3.8
+   "median_dagar_till_salj": 3.7
   },
   "tillbehor_babyskydd:BeSafe iZi Go": {
    "aktiva_nu": 1,
@@ -460,9 +460,9 @@
    "median_dagar_till_salj": 1.1
   },
   "tillbehor_vagn:Bugaboo Bee 5": {
-   "aktiva_nu": 1,
-   "median_pris_aktiva": 399,
-   "antal_priser_aktiva": 1,
+   "aktiva_nu": 2,
+   "median_pris_aktiva": 357,
+   "antal_priser_aktiva": 2,
    "avslutade": 5,
    "salda": 1,
    "andel_salda": 0.2,
@@ -568,9 +568,9 @@
    "median_dagar_till_salj": 2.0
   },
   "tillbehor_vagn:Cybex Gazelle S": {
-   "aktiva_nu": 1,
-   "median_pris_aktiva": 449,
-   "antal_priser_aktiva": 1,
+   "aktiva_nu": 2,
+   "median_pris_aktiva": 320,
+   "antal_priser_aktiva": 2,
    "avslutade": 1,
    "salda": 1,
    "andel_salda": 1.0,
