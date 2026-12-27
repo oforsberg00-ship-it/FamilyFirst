@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-27T11:26:58+00:00",
- "aktiva_totalt": 1367,
- "avslutade_totalt": 1076,
+ "uppdaterad": "2026-12-27T16:13:16+00:00",
+ "aktiva_totalt": 1381,
+ "avslutade_totalt": 1096,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -147,6 +147,18 @@
    "median_utropspris": 2500,
    "median_dagar_till_salj": null
   },
+  "babyskydd:Cybex Cloud Z i-Size": {
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 2300,
+   "antal_priser_aktiva": 1,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
+   "median_dagar_till_salj": null
+  },
   "babyskydd:Cybex Cloud Z2 i-Size": {
    "aktiva_nu": 1,
    "median_pris_aktiva": null,
@@ -196,21 +208,21 @@
    "median_dagar_till_salj": null
   },
   "kategori:adaptrar": {
-   "aktiva_nu": 41,
-   "median_pris_aktiva": 200,
-   "antal_priser_aktiva": 41,
-   "avslutade": 59,
+   "aktiva_nu": 42,
+   "median_pris_aktiva": 202,
+   "antal_priser_aktiva": 42,
+   "avslutade": 60,
    "salda": 32,
-   "andel_salda": 0.54,
+   "andel_salda": 0.53,
    "median_slutpris": 374,
    "slutpriser_som_ar_minstvarden": 13,
-   "median_utropspris": 305,
+   "median_utropspris": 304,
    "median_dagar_till_salj": 4.0
   },
   "kategori:babyskydd": {
-   "aktiva_nu": 234,
+   "aktiva_nu": 237,
    "median_pris_aktiva": 500,
-   "antal_priser_aktiva": 234,
+   "antal_priser_aktiva": 237,
    "avslutade": 185,
    "salda": 52,
    "andel_salda": 0.28,
@@ -232,11 +244,11 @@
    "median_dagar_till_salj": 4.8
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 625,
+   "aktiva_nu": 641,
    "median_pris_aktiva": 170,
-   "antal_priser_aktiva": 625,
-   "avslutade": 440,
-   "salda": 120,
+   "antal_priser_aktiva": 641,
+   "avslutade": 452,
+   "salda": 122,
    "andel_salda": 0.27,
    "median_slutpris": 229,
    "slutpriser_som_ar_minstvarden": 14,
@@ -244,16 +256,16 @@
    "median_dagar_till_salj": 3.7
   },
   "kategori:vagnar": {
-   "aktiva_nu": 461,
+   "aktiva_nu": 455,
    "median_pris_aktiva": 400,
-   "antal_priser_aktiva": 461,
-   "avslutade": 389,
-   "salda": 107,
+   "antal_priser_aktiva": 455,
+   "avslutade": 396,
+   "salda": 112,
    "andel_salda": 0.28,
-   "median_slutpris": 775,
+   "median_slutpris": 790,
    "slutpriser_som_ar_minstvarden": 4,
    "median_utropspris": 500,
-   "median_dagar_till_salj": 4.5
+   "median_dagar_till_salj": 4.2
   },
   "tillbehor_babyskydd:BeSafe iZi Go": {
    "aktiva_nu": 1,
@@ -544,16 +556,16 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Bugaboo Donkey 5": {
-   "aktiva_nu": 4,
-   "median_pris_aktiva": 1162,
-   "antal_priser_aktiva": 4,
-   "avslutade": 4,
-   "salda": 4,
+   "aktiva_nu": 3,
+   "median_pris_aktiva": 825,
+   "antal_priser_aktiva": 3,
+   "avslutade": 5,
+   "salda": 5,
    "andel_salda": 1.0,
-   "median_slutpris": 350,
+   "median_slutpris": 400,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": 375,
-   "median_dagar_till_salj": 1.5
+   "median_utropspris": 400,
+   "median_dagar_till_salj": 2.2
   },
   "tillbehor_vagn:Bugaboo Dragonfly": {
    "aktiva_nu": 6,
@@ -580,9 +592,9 @@
    "median_dagar_till_salj": 3.4
   },
   "tillbehor_vagn:Bugaboo Fox 5 / Fox 5 Renew": {
-   "aktiva_nu": 2,
-   "median_pris_aktiva": 1150,
-   "antal_priser_aktiva": 2,
+   "aktiva_nu": 3,
+   "median_pris_aktiva": 800,
+   "antal_priser_aktiva": 3,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
@@ -628,15 +640,15 @@
    "median_dagar_till_salj": 2.7
   },
   "tillbehor_vagn:Emmaljunga NXT 3.0 / Sento": {
-   "aktiva_nu": 5,
-   "median_pris_aktiva": 650,
-   "antal_priser_aktiva": 5,
-   "avslutade": 1,
+   "aktiva_nu": 4,
+   "median_pris_aktiva": 575,
+   "antal_priser_aktiva": 4,
+   "avslutade": 2,
    "salda": 0,
    "andel_salda": 0.0,
    "median_slutpris": null,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": 990,
+   "median_utropspris": 1245,
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Joolz Geo 3": {
