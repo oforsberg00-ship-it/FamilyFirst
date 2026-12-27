@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-27T01:31:00+00:00",
- "aktiva_totalt": 1354,
- "avslutade_totalt": 1068,
+ "uppdaterad": "2026-12-27T08:51:23+00:00",
+ "aktiva_totalt": 1353,
+ "avslutade_totalt": 1073,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -196,35 +196,35 @@
    "median_dagar_till_salj": 4.0
   },
   "kategori:babyskydd": {
-   "aktiva_nu": 233,
+   "aktiva_nu": 232,
    "median_pris_aktiva": 500,
-   "antal_priser_aktiva": 233,
-   "avslutade": 182,
-   "salda": 49,
-   "andel_salda": 0.27,
+   "antal_priser_aktiva": 232,
+   "avslutade": 184,
+   "salda": 51,
+   "andel_salda": 0.28,
    "median_slutpris": 900,
    "slutpriser_som_ar_minstvarden": 3,
    "median_utropspris": 649,
-   "median_dagar_till_salj": 3.4
+   "median_dagar_till_salj": 3.7
   },
   "kategori:ovrigt": {
-   "aktiva_nu": 6,
-   "median_pris_aktiva": 130,
-   "antal_priser_aktiva": 6,
-   "avslutade": 2,
-   "salda": 0,
-   "andel_salda": 0.0,
-   "median_slutpris": null,
+   "aktiva_nu": 5,
+   "median_pris_aktiva": 162,
+   "antal_priser_aktiva": 5,
+   "avslutade": 3,
+   "salda": 1,
+   "andel_salda": 0.33,
+   "median_slutpris": 72,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": 134,
-   "median_dagar_till_salj": null
+   "median_utropspris": 80,
+   "median_dagar_till_salj": 4.8
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 616,
+   "aktiva_nu": 615,
    "median_pris_aktiva": 170,
-   "antal_priser_aktiva": 616,
-   "avslutade": 438,
-   "salda": 119,
+   "antal_priser_aktiva": 615,
+   "avslutade": 440,
+   "salda": 120,
    "andel_salda": 0.27,
    "median_slutpris": 229,
    "slutpriser_som_ar_minstvarden": 14,
@@ -232,9 +232,9 @@
    "median_dagar_till_salj": 3.7
   },
   "kategori:vagnar": {
-   "aktiva_nu": 460,
+   "aktiva_nu": 462,
    "median_pris_aktiva": 400,
-   "antal_priser_aktiva": 460,
+   "antal_priser_aktiva": 462,
    "avslutade": 387,
    "salda": 106,
    "andel_salda": 0.27,
@@ -280,16 +280,16 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_babyskydd:Britax Römer Baby-Safe iSense": {
-   "aktiva_nu": 1,
-   "median_pris_aktiva": 2000,
-   "antal_priser_aktiva": 1,
-   "avslutade": 0,
-   "salda": 0,
-   "andel_salda": null,
-   "median_slutpris": null,
+   "aktiva_nu": 0,
+   "median_pris_aktiva": null,
+   "antal_priser_aktiva": 0,
+   "avslutade": 1,
+   "salda": 1,
+   "andel_salda": 1.0,
+   "median_slutpris": 2000,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": null,
-   "median_dagar_till_salj": null
+   "median_utropspris": 2000,
+   "median_dagar_till_salj": 6.8
   },
   "tillbehor_babyskydd:Bugaboo Turtle Air by Nuna": {
    "aktiva_nu": 0,
