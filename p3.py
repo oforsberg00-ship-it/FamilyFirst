@@ -1,6 +1,7 @@
-import sys,json,requests,time;sys.path.insert(0,'scripts');import koppriser as k
+import sys,json,requests,time,re;sys.path.insert(0,'scripts');import koppriser as k
 o={}
-for u in open('l.txt').read().split():
-    if not k.far_lasa(u): o[u]=None;continue
-    r=requests.get(u,headers=k.HEADERS,timeout=25);o[u]=k.las(r.text) if r.status_code==200 else {'status':r.status_code};time.sleep(1.1)
-json.dump(o,open('ut/p3.json','w'),ensure_ascii=False)
+for u in open('l2.txt').read().split():
+    t=requests.get(u,headers=k.HEADERS,timeout=25).text
+    d=re.findall(r'"description":"((?:[^"\\]|\\.)*)"',t)
+    o[u]=[max(d,key=len)[:3000] if d else '',sorted(set(re.sub(r'\s+',' ',m) for m in re.findall(r'(?i)[^<>"]{0,60}(?:i-base|encore|lx ?2|base next|next-bas|curv|modular i-size|isofix)[^<>"]{0,60}',t)))[:14]];time.sleep(1.1)
+json.dump(o,open('ut/p4.json','w'),ensure_ascii=False)
