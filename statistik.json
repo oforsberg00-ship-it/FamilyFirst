@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-28T14:34:44+00:00",
- "aktiva_totalt": 1372,
- "avslutade_totalt": 1197,
+ "uppdaterad": "2026-12-28T15:46:01+00:00",
+ "aktiva_totalt": 1367,
+ "avslutade_totalt": 1203,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -220,22 +220,22 @@
    "median_dagar_till_salj": null
   },
   "kategori:adaptrar": {
-   "aktiva_nu": 41,
+   "aktiva_nu": 40,
    "median_pris_aktiva": 205,
-   "antal_priser_aktiva": 41,
-   "avslutade": 66,
+   "antal_priser_aktiva": 40,
+   "avslutade": 67,
    "salda": 34,
-   "andel_salda": 0.52,
+   "andel_salda": 0.51,
    "median_slutpris": 397,
    "slutpriser_som_ar_minstvarden": 13,
-   "median_utropspris": 304,
+   "median_utropspris": 302,
    "median_dagar_till_salj": 4.0
   },
   "kategori:babyskydd": {
-   "aktiva_nu": 231,
+   "aktiva_nu": 230,
    "median_pris_aktiva": 500,
-   "antal_priser_aktiva": 231,
-   "avslutade": 203,
+   "antal_priser_aktiva": 230,
+   "avslutade": 204,
    "salda": 57,
    "andel_salda": 0.28,
    "median_slutpris": 900,
@@ -259,25 +259,25 @@
    "aktiva_nu": 648,
    "median_pris_aktiva": 170,
    "antal_priser_aktiva": 648,
-   "avslutade": 503,
-   "salda": 138,
-   "andel_salda": 0.27,
+   "avslutade": 504,
+   "salda": 139,
+   "andel_salda": 0.28,
    "median_slutpris": 250,
    "slutpriser_som_ar_minstvarden": 15,
    "median_utropspris": 229,
-   "median_dagar_till_salj": 3.8
+   "median_dagar_till_salj": 3.9
   },
   "kategori:vagnar": {
-   "aktiva_nu": 446,
+   "aktiva_nu": 443,
    "median_pris_aktiva": 400,
-   "antal_priser_aktiva": 446,
-   "avslutade": 421,
-   "salda": 125,
+   "antal_priser_aktiva": 443,
+   "avslutade": 424,
+   "salda": 127,
    "andel_salda": 0.3,
-   "median_slutpris": 724,
+   "median_slutpris": 775,
    "slutpriser_som_ar_minstvarden": 4,
-   "median_utropspris": 470,
-   "median_dagar_till_salj": 4.8
+   "median_utropspris": 498,
+   "median_dagar_till_salj": 4.9
   },
   "tillbehor_babyskydd:BeSafe iZi Go": {
    "aktiva_nu": 1,
@@ -508,9 +508,9 @@
    "median_dagar_till_salj": 1.2
   },
   "tillbehor_vagn:Bugaboo Bee 5": {
-   "aktiva_nu": 1,
-   "median_pris_aktiva": 315,
-   "antal_priser_aktiva": 1,
+   "aktiva_nu": 2,
+   "median_pris_aktiva": 158,
+   "antal_priser_aktiva": 2,
    "avslutade": 6,
    "salda": 1,
    "andel_salda": 0.17,
