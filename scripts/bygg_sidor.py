@@ -460,11 +460,11 @@ details.fler .pgrid{margin-top:12px}
 .sekt[hidden]{display:none}
 @media(max-width:560px){.vrad{padding:15px 16px;gap:12px}.vrad>a.ny,.vrad>a.beg{padding:8px 14px;white-space:normal;max-width:45%;text-align:center}.valda li>*{padding:10px 8px 12px}.valda b{font-size:14px}.valda small,.valda em{font-size:13px}.valrad{padding:15px 16px}.valrad i{padding:10px 14px}}
 """
-REKLAM_CSS = ('a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.se/"]::after,a.btn[href*="emmaljunga.com/"]::after,a.ny[href*="emmaljunga.com/"]::after'
+REKLAM_CSS = ('a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.se/"]::after,a[href*="lekmer.se/"]::after,a.btn[href*="axkid."]::after,a.ny[href*="axkid."]::after,a.btn[href*="emmaljunga.com/"]::after,a.ny[href*="emmaljunga.com/"]::after'
               '{content:"Reklam";font-size:11px;line-height:1;font-weight:700;margin-left:8px;padding:3px 6px;border-radius:6px;border:1px solid currentColor;white-space:nowrap}'
               '.reklamrad{font-size:13px;color:#4b5d59;margin:0 0 12px}')
 LUGN_CSS = LISTA_CSS + ('.fotnav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}.fotnav a{padding:8px 0}'
-                        'a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.se/"]::after,a.btn[href*="emmaljunga.com/"]::after,a.ny[href*="emmaljunga.com/"]::after{border:0!important;padding:0!important;font-weight:600!important;font-size:12px!important}'
+                        'a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.se/"]::after,a[href*="lekmer.se/"]::after,a.btn[href*="axkid."]::after,a.ny[href*="axkid."]::after,a.btn[href*="emmaljunga.com/"]::after,a.ny[href*="emmaljunga.com/"]::after{border:0!important;padding:0!important;font-weight:600!important;font-size:12px!important}'
             'details.allabil{margin-top:18px}details.allabil>summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px}'
             '.filt{width:100%;max-width:520px;box-sizing:border-box;min-height:52px;border:1.5px solid #cfd8d5;border-radius:14px;padding:0 16px;font:inherit;background:transparent;color:inherit;margin:4px 0 16px}'
             '.svarhuvud{text-align:center;max-width:640px;margin:0 auto;padding:6px 0 28px}.svarhuvud h1{font-size:clamp(22px,4vw,28px);margin:0 0 22px;color:light-dark(#4d5e5b,#a9bbb7);font-weight:700}'
