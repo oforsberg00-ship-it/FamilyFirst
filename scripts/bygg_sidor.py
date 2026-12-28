@@ -320,10 +320,11 @@ BOCK = ('<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><pat
 e = html.escape
 VAGNBILD = (ROOT / "scripts/vagnbild.svg").read_text(encoding="utf-8")
 FOT = """<footer class="sidfot"><div class="fotw">
-<div class="fotom"><a class="logo" href="{u}#hem">""" + LOGO + """Oobilo</a><p>Vi visar vilka babyskydd som passar på vagnen och i bilen, enligt tillverkarnas egna listor.</p><p><a href="mailto:oscar@oobilo.com">oscar@oobilo.com</a></p></div>
+<div class="fotom"><a class="logo" href="{u}#hem">""" + LOGO + """Oobilo</a><p>Barnvagn, babyskydd och bil som passar ihop.</p></div>
 <nav aria-label="Kolla"><b>Kolla</b><a href="{u}#kolla">Vagn och babyskydd</a><a href="{u}bil/">Babyskydd i bilen</a><a href="{u}bilbarnstol/">Bilbarnstolar</a><a href="{u}passar/">Alla vagnar och babyskydd</a><a href="{u}marke/">Alla märken</a></nav>
 <nav aria-label="Köpa"><b>Köpa</b><a href="{u}onskelista/">Bygg ett startpaket</a><a href="{u}#salj">Köp begagnat</a><a href="{u}#present">Köpa present</a><a href="{u}#sakerhet">Säkerhet och återkallelser</a><a href="{u}guide/">Guide</a></nav>
-<nav aria-label="Om Oobilo"><b>Om Oobilo</b><a href="{u}#om">Om oss</a><a href="{u}kontakt/">Kontakt</a><a href="{u}#integritet">Integritet</a><a href="{u}cookies/">Cookies</a></nav>
+<nav aria-label="Om Oobilo"><b>Om Oobilo</b><a href="{u}#om">Om oss</a><a href="{u}#integritet">Integritet</a><a href="{u}cookies/">Cookies</a></nav>
+<nav class="fotkon" aria-label="Kontakt"><b>Kontakt</b><a href="mailto:oscar@oobilo.com">oscar@oobilo.com</a><a href="mailto:filip@oobilo.com">filip@oobilo.com</a><a href="{u}kontakt/">Kontaktsidan</a></nav>
 </div><p class="fotfin">Oobilo ersätter inte bruksanvisningen. Följ alltid viktgränser och anvisningar för vagn, adapter och babyskydd. Uppgifterna kontrollerades december 2026. Länkar till butiker kan vara annonslänkar: köper ni något kan vi få en liten provision. Det påverkar aldrig vad vi visar.</p></footer>"""
 
 
@@ -446,17 +447,17 @@ details.fler .pgrid{margin-top:12px}
 .valda{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 28px;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .valda li{min-width:0;position:relative;border-left:1px solid var(--line)}.valda li:first-child{border-left:0}
 .valda li>*{all:unset;box-sizing:border-box;display:grid;align-content:start;gap:1px;width:100%;height:100%;padding:12px 14px 13px}
-.valda button{cursor:pointer}.valda button:hover{background:light-dark(#f1f5f3,#102624)}.valda button:focus-visible{outline:3px solid #0f3b37;outline-offset:-3px}
+.valda button{cursor:pointer}.valda button:hover{background:light-dark(#f1f5f3,#102624)}.valda button:focus-visible{outline:3px solid #0E3B36;outline-offset:-3px}
 .valda small{font-size:14px;color:var(--soft)}.valda b{font:700 16px/1.3 'DM Sans',sans-serif;color:var(--soft);overflow-wrap:anywhere}.valda .klar b,.valda .nu b,.valda .nu small{color:var(--ink)}
 .valda em{font-style:normal;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
-.valda .nu{background:light-dark(#e3f4ea,#16382a)}.valda .nu::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:#0f3b37}
+.valda .nu{background:light-dark(#e3f4ea,#16382a)}.valda .nu::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:#0E3B36}
 .vallista{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .valrad{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:16px 20px;border-top:1px solid var(--line)}.valrad:first-child{border-top:0}
-.valrad:hover{background:light-dark(#f1f5f3,#102624)}.valrad:focus-visible{outline:3px solid #0f3b37;outline-offset:-3px}.valrad span{display:grid;gap:1px;min-width:0}.valrad b{font:800 19px/1.25 Familjen Grotesk,sans-serif}.valrad small{font-size:15.5px;color:var(--soft)}.valrad .rc{color:var(--ink);font-weight:600}
+.valrad:hover{background:light-dark(#f1f5f3,#102624)}.valrad:focus-visible{outline:3px solid #0E3B36;outline-offset:-3px}.valrad span{display:grid;gap:1px;min-width:0}.valrad b{font:800 19px/1.25 Familjen Grotesk,sans-serif}.valrad small{font-size:15.5px;color:var(--soft)}.valrad .rc{color:var(--ink);font-weight:600}
 .valrad i{flex:none;font-style:normal;font-weight:700;font-size:16px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--line)}
 .tvaval{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:20px 0 22px;background:light-dark(#edf2f0,#102624);border-radius:16px}
 .tvaval button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:52px;display:grid;place-items:center;padding:8px 10px;border-radius:13px;font:700 17px/1.25 'DM Sans',sans-serif;color:var(--soft)}
-.tvaval button[aria-pressed=true]{background:#0f3b37;color:#fff}.tvaval button:focus-visible{outline:3px solid #ff6b4a;outline-offset:2px}
+.tvaval button[aria-pressed=true]{background:#0E3B36;color:#fff}.tvaval button:focus-visible{outline:3px solid #ff6b4a;outline-offset:2px}
 .sekt[hidden]{display:none}
 @media(max-width:560px){.vrad{padding:15px 16px;gap:12px}.vrad>a.ny,.vrad>a.beg{padding:8px 14px;white-space:normal;max-width:45%;text-align:center}.valda li>*{padding:10px 8px 12px}.valda b{font-size:14px}.valda small,.valda em{font-size:13px}.valrad{padding:15px 16px}.valrad i{padding:10px 14px}}
 """
@@ -519,7 +520,7 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 {STATS}
 </head>
 <body>
-<header><div class="w"><a class="logo" href="{up}">{LOGO}{NAMN}</a><button type="button" class="menyknapp" aria-expanded="false" aria-controls="meny" onclick="var n=document.getElementById('meny'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Meny</button><nav id="meny"><a href="{up}#kolla">Kolla passform</a><a href="{up}bil/">Bilar och bilstolar</a><a href="{up}onskelista/">Startpaket</a><a href="{up}#salj">Köp begagnat</a><a href="{up}guide/">Guide</a></nav></div></header>
+<header><div class="w"><a class="logo" href="{up}">{LOGO}{NAMN}</a><button type="button" class="menyknapp" aria-expanded="false" aria-controls="meny" onclick="var n=document.getElementById('meny'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Meny</button><nav id="meny"><a href="{up}#kolla">Vagn och babyskydd</a><a href="{up}bil/">I bilen</a><a href="{up}onskelista/">Startpaket</a><a href="{up}#salj">Begagnat</a><a href="{up}guide/">Guide</a></nav></div></header>
 <main><div class="w">
 <div class="crumbs">{c}</div>
 {REKLAM_RAD if path == "onskelista/" or HAR_REKLAM.search(body) else ""}
@@ -1596,15 +1597,15 @@ ONSKELISTA_HTML = r"""<style>
 #ol{max-width:680px;margin:0 auto}#ol h1{margin:0 0 8px}#ol .hint{color:var(--soft);font-size:16.5px;margin:0 0 20px}#ol h2{font-size:21px;margin:30px 0 12px}
 #ol .slista{max-width:none}#ol .srad .btn{min-height:48px}#ol .srad a:not(.btn){color:inherit;font-weight:600;text-underline-offset:3px}
 #ol .knappar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}#ol .knappar .btn{margin:0}#ol .text{background:none;border:0;padding:8px 0;min-height:44px;font:600 16px 'DM Sans',sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-#ol .rec{margin:0 0 14px}#ol .aren{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-bottom:10px}#ol .aren button{font:700 17px 'DM Sans',sans-serif;min-height:52px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);cursor:pointer}#ol .aren button:hover{background:#0f3b37;border-color:#0f3b37;color:#fff}#ol .slas.mer{max-width:none;padding:16px 0}
+#ol .rec{margin:0 0 14px}#ol .aren{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-bottom:10px}#ol .aren button{font:700 17px 'DM Sans',sans-serif;min-height:52px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);cursor:pointer}#ol .aren button:hover{background:#0E3B36;border-color:#0E3B36;color:#fff}#ol .slas.mer{max-width:none;padding:16px 0}
 #ol .falt{display:grid;gap:14px;margin-top:12px}#ol label{display:grid;gap:6px;font-weight:600}#ol #t,#ol textarea{font:inherit;font-weight:400;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);width:100%;box-sizing:border-box}#ol textarea{min-height:96px}
 #ol.in{animation:olin .22s ease-out}@keyframes olin{from{opacity:0;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){#ol.in{animation:none}}
 #ol~p{display:none}
 #ol .srad .pris{color:var(--ink);font-weight:700;font-size:17px}
-.tot{background:#d3e5ef;border-radius:14px;padding:22px 24px;margin:14px 0 0;color:#11262a}.tot .summa{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px}.tot .summa span{font-size:18px;font-weight:600}.tot .summa b{font:700 38px/1.1 Familjen Grotesk,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tot{background:#CFE6DC;border-radius:14px;padding:22px 24px;margin:14px 0 0;color:#0B2A27}.tot .summa{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px}.tot .summa span{font-size:18px;font-weight:600}.tot .summa b{font:700 38px/1.1 Familjen Grotesk,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .tot p{margin:10px 0 0;font-size:16.5px}.tot ul{list-style:none;margin:12px 0 0;padding:0}.tot li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid rgba(17,38,42,.16);font-size:16.5px}.tot .liten{font-size:14.5px;color:#3a5257}
 .tot .kopalla{width:100%;margin:16px 0 0;justify-content:center;min-height:54px;font-size:18px}.kassa{background:#fff;border-radius:12px;padding:18px 20px;margin:16px 0 0}.kassa h2{margin:0!important;font-size:22px!important}.kassa h3{font-size:16.5px;margin:18px 0 0}.kassa>p{margin:6px 0 14px!important}.kassa>.btn{width:100%;justify-content:center;margin:0;box-sizing:border-box;text-align:center}.kassa .koplista{margin-top:4px}.koplista li.ok span{color:#1b6b45;font-weight:600}.tot li span:last-child{white-space:nowrap}.koplista a{color:inherit;text-underline-offset:3px}
-.tot .valsatt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}.tot .valsatt button{font:600 16px/1.3 'DM Sans',sans-serif;text-align:left;padding:11px 14px;min-height:48px;border:1px solid rgba(17,38,42,.3);border-radius:10px;background:transparent;color:inherit;cursor:pointer}.tot .valsatt button small{display:block;font-weight:400;font-size:14.5px}.tot .valsatt button[aria-pressed=true]{background:#0f3b37;border-color:#0f3b37;color:#fff}
+.tot .valsatt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}.tot .valsatt button{font:600 16px/1.3 'DM Sans',sans-serif;text-align:left;padding:11px 14px;min-height:48px;border:1px solid rgba(17,38,42,.3);border-radius:10px;background:transparent;color:inherit;cursor:pointer}.tot .valsatt button small{display:block;font-weight:400;font-size:14.5px}.tot .valsatt button[aria-pressed=true]{background:#0E3B36;border-color:#0E3B36;color:#fff}
 @media(max-width:560px){#ol .knappar .btn{flex:1 1 100%;justify-content:center}}
 </style>
 <div id="ol"><p class="hint">Hämtar listan…</p></div>
@@ -2246,7 +2247,8 @@ def bygg_kontakt() -> None:
     sajtid = f"<p>Tradedoubler sajt-ID: {TRADEDOUBLER_ID}</p>" if TRADEDOUBLER_ID else ""
     sida("kontakt/", f"Kontakta oss – {NAMN}", f"Mejla {NAMN} om du har en fråga, hittat ett fel eller saknar en barnvagn eller ett babyskydd.",
          f"""<h1>Kontakta oss</h1>
-<p>Mejla oss på {mejl}. Vi är två kollegor i Göteborg som driver {NAMN}.</p>
+<p>Vi är två kollegor i Göteborg som driver {NAMN}. Mejla den ni vill, vi läser båda.</p>
+<div class="kontaktkort"><a href="mailto:oscar@oobilo.com"><b>Oscar</b><span>oscar@oobilo.com</span></a><a href="mailto:filip@oobilo.com"><b>Filip</b><span>filip@oobilo.com</span></a></div>
 <h2>Hör gärna av dig om</h2>
 <ul><li>du har hittat en uppgift som inte stämmer</li><li>du saknar en barnvagn, ett babyskydd eller en bil</li><li>du representerar en butik eller tillverkare</li></ul>
 <p>Hittar du ett fel om vad som passar får du gärna skicka med en länk till tillverkarens uppgift, så rättar vi det först.</p>

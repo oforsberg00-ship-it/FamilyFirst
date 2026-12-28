@@ -552,8 +552,8 @@ details.opt.bil{margin:20px 0}
 
 /* ================= Design 2027: modernare, lugnare, tydligare ================= */
 :root{--bg:light-dark(#f6f4ef,#0b1a18);--panel:light-dark(#ffffff,#122724);--alt:light-dark(#eef3f1,#15302c);--line:light-dark(#e3e6e1,#24403c);
- --band:#0f3b37;--band2:#16524b;--mint:#7fe0b8;--acc:#ff6b4a;--acc2:#ff8a5c;--ink:light-dark(#0f1f1d,#eaf2f0);--soft:light-dark(#566663,#a9bbb7);
- --sh1:0 1px 2px light-dark(#0f1f1d0d,#0006),0 10px 30px -12px light-dark(#0f3b3726,#0009);--sh2:0 2px 4px light-dark(#0f1f1d0f,#0006),0 24px 50px -18px light-dark(#0f3b3740,#000c);--r:22px}
+ --band:#0E3B36;--band2:#16524b;--mint:#7fe0b8;--acc:#ff6b4a;--acc2:#ff8a5c;--ink:light-dark(#0f1f1d,#eaf2f0);--soft:light-dark(#566663,#a9bbb7);
+ --sh1:0 1px 2px light-dark(#0f1f1d0d,#0006),0 10px 30px -12px light-dark(#0E3B3626,#0009);--sh2:0 2px 4px light-dark(#0f1f1d0f,#0006),0 24px 50px -18px light-dark(#0E3B3640,#000c);--r:22px}
 body{background:var(--bg)}
 h1,h2,h3,.q{letter-spacing:-.02em}
 /* Huvud */
@@ -569,7 +569,7 @@ nav a[aria-current=page]{background:#fff;color:var(--band)}
 .btn.ghost{background:var(--panel);border:1.5px solid var(--line);box-shadow:var(--sh1);color:var(--ink)}
 .btn.ghost:hover{border-color:var(--band);background:var(--panel)}
 /* Startsidan */
-.hero{background:radial-gradient(900px 520px at 85% 10%,#1f6b5f 0%,transparent 60%),radial-gradient(700px 500px at 0% 100%,#0a2c29 0%,transparent 60%),linear-gradient(160deg,#0f3b37,#0c312e);position:relative;overflow:hidden}
+.hero{background:radial-gradient(900px 520px at 85% 10%,#1f6b5f 0%,transparent 60%),radial-gradient(700px 500px at 0% 100%,#0a2c29 0%,transparent 60%),linear-gradient(160deg,#0E3B36,#0B2A27);position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:auto -10% -40% auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#ff6b4a33,transparent 65%);pointer-events:none}
 .hero .wrap{position:relative;z-index:1;align-items:start;padding-top:clamp(8px,2vw,24px)}
 .hero h1{font-size:clamp(40px,5.6vw,66px);line-height:1.02;letter-spacing:-.035em;margin-bottom:6px}
@@ -603,7 +603,7 @@ nav a[aria-current=page]{background:#fff;color:var(--band)}
 .lita{background:var(--panel);box-shadow:var(--sh1);border-radius:var(--r)}
 .ordlista div{border:0;box-shadow:var(--sh1);border-radius:18px}
 /* Sidhuvuden för verktygen */
-.tool-head{background:radial-gradient(700px 300px at 90% 0%,#1f6b5f,transparent 60%),linear-gradient(160deg,#0f3b37,#0c312e);padding-bottom:110px!important}
+.tool-head{background:radial-gradient(700px 300px at 90% 0%,#1f6b5f,transparent 60%),linear-gradient(160deg,#0E3B36,#0B2A27);padding-bottom:110px!important}
 .tool-head h1{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.03em}
 .tool{margin-top:-90px}
 .panel{border:0;border-radius:28px;box-shadow:var(--sh2)}
@@ -902,58 +902,47 @@ a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.s
 <header><div class="wrap">
 <a class="logo" href="#hem"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#ff6b4a"/><path d="M8.5 15.5l4.2 4.2 8.8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Oobilo</a>
 <button type="button" class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="huvudmeny"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Meny</span></button>
-<nav aria-label="Huvudmeny" id="huvudmeny"><a href="#hem" class="mer">Start</a><a href="#kolla">Kolla passform</a><a href="bil/">Bilar och bilstolar</a><a href="onskelista/">Startpaket</a><a href="#salj">Köp begagnat</a><a href="guide/">Guide</a></nav>
+<nav aria-label="Huvudmeny" id="huvudmeny"><a href="#hem" class="mer">Start</a><a href="#kolla">Vagn och babyskydd</a><a href="bil/">I bilen</a><a href="onskelista/">Startpaket</a><a href="#salj">Begagnat</a><a href="guide/">Guide</a></nav>
 </div></header>
 
 <main>
 <!-- START -->
 <section class="page" id="p-hem">
 <div class="topp"><div class="toppw">
-<div class="tt"><h1>Passar babyskyddet på vagnen?</h1><p>Välj det ni har, så får ni svaret från tillverkarens egen lista.</p></div>
-<div class="tb" id="hemBild"><svg class="vb" viewBox="20 -46 520 626" role="img" aria-label="Barnvagn med babyskydd"><g class="vb-ram" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M182 424 L352 424 L392 478 L176 478 Z" fill="#fff" stroke="#fff" stroke-width="18"/><path d="M186 440 H362" stroke="#C6D6DD" stroke-width="5"/><path d="M178 500 L318 322" stroke="#0F3B37" stroke-width="15"/><path d="M88 112 C92 96 108 92 122 104 L470 520" stroke="#17534D" stroke-width="15"/><path d="M178 500 L300 452 L432 474" stroke="#0F3B37" stroke-width="11"/><path d="M58 118 L108 98" stroke="#B4693F" stroke-width="22"/></g><g class="vb-hjul"><g><circle cx="178" cy="500" r="76" fill="#10262B"/><circle cx="178" cy="500" r="57" fill="#E9F1F5"/><circle cx="178" cy="500" r="57" fill="none" stroke="#9FB6C0" stroke-width="5"/><path d="M178 500V446M178 500L229 483M178 500L210 544M178 500L146 544M178 500L127 483" stroke="#0F3B37" stroke-width="9" stroke-linecap="round"/><circle cx="178" cy="500" r="15" fill="#0F3B37"/><circle cx="178" cy="500" r="5" fill="#E9F1F5"/></g><g><circle cx="472" cy="524" r="52" fill="#10262B"/><circle cx="472" cy="524" r="37" fill="#E9F1F5"/><circle cx="472" cy="524" r="37" fill="none" stroke="#9FB6C0" stroke-width="4"/><path d="M472 524V490M472 524L504 513M472 524L492 552M472 524L452 552M472 524L440 513" stroke="#0F3B37" stroke-width="7" stroke-linecap="round"/><circle cx="472" cy="524" r="11" fill="#0F3B37"/></g></g><g class="vb-fast"><path d="M286 306 H350 L340 346 H296 Z" fill="#FF6B4A"/><rect x="304" y="284" width="28" height="30" rx="5" fill="#FF6B4A"/></g><g class="vb-skydd"><path d="M330 196 C296 92 352 10 446 26 C500 36 520 92 506 150 Z" fill="#F4B740"/><path d="M330 196 C330 110 372 40 446 26 M330 196 C362 128 420 82 490 74" fill="none" stroke="#D99A1F" stroke-width="4"/><path d="M150 178 C180 150 214 176 248 204 C300 244 390 226 430 160 C446 132 470 110 506 118 C512 190 470 268 388 292 C300 314 176 280 150 178 Z" fill="#F7E3B2"/><path d="M140 176 C146 166 160 166 166 178 C190 236 260 258 330 250 C420 240 474 196 492 122 C496 108 518 108 520 124 C528 226 462 312 356 318 L268 318 C190 308 140 254 140 176 Z" fill="#17534D"/><path d="M196 262 C240 296 300 300 356 296" fill="none" stroke="#2E7D73" stroke-width="6" stroke-linecap="round"/><path d="M322 262 L262 58" stroke="#10262B" stroke-width="20" stroke-linecap="round" fill="none"/><path d="M271 88 L262 58" stroke="#B4693F" stroke-width="22" stroke-linecap="round" fill="none"/><circle cx="322" cy="262" r="21" fill="#10262B"/><circle cx="322" cy="262" r="8" fill="#F4B740"/></g></svg></div>
+<div class="tt"><h1>Barnvagn, babyskydd och bil som passar ihop</h1><p>Svar direkt från tillverkarna.</p></div>
+<div class="tb" id="hemBild"><svg class="vb" viewBox="20 -46 520 626" role="img" aria-label="Barnvagn med babyskydd"><g class="vb-ram" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M182 424 L352 424 L392 478 L176 478 Z" fill="#fff" stroke="#fff" stroke-width="18"/><path d="M186 440 H362" stroke="var(--v5,#9CC7B7)" stroke-width="5"/><path d="M178 500 L318 322" stroke="var(--v1,#0E3B36)" stroke-width="15"/><path d="M88 112 C92 96 108 92 122 104 L470 520" stroke="var(--v2,#1F6B5E)" stroke-width="15"/><path d="M178 500 L300 452 L432 474" stroke="var(--v1,#0E3B36)" stroke-width="11"/><path d="M58 118 L108 98" stroke="var(--v3,#0B2A27)" stroke-width="22"/></g><g class="vb-hjul"><g><circle cx="178" cy="500" r="76" fill="var(--v3,#0B2A27)"/><circle cx="178" cy="500" r="57" fill="var(--v4,#EAF4EF)"/><circle cx="178" cy="500" r="57" fill="none" stroke="var(--v5,#9CC7B7)" stroke-width="5"/><path d="M178 500V446M178 500L229 483M178 500L210 544M178 500L146 544M178 500L127 483" stroke="var(--v1,#0E3B36)" stroke-width="9" stroke-linecap="round"/><circle cx="178" cy="500" r="15" fill="var(--v1,#0E3B36)"/><circle cx="178" cy="500" r="5" fill="var(--v4,#EAF4EF)"/></g><g><circle cx="472" cy="524" r="52" fill="var(--v3,#0B2A27)"/><circle cx="472" cy="524" r="37" fill="var(--v4,#EAF4EF)"/><circle cx="472" cy="524" r="37" fill="none" stroke="var(--v5,#9CC7B7)" stroke-width="4"/><path d="M472 524V490M472 524L504 513M472 524L492 552M472 524L452 552M472 524L440 513" stroke="var(--v1,#0E3B36)" stroke-width="7" stroke-linecap="round"/><circle cx="472" cy="524" r="11" fill="var(--v1,#0E3B36)"/></g></g><g class="vb-fast"><path d="M286 306 H350 L340 346 H296 Z" fill="var(--va,#1F6B5E)"/><rect x="304" y="284" width="28" height="30" rx="5" fill="var(--va,#1F6B5E)"/></g><g class="vb-skydd"><path d="M330 196 C296 92 352 10 446 26 C500 36 520 92 506 150 Z" fill="var(--v6,#FFB49F)"/><path d="M330 196 C330 110 372 40 446 26 M330 196 C362 128 420 82 490 74" fill="none" stroke="var(--v7,#F08C70)" stroke-width="4"/><path d="M150 178 C180 150 214 176 248 204 C300 244 390 226 430 160 C446 132 470 110 506 118 C512 190 470 268 388 292 C300 314 176 280 150 178 Z" fill="var(--v8,#FFE6DD)"/><path d="M140 176 C146 166 160 166 166 178 C190 236 260 258 330 250 C420 240 474 196 492 122 C496 108 518 108 520 124 C528 226 462 312 356 318 L268 318 C190 308 140 254 140 176 Z" fill="var(--vk,#FF6B4A)"/><path d="M196 262 C240 296 300 300 356 296" fill="none" stroke="var(--v9,#FF9478)" stroke-width="6" stroke-linecap="round"/><path d="M322 262 L262 58" stroke="var(--v3,#0B2A27)" stroke-width="20" stroke-linecap="round" fill="none"/><path d="M271 88 L262 58" stroke="var(--v3,#0B2A27)" stroke-width="22" stroke-linecap="round" fill="none"/><circle cx="322" cy="262" r="21" fill="var(--v3,#0B2A27)"/><circle cx="322" cy="262" r="8" fill="var(--v6,#FFB49F)"/></g></svg></div>
+<div class="verktyg" id="verktyg">
+<div class="vtabs" role="tablist" aria-label="Vad vill ni göra?"><button type="button" role="tab" id="vt-kolla" aria-controls="vp-kolla" aria-selected="true"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h17a8.5 8.5 0 0 1-17 0zM12.500 11V3.500a8 8 0 0 1 8.500 7.500M4 11L2.500 7H1"/><circle cx="8.500" cy="22" r="1.800"/><circle cx="17" cy="22" r="1.800"/></svg><span class="lang">Vagn och babyskydd</span><span class="kortn">Vagn</span></button><button type="button" role="tab" id="vt-bil" aria-controls="vp-bil" aria-selected="false" tabindex="-1"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-4.500l2-1 2.200-5.200A2 2 0 0 1 9 6h8a2 2 0 0 1 1.800 1.300L21 12.500l2 1V18zM5.500 12.500h15"/><circle cx="7.500" cy="18.500" r="2"/><circle cx="18.500" cy="18.500" r="2"/></svg><span class="lang">I bilen</span><span class="kortn">I bilen</span></button><button type="button" role="tab" id="vt-paket" aria-controls="vp-paket" aria-selected="false" tabindex="-1"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.500L13 3.500l10 5v9.500l-10 5-10-5zM3 8.500l10 5 10-5M13 13.500V23"/></svg><span class="lang">Startpaket</span><span class="kortn">Paket</span></button><button type="button" role="tab" id="vt-beg" aria-controls="vp-beg" aria-selected="false" tabindex="-1"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.500 3H22a1 1 0 0 1 1 1v8.500L13.200 22.300a1.500 1.500 0 0 1-2.100 0l-7.400-7.400a1.500 1.500 0 0 1 0-2.100z"/><circle cx="18.200" cy="7.800" r="1.500"/></svg><span class="lang">Begagnat</span><span class="kortn">Begagnat</span></button></div>
+<div class="vpanel" role="tabpanel" id="vp-kolla" aria-labelledby="vt-kolla">
 <form class="kollaruta" id="hemForm" autocomplete="off">
-<div class="kfalt"><label for="hemV">Barnvagn</label><input id="hemV" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hemVL" aria-autocomplete="list" placeholder="Märke eller modell"><ul id="hemVL" class="klista" role="listbox" aria-label="Barnvagnar" hidden></ul></div>
-<div class="kfalt"><label for="hemS">Babyskydd</label><input id="hemS" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hemSL" aria-autocomplete="list" placeholder="Märke eller modell"><ul id="hemSL" class="klista" role="listbox" aria-label="Babyskydd" hidden></ul></div>
+<div class="kfalt"><label for="hemV">Er barnvagn</label><input id="hemV" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hemVL" aria-autocomplete="list" placeholder="Sök modell"><ul id="hemVL" class="klista" role="listbox" aria-label="Barnvagnar" hidden></ul></div>
+<div class="kfalt"><label for="hemS">Ert babyskydd</label><input id="hemS" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hemSL" aria-autocomplete="list" placeholder="Sök modell"><ul id="hemSL" class="klista" role="listbox" aria-label="Babyskydd" hidden></ul></div>
 <div class="ksvar" id="hemSvar" aria-live="polite"><p>Hämtar listorna…</p></div>
-</form>
-<p class="tvek">Vet ni inte modellen? <a href="#hittaskydd">Bläddra bland vagnar</a> eller <a href="#hittavagn">babyskydd</a></p>
-</div></div>
-
-<div class="bilband"><div class="bw">
-<div><h2>Passar det i bilen?</h2><p>Välj bil, så ser ni vilka babyskydd och bilbarnstolar som är godkända för just er modell och årsmodell.</p></div>
-<form class="bilval" id="hemBil"><label>Bilmärke<select id="hbM"><option value="">Välj märke</option></select></label><label>Modell<select id="hbK" disabled><option value="">Välj modell</option></select></label><button class="btn">Visa vad som är godkänt</button></form>
-</div></div>
-
-<div class="hemdel" id="hemBeg" hidden><div class="hrubb"><h2>Begagnat till salu just nu</h2><a href="#salj">Se alla annonser</a></div><div class="begrad" id="hemBegL"></div><p class="hint">Annonserna kommer från Tradera. Vi läser modellen i rubriken, så stäm av med säljaren.</p></div>
-
-<div class="hemdel bevis"><div><h2>Ni ska inte behöva lita på oss</h2>
-<p>Varje svar har en länk till tillverkarens egen lista. Saknas en lista säger vi det i stället för att gissa.</p>
-<p>Just nu finns <span id="tV">157</span> vagnar, <span id="tS">131</span> babyskydd och över 3 000 bilmodeller. Listorna för bilar hämtas på nytt varje vecka, och kända återkallelser visas vid produkten.</p>
-<p><a href="#om">Läs om vilka vi är</a></p></div>
-<div class="exempel"><h3>Några av svaren</h3><div id="hemEx"></div></div></div>
-
-<div class="hemdel vidare">
-<a href="onskelista/"><b>Bygg ett startpaket</b><span>Vagn, babyskydd, adapter och bas som passar ihop och i er bil. Går att dela som önskelista.</span></a>
-<a href="bilbarnstol/"><b>Hitta en bilbarnstol</b><span>För barn som har vuxit ur babyskyddet. Se vilka som är godkända i er bil.</span></a>
-<a href="#present"><b>Köp en present som passar</b><span>Fråga föräldrarna med en länk, eller se vad som passar de flesta vagnar.</span></a>
+</form></div>
+<div class="vpanel" role="tabpanel" id="vp-bil" aria-labelledby="vt-bil" hidden>
+<form class="bilval" id="hemBil"><label>Bilmärke<select id="hbM"><option value="">Välj märke</option></select></label><label>Modell<select id="hbK" disabled><option value="">Välj modell</option></select></label><button class="btn">Se vad som är godkänt</button></form>
 </div>
-
-<div class="hemdel las"><h2>Innan ni köper</h2><div class="laslista">
-<a href="guide/babyskydd-vanligaste-bilarna/">Så många babyskydd passar i Sveriges vanligaste bilar</a>
-<a href="guide/barnvagnar-som-passar-flest-babyskydd/">Barnvagnarna som passar flest babyskydd</a>
-<a href="#sakerhet">Tre saker att kolla på ett begagnat babyskydd</a>
-<a href="guide/passar-babyskyddet-pa-vagnen/">Så vet ni vilken adapter som behövs</a>
-<a href="guide/bakatvant-i-bilen/">Hur länge ska barnet åka bakåtvänt?</a>
-<a href="guide/hur-lange-babyskydd/">När har barnet vuxit ur babyskyddet?</a>
-<a href="guide/i-size-r129-och-r44/">Vad betyder i-Size, R129 och R44?</a>
-<a href="guide/resevagn-handbagage/">Resevagnar som får följa med ombord</a>
+<div class="vpanel" role="tabpanel" id="vp-paket" aria-labelledby="vt-paket" hidden><div class="vrd"><p>Få en färdig lista med vagn, babyskydd, adapter och bas. Med pris.</p><a class="btn" href="onskelista/">Bygg ert paket</a></div></div>
+<div class="vpanel" role="tabpanel" id="vp-beg" aria-labelledby="vt-beg" hidden><form class="vrd" id="hemSok"><label class="kfalt" for="hemQ"><span>Vad letar ni efter?</span><input id="hemQ" type="search" placeholder="Till exempel Bugaboo Fox"></label><button class="btn">Sök begagnat</button></form></div>
+</div>
 </div></div>
 
-<div class="hemdel markrad"><h2>Vanliga märken</h2><div class="mrad">
-<div><h3>Babyskydd</h3><a href="marke/maxi-cosi/babyskydd/">Maxi-Cosi</a><a href="marke/cybex/babyskydd/">Cybex</a><a href="marke/besafe/babyskydd/">BeSafe</a><a href="marke/britax-romer/babyskydd/">Britax Römer</a><a href="marke/joie/babyskydd/">Joie</a><a href="marke/nuna/babyskydd/">Nuna</a></div>
-<div><h3>Barnvagnar</h3><a href="marke/bugaboo/barnvagn/">Bugaboo</a><a href="marke/stokke/barnvagn/">Stokke</a><a href="marke/emmaljunga/barnvagn/">Emmaljunga</a><a href="marke/joolz/barnvagn/">Joolz</a><a href="marke/thule/barnvagn/">Thule</a><a href="marke/silver-cross/barnvagn/">Silver Cross</a></div>
-<div><h3>Bilbarnstolar</h3><a href="marke/axkid/bilbarnstol/">Axkid</a><a href="marke/besafe/bilbarnstol/">BeSafe</a><a href="marke/britax-romer/bilbarnstol/">Britax Römer</a><a href="marke/cybex/bilbarnstol/">Cybex</a><a href="marke/maxi-cosi/bilbarnstol/">Maxi-Cosi</a><a href="marke/joie/bilbarnstol/">Joie</a></div>
-<div><h3>Bilar</h3><a href="bil/volvo/">Volvo</a><a href="bil/volkswagen/">Volkswagen</a><a href="bil/toyota/">Toyota</a><a href="bil/kia/">Kia</a><a href="bil/tesla/">Tesla</a><a href="bil/skoda/">Skoda</a></div>
+<div class="hemdel" id="hemBeg" hidden><div class="hrubb"><h2>Begagnat just nu</h2><a href="#salj">Visa alla</a></div><div class="begrad" id="hemBegL"></div><p class="hint">Annonser från Tradera.</p></div>
+
+<div class="hemdel"><a class="kallband" href="#om"><span class="kt">Vi gissar aldrig</span><span class="kp">Svaren kommer från tillverkarnas egna listor.</span><span class="kl">Så jobbar vi</span></a></div>
+
+<div class="hemdel las"><div class="hrubb"><h2>Bra att veta</h2><a href="guide/">Alla guider</a></div><div class="laslista">
+<a href="guide/passar-babyskyddet-pa-vagnen/">Vilken adapter behövs?</a>
+<a href="guide/bakatvant-i-bilen/">Hur länge åker man bakåtvänt?</a>
+<a href="#sakerhet">Köpa begagnat babyskydd</a>
+<a href="guide/barnvagnar-som-passar-flest-babyskydd/">Vagnarna som passar flest babyskydd</a>
+</div></div>
+
+<div class="hemdel markrad"><h2>Sök på märke</h2><div class="mrad">
+<details name="mark"><summary>Babyskydd</summary><div><a href="marke/maxi-cosi/babyskydd/">Maxi-Cosi</a><a href="marke/cybex/babyskydd/">Cybex</a><a href="marke/besafe/babyskydd/">BeSafe</a><a href="marke/britax-romer/babyskydd/">Britax Römer</a><a href="marke/joie/babyskydd/">Joie</a><a href="marke/nuna/babyskydd/">Nuna</a><a href="marke/"><b>Alla märken</b></a></div></details>
+<details name="mark"><summary>Barnvagnar</summary><div><a href="marke/bugaboo/barnvagn/">Bugaboo</a><a href="marke/stokke/barnvagn/">Stokke</a><a href="marke/emmaljunga/barnvagn/">Emmaljunga</a><a href="marke/joolz/barnvagn/">Joolz</a><a href="marke/thule/barnvagn/">Thule</a><a href="marke/silver-cross/barnvagn/">Silver Cross</a><a href="marke/"><b>Alla märken</b></a></div></details>
+<details name="mark"><summary>Bilbarnstolar</summary><div><a href="marke/axkid/bilbarnstol/">Axkid</a><a href="marke/besafe/bilbarnstol/">BeSafe</a><a href="marke/britax-romer/bilbarnstol/">Britax Römer</a><a href="marke/cybex/bilbarnstol/">Cybex</a><a href="marke/maxi-cosi/bilbarnstol/">Maxi-Cosi</a><a href="marke/joie/bilbarnstol/">Joie</a><a href="bilbarnstol/"><b>Alla bilbarnstolar</b></a></div></details>
+<details name="mark"><summary>Bilar</summary><div><a href="bil/volvo/">Volvo</a><a href="bil/volkswagen/">Volkswagen</a><a href="bil/toyota/">Toyota</a><a href="bil/kia/">Kia</a><a href="bil/tesla/">Tesla</a><a href="bil/skoda/">Skoda</a><a href="bil/"><b>Alla bilar</b></a></div></details>
 </div></div>
 </section>
 
@@ -1113,10 +1102,11 @@ a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.s
 
 
 <footer class="sidfot"><div class="fotw">
-<div class="fotom"><a class="logo" href="#hem"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#ff6b4a"/><path d="M8.5 15.5l4.2 4.2 8.8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Oobilo</a><p>Vi visar vilka babyskydd som passar på vagnen och i bilen, enligt tillverkarnas egna listor.</p><p><a href="mailto:oscar@oobilo.com">oscar@oobilo.com</a></p></div>
+<div class="fotom"><a class="logo" href="#hem"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#ff6b4a"/><path d="M8.5 15.5l4.2 4.2 8.8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Oobilo</a><p>Barnvagn, babyskydd och bil som passar ihop.</p></div>
 <nav aria-label="Kolla"><b>Kolla</b><a href="#kolla">Vagn och babyskydd</a><a href="bil/">Babyskydd i bilen</a><a href="bilbarnstol/">Bilbarnstolar</a><a href="passar/">Alla vagnar och babyskydd</a><a href="marke/">Alla märken</a></nav>
 <nav aria-label="Köpa"><b>Köpa</b><a href="onskelista/">Bygg ett startpaket</a><a href="#salj">Köp begagnat</a><a href="#present">Köpa present</a><a href="#sakerhet">Säkerhet och återkallelser</a><a href="guide/">Guide</a></nav>
-<nav aria-label="Om Oobilo"><b>Om Oobilo</b><a href="#om">Om oss</a><a href="kontakt/">Kontakt</a><a href="#integritet">Integritet</a><a href="cookies/">Cookies</a></nav>
+<nav aria-label="Om Oobilo"><b>Om Oobilo</b><a href="#om">Om oss</a><a href="#integritet">Integritet</a><a href="cookies/">Cookies</a></nav>
+<nav class="fotkon" aria-label="Kontakt"><b>Kontakt</b><a href="mailto:oscar@oobilo.com">oscar@oobilo.com</a><a href="mailto:filip@oobilo.com">filip@oobilo.com</a><a href="kontakt/">Kontaktsidan</a></nav>
 </div><p class="fotfin">Oobilo ersätter inte bruksanvisningen. Följ alltid viktgränser och anvisningar för vagn, adapter och babyskydd. Uppgifterna kontrollerades december 2026. Länkar till butiker kan vara annonslänkar: köper ni något kan vi få en liten provision. Det påverkar aldrig vad vi visar.</p></footer>
 <script src="partner.js" defer></script>
 
@@ -1150,7 +1140,7 @@ const sv=(a,b)=>a.localeCompare(b,'sv');
 const V=[...new Set(D.map(r=>r.v))].sort(sv);
 const S=[...new Set(D.map(r=>r.s).filter(s=>!generic(s)))].sort(sv);
 const VB=[...new Set(V.map(vb))].sort(sv), SB=[...new Set(S.map(sb))].sort(sv);
-$('tV').textContent=V.length;$('tS').textContent=S.length;
+
 const match=(v,s)=>D.find(r=>r.v===v&&r.s===s)||D.find(r=>r.v===v&&generic(r.s)&&r.s.includes(sb(s).split(' ')[0]));
 const fits=v=>S.filter(s=>match(v,s));
 const vagnarFor=s=>V.filter(v=>match(v,s));
@@ -1750,9 +1740,9 @@ function hemSvar(){
  const {v,s}=hem,el=$('hemSvar'),r=v&&s?match(v,s):null;let lage='tom',h;
  if(r){lage='ja';h=`<b>${generic(r.s)?'Ja, märket passar':'Ja, det passar'}</b><p>${adText(r)}.${r.st==='Tillverkare'?` <a href="${esc(r.u)}" target="_blank" rel="noopener">Se källan</a>`:' Uppgiften kommer från en återförsäljare.'}</p><button class="btn" data-ga="svar">Visa vad ni behöver</button>`}
  else if(v&&s){const n=fits(v).length;lage='nej';h=`<b>${MFR(v)?'Nej, inte godkänt':'Inte bekräftat'}</b><p>${MFR(v)?`${esc(vb(v))} har inte med babyskyddet på sin lista.`:`Vi har ingen lista från ${esc(vb(v))} att kontrollera mot.`}</p>${n?`<button class="btn" data-ga="skydd">Se ${n} som passar</button>`:'<button class="btn" data-ga="svar">Läs mer</button>'}`}
- else if(v){const n=fits(v).length;h=`<b>${n} babyskydd passar</b><p>Välj ert babyskydd, eller se alla som passar vagnen.</p><button class="btn" data-ga="skydd">Visa babyskydden</button>`}
- else if(s){const n=vagnarFor(s).length;h=`<b>${n} ${n===1?'vagn':'vagnar'} passar</b><p>Välj er vagn, eller se alla som passar babyskyddet.</p><button class="btn" data-ga="vagn">Visa vagnarna</button>`}
- else h='<p>Välj en vagn eller ett babyskydd för att börja.</p>';
+ else if(v){const n=fits(v).length;h=`<b>${n} babyskydd passar</b><button class="btn" data-ga="skydd">Visa babyskydden</button>`}
+ else if(s){const n=vagnarFor(s).length;h=`<b>${n} ${n===1?'vagn':'vagnar'} passar</b><button class="btn" data-ga="vagn">Visa vagnarna</button>`}
+ else h='<p>Välj det ni har. Det räcker med ett av dem.</p>';
  el.className='ksvar '+lage;el.innerHTML=h;
  $('hemBild').className='tb '+lage;
 }
@@ -1794,7 +1784,10 @@ $('hemBil').addEventListener('submit',async e=>{e.preventDefault();const j=await
 // Annonser med bild där vi känner igen modellen
 {const sedd=new Set(),A=[...((LD&&LD.listings)||[])].sort((a,b)=>b.id-a.id).filter(l=>{const n=l.section==='vagnar'?l.vagn:l.section==='babyskydd'?l.skydd:null;if(!l.image||!n||!l.price||l.price<100||sedd.has(n)||RECF(n).length)return false;const k=l.section==='vagnar'?fits(n).length:vagnarFor(n).length;if(!k)return false;sedd.add(n);l.pt=l.section==='vagnar'?`Passar ${k} babyskydd`:`Passar ${k} ${k===1?'vagn':'vagnar'}`;return true}).slice(0,5);
  if(A.length>=4){$('hemBegL').innerHTML=A.map(l=>annonsKort(l,l.pt)).join('');$('hemBeg').hidden=false}}
-$('hemEx').innerHTML=[['Joolz Day5','Maxi-Cosi Pebble 360'],['Stokke YOYO 5','BeSafe iZi Go Modular X2'],['Thule Urban Glide 3','Cybex Cloud T'],['Joie Finiti','Joie i-Level Pro']].map(([v,s])=>[v,s,match(v,s)]).filter(x=>x[2]).map(([v,s,r])=>`<a href="passar/${slug(v)}/${slug(s)}/"><span><b>${esc(v)}</b>${esc(s)}</span><em>${adText(r)}</em></a>`).join('');
+// Startsidans flikar
+{const T=[...document.querySelectorAll('#verktyg [role=tab]')],visa=(t,fok)=>{T.forEach(x=>{const p=x===t;x.setAttribute('aria-selected',p);x.tabIndex=p?0:-1;$(x.getAttribute('aria-controls')).hidden=!p});if(t.id==='vt-bil')bilLista();if(fok)t.focus()};
+T.forEach((t,i)=>{t.addEventListener('click',()=>visa(t));t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();visa(T[(i+d+T.length)%T.length],true)}})});
+$('hemSok').addEventListener('submit',e=>{e.preventDefault();ls.q=$('hemQ').value.trim();ls.sec='stora';ls.only=false;ls.n=48;$('q').value=ls.q;location.hash='salj'})}
 // Presentsidan: fråga föräldrarna
 $('presDela').addEventListener('click',()=>{const n=$('presNamn').value.trim();const url=BAS+(n?'?fran='+encodeURIComponent(n):'')+'#fraga';
  const text=(n?n+' vill':'Jag vill')+' köpa något till er och undrar vad som passar er vagn och ert babyskydd. Välj det ni har här, och skicka svaret tillbaka:';
