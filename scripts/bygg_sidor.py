@@ -503,6 +503,7 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{up}favicon-192.png" sizes="192x192" type="image/png">
 <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{up}favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">

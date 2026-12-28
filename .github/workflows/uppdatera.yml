@@ -96,3 +96,7 @@ jobs:
       - id: deploy2
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
+      - name: Anmäl sidorna till Bing med flera (IndexNow)
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[indexnow]')
+        continue-on-error: true
+        run: sleep 30 && python scripts/indexnow.py
