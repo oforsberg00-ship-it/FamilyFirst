@@ -826,7 +826,7 @@ def bygg_guide() -> None:
     kort = "".join(f'<a class="kort" href="{a["slug"]}/"><b>{e(a["titel"])}</b><span>{e(a["kort"])}</span></a>' for a in G.ARTIKLAR)
     body = f"""<h1>Guide: babyskydd, barnvagn och säkerhet</h1>
 <p class="ingress">Svar på det man undrar när man ska köpa babyskydd och barnvagn, med källor så att du kan kontrollera själv.</p>
-<div class="mer"><a class="kort" href="hur-lange-babyskydd/"><b>Hur länge kan man använda babyskyddet?</b><span>Längd- och viktgränser per modell</span></a><a class="kort" href="bakatvand-bilbarnstol/"><b>Bakåtvänd bilbarnstol</b><span>Hur länge och upp till vilken längd, per modell</span></a><a class="kort" href="resevagn-handbagage/"><b>Resevagn som handbagage</b><span>Mått hopfälld och vikt per vagn</span></a><a class="kort" href="../marke/"><b>Alla märken</b><span>Cybex, Britax Römer, Maxi-Cosi, Axkid med flera</span></a></div>
+<div class="mer"><a class="kort" href="babyskydd-vanligaste-bilarna/"><b>Babyskydd i Sveriges vanligaste bilar</b><span>Så många är godkända i bilarna svenskarna kör</span></a><a class="kort" href="barnvagnar-som-passar-flest-babyskydd/"><b>Barnvagnarna som passar flest babyskydd</b><span>Rankade efter tillverkarnas listor</span></a><a class="kort" href="hur-lange-babyskydd/"><b>Hur länge kan man använda babyskyddet?</b><span>Längd- och viktgränser per modell</span></a><a class="kort" href="bakatvand-bilbarnstol/"><b>Bakåtvänd bilbarnstol</b><span>Hur länge och upp till vilken längd, per modell</span></a><a class="kort" href="resevagn-handbagage/"><b>Resevagn som handbagage</b><span>Mått hopfälld och vikt per vagn</span></a><a class="kort" href="../marke/"><b>Alla märken</b><span>Cybex, Britax Römer, Maxi-Cosi, Axkid med flera</span></a></div>
 <h2>Det här bör du tänka på</h2>
 <ul class="punkter">
 <li>Passar babyskyddet vagnen? Det avgörs av exakt modell och adapter, inte av märket.</li>
@@ -913,6 +913,10 @@ def bil_stavning(m: str, mk: str) -> str:
         t = re.sub(r"(?i)^(?:mini )?(?:hatch hatchback|hatchback)\b", "Hatch", t)
     if mk == "Nissan":
         t = re.sub(r"(?i)^micra c ?\+ ?c\b", "Micra CC", t)
+    if mk == "Polestar":  # "Polestar 2" och "2"
+        t = re.sub(r"(?i)^polestar (?=\d)", "", t)
+    if mk == "Saab":  # "93" och "9-3"
+        t = re.sub(r"^(New )?9([357])(?=$| )", r"\g<1>9-\2", t)
     if mk in ("Nissan", "Toyota"):  # "2013 Verso"
         t = re.sub(r"^(?:19|20)\d\d (?=[A-Z])", "", t)
     if mk == "DS":
@@ -1986,6 +1990,145 @@ EPOST = "oscar@oobilo.com"          # publik kontaktadress; samma adress står i
 TRADEDOUBLER_ID = ""                # sajten godkänd 2026-12-24, behövs inte längre
 
 
+# ---------- Rapporter med egna siffror (för länkar och press). Allt räknas om vid varje bygge. ----------
+# Vanligaste personbilarna i trafik enligt car.info 2026-03-23, publicerat av Carup. Årsmodell 2015 ligger nära bilparkens medelålder.
+I_TRAFIK = [("Volvo", "v70", 2015), ("Volkswagen", "golf", 2015), ("Volvo", "xc60", 2015), ("Volkswagen", "passat", 2015), ("Volvo", "v60", 2015),
+            ("Kia", "ceed", 2015), ("BMW", "3-serie", 2015), ("BMW", "5-serie", 2015), ("Toyota", "yaris", 2015), ("Skoda", "octavia", 2015),
+            ("Ford", "focus", 2015), ("Volvo", "v40", 2015), ("Toyota", "corolla", 2015), ("Volvo", "xc70", 2015), ("Volvo", "v90", 2017),
+            ("Mercedes-Benz", "e-class", 2015), ("Saab", "9-3", 2011), ("Renault", "clio", 2015), ("Audi", "a4", 2015), ("Skoda", "fabia", 2015)]
+I_TRAFIK_KALLA = "https://carup.se/i-topp-i-sverige-10-ar-efter-nedlaggningen/"
+# Mest registrerade nya personbilar januari-november 2026 enligt Mobility Sweden (via Bilrad). (märke, modell, årsmodell, bara elbil, platsen på listan)
+NYA_BILAR = [("Volvo", "xc60", 2026, False, 1), ("Volvo", "ex40", 2026, True, 2), ("Volvo", "xc40", 2026, False, 2), ("Tesla", "model-y", 2026, True, 3),
+             ("Volvo", "ex30", 2026, True, 4), ("Volkswagen", "tiguan", 2026, False, 5), ("Volkswagen", "id-7", 2026, True, 6), ("Volkswagen", "id-7-tourer", 2026, True, 6),
+             ("Skoda", "kodiaq", 2026, False, 7), ("Toyota", "yaris", 2026, False, 8), ("Kia", "ev3", 2026, True, 9), ("Polestar", "4", 2026, True, 10)]
+NYA_BILAR_KALLA = "https://bilrad.se/biltester-topplistor/mest-salda-bilarna"
+
+
+def skydd_i_bil(sd: dict, ar: int) -> list[str]:
+    """Babyskydd där tillverkaren har godkänt minst en montering (bas, inbyggd Isofix eller bälte) för årsmodellen, utan motstridig rad."""
+    ut = []
+    for s, bb in BILBAS.items():
+        for b in bb:
+            rs = [r for r in sd["baser"].get(b, []) if (r[2] or 0) <= ar <= (r[3] or 9999)]
+            if rs and all(r[4] for r in rs):
+                ut.append(s)
+                break
+    return ut
+
+
+def bygg_rapporter() -> None:
+    up = "../../"
+    listade = [s for s in BILBAS if any(b in BILAR["baser"] for b in BILBAS[s])]
+    def rakna(lst):
+        ut = []
+        for x in lst:
+            sd = BIL_SIDOR.get((x[0], x[1]))
+            if not sd:
+                print("RAPPORT: bilen saknas", x[0], x[1])
+                continue
+            ok = skydd_i_bil(sd, x[2])
+            ut.append({"mk": x[0], "k": x[1], "namn": f"{x[0]} {sd['namn']}", "ar": x[2], "ok": ok, "ny": [s for s in ok if ny_prod("skydd", s)],
+                       "el": len(x) > 3 and x[3], "plats": x[4] if len(x) > 4 else len(ut) + 1,
+                       "marken": sorted({marke(s) for s in ok}, key=sv_sort)})
+        return ut
+    trafik, nya = rakna(I_TRAFIK), rakna(NYA_BILAR)
+    if len(trafik) < 15 or len(nya) < 8:
+        return
+    storst = max(len(x["ok"]) for x in trafik + nya)
+    def tabell(lst):
+        rad = "".join(f'<tr><td>{x["plats"]}</td><td><a href="{up}bil/{slug(x["mk"])}/{x["k"]}/">{e(x["namn"])}</a>{" (elbil)" if x["el"] else ""}<br><span class="small">Årsmodell {x["ar"]}</span></td>'
+                      f'<td><span class="stapel"><i style="width:{round(100 * len(x["ok"]) / storst)}%"></i></span><b>{len(x["ok"])}</b></td><td>{len(x["ny"])}</td></tr>' for x in lst)
+        return ('<div class="tabwrap"><table class="ftab rapp bilrapp"><tr><th>Plats</th><th>Bil</th><th>Godkända<span class="bred"> babyskydd</span></th><th>Säljs nya</th></tr>' + rad + "</table></div>")
+    snitt = lambda l: round(sum(len(x["ok"]) for x in l) / len(l))  # noqa: E731
+    el = [x for x in nya if x["el"]]
+    ovr = [x for x in nya if not x["el"]]
+    tydligt = el and ovr and snitt(el) * 2 <= min(snitt(ovr), snitt(trafik))
+    lagst = sorted(nya, key=lambda x: len(x["ok"]))[:3]
+    fynd = (f"Elbilarna bland årets mest sålda bilar står med på tillverkarnas listor för i snitt {snitt(el)} babyskydd. För övriga bilar på samma lista är snittet {snitt(ovr)}, och för de vanligaste bilarna i trafik {snitt(trafik)}."
+            if tydligt else f"De vanligaste bilarna i trafik står med på listorna för i snitt {snitt(trafik)} babyskydd, och årets mest sålda bilar för {snitt(nya)}.")
+    raknat: dict[str, int] = {}
+    unika = {(x["mk"], x["k"]): x for x in trafik + nya}
+    for x in trafik + nya:
+        for s in x["ny"]:
+            raknat[s] = raknat.get(s, 0) + 1
+    topp = sorted(raknat, key=lambda s: (-raknat[s], sv_sort(s)))[:10]
+    alla_n = len(trafik) + len(nya)
+    topprad = "".join(f'<tr><td><a href="{up}babyskydd/{slug(s)}/">{e(s)}</a></td><td>{raknat[s]} av {alla_n}</td></tr>' if s in SKYDD_MED_PAR else f"<tr><td>{e(s)}</td><td>{raknat[s]} av {alla_n}</td></tr>" for s in topp)
+    lagtext = " och ".join(", ".join(f"{x['namn']} ({len(x['ok'])})" for x in lagst).rsplit(", ", 1))
+    man = "januari februari mars april maj juni juli augusti september oktober november december".split()
+    idag = date.today()
+    datum = f"{idag.day} {man[idag.month - 1]} {idag.year}"
+    faq = [("Betyder få godkända babyskydd att bilen är osäker?",
+            "Nej. Det betyder att tillverkarna av babyskydd ännu inte har med bilen på sina listor. En ny bil hinner sällan provas i alla listor direkt. Kolla bilens instruktionsbok, där står vilka platser som är godkända för i-Size och Isofix.", []),
+           ("Vad gör man om bilen saknas på listan?",
+            "Läs bilens instruktionsbok och fråga babyskyddets tillverkare. En i-Size-märkt plats i bilen är gjord för babyskydd som är godkända enligt i-Size.", []),
+           ("Hur är siffrorna räknade?",
+            f"Vi räknar babyskydd där tillverkarens egen lista godkänner minst ett sätt att montera skyddet i bilen för den angivna årsmodellen. {len(listade)} babyskydd i vår databas har en sådan lista. Babyskydd utan lista räknas inte.", [])]
+    body = f"""<h1>Så många babyskydd passar i Sveriges vanligaste bilar</h1>
+<p class="ingress">{e(fynd)}</p>
+<p>Vi har gått igenom tillverkarnas egna listor för {len(listade)} babyskydd och räknat hur många som är godkända i de bilar svenskarna kör mest, och i de bilar som säljs mest just nu. Lägst antal bland årets mest sålda bilar har {e(lagtext)}.</p>
+<h2>Årets mest sålda bilar</h2>
+<p>De tio mest registrerade nya personbilarna i Sverige januari–november 2026. Modeller som statistiken räknar ihop visas var för sig. ”Säljs nya” är hur många av de godkända babyskydden som går att köpa nya i dag.</p>
+{tabell(nya)}
+<p class="small">Bilarna: <a href="{NYA_BILAR_KALLA}" target="_blank" rel="noopener">Mobility Sweden via Bilrad</a>. Volvo EX40 hette tidigare XC40 Recharge. Står bara det gamla namnet på en lista räknas den inte för EX40.</p>
+<h2>De vanligaste bilarna i trafik</h2>
+<p>De 20 vanligaste personbilarna på svenska vägar. Vi har räknat på årsmodell 2015, eftersom den svenska bilen i snitt är drygt elva år. Volvo V90 och Saab 9-3 räknas på en årsmodell då de tillverkades.</p>
+{tabell(trafik)}
+<p class="small">Bilarna: <a href="{I_TRAFIK_KALLA}" target="_blank" rel="noopener">car.info via Carup</a>, mars 2026.</p>
+<h2>Babyskydden som är godkända i flest av bilarna</h2>
+<p>Babyskydd som säljs nya i dag, och hur många av de {alla_n} raderna ovan de är godkända i.</p>
+<div class="tabwrap"><table class="ftab"><tr><th>Babyskydd</th><th>Godkänt i</th></tr>{topprad}</table></div>
+{faq_html(faq)}
+<h2>Så ska siffrorna läsas</h2>
+<ul class="punkter">
+<li>Siffran visar hur många babyskydd som står med på tillverkarnas listor, inte hur säker bilen är.</li>
+<li>Saknas en bil på en lista kan babyskyddet ändå passa. Tillverkaren har då inte uttalat sig om bilen.</li>
+<li>Vissa godkännanden gäller bara en viss plats eller med ett villkor. Tryck på bilen för att se vad som gäller.</li>
+<li>Listorna hämtas på nytt varje vecka, så siffrorna kan ändras. Senast räknat {datum}.</li>
+</ul>
+<h2>Använd gärna siffrorna</h2>
+<p>Skriver du om barn i bil får du gärna använda tabellerna. Ange Oobilo som källa och länka hit. <a href="siffror.csv" download>Ladda ner siffrorna (CSV)</a> eller mejla <a href="mailto:{EPOST}">{EPOST}</a> om du behöver något annat uttag.</p>
+<p><a class="btn" href="{up}bil/">Kolla er bil</a></p>"""
+    url = f"{BASE}guide/babyskydd-vanligaste-bilarna/"
+    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": "Så många babyskydd passar i Sveriges vanligaste bilar", "description": fynd, "inLanguage": "sv",
+           "datePublished": "2026-12-28", "dateModified": idag.isoformat(), "mainEntityOfPage": url, "author": {"@type": "Organization", "name": NAMN, "url": BASE}, "publisher": {"@type": "Organization", "name": NAMN, "url": BASE}},
+          {"@context": "https://schema.org", "@type": "Dataset", "name": "Godkända babyskydd i Sveriges vanligaste bilar", "description": f"Antal babyskydd som tillverkarna har godkänt i {len(unika)} bilmodeller, räknat ur tillverkarnas egna listor.",
+           "url": url, "inLanguage": "sv", "dateModified": idag.isoformat(), "creator": {"@type": "Organization", "name": NAMN, "url": BASE}, "isAccessibleForFree": True,
+           "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": url + "siffror.csv"}]}, faq_ld(faq)]
+    sida("guide/babyskydd-vanligaste-bilarna/", "Så många babyskydd passar i Sveriges vanligaste bilar 2026", fynd, body,
+         [("Start", ""), ("Guide", "guide/"), ("Babyskydd i vanligaste bilarna", None)], ld)
+    rader = ["lista;plats;bil;arsmodell;godkanda_babyskydd;varav_saljs_nya;marken"]
+    for namn, lst in (("Mest sålda nya bilar jan-nov 2026", nya), ("Vanligaste bilarna i trafik mars 2026", trafik)):
+        rader += [f'{namn};{x["plats"]};{x["namn"]};{x["ar"]};{len(x["ok"])};{len(x["ny"])};{", ".join(x["marken"])}' for x in lst]
+    (SITE / "guide/babyskydd-vanligaste-bilarna/siffror.csv").write_text("\ufeff" + "\r\n".join(rader) + "\r\n", encoding="utf-8")
+
+    # Barnvagnarna som passar flest babyskydd
+    v_antal = {v: [s for (vv, s) in PAR if vv == v and PAR[(vv, s)]["st"] == "Tillverkare"] for v in VAGNAR}
+    lista = sorted([v for v in VAGNAR if ny_prod("vagn", v) and v_antal[v]], key=lambda v: (-len(v_antal[v]), sv_sort(v)))[:20]
+    if len(lista) < 8:
+        return
+    mest = len(v_antal[lista[0]])
+    vr = "".join(f'<tr><td><a href="{up}passar/{slug(v)}/">{e(v)}</a></td><td><span class="stapel"><i style="width:{round(100 * len(v_antal[v]) / mest)}%"></i></span><b>{len(v_antal[v])}</b></td>'
+                 f'<td class="bred">{e(", ".join(sorted({marke(s) for s in v_antal[v]}, key=sv_sort)))}</td></tr>' for v in lista)
+    vfaq = [("Vilken barnvagn passar flest babyskydd?", f"Bland vagnar som säljs nya i dag ligger {lista[0]} högst i vår databas, med {mest} babyskydd som tillverkaren har bekräftat. Därefter kommer {lista[1]} ({len(v_antal[lista[1]])}) och {lista[2]} ({len(v_antal[lista[2]])}).", []),
+            ("Behövs det alltid en adapter?", "Oftast, men inte alltid. Vissa vagnar har fäste för babyskydd inbyggt eller adaptrar med i kartongen. Tryck på vagnen för att se vad som gäller för just ert babyskydd.", [])]
+    vbody = f"""<h1>Barnvagnarna som passar flest babyskydd</h1>
+<p class="ingress">{e(lista[0])} ligger högst med {mest} bekräftade babyskydd. Här är de {len(lista)} vagnar som ger er störst valfrihet.</p>
+<p>Har ni inte valt babyskydd än, eller tänker köpa det begagnat, är det en fördel om vagnen passar många. Vi har räknat babyskydd som vagnens eller babyskyddets tillverkare själv har bekräftat, även äldre modeller som bara finns begagnade. Bara vagnar som säljs nya är med.</p>
+<div class="tabwrap"><table class="ftab rapp"><tr><th>Barnvagn</th><th>Babyskydd</th><th class="bred">Från märkena</th></tr>{vr}</table></div>
+{faq_html(vfaq)}
+<h2>Så ska siffrorna läsas</h2>
+<ul class="punkter"><li>Siffran säger inget om hur bra vagnen är, bara hur många babyskydd som är bekräftade.</li><li>En del tillverkare skriver bara ut märken och inte modeller. Då kan fler babyskydd passa än vi visar.</li><li>Senast räknat {datum}.</li></ul>
+<p>Använd gärna siffrorna, ange Oobilo som källa och länka hit.</p>
+<p><a class="btn" href="{up}#kolla">Kolla er vagn</a></p>
+<p><a href="../babyskydd-vanligaste-bilarna/">Så många babyskydd passar i Sveriges vanligaste bilar</a></p>"""
+    vdesc = f"{lista[0]} passar {mest} babyskydd. Se de {len(lista)} barnvagnar som passar flest babyskydd enligt tillverkarna, och från vilka märken."
+    sida("guide/barnvagnar-som-passar-flest-babyskydd/", "Barnvagnarna som passar flest babyskydd 2026", vdesc, vbody,
+         [("Start", ""), ("Guide", "guide/"), ("Barnvagnar som passar flest babyskydd", None)],
+         [{"@context": "https://schema.org", "@type": "Article", "headline": "Barnvagnarna som passar flest babyskydd", "description": vdesc, "inLanguage": "sv", "datePublished": "2026-12-28", "dateModified": idag.isoformat(),
+           "author": {"@type": "Organization", "name": NAMN, "url": BASE}, "publisher": {"@type": "Organization", "name": NAMN, "url": BASE}}, faq_ld(vfaq)])
+
+
 def bygg_bilval() -> None:
     """Liten lista med bilmärken och modeller till valet på startsidan."""
     ut: dict = {}
@@ -2043,6 +2186,7 @@ def main() -> None:
     bygg_resevagnar()
     bygg_kontakt()
     bygg_bilval()
+    bygg_rapporter()
     idag = date.today().isoformat()
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
