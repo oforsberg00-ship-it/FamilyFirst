@@ -1,0 +1,952 @@
+{
+ "om": "Samma modell i fler färger och butiker. Används i startpaketet och när varan vi länkar till är slut. En sida här visas bara när butikens egen märkning säger att varan finns i lager och har ett pris (scripts/koppriser.py). marken = adaptern gäller bara de babyskyddsmärken som butiken räknar upp.",
+ "vagn": {
+  "Cybex Gazelle S": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/cybex-gazelle-s-sittvagn-taupe-chocolate-brown"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/framatvand-sittdel/cybex-gazelle-s-sittvagn-almond-beige-taupe"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/cybex-gazelle-s-sittvagn-moon-black-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/cybex-gazelle-s-sittvagn-seashell-beige-taupe"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/cybex-gazelle-s-sittvagn-stone-grey-silver"
+   }
+  ],
+  "Cybex Balios S / Talos S": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/cybex-talos-s-lux-sittvagn-stormy-blue"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/2125496_cybex-talos-s-lux-sittvagn-almond-beige"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/2125514_cybex-talos-s-lux-sittvagn-moon-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/2125517_cybex-talos-s-lux-sittvagn-moss-green"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/cybex-talos-s-lux-sittvagn-chocolate-brown"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/cybex-talos-s-lux-sittvagn-moss-green"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/cybex-talos-s-lux-sittvagn-stormy-blue-tapue"
+   }
+  ],
+  "Cybex Eezy S": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/2046664_cybex-eezy-s-twist-2-sittvagn-magic-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/2046622_cybex-eezy-s-twist-2-sittvagn-stormy-blue"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/2046629_cybex-eezy-s-twist-2-sittvagn-almond-beige"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/cybex-eezy-s-twist-2-sittvagn-candy-pink"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/cybex-eezy-s-twist-2-sittvagn-dune-grey"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/cybex-eezy-s-twist-2-sittvagn-fog-grey"
+   }
+  ],
+  "Cybex Libelle / Orfeo": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/cybex-libelle-sulky-black-magic-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/cybex-libelle-sulky-almond-beige"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/cybex-libelle-sulky-black-candy-pink"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/cybex-libelle-sulky-black-canvas-white"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/cybex-libelle-sulky-candy-pink"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/cybex-libelle-sulky-chocolate-brown"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/cybex-libelle-sulky-cinnamon-yellow"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/cybex-libelle-sulky-dune-grey"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/cybex-libelle-sulky-magic-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/cybex-libelle-sulky-moss-green"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/cybex-libelle-sulky-stormy-blue"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/cybex-libelle-sulky-taupe-almond-beige"
+   }
+  ],
+  "Cybex Beezy": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/cybex-beezy-sulky-moss-green"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/2046598_cybex-beezy-sulky-stormy-blue"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/2046602_cybex-beezy-sulky-almond-beige"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/2046623_cybex-beezy-sulky-candy-pink"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/2046675_cybex-beezy-sulky-magic-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/cybex-beezy-sulky-chocolate-brown"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/cybex-beezy-sulky-cinnamon-yellow"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/cybex-beezy-sulky-dark-blue"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/cybex-beezy-sulky-dune-grey"
+   }
+  ],
+  "Cybex Eos Lux": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/cybex-eos-lux-duovagn-taupe-seashell-beige"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/cybex-eos-lux-duovagn-stone-grey-mid-grey"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/cybex-eos-lux-duovagn-black-moon-black"
+   }
+  ],
+  "Cybex Coya": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/cybex-coya-sulky-mirage-grey-matt-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/cybex-coya-sulky-peach-pink-matt-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/cybex-coya-sulky-rebellious-luxury-denim-blue"
+   }
+  ],
+  "Cybex Mios": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/cybex-mios-sittvagn-sepia-black-matt-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/cybex-mios-sittvagn-mirage-grey-chrome-brown"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/cybex-mios-sittvagn-mirage-grey-matt-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/cybex-mios-sittvagn-peach-pink-chrome-brown"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/cybex-mios-sittvagn-peach-pink-matt-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/cybex-mios-sittvagn-sepia-black-chrome-brown"
+   }
+  ],
+  "Nuna Mixx Next": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/nuna-mixx-next-sittvagn-caviar-leather"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/1870045_nuna-mixx-next-sittvagn-caviar"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/nuna-mixx-next-sittvagn-chestnut-leather"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/nuna-mixx-next-sittvagn-cosmopolitan-coffee"
+   }
+  ],
+  "Stokke YOYO 5": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/stokke-yoyo5-duovagn-newborn-pack-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/stokke-yoyo5-duovagn-newborn-pack-berry"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/stokke-yoyo5-duovagn-newborn-pack-forest"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/stokke-yoyo5-duovagn-newborn-pack-peach"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/stokke-yoyo5-duovagn-newborn-pack-taupe"
+   }
+  ],
+  "Thule Urban Glide 3": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/framatvand-sittdel/thule-urban-glide-3-terrangvagn-tinted-taupe"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/aktivitetsvagnar/joggingvagnar/thule-urban-glide-3-terrangvagn-gentle-beige"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/framatvand-sittdel/thule-urban-glide-3-terrangvagn-dark-slate"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/framatvand-sittdel/thule-urban-glide-3-terrangvagn-mid-blue"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/framatvand-sittdel/thule-urban-glide-3-terrangvagn-mist-green"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/framatvand-sittdel/thule-urban-glide-3-terrangvagn-svart"
+   }
+  ],
+  "Britax Römer Smile III / 4 / 5Z": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/britax-romer-smile-5z-sittvagn-urban-olive-lux"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/britax-romer-smile-5z-sittvagn-deep-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/britax-romer-smile-5z-sittvagn-teak"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/britax-romer-smile-5z-sittvagn-warm-caramel-lux"
+   }
+  ],
+  "Britax Römer B-Agile M / R": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/framatvand-sittdel/britax-romer-b-agile-r-sittvagn-carbon-black"
+   }
+  ],
+  "Thule Sleek 2": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/thule-sleek-2-sittvagn-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/thule-sleek-2-sittvagn-tinted-taupe"
+   }
+  ],
+  "Maxi-Cosi Leona2": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/maxi-cosi-leona-2-sittvagn-twillic-graphite"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/maxi-cosi-leona-2-sittvagn-twillic-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/maxi-cosi-leona-2-sittvagn-twillic-truffle"
+   }
+  ],
+  "Baby Jogger City Elite 2": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/framatvand-sittdel/baby-jogger-city-elite-2-sittvagn-opulent-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/framatvand-sittdel/baby-jogger-city-elite-2-sittvagn-briar-green"
+   }
+  ],
+  "Baby Jogger City Mini GT2 Double": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/syskonvagnar/dubbelvagnar/baby-jogger-city-mini-gt-2-syskonvagn-inkl-liggdel-jet"
+   }
+  ],
+  "Baby Jogger City Select 2": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/syskonvagnar/baby-jogger-city-select-2-tencel-sys-bla"
+   }
+  ],
+  "Baby Jogger City Sights": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/barnvagnspaket/duovagnar/baby-jogger-city-sights-duo-regn-richbla"
+   }
+  ],
+  "Elodie Mondo": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/1861580_elodie-mondo-sulky-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/1861578_elodie-mondo-sulky-moonshell"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/1861579_elodie-mondo-sulky-x-william-morris-pimpernel"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/elodie-mondo-sulky-autumn-rose"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/elodie-mondo-sulky-blushing-pink"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/elodie-mondo-sulky-dalmation-dots"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/elodie-mondo-sulky-le-leopard"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/elodie-mondo-sulky-tender-taupe"
+   }
+  ],
+  "Joie Litetrax / Mytrax Pro": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/joie-litetrax-sulky-shale"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/joie-litetrax-sulky-toffee"
+   }
+  ],
+  "Nuna Swiv": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/nuna-swiv-sittvagn-caviar"
+   }
+  ],
+  "Silver Cross Reef": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/silver-cross-reef-sittvagn-orbit"
+   }
+  ],
+  "Stokke / Babyzen YOYO": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/stokke-yoyo-3-sittvagn-6-bonpoint-white"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/barnvagnsdelar/sittdelar/stokke-yoyo-3-sittvagn-6-air-france-blue-capri"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/barnvagnsdelar/sittdelar/stokke-yoyo-3-sittvagn-6-air-france-blue-monaco"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/stokke-yoyo-3-sittvagn-6-taupe-white"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/stokke-yoyo-3-sittvagn-6-bonpoint-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/stokke-yoyo-3-sittvagn-6-taupe-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/stokke-yoyo-3-sittvagn-6-air-france-blue-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/stokke-yoyo-3-sittvagn-6-air-france-blue-white"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/stokke-yoyo-3-sittvagn-6-black-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/stokke-yoyo-3-sittvagn-6-black-white"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/stokke-yoyo-3-sittvagn-6-capri-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/stokke-yoyo-3-sittvagn-6-capri-white"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/stokke-yoyo-3-sittvagn-6-ginger-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/stokke-yoyo-3-sittvagn-6-ginger-white"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/stokke-yoyo-3-sittvagn-6-leopard-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/stokke-yoyo-3-sittvagn-6-leopard-white"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/stokke-yoyo-3-sittvagn-6-monaco-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/stokke-yoyo-3-sittvagn-6-monaco-white"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/stokke-yoyo-3-sittvagn-6-olive-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/stokke-yoyo-3-sittvagn-6-olive-white"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/stokke-yoyo-3-sittvagn-6-stone-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/stokke-yoyo-3-sittvagn-6-stone-white"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/stokke-yoyo-3-sittvagn-6-toffee-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/stokke-yoyo-3-sittvagn-6-toffee-white"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/stokke-yoyo-3-sittvagn-6-zebra-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/stokke-yoyo-3-sittvagn-6-zebra-white"
+   }
+  ],
+  "UPPAbaby Vista / Cruz": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/uppababy-vista-v3-duovagn-savannah"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/uppababy-vista-v3-duovagn-dillan"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/uppababy-vista-v3-duovagn-greyson"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/uppababy-vista-v3-duovagn-gwen"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/uppababy-vista-v3-duovagn-jake"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/uppababy-vista-v3-duovagn-kenzi"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/uppababy-vista-v3-duovagn-liam"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/uppababy-vista-v3-duovagn-theo"
+   }
+  ],
+  "Cybex Priam / e-Priam": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/cybex-priam-comfort-duovagn-matt-black-sepia-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/cybex-priam-comfort-duovagn-matt-black-coconut-brown"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/cybex-priam-comfort-duovagn-matt-black-cozy-beige"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/cybex-priam-comfort-duovagn-rosegold-sepia-black"
+   }
+  ],
+  "Easywalker Zoey / Zoey GO": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/easywalker-zoey-duovagn-chestnut-brown"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/easywalker-zoey-duovagn-pure-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/easywalker-zoey-duovagn-sage-green"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/easywalker-zoey-duovagn-almond-taupe"
+   }
+  ],
+  "Joie Elara": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/joie-elara-ramble-duovagn-cashrew"
+   }
+  ],
+  "Joie Finiti": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/1993054_joie-finiti-sittvagn-eclipse"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/joie-finiti-sittvagn-evergreen"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/joie-finiti-sittvagn-sandstone"
+   }
+  ],
+  "Joie Honour": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/joie-honour-sittvagn-shale"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/framatvand-sittdel/joie-honour-sittvagn-thunder"
+   }
+  ],
+  "Joie Muze LX / i-Muze LX": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/joie-muze-lx-sulky-coal"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/joie-muze-lx-sulky-raven"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/joie-muze-lx-sulky-thunder"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/joie-muze-lx-sulky-toffee"
+   }
+  ],
+  "Joie Mydrift": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/joie-mydrift-sulky-quartz"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/joie-mydrift-sulky-fern"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/joie-mydrift-sulky-raven"
+   }
+  ],
+  "Joie Pact Pro": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/joie-pact-pro-sulky-oak"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/joie-pact-pro-sulky-abyss"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/joie-pact-pro-sulky-pebble"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/joie-pact-pro-sulky-shale"
+   }
+  ],
+  "Joie Porto": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/joie-porto-sulky-raven"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/joie-porto-sulky-cashew"
+   }
+  ],
+  "Joie Tourist": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/joie-tourist-sulky-oyster"
+   }
+  ],
+  "Joie Vinca": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/joie-vinca-sittvagn-eclipse"
+   }
+  ],
+  "Kinderkraft Apino": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/kinderkraft-apino-sulky-raven-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/kinderkraft-apino-sulky-dove-grey"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/kinderkraft-apino-sulky-dune-beige"
+   }
+  ],
+  "Kinderkraft Mitzy": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/kinderkraft-mitzy-sulky-jade-green"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/kinderkraft-mitzy-sulky-ink-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sulkys/sulkys/kinderkraft-mitzy-sulky-linen-beige"
+   }
+  ],
+  "Nuna Triv next": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/nuna-triv-next-bmw-sittvagn-graphene"
+   }
+  ],
+  "Thule Shine": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/vandbar-sittdel/thule-shine-sittvagn-black-black"
+   }
+  ],
+  "Thule Spring (första generationen)": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/framatvand-sittdel/1780834_thule-spring-sittvagn-black-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/framatvand-sittdel/1780832_thule-spring-sittvagn-grey-melange-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/framatvand-sittdel/thule-spring-sittvagn-majolica-blue"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/framatvand-sittdel/thule-spring-sittvagn-teal-melange-black"
+   }
+  ],
+  "Thule Spring 2": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/framatvand-sittdel/thule-spring-2-sittvagn-black-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/framatvand-sittdel/thule-spring-2-sittvagn-dark-slate-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/framatvand-sittdel/thule-spring-2-sittvagn-mid-blue-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/framatvand-sittdel/thule-spring-2-sittvagn-mist-green-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/sittvagnar/framatvand-sittdel/thule-spring-2-sittvagn-soft-beige-black"
+   }
+  ],
+  "Thule Urban Glide 3 Double": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/syskonvagnar/dubbelvagnar/thule-urban-glide-3-terrangvagn-double-black"
+   }
+  ],
+  "Maxi-Cosi Zelia3": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/duovagnar-kombivagnar/duovagnar/maxi-cosi-zelia-3-2-in-1-duovagn-essential-graphite"
+   }
+  ],
+  "Cybex Avi / Avi Spin": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/aktivitetsvagnar/joggingvagnar/cybex-avi-spin-joggingvagn-almond-beige"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/aktivitetsvagnar/joggingvagnar/cybex-avi-spin-joggingvagn-black-moss-green"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/aktivitetsvagnar/joggingvagnar/cybex-avi-spin-joggingvagn-fog-grey"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/aktivitetsvagnar/joggingvagnar/cybex-avi-spin-joggingvagn-moon-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/aktivitetsvagnar/joggingvagnar/cybex-avi-spin-joggingvagn-seashell-beige"
+   },
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/aktivitetsvagnar/joggingvagnar/cybex-avi-spin-joggingvagn-stormy-blue"
+   }
+  ]
+ },
+ "skydd": {
+  "Cybex Cloud T": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/cybex-cloud-t-i-size-babyskydd-mirage-grey"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/cybex-cloud-t-i-size-babyskydd-rebellious-luxury-denim-blue"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/cybex-cloud-t-i-size-plus-babyskydd-off-white"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/cybex-cloud-t-i-size-plus-babyskydd-peach-pink"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/cybex-cloud-t-i-size-plus-babyskydd-sage-green"
+   },
+   {
+    "u": "https://www.cybex-online.com/sv/se/p/cs-pl-cloud-t-i-size.html"
+   }
+  ],
+  "Maxi-Cosi Pebble 360": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/maxi-cosi-pebble-360-babyskydd-essential-graphite"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/maxi-cosi-pebble-360-babyskydd-essential-black"
+   }
+  ],
+  "Maxi-Cosi Pebble Pro": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/maxi-cosi-pebble-pro-i-size-babyskydd-essential-black"
+   }
+  ],
+  "Nuna Arra Flex": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/nuna-arra-flex-babyskydd-cosmopolitan-coffee"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/2009596_nuna-arra-flex-babyskydd-biscotti"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/2056445_nuna-arra-flex-babyskydd-thunder"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/2140645_nuna-arra-flex-babyskydd-caviar"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/nuna-arra-flex-babyskydd-cedar"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/nuna-arra-flex-babyskydd-chateau"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/nuna-arra-flex-babyskydd-chestnut"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/nuna-arra-flex-babyskydd-pistachio"
+   }
+  ],
+  "Joie i-Snug2": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/joie-i-snug-2-babyskydd-raven"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/joie-i-snug-2-babyskydd-cashew"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/joie-i-snug-2-babyskydd-fern"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/joie-i-snug-2-babyskydd-quartz"
+   }
+  ],
+  "Britax Römer Baby-Safe Core": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/britax-romer-baby-safe-core-babyskydd-chai"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/britax-romer-baby-safe-core-babyskydd-midnight-grey"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/britax-romer-baby-safe-core-babyskydd-space-black"
+   }
+  ],
+  "BeSafe iZi Go Modular X2": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/besafe-izi-go-modular-x2-i-size-babyskydd-peak-mesh"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/besafe-izi-go-modular-x2-i-size-babyskydd-fresh-black-cab"
+   }
+  ],
+  "Cybex Cloud G": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/cybex-cloud-g-i-size-plus-babyskydd-moon-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/cybex-cloud-g-i-size-plus-babyskydd-ocean-blue"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/cybex-cloud-g-i-size-plus-babyskydd-stone-grey"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/cybex-cloud-g-i-size-plus-babyskydd-stormy-blue"
+   }
+  ],
+  "Joie i-Level Recline": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/inkl-bas/joie-i-level-recline-babyskydd-inkl-i-base-encore-eclipse"
+   }
+  ],
+  "Maxi-Cosi Cabriofix i-Size": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/maxi-cosi-cabriofix-i-size-babyskydd-essential-graphite"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/maxi-cosi-cabriofix-i-size-babyskydd-essential-black"
+   }
+  ],
+  "Thule Maple": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/thule-maple-babyskydd-mid-blue"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/thule-maple-babyskydd-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/thule-maple-babyskydd-darkest-blue"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/thule-maple-babyskydd-faded-khaki"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/thule-maple-babyskydd-ljusgra"
+   }
+  ],
+  "Cybex Aton B2 i-Size": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/baser/cybex-aton-b2-i-size-babyskydd-inkl-base-one-volcano-black"
+   }
+  ],
+  "Joie Sprint": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/isofix/joie-sprint-babyskydd-ebony"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/isofix/2044246_joie-sprint-babyskydd-eclipse"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/isofix/joie-sprint-babyskydd-eclipse"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/isofix/joie-sprint-babyskydd-sandstone"
+   }
+  ],
+  "Joie i-Level Pro": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/joie-i-level-pro-babyskydd-sandstone"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/joie-i-level-pro-babyskydd-ebony"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/joie-i-level-pro-babyskydd-eclipse"
+   }
+  ],
+  "Joie i-Starter": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/joie-i-starter-babyskydd-eclipse"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/joie-i-starter-babyskydd-sandstone"
+   }
+  ],
+  "Kinderkraft I-Lite": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/kinderkraft-i-lite-babyskydd-graphite-black"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/kinderkraft-i-lite-babyskydd-beige"
+   }
+  ],
+  "BeSafe Go Beyond²": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/besafe-go-beyond-2-babyskydd-dark-grey-melange"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/besafe-go-beyond-2-babyskydd-anthracite-mesh"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/besafe-go-beyond-2-babyskydd-black-soft-breeze"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/besafe-go-beyond-2-babyskydd-dark-sand-soft-breeze"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/besafe-go-beyond-2-babyskydd-meadow-green-soft-breeze"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/besafe-go-beyond-2-babyskydd-peak-mesh"
+   }
+  ],
+  "UPPAbaby Mesa i-Size": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/uppababy-mesa-i-size-babyskydd-jordan-grey"
+   },
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/uppababy-mesa-i-size-babyskydd-emmett-green"
+   }
+  ]
+ },
+ "bas": {
+  "BeSafe iZi Modular i-Size base": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/bilbarnstolar/i-size/besafe-izi-modular-i-size-bas"
+   }
+  ],
+  "Cybex Base G3": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/baser/cybex-bas-g3"
+   }
+  ],
+  "Cybex Cloud T i-Size + Base T i-Size": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/baser/cybex-bas-t"
+   },
+   {
+    "u": "https://www.cybex-online.com/sv/se/p/10091076.html"
+   }
+  ],
+  "Joie i-Base Encore": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/baser/joie-i-base-encore-bas"
+   }
+  ],
+  "Maxi-Cosi CabrioFix I-Size + CabrioFix I-Size Base": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/baser/maxi-cosi-cabriofix-i-size-bas-svart"
+   }
+  ],
+  "Maxi-Cosi Coral 360 + FamilyFix 360": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/baser/maxi-cosi-familyfix-360-bas"
+   }
+  ],
+  "Maxi-Cosi Pebble 360 + FamilyFix 360": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/baser/maxi-cosi-familyfix-360-bas"
+   }
+  ],
+  "Maxi-Cosi Coral + Familyfix 3": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/baser/maxi-cosi-familyfix3-bilstolsbas"
+   }
+  ],
+  "Maxi-Cosi Pebble Plus + Familyfix 3": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/baser/maxi-cosi-familyfix3-bilstolsbas"
+   }
+  ],
+  "Maxi-Cosi Pebble Pro i-Size + Familyfix 3": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/baser/maxi-cosi-familyfix3-bilstolsbas"
+   }
+  ],
+  "Maxi-Cosi Rock + Familyfix 3": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/baser/maxi-cosi-familyfix3-bilstolsbas"
+   }
+  ],
+  "Maxi-Cosi Tinca + Familyfix 3": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/baser/maxi-cosi-familyfix3-bilstolsbas"
+   }
+  ],
+  "Nuna Base next (ARRA next)": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/baser/nuna-base-next"
+   }
+  ],
+  "Nuna Base next (PIPA next)": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/baser/nuna-base-next"
+   }
+  ],
+  "Joie i-Base Encore (i-Level Pro)": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/baser/joie-i-base-encore-bas"
+   }
+  ],
+  "Nuna ARRA flex + Base next eller Base curv": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/baser/nuna-base-next"
+   }
+  ],
+  "BeSafe Beyond Base": [
+   {
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/baser/besafe-beyond-bas"
+   }
+  ]
+ },
+ "adapter": {
+  "Easywalker car seat adapter set för Zoey respektive Zoey GO": [
+   {
+    "u": "https://www.jollyroom.se/barnvagnar/barnvagnstillbehor/adaptrar/bilstolsadaptrar/easywalker-zoey-bilstolsadapter-set",
+    "marken": [
+     "Maxi-Cosi",
+     "Cybex",
+     "BeSafe"
+    ]
+   }
+  ]
+ }
+}

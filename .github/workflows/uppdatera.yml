@@ -58,6 +58,9 @@ jobs:
         run: |
           pip install -q requests
           python scripts/kolla_lankar.py
+      - name: Läs pris och lager på köpsidorna (en gång per dygn)
+        continue-on-error: true
+        run: python scripts/koppriser.py
       - name: Prisstatistik till sajten (för säljverktygets prisförslag)
         run: cp historik/statistik.json site/statistik.json || true
       - name: Spara historiken
@@ -81,6 +84,9 @@ jobs:
         run: python scripts/priser.py
       - name: Stoppa om en köpknapp pekar på en okontrollerad sida
         run: python scripts/kolla_kopknappar.py
+      - name: Byt länk om varan är slut i lager
+        continue-on-error: true
+        run: python scripts/koppriser.py --byt
       - name: Bygg en sida per kombination (för Google)
         run: python scripts/bygg_sidor.py
       - uses: actions/configure-pages@v5

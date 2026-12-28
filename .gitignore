@@ -15,3 +15,5 @@ site/onskelista/
 spec_adresser.json
 spec_sidtexter.json
 site/bilval.json
+site/koppriser.json
+data/koppriser.json
