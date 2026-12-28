@@ -1595,6 +1595,7 @@ ONSKELISTA_HTML = r"""<style>
 #ol .srad .pris{color:var(--ink);font-weight:700;font-size:17px}
 .tot{background:#d3e5ef;border-radius:14px;padding:22px 24px;margin:14px 0 0;color:#11262a}.tot .summa{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px}.tot .summa span{font-size:18px;font-weight:600}.tot .summa b{font:700 38px/1.1 Familjen Grotesk,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .tot p{margin:10px 0 0;font-size:16.5px}.tot ul{list-style:none;margin:12px 0 0;padding:0}.tot li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid rgba(17,38,42,.16);font-size:16.5px}.tot .liten{font-size:14.5px;color:#3a5257}
+.tot .kopalla{width:100%;margin:16px 0 0;justify-content:center;min-height:54px;font-size:18px}.kassa{background:#fff;border-radius:12px;padding:18px 20px;margin:16px 0 0}.kassa h2{margin:0!important;font-size:22px!important}.kassa h3{font-size:16.5px;margin:18px 0 0}.kassa>p{margin:6px 0 14px!important}.kassa>.btn{width:100%;justify-content:center;margin:0;box-sizing:border-box;text-align:center}.kassa .koplista{margin-top:4px}.koplista li.ok span{color:#1b6b45;font-weight:600}.koplista a{color:inherit;text-underline-offset:3px}
 .tot .valsatt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}.tot .valsatt button{font:600 16px/1.3 'DM Sans',sans-serif;text-align:left;padding:11px 14px;min-height:48px;border:1px solid rgba(17,38,42,.3);border-radius:10px;background:transparent;color:inherit;cursor:pointer}.tot .valsatt button small{display:block;font-weight:400;font-size:14.5px}.tot .valsatt button[aria-pressed=true]{background:#0f3b37;border-color:#0f3b37;color:#fff}
 @media(max-width:560px){#ol .knappar .btn{flex:1 1 100%;justify-content:center}}
 </style>
@@ -1701,6 +1702,19 @@ const kopRadHtml=(typ,namn,meta,k)=>`<div class="srad"><div><small>${typ}</small
 function kopRad(t,n,typ,meta,V,val){const k=kopKnapp(t,V,val);
  const m=[meta,k?`<a href="${begU(t,n)}">Eller köp begagnad</a>`:'Säljs inte ny'].filter(Boolean).join('. ');
  return k?kopRadHtml(typ,esc(n),m,k):rad(typ,esc(n),m,`<a class="btn ghost" href="${begU(t,n)}">Se begagnade</a>`)}
+// Köp alla: leder köparen genom listan butik för butik. Varje klick öppnar nästa vara, köpet görs i butikens egen kassa.
+let kassa=false;const oppnade=new Set();
+const VARA={vagn:'barnvagnen',skydd:'babyskyddet',adapter:'adaptern',bas:'basen'};
+const ordna=x=>Object.keys(x.butiker).sort((a,b)=>x.butiker[b].n-x.butiker[a].n||x.butiker[b].s-x.butiker[a].s).map(h=>[h,Object.entries(x.med).filter(([,o])=>butik(o[0])===h)]);
+function kassan(x){if(x.antal<2)return'';
+ if(!kassa)return `<button type="button" class="btn kopalla" data-kassa="1">Köp alla ${x.antal} saker</button>`;
+ const G=ordna(x),alla=G.flatMap(([h,l])=>l.map(([k,o])=>({h,k,o}))),nasta=alla.find(y=>!oppnade.has(y.o[0])),i=alla.indexOf(nasta);
+ const sist=nasta?alla[i-1]:alla.at(-1),byter=sist&&nasta&&sist.h!==nasta.h;
+ return `<div class="kassa" id="kassa"><h2>${nasta?`Sak ${i+1} av ${alla.length}`:'Alla saker är öppnade'}</h2>`
+ +(nasta?`<p>${byter?`<b>Betala hos ${esc(sist.h)} först.</b> Sedan fortsätter ni hos ${esc(nasta.h)}.`:i?'Lägg nästa vara i samma varukorg.':'Butiken öppnas i en ny flik. Lägg varan i varukorgen och kom tillbaka hit.'}</p><a class="btn" data-oppna="1" data-u="${esc(nasta.o[0])}" href="${esc(nasta.o[0])}" target="_blank" rel="sponsored noopener">Öppna ${VARA[nasta.k]} hos ${esc(nasta.h)} ↗</a>`
+  :`<p>${G.length===1?`Gå till varukorgen hos ${esc(G[0][0])} och betala allt på en gång.`:`Betala hos ${esc(sist.h)}, så är ni klara.`}</p>`)
+ +G.map(([h,l])=>`<h3>${esc(h)}</h3><ul class="koplista">${l.map(([k,o])=>`<li class="${oppnade.has(o[0])?'ok':''}"><a data-oppna="1" data-u="${esc(o[0])}" href="${esc(o[0])}" target="_blank" rel="sponsored noopener">${VARA[k][0].toUpperCase()+VARA[k].slice(1)}</a><span>${oppnade.has(o[0])?'Öppnad':o[1]!=null?kr(o[1]):'Pris i butiken'}</span></li>`).join('')}</ul>`).join('')
+ +`<button type="button" class="text" data-kassa="0">Stäng</button></div>`}
 function totalt(V){
  const a=valj(V,false),b=valj(V,true);if(!a.antal||(!a.sum&&!b.sum))return'';
  const x=billigast?b:a,B=Object.entries(x.butiker).sort((p,q)=>q[1].s-p[1].s),n=x.antal-x.utan.filter(u=>/pris visas/.test(u)).length;
@@ -1709,7 +1723,7 @@ function totalt(V){
  +(B.length===1?(x.antal>1?`<p>Allt köps hos ${esc(B[0][0])}.</p>`:''):`<ul>${B.map(([h,o])=>`<li><span>${esc(h)}, ${o.n} ${o.n===1?'sak':'saker'}</span><span>${o.s?kr(o.s):'Pris i butiken'}</span></li>`).join('')}</ul>`)
  +(x.utan.length?`<p>Inte med i summan: ${esc(x.utan.join(', '))}.</p>`:'')
  +(olika?`<div class="valsatt" role="group" aria-label="Hur vill ni köpa?"><button type="button" data-kop="f" aria-pressed="${!billigast}">Färre butiker<small>${kr(a.sum)}, ${a.b} ${a.b===1?'butik':'butiker'}</small></button><button type="button" data-kop="b" aria-pressed="${billigast}">Lägsta pris<small>${kr(b.sum)}, ${b.b} butiker</small></button></div>`:'')
- +`<p class="liten">${E&&E.d?`Priserna lästes hos butikerna ${new Date(E.d).toLocaleDateString('sv-SE',{day:'numeric',month:'long'})}. `:''}Priset gäller färgen vi länkar till och kan ha ändrats. Frakt kan tillkomma.</p></section>`}
+ +kassan(x)+`<p class="liten">${E&&E.d?`Priserna lästes hos butikerna ${new Date(E.d).toLocaleDateString('sv-SE',{day:'numeric',month:'long'})}. `:''}Priset gäller färgen vi länkar till och kan ha ändrats. Frakt kan tillkomma.</p></section>`}
 const saker=t=>!!t&&t.st==='ja'&&!!L.y&&!t.utanAr&&!t.galler;
 function basRad(V,val){
  const t=L.s&&bil()&&BB[L.s]?bilStat(L.s):null;if(!t||t.st!=='ja')return'';
@@ -1784,10 +1798,12 @@ const minEgen=()=>{egen=true;try{sessionStorage.setItem('oobilo-egen','1')}catch
 $('ol').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.v)ga({v:d.v,s:'',k:0});else if(d.s)ga({s:d.s,k:0});else if(d.hoppa)ga({[d.hoppa]:1});
  else if(d.andra==='v')ga({v:'',s:'',k:0});else if(d.y)ga({y:+d.y,yx:0});else if(d.andra==='b')ga({m:'',c:'',h:0,y:0,yx:0});else if(d.andra==='s')ga({s:'',k:0});
- else if(d.kop){billigast=d.kop==='b';const y=scrollY;rita();scrollTo(0,y);$('ol').querySelector(`[data-kop=${d.kop}]`)?.focus({preventScroll:true})}else if(d.alla){alla=true;rita()}else if(d.dela)dela(b);else if(d.min){minEgen();rita()}
+ else if(d.kassa){kassa=d.kassa==='1';oppnade.clear();const y=scrollY;rita();scrollTo(0,y);if(kassa)$('kassa').scrollIntoView({block:'nearest'})}else if(d.kop){billigast=d.kop==='b';const y=scrollY;rita();scrollTo(0,y);$('ol').querySelector(`[data-kop=${d.kop}]`)?.focus({preventScroll:true})}else if(d.alla){alla=true;rita()}else if(d.dela)dela(b);else if(d.min){minEgen();rita()}
  else if(d.om){minEgen();ga({t:'',v:'',s:'',m:'',c:'',y:0,yx:0,e:[],h:0,k:0})}
  else if(d.spara){L.t=$('t').value.slice(0,80);L.e=$('e').value.split('\n').map(x=>x.trim().slice(0,120)).filter(Boolean).slice(0,30);history.replaceState(null,'','#l='+koda(L));rita()}});
-addEventListener('hashchange',()=>{L=ren(fran());alla=false;rita();scrollTo(0,0)});
+// Länken öppnas som vanligt. Raden ritas om först efteråt, så att partnerlänken hinner med.
+$('ol').addEventListener('click',ev=>{const a=ev.target.closest('a[data-oppna]');if(!a)return;const u=a.getAttribute('data-u');setTimeout(()=>{oppnade.add(u);const y=scrollY;rita();scrollTo(0,y)},400)});
+addEventListener('hashchange',()=>{kassa=false;oppnade.clear();L=ren(fran());alla=false;rita();scrollTo(0,0)});
 rita();
 </script>"""
 
