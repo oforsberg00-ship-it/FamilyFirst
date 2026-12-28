@@ -482,8 +482,12 @@ HAR_REKLAM = re.compile(r'(jollyroom\.se/|babyshop\.com/|babyv\.se/|(class="(btn
 
 
 def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, str]], ld: dict | None = None) -> None:
+    if len(title) > 62 and title.endswith(f" – {NAMN}"):
+        title = title[:-len(f" – {NAMN}")]
     djup = path.count("/")
     up = "../" * djup
+    stig = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": t, "item": BASE + (h if h is not None else path)} for i, (t, h) in enumerate(crumbs, 1)]}
     url = BASE + path
     c = " › ".join(f'<a href="{up}{h}">{e(t)}</a>' if h is not None else e(t) for t, h in crumbs)
     doc = f"""<!DOCTYPE html>
@@ -510,6 +514,7 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 <link rel="stylesheet" href="{up}fonts/fonts.css">
 <style>{CSS}{REKLAM_CSS}{LUGN_CSS}</style>
 <link rel="stylesheet" href="{up}stil.css">
+<script type="application/ld+json">{json.dumps(stig, ensure_ascii=False)}</script>
 {'<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' if ld else ''}
 {STATS}
 </head>
@@ -629,8 +634,8 @@ def bygg_par(v: str, s: str, r: dict) -> None:
     if andra:
         andra_html = (f'<h2>Fler {e(marke(s))}-babyskydd som passar {e(v)}</h2><ul class="grid">'
                       + "".join(f'<li><a href="../{slug(x)}/">{e(x)}</a></li>' for x in andra) + "</ul>")
-    desc = (f"{svar}: {s} passar på {v} med {r['a']}. "
-            f"Se vilken adapter ni behöver, vad den kostar och var uppgiften kommer ifrån.")
+    kort = "ingen adapter behövs" if utan else "adaptern följer med" if medf else f"med {r['a']}" + (f" ({pris})" if pris else "")
+    desc = f"{svar}, {kort}. {s} på {v}: var ni köper delarna, viktgräns och länk till {'tillverkarens lista' if r['st'] == 'Tillverkare' else 'källan'}."
     n_text = r.get("n") or ""
     m_pris = re.match(r"(\d[\d ]*) kr på \S+?\.\s*", n_text) if not pris else None
     if m_pris:
@@ -676,8 +681,8 @@ def bygg_par(v: str, s: str, r: dict) -> None:
 <p class="svarfot"><a class="btn ghost" href="../../../#kolla">Kolla en annan kombination</a></p>"""
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{
         "@type": "Question", "name": rubrik,
-        "acceptedAnswer": {"@type": "Answer", "text": f"{svar}. {s} passar på {v} med {r['a']}."}}]}
-    sida(f"passar/{slug(v)}/{slug(s)}/", f"{rubrik} Adapter som behövs – {NAMN}", desc, body,
+        "acceptedAnswer": {"@type": "Answer", "text": f"{svar}, {kort}."}}]}
+    sida(f"passar/{slug(v)}/{slug(s)}/", f"{rubrik} {'Ja, utan adapter' if utan else 'Ja, adaptern följer med' if medf else 'Ja, med adapter'} – {NAMN}", desc, body,
          [("Start", ""), ("Alla vagnar", "passar/"), (v, f"passar/{slug(v)}/"), (s, None)], ld)
 
 
@@ -701,23 +706,31 @@ def bygg_vagn(v: str) -> None:
     marken = [r["s"] for r in rader if r["s"].startswith("Modeller från")]
     if marken:
         extra += f'<div class="warn">Tillverkaren anger bara märken: {e(marken[0].replace("Modeller från ", ""))}. Kontrollera er modell med tillverkaren.</div>'
+    per_a: "OrderedDict[str, list[str]]" = OrderedDict()
+    for x in sorted(skydd, key=sv_sort):
+        per_a.setdefault(PAR[(v, x)]["a"], []).append(x)
+    def a_rad(a, xs):
+        r0 = next((PAR[(v, x)] for x in xs if PAR[(v, x)].get("p")), None)
+        return (f'<tr><td><b>{e(a)}</b>{f"<br>{r0["p"]} kr" if r0 else ""}</td><td>'
+                + ", ".join(f'<a href="{slug(x)}/">{e(x)}</a>' for x in xs) + "</td></tr>")
+    adaptertab = (f'<h2>Vilken adapter behövs till {e(v)}?</h2><div class="tabwrap"><table class="ftab atab"><tr><th>Adapter</th><th>Babyskydd</th></tr>'
+                  + "".join(a_rad(a, xs) for a, xs in sorted(per_a.items(), key=lambda q: -len(q[1]))) + "</table></div>") if skydd else ""
     rubrik = f"Vilka babyskydd passar {v}?"
     desc = f"Babyskydd som passar {v}: {len(skydd)} modeller enligt tillverkarna, bland annat " + ", ".join(skydd[:3]) + ". Se vilken adapter ni behöver och vad den kostar."
     body = f"""<h1>{e(rubrik)}</h1>
 <p>{len(skydd)} babyskydd passar {e(v)} enligt våra källor. Gäller vagnmodellerna: {e(rader[0]['m'])}.</p>
 {produktkort("vagn", v, "", "", "Vagnmodeller: " + rader[0]['m'], True)}
 {aterkall_html(v)}{spec_html(v)}
-<div class="box"><h3>Adapter</h3>{''.join(f'<p>{e(a)}</p>' for a in adaptrar)}</div>
 {extra}
 <h2>Välj ert babyskydd</h2>
 {lista}
+{adaptertab}
 <p class="small">Saknas ert babyskydd? Då har vi ingen källa som visar att det passar. Kontrollera med tillverkaren innan ni köper.</p>
 <p><a href="../../marke/{slug(marke(v))}/barnvagn/">Alla {e(marke(v))}-barnvagnar</a></p>
 <a class="btn ghost" href="../../#kolla">Kolla i guiden</a>"""
-    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{
-        "@type": "Question", "name": rubrik,
-        "acceptedAnswer": {"@type": "Answer", "text": f"Med {adaptrar[0]} passar bland annat " + ", ".join(skydd[:8]) + "."}}]}
-    sida(f"passar/{slug(v)}/", f"{rubrik} Adapter och lista – {NAMN}", desc, body,
+    ld = faq_ld([(rubrik, f"{len(skydd)} babyskydd passar, bland annat " + ", ".join(skydd[:8]) + ".", []),
+                 (f"Vilken adapter behövs till {v}?", " ".join(f"{a}: {', '.join(xs[:6])}." for a, xs in list(per_a.items())[:4]), [])]) if skydd else None
+    sida(f"passar/{slug(v)}/", f"{v}: babyskydd och adapter som passar – {NAMN}", desc, body,
          [("Start", ""), ("Alla vagnar", "passar/"), (v, None)], ld)
 
 
@@ -740,8 +753,9 @@ def bygg_skydd(s: str) -> None:
 <p class="small">Saknas er vagn? Då har vi ingen källa som visar att den passar. Kontrollera med tillverkaren innan ni köper.</p>
 <p><a href="../../marke/{slug(marke(s))}/babyskydd/">Alla {e(marke(s))}-babyskydd</a></p>
 <a class="btn ghost" href="../../#kolla">Kolla i guiden</a>"""
-    sida(f"babyskydd/{slug(s)}/", f"{rubrik} Adapter och lista – {NAMN}", desc, body,
-         [("Start", ""), ("Alla vagnar", "passar/"), (s, None)])
+    sida(f"babyskydd/{slug(s)}/", f"{s}: adapter och barnvagnar som passar – {NAMN}", desc, body,
+         [("Start", ""), ("Alla vagnar", "passar/"), (s, None)],
+         faq_ld([(rubrik, f"{len(vagnar)} {'vagn' if len(vagnar) == 1 else 'vagnar'} enligt våra källor, bland annat " + "; ".join(f"{v} ({PAR[(v, s)]['a']})" for v in vagnar[:6]) + ".", [])]))
 
 
 def bygg_oversikt() -> None:
@@ -877,9 +891,35 @@ def bil_utan_generation(m: str, mk: str) -> tuple[str, str]:
     return re.sub(r"\s+", " ", t).strip(), gen
 
 
+# Modeller som bara finns som elbil: "ID3 EV" och "ID.3" är samma bil. Focus EV och Focus är däremot olika bilar.
+BARA_EL = {"BYD": r"atto 3", "Chevrolet": r"bolt", "Lynk & Co": r"(?:lynk )?(?:& co )?02", "MG": r"4|s5", "Nissan": r"leaf", "Skoda": r"enyaq", "Volkswagen": r"id\.? ?\d"}
+# Ordet för kombi skiljer mellan listorna. (märke, modell) -> ordet vi använder.
+KOMBIORD = {("Alfa Romeo", "156"): "Sportswagon", ("Chevrolet", "Cruze"): "Station Wagon", ("Citroën", "C5"): "Touring", ("Fiat", "Tipo"): "Station Wagon",
+            ("Ford", "Escort"): "Combi", ("Ford", "Focus"): "Combi", ("Ford", "Mondeo"): "Combi", ("Kia", "Optima"): "Sportswagon",
+            ("Opel", "Astra"): "Wagon", ("Subaru", "Legacy"): "Wagon", ("Toyota", "Avensis"): "Touring", ("Mercedes-Benz", "E-Class"): "Combi"}
+
+
 def bil_stavning(m: str, mk: str) -> str:
     """Samma bil med olika stavning i tillverkarnas listor får ett namn."""
     t = m
+    if mk in BARA_EL:
+        t = re.sub(rf"(?i)^((?:{BARA_EL[mk]}))\s+(?:b?ev)\b", r"\1", t)
+    for (mm, mod), ordet in KOMBIORD.items():
+        if mm == mk:
+            t = re.sub(rf"(?i)^({re.escape(mod)}(?: [A-L])?)\b((?:(?!cross).)*?)\s(?:station ?wagon|sports? ?wagon|stw|sw|wagon|combi|touring)\b", rf"\1\2 {ordet}", t)
+    if mk == "Hyundai":
+        t = re.sub(r"(?i)^kona elektro\b", "Kona Electric", t)
+    if mk == "Mini":
+        t = re.sub(r"(?i)^(?:mini )?(?:hatch hatchback|hatchback)\b", "Hatch", t)
+    if mk == "Nissan":
+        t = re.sub(r"(?i)^micra c ?\+ ?c\b", "Micra CC", t)
+    if mk in ("Nissan", "Toyota"):  # "2013 Verso"
+        t = re.sub(r"^(?:19|20)\d\d (?=[A-Z])", "", t)
+    if mk == "DS":
+        t = t.replace("Nº", "N°")
+    if mk == "Volkswagen":
+        t = re.sub(r"(?i)\bmaxilife\b", "Maxi Life", t)
+        t = re.sub(r"(?i)^id[. ]?\s?(\d)\b", r"ID.\1", t)  # Volkswagen skriver ID.3
     if mk == "Audi":  # "A4/S4 Avant", "A4, S4, RS4 Limousine", "A4 Limo"
         t = re.sub(r"(?i)^(A\d|Q\d|TT)\s*[/,].*?(?=\s(?:avant|sportback|allroad|limousine|saloon|cabriolet|coup)|$)", r"\1", t)
         t = re.sub(r"(?i)\s(l?imo)\b", "", t)
@@ -1089,6 +1129,14 @@ def spec_html(n: str) -> str:
             f'<p class="small">Källa: <a href="{e(s["kalla"])}" target="_blank" rel="noopener">{e(marke(n))}</a>. Följ alltid bruksanvisningen.</p></div>')
 
 
+# Vanliga bilar i Sverige, visas först på stolarnas sidor. (märke, modellens nyckel)
+VANLIGA_MODELLER = [("Volvo", x) for x in ("v60", "xc60", "v90", "xc40", "ex30", "ex40", "v70", "xc90")] + [
+    ("Volkswagen", x) for x in ("golf", "id-4", "id4", "id-3", "id3", "id-7", "passat", "tiguan", "polo")] + [
+    ("Tesla", "model-y"), ("Tesla", "model-3"), ("Toyota", "rav4"), ("Toyota", "rav-4"), ("Toyota", "corolla"), ("Toyota", "yaris"), ("Kia", "niro"), ("Kia", "ceed"),
+    ("Skoda", "octavia"), ("Skoda", "enyaq"), ("Audi", "a4"), ("Audi", "a6"), ("Audi", "q4-e-tron"), ("BMW", "3-serie"), ("BMW", "x3"), ("BMW", "i4"), ("Mercedes-Benz", "c-class"),
+    ("Polestar", "2"), ("Nissan", "qashqai"), ("Peugeot", "3008"), ("Ford", "focus"), ("Hyundai", "kona")]
+
+
 # BIL_SIDOR[(märke, nyckel)] = {"namn": visningsnamn, "baser": {bas: [rader]}}
 BIL_SIDOR: "OrderedDict[tuple[str, str], dict]" = OrderedDict()
 SKYDD_FOR_BAS: dict[str, list[str]] = {}
@@ -1110,6 +1158,14 @@ for _bas, _v in BILAR.get("baser", {}).items():
             GAMLA_BILAR[(_k[0], _gammal)] = _k[1]
         _sd["namn"].append(bil_stada(_r[1], _r[0]))
         _sd["stolar" if _stol else "baser"].setdefault(_bas, []).append(_r)
+# "Berlingo SB!" var en varning som blev en egen sida. De adresserna skickas till rätt bil.
+for _mk, _n in (("Citroën", "berlingo berlingo-multispace c3-picasso c4-g-picasso c4-picasso xsara-picasso"), ("Ford", "c-max edge"), ("Kia", "carens"),
+                ("Peugeot", "3008 5008 partner-teepee"), ("Renault", "megane scenic"), ("Seat", "alhambra"), ("Toyota", "2013-verso verso"),
+                ("Volkswagen", "sharan touran caddy-maxilife")):
+    for _x in _n.split():
+        _ny = {"2013-verso": "verso", "caddy-maxilife": "caddy-maxi-life"}.get(_x, _x)
+        if (_mk, _ny) in BIL_SIDOR:
+            GAMLA_BILAR[(_mk, _x + "-sb")] = _ny
 for _sd in BIL_SIDOR.values():
     # Kortaste vanliga stavningen blir sidans namn ("XC60" före "XC60 Recharge").
     _sd["namn"] = sorted(_sd["namn"], key=lambda n: (-_sd["namn"].count(n), len(n)))[0]
@@ -1314,7 +1370,7 @@ f.addEventListener('click',function(e){var b=e.target.closest('button');if(b){v(
         "acceptedAnswer": {"@type": "Answer", "text": (
             f"Enligt tillverkarnas listor är bland annat {', '.join(ok[:6])} godkända i {bil} med rätt bas." if ok
             else f"Ingen av baserna i tillverkarnas listor är godkänd i {bil}.")}}]}
-    sida(f"bil/{slug(mk)}/{nyckel}/", f"Bilbarnstol och babyskydd till {bil}: vilka passar? – {NAMN}", desc, body,
+    sida(f"bil/{slug(mk)}/{nyckel}/", f"{bil}: babyskydd, bilbarnstol och Isofix – {NAMN}", desc, body,
          [("Start", ""), ("Bilar", "bil/"), (mk, f"bil/{slug(mk)}/"), (sd["namn"], None)], ld)
 
 
@@ -1329,12 +1385,16 @@ def bygg_bilar() -> None:
         marken.setdefault(mk, []).append((k, sd))
         bygg_bil(mk, k, sd)
     for mk, mods in marken.items():
-        lista = "".join(f'<li><a href="{k}/">{e(sd["namn"])}</a></li>' for k, sd in mods)
+        def bilantal(sd):
+            a = len(bil_godkand(sd))
+            b = sum(1 for rs in sd["stolar"].values() if any(r[4] for r in rs))
+            return ", ".join(x for x in (f"{a} babyskydd" if a else "", f"{b} {'bilbarnstol' if b == 1 else 'bilbarnstolar'}" if b else "") if x) or "inget godkänt"
+        lista = "".join(f'<li><a href="{k}/">{e(sd["namn"])}<small>{bilantal(sd)}</small></a></li>' for k, sd in mods)
         body = (f"<h1>Vilka babyskydd och bilbarnstolar passar i {e(mk)}?</h1><p>Välj er modell, så ser ni vad tillverkarna har godkänt."
                 f"</p>{FILTER if len(mods) > 20 else ''}<ul class=\"grid\" id=\"lista\">{lista}</ul>"
                 f'<p><a href="../">Alla bilmärken</a></p>')
-        sida(f"bil/{slug(mk)}/", f"Babyskydd och bilbarnstolar som passar i {mk} – {NAMN}",
-             f"Se vilka babyskydd som är godkända i {len(mods)} {mk}-modeller enligt tillverkarnas egna listor.",
+        sida(f"bil/{slug(mk)}/", f"{mk}: babyskydd och bilbarnstol som passar – {NAMN}",
+             f"Babyskydd och bilbarnstolar som är godkända i {mk} " + ", ".join(sd["namn"] for _, sd in sorted(mods, key=lambda x: -len(bil_godkand(x[1])))[:4]) + f" och {len(mods)} modeller totalt, med årsmodell och plats i bilen.",
              body, [("Start", ""), ("Bilar", "bil/"), (mk, None)])
     lista = "".join(f'<li><a href="{slug(mk)}/">{e(mk)}<small>{len(m)} modeller</small></a></li>' for mk, m in marken.items())
     kallor = ", ".join(sorted({BILAR["baser"][b].get("marke", "") for b in BILAR.get("baser", {}) if b in SKYDD_FOR_BAS}, key=sv_sort))
@@ -1394,6 +1454,13 @@ def bygg_stol(namn: str, v: dict, typ: str) -> None:
             li.append(f"<li><b>{namn_html} ({e(ar_text(r[2], r[3]))})</b>{e(ptxt)}</li>")
         delar.append(f'<details class="box bilbas"><summary><b>{e(mk)}</b> <span class="small">{len({x[1] for x in rs})} modeller</span></summary>'
                      f'<ul class="arlista">{"".join(li)}</ul></details>')
+    vrad = []
+    for vmk, vnyckel in VANLIGA_MODELLER:
+        traff = [r for r in rader if r[0] == vmk and bil_nyckel(r[1], vmk) == vnyckel]
+        if traff and (ar := ar_spann(traff)):
+            vrad.append(f'<tr><td><a href="../../bil/{slug(vmk)}/{vnyckel}/">{e(vmk)} {e(BIL_SIDOR[(vmk, vnyckel)]["namn"])}</a></td><td>{ar}</td></tr>')
+    vanliga_html = (f'<h2>{e(namn)} i vanliga bilar</h2><div class="tabwrap"><table class="ftab"><tr><th>Bil</th><th>Godkänd för årsmodell</th></tr>{"".join(vrad)}</table></div>'
+                    '<p class="small">Tryck på bilen för platser och eventuella villkor.</p><h2>Alla bilar</h2>') if len(vrad) > 2 else ""
     antal = len({(r[0], r[1], r[2], r[3]) for r in rader})
     vad = "babyskyddet" if typ == "babyskydd" else "bilbarnstolen"
     rubrik = f"I vilka bilar passar {namn}?"
@@ -1403,6 +1470,7 @@ def bygg_stol(namn: str, v: dict, typ: str) -> None:
 {pris_html("stol", namn) if typ == "bilbarnstol" else ""}{kop_stol(namn) or kop_bas(namn)}
 {aterkall_html(namn)}{spec_html(namn)}
 {om_bas}
+{vanliga_html}
 {''.join(delar)}
 {SAKERHET_BEG}
 <div class="tankpa">Står er bil inte med betyder det inte att {vad} inte passar, bara att tillverkaren inte har testat den. Kolla bilens instruktionsbok: en i-Size-märkt plats fungerar för i-Size-stolar.</div>
@@ -1413,7 +1481,7 @@ def bygg_stol(namn: str, v: dict, typ: str) -> None:
         "@type": "Question", "name": rubrik, "acceptedAnswer": {"@type": "Answer", "text":
             f"Enligt {v.get('marke', '')}s lista är {namn} godkänd i {antal} bilmodeller, bland annat "
             + ", ".join(f"{r[0]} {r[1]}" for r in rader[:5]) + "."}}]}
-    sida(f"stol/{slug(namn)}/", f"{rubrik} – {NAMN}",
+    sida(f"stol/{slug(namn)}/", f"{namn}: bilar den passar i, årsmodell och plats – {NAMN}",
          f"{namn} är godkänd i {antal} bilmodeller enligt {v.get('marke', '')}s egen lista. Se modeller, årsmodeller och platser.",
          body, [("Start", ""), ("Stolar", "stol/"), (namn, None)], ld)
 
@@ -1724,6 +1792,37 @@ def bygg_marken() -> None:
         n = sum(1 for (x, _) in PAR if x == v)
         return produktkort("vagn", v, f"{up}passar/{slug(v)}/", "", f"{n} babyskydd passar med rätt adapter")
 
+    def vagn_tabell(lst):
+        rad = ""
+        for v in lst:
+            xs = [x for (vv, x) in PAR if vv == v]
+            mm = sorted({marke(x) for x in xs}, key=sv_sort)
+            ad = [PAR[(v, x)]["a"] for x in xs]
+            vanligast = max(set(ad), key=lambda a: (ad.count(a), a)) if ad else "–"
+            rad += (f'<tr><td><a href="../../../passar/{slug(v)}/">{e(v)}</a></td><td>{len(xs)}</td><td>{e(", ".join(mm)) or "–"}</td><td>{e(vanligast)}</td></tr>')
+        return f'<div class="tabwrap"><table class="ftab"><tr><th>Vagn</th><th>Babyskydd</th><th>Från märkena</th><th>Vanligaste adaptern</th></tr>{rad}</table></div>'
+
+    def stol_tabell(lst, bil=True):
+        rad = ""
+        for n in lst:
+            sp = SPECS.get(n) or {}
+            href = f"../../../stol/{slug(n)}/" if n in BILAR.get("baser", {}) or n in isize_stolar() else f"../../../babyskydd/{slug(n)}/"
+            rikt = ("bakåtvänt " + (cm(sp["bak"]) if sp.get("bak") else f"{sp['bak_kg'][0]}–{sp['bak_kg'][1]} kg") if sp.get("bak") or sp.get("bak_kg") else "")
+            rikt += (", " if rikt and sp.get("fram") else "") + ("framåtvänt " + cm(sp["fram"]) if sp.get("fram") else "")
+            rad += (f'<tr><td><a href="{href}">{e(n)}</a>{" (Plustestad)" if n in PLUSTEST else ""}</td><td>{cm(sp["lang"]) if sp.get("lang") else "–"}</td>'
+                    f'<td>{("max " + f'{sp["vikt"]:g}'.replace(".", ",") + " kg") if sp.get("vikt") else "–"}</td><td>{rikt or "–"}</td><td>{antal_bilar(n) or "–"}</td></tr>')
+        return ('<div class="tabwrap"><table class="ftab"><tr><th>Bilbarnstol</th><th>Längd</th><th>Vikt</th><th>Åkriktning</th><th>Godkända bilar</th></tr>' + rad + "</table></div>")
+
+    def skydd_tabell(lst):
+        rad = ""
+        for n in lst:
+            sp = SPECS.get(n) or {}
+            nv = sum(1 for (_, x) in PAR if x == n)
+            namn = f'<a href="../../../babyskydd/{slug(n)}/">{e(n)}</a>' if n in SKYDD_MED_PAR else f'<a href="../../../stol/{slug(n)}/">{e(n)}</a>' if n in isize_stolar() else e(n)
+            rad += (f'<tr><td>{namn}</td><td>{nv or "–"}</td><td>{cm(sp["lang"]) if sp.get("lang") else "–"}</td>'
+                    f'<td>{("max " + f'{sp["vikt"]:g}'.replace(".", ",") + " kg") if sp.get("vikt") else "–"}</td></tr>')
+        return f'<div class="tabwrap"><table class="ftab"><tr><th>Babyskydd</th><th>Vagnar det passar på</th><th>Barnets längd</th><th>Vikt</th></tr>{rad}</table></div>'
+
     sidor_index = []
     for m, g in M.items():
         ms = slug(m)
@@ -1735,9 +1834,17 @@ def bygg_marken() -> None:
                     f"med vilka barnvagnar de passar på och i vilka bilar tillverkaren har godkänt dem.</p>"
                     + SAKERHET_BEG + '<div class="pgrid">' + "".join(skydd_kort(s, up) for s in lst) + "</div>"
                     + f'<p><a href="../">Allt från {e(m)}</a> · <a href="{up}marke/">Alla märken</a></p>')
-            sida(f"marke/{ms}/babyskydd/", f"{m} babyskydd: alla modeller, vilka vagnar och bilar de passar – {NAMN}",
+            mv = OrderedDict()
+            for (v, x) in PAR:
+                if x in lst:
+                    mv.setdefault(marke(v), set()).add(v)
+            mest = sorted(mv, key=lambda q: -len(mv[q]))
+            faq = [(f"Vilka barnvagnar passar {m} babyskydd på?", f"Enligt våra källor passar babyskydd från {m} på vagnar från {', '.join(mest[:8])}. Vilken adapter som behövs beror på både vagnen och babyskyddet.", [])] if mest else []
+            faq += [(f"Kan man använda {m} babyskydd med vilken adapter som helst?", "Nej. Adaptern måste vara gjord för just er vagn och godkänd för just ert babyskydd. Två babyskydd från samma märke kan behöva olika adaptrar.", [])] if mest else []
+            body = body.replace('<p><a href="../">Allt', f"<h2>Jämför {e(m)} babyskydd</h2>" + skydd_tabell(lst) + (faq_html(faq) if faq else "") + '<p><a href="../">Allt', 1)
+            sida(f"marke/{ms}/babyskydd/", f"{m} babyskydd: alla modeller och vagnar de passar på – {NAMN}",
                  f"{len(lst)} babyskydd från {m}: " + ", ".join(lst[:4]) + ". Se vilka barnvagnar och bilar de passar, enligt tillverkarna.",
-                 body, [("Start", ""), ("Märken", "marke/"), (m, f"marke/{ms}/"), ("Babyskydd", None)])
+                 body, [("Start", ""), ("Märken", "marke/"), (m, f"marke/{ms}/"), ("Babyskydd", None)], faq_ld(faq) if faq else None)
             delsidor.append(("babyskydd", "Babyskydd", len(lst)))
         if g["stol"]:
             up = "../../../"
@@ -1748,9 +1855,19 @@ def bygg_marken() -> None:
             body = (f"<h1>{e(m)} bilbarnstol</h1><p class=\"ingress\">{ingr}</p>"
                     + SAKERHET_BEG + f'<ul class="grid">{"".join(stol_rad(n, up) for n in lst)}</ul>'
                     + f'<p><a href="{up}bilbarnstol/">Sök på er bil i stället</a> · <a href="../">Allt från {e(m)}</a></p>')
-            sida(f"marke/{ms}/bilbarnstol/", f"{m} bilbarnstol: alla modeller och vilka bilar de passar i – {NAMN}",
+            plus = [n for n in lst if n in PLUSTEST]
+            bakat = [n for n in lst if (SPECS.get(n) or {}).get("bak") and not (SPECS.get(n) or {}).get("fram")]
+            faq = []
+            if plus:
+                faq.append((f"Vilka bilbarnstolar från {m} är Plustestade?", ", ".join(plus) + ".", []))
+            if bakat:
+                faq.append((f"Vilka {m}-stolar är bara bakåtvända?", ", ".join(f"{n} ({cm(SPECS[n]['bak'])})" for n in bakat[:8]) + ", enligt tillverkaren.", []))
+            if any(antal_bilar(n) for n in lst):
+                faq.append((f"Passar {m} bilbarnstol i vår bil?", "Det beror på bilens modell, årsmodell och plats. Tryck på stolen i tabellen eller sök på er bil, så ser ni vad tillverkaren har godkänt.", []))
+            body = body.replace(f'<p><a href="{up}bilbarnstol/">Sök', f"<h2>Jämför {e(m)} bilbarnstolar</h2>" + stol_tabell(lst) + (faq_html(faq) if faq else "") + f'<p><a href="{up}bilbarnstol/">Sök', 1)
+            sida(f"marke/{ms}/bilbarnstol/", f"{m} bilbarnstol: jämför modeller och bilar – {NAMN}",
                  f"{len(lst)} bilbarnstolar från {m}: " + ", ".join(lst[:4]) + ". Se i vilka bilar och på vilka platser de är godkända.",
-                 body, [("Start", ""), ("Märken", "marke/"), (m, f"marke/{ms}/"), ("Bilbarnstol", None)])
+                 body, [("Start", ""), ("Märken", "marke/"), (m, f"marke/{ms}/"), ("Bilbarnstol", None)], faq_ld(faq) if faq else None)
             delsidor.append(("bilbarnstol", "Bilbarnstolar", len(lst)))
         if g["vagn"]:
             up = "../../../"
@@ -1759,15 +1876,31 @@ def bygg_marken() -> None:
                     f"och hur många babyskydd som passar på var och en.</p>"
                     + '<div class="pgrid">' + "".join(vagn_kort(v, up) for v in lst) + "</div>"
                     + f'<p><a href="../">Allt från {e(m)}</a> · <a href="{up}marke/">Alla märken</a></p>')
-            sida(f"marke/{ms}/barnvagn/", f"{m} barnvagn: alla modeller och vilka babyskydd som passar – {NAMN}",
+            pm = {}
+            for v in lst:
+                for (vv, x) in PAR:
+                    if vv == v:
+                        pm.setdefault(marke(x), set()).add(v)
+            ordn = sorted(pm, key=lambda q: (-len(pm[q]), sv_sort(q)))
+            faq = []
+            if ordn:
+                faq.append((f"Vilka babyskydd passar på {m} barnvagn?", f"Det beror på modellen. Babyskydd från {', '.join(ordn[:8])} finns med på listan för en eller flera vagnar från {m}.", []))
+                if "Maxi-Cosi" in pm and m != "Maxi-Cosi":
+                    faq.append((f"Passar Maxi-Cosi på {m}?", f"Ja, på {', '.join(sorted(pm['Maxi-Cosi'], key=sv_sort)[:8])}. Tryck på vagnen för att se vilka Maxi-Cosi-modeller och vilken adapter.", []))
+            body = body.replace('<p><a href="../">Allt', f"<h2>Vilka babyskydd passar på {e(m)}?</h2>" + vagn_tabell(lst) + (faq_html(faq) if faq else "") + '<p><a href="../">Allt', 1)
+            sida(f"marke/{ms}/barnvagn/", f"{m} barnvagn: babyskydd och adapter som passar – {NAMN}",
                  f"{len(lst)} barnvagnar från {m}: " + ", ".join(lst[:4]) + ". Se vilka babyskydd som passar och vilken adapter som behövs.",
-                 body, [("Start", ""), ("Märken", "marke/"), (m, f"marke/{ms}/"), ("Barnvagn", None)])
+                 body, [("Start", ""), ("Märken", "marke/"), (m, f"marke/{ms}/"), ("Barnvagn", None)], faq_ld(faq) if faq else None)
             delsidor.append(("barnvagn", "Barnvagnar", len(lst)))
         kort = "".join(f'<li><a href="{d}/">{e(m)} {t.lower()}<small>{n} modeller</small></a></li>' for d, t, n in delsidor)
         body = (f"<h1>{e(m)}</h1><p class=\"ingress\">Allt från {e(m)} i våra källor: vad det passar ihop med, enligt tillverkarnas egna listor.</p>"
-                f'<ul class="grid">{kort}</ul><p><a href="../">Alla märken</a></p>')
+                f'<ul class="grid">{kort}</ul>'
+                + (f"<h2>{e(m)} babyskydd</h2>" + skydd_tabell(sorted(g["skydd"], key=lambda q: kort_ordning("skydd", q))).replace("../../../", "../../") if g["skydd"] else "")
+                + (f"<h2>{e(m)} barnvagnar</h2>" + vagn_tabell(sorted(g["vagn"], key=lambda q: kort_ordning("vagn", q))).replace("../../../", "../../") if g["vagn"] else "")
+                + (f'<h2>{e(m)} bilbarnstolar</h2>' + stol_tabell(sorted(g["stol"], key=lambda n: (n not in PLUSTEST, sv_sort(n)))).replace("../../../", "../../") if g["stol"] else "")
+                + '<p><a href="../">Alla märken</a></p>')
         vad = ", ".join(t.lower() for _, t, _ in delsidor)
-        sida(f"marke/{ms}/", f"{m}: {vad} – vad passar ihop? – {NAMN}",
+        sida(f"marke/{ms}/", f"{m}: {vad} och vad som passar ihop – {NAMN}",
              f"Alla {vad} från {m} och vad de passar till, enligt tillverkarnas listor.",
              body, [("Start", ""), ("Märken", "marke/"), (m, None)])
         sidor_index.append((m, ms, delsidor))
@@ -1835,7 +1968,8 @@ def bygg_resevagnar() -> None:
     faq = [("Får man ta med barnvagn som handbagage?",
             "Det beror på flygbolaget. Vagnarna i tabellen är enligt tillverkarna gjorda för att få plats i bagagehyllan på de flesta flyg, men måtten för handbagage skiljer sig. Kolla alltid med flygbolaget före resan.", []),
            ("Vilken resevagn är lättast?",
-            "Bland vagnarna i tabellen är Cybex Libelle, Joolz Aer och Joolz Aer+ lättast, 6 kg enligt tillverkarna.", [])]
+            "Bland vagnarna i tabellen är Cybex Libelle, Joolz Aer och Joolz Aer+ lättast, 6 kg enligt tillverkarna.", [])] + [
+           (f"Får {n} tas med som handbagage?", f"{s['kabin']}. " + (f"Hopfälld: {s['ihop']}. " if s.get("ihop") else "") + "Flygbolaget bestämmer, så kolla deras mått före resan.", []) for n, s in vs]
     body = (f"<h1>Resevagn som handbagage: mått och vikt</h1>"
             f"<p class=\"ingress\">Resevagnar som tillverkaren anger går att ta med som handbagage, med mått hopfälld och vikt. "
             f"Sista kolumnen visar hur många babyskydd som passar på vagnen.</p>"

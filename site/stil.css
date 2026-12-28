@@ -144,3 +144,9 @@ blockquote{border-left:0!important;background:var(--alt)}.tankpa{border-left:0!i
 #p-kolla.svar .panel>#stepbody>.sharebtn{margin:0!important}
 .hemdel .hint{font-size:15px;color:var(--soft);margin:18px 0 0}
 main>.w>h2,.faq h3{margin-top:36px}main>.w>.btn{margin-bottom:8px}
+/* Jämförelsetabeller */
+.tabwrap{overflow-x:auto;margin:14px 0 26px;border:1px solid var(--line);border-radius:14px}.tabwrap table.ftab{margin:0;width:100%;border-collapse:collapse}
+.tabwrap .ftab th,.tabwrap .ftab td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.45}.tabwrap .ftab tr:last-child td{border-bottom:0}
+.tabwrap .ftab tr:first-child th{background:var(--alt);font-weight:600;white-space:nowrap}.atab td:first-child{min-width:190px;width:32%}
+main .faq h2,main .faq h3{font-size:21px;line-height:1.25;letter-spacing:-.01em}
+@media(max-width:620px){.tabwrap .ftab td,.tabwrap .ftab th{padding:11px 12px;min-width:92px}.tabwrap .ftab td:first-child{min-width:128px}}

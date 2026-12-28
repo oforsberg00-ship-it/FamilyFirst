@@ -35,6 +35,13 @@ def rensa(d: dict) -> dict:
                           if not (r[2] and r[3] and r[3] < r[2])
                           and (v.get("marke") == "Recaro" or not ANNAN_MARKNAD.search(r[1]))]
             for r in v["bilar"]:
+                # Joie och Nuna: "SB!" efter modellen betyder förvaringsfack i golvet, fråga bilens tillverkare. Det är en varning, ingen modell.
+                if "SB!" in r[1]:
+                    r[1] = re.sub(r"\s*SB!\s*", " ", r[1]).strip()
+                    if len(r) > 5:
+                        r[5] = 1
+                    else:
+                        r.append(1)
                 if v.get("marke") == "Cybex" and len(r) > 6 and r[6]:
                     r[6] = cybex_not(r[6])
     skydd = d.get("skydd", {})
