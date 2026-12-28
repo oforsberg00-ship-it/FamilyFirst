@@ -1539,7 +1539,7 @@ def erbjudanden() -> dict:
     host = lambda u: re.sub(r"^www\.", "", re.search(r"//([^/]+)", u)[1])  # noqa: E731
     def lista(egen, andra):
         per: dict[str, list] = {}
-        for u, mk in [(egen, None)] + [(x["u"], x.get("marken")) for x in andra]:
+        for u, mk in ([(egen, None)] if egen else []) + [(x["u"], x.get("marken")) for x in andra]:
             k = K["u"].get(u)
             if u in TRASIG or (not k and u != egen):
                 continue
@@ -1549,6 +1549,14 @@ def erbjudanden() -> dict:
                 per[host(u)] = rad
         return list(per.values())
     ut = {"d": K["uppdaterad"], "adapter": {}}
+    # Babyskydd och bas i samma köp, bara sådant som finns i lager
+    ut["paket"] = {}
+    for s, d in val.get("paket", {}).items():
+        for b, lst in d.items():
+            if b not in BILBAS.get(s, []):
+                raise SystemExit(f"Paket med en bas som inte är bekräftad: {s} + {b}")
+            if o := [x for x in lista(None, lst) if x[2]]:
+                ut["paket"].setdefault(s, {})[b] = o
     for t in ("vagn", "skydd", "bas"):
         ut[t] = {n: lista(p["u"], val.get(t, {}).get(n, [])) for n, p in PROD.get(t, {}).items() if ny_prod(t, n)}
     for r in PAR.values():
@@ -1595,7 +1603,7 @@ ONSKELISTA_HTML = r"""<style>
 #ol .srad .pris{color:var(--ink);font-weight:700;font-size:17px}
 .tot{background:#d3e5ef;border-radius:14px;padding:22px 24px;margin:14px 0 0;color:#11262a}.tot .summa{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px}.tot .summa span{font-size:18px;font-weight:600}.tot .summa b{font:700 38px/1.1 Familjen Grotesk,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .tot p{margin:10px 0 0;font-size:16.5px}.tot ul{list-style:none;margin:12px 0 0;padding:0}.tot li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid rgba(17,38,42,.16);font-size:16.5px}.tot .liten{font-size:14.5px;color:#3a5257}
-.tot .kopalla{width:100%;margin:16px 0 0;justify-content:center;min-height:54px;font-size:18px}.kassa{background:#fff;border-radius:12px;padding:18px 20px;margin:16px 0 0}.kassa h2{margin:0!important;font-size:22px!important}.kassa h3{font-size:16.5px;margin:18px 0 0}.kassa>p{margin:6px 0 14px!important}.kassa>.btn{width:100%;justify-content:center;margin:0;box-sizing:border-box;text-align:center}.kassa .koplista{margin-top:4px}.koplista li.ok span{color:#1b6b45;font-weight:600}.koplista a{color:inherit;text-underline-offset:3px}
+.tot .kopalla{width:100%;margin:16px 0 0;justify-content:center;min-height:54px;font-size:18px}.kassa{background:#fff;border-radius:12px;padding:18px 20px;margin:16px 0 0}.kassa h2{margin:0!important;font-size:22px!important}.kassa h3{font-size:16.5px;margin:18px 0 0}.kassa>p{margin:6px 0 14px!important}.kassa>.btn{width:100%;justify-content:center;margin:0;box-sizing:border-box;text-align:center}.kassa .koplista{margin-top:4px}.koplista li.ok span{color:#1b6b45;font-weight:600}.tot li span:last-child{white-space:nowrap}.koplista a{color:inherit;text-underline-offset:3px}
 .tot .valsatt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}.tot .valsatt button{font:600 16px/1.3 'DM Sans',sans-serif;text-align:left;padding:11px 14px;min-height:48px;border:1px solid rgba(17,38,42,.3);border-radius:10px;background:transparent;color:inherit;cursor:pointer}.tot .valsatt button small{display:block;font-weight:400;font-size:14.5px}.tot .valsatt button[aria-pressed=true]{background:#0f3b37;border-color:#0f3b37;color:#fff}
 @media(max-width:560px){#ol .knappar .btn{flex:1 1 100%;justify-content:center}}
 </style>
@@ -1684,28 +1692,34 @@ const basBehovs=t=>t&&t.st==='ja'&&saker(t)&&!inbyggd(t.bas)&&!balte(t.bas);
 function varor(v,s){const r=v&&s?match(v,s):null,t=s&&bil()&&BB[s]?bilStat(s):null,ut=[];
  if(v)ut.push({k:'vagn',n:v,o:erbj('vagn',v)});if(s)ut.push({k:'skydd',n:s,o:erbj('skydd',s)});
  if(r&&adNy(r)&&!ingenAdapter(r)&&!medfoljer(r))ut.push({k:'adapter',n:'Adaptern',o:adErbj(r,s)});
- if(basBehovs(t)&&!paketBas(s))ut.push({k:'bas',n:basKort(t.bas),o:erbj('bas',t.bas)});
+ if(basBehovs(t)&&!paketBas(s))ut.push({k:'bas',n:basKort(t.bas),o:erbj('bas',t.bas),pk:((E&&E.paket&&E.paket[s])||{})[t.bas]||[]});
  return ut}
 // Provar alla kombinationer. Färre butiker: minst antal butiker, sedan lägst pris. Lägsta pris: tvärtom.
-function valj(V,billig){
+// Finns babyskydd och bas som paket räknas det också med, och det bästa av de två sätten väljs.
+function valj(V,billig){const a=valj1(V,billig),bas=V.find(x=>x.k==='bas');if(!bas||!bas.pk||!bas.pk.length)return a;
+ const b=valj1(V.filter(x=>x!==bas).map(x=>x.k==='skydd'?{...x,o:bas.pk}:x),billig),f=(x,n)=>[n-x.antal,...x.p],A=f(a,V.length),B=f(b,V.length-1);
+ if(B.map((x,i)=>x-A[i]).find(Boolean)>0)return a;
+ return{...b,paket:basKort(bas.n),spar:A[0]===0&&!a.utan.length&&!b.utan.length?a.sum-b.sum:0}}
+function valj1(V,billig){
  const K=V.map(x=>({...x,o:x.o.filter(o=>o[2])})).filter(x=>x.o.length);let bast=null;
  (function prova(i,val){if(i<K.length){K[i].o.forEach(o=>prova(i+1,[...val,o]));return}
   const b=new Set(val.map(o=>host(o[0]))).size,u=val.filter(o=>o[1]==null).length,sum=val.reduce((a,o)=>a+(o[1]||0),0),p=billig?[u,sum,b]:[b,u,sum];
   if(!bast||p.map((x,j)=>x-bast.p[j]).find(Boolean)<0)bast={p,val,sum,b}})(0,[]);
+ bast??={p:[0,0,0],val:[],sum:0,b:0};
  const per={},med={};K.forEach((x,i)=>{const o=bast.val[i];med[x.k]=o;const h=butik(o[0]);(per[h]??={s:0,n:0,u:0});per[h].n++;o[1]==null?per[h].u++:per[h].s+=o[1]});
- return{med,sum:bast.sum,butiker:per,b:K.length?bast.b:0,antal:K.length,utan:[...K.filter((x,i)=>bast.val[i][1]==null).map(x=>x.n+' (pris visas i butiken)'),...V.filter(x=>!x.o.some(o=>o[2])).map(x=>x.n+(x.o.length?' (slut i lager)':' (säljs inte ny)'))]}}
+ return{V,p:bast.p,med,sum:bast.sum,butiker:per,b:K.length?bast.b:0,antal:K.length,utan:[...K.filter((x,i)=>bast.val[i][1]==null).map(x=>x.n+' (pris visas i butiken)'),...V.filter(x=>!x.o.some(o=>o[2])).map(x=>x.n+(x.o.length?' (slut i lager)':' (inte hittad ny)'))]}}
 function kopKnapp(k,V,val){const x=V.find(y=>y.k===k),o=val.med[k];
  if(o)return{pris:o[1]!=null?`<span class="pris">${kr(o[1])}</span>`:'',akt:`<a class="btn" href="${esc(o[0])}" target="_blank" rel="sponsored noopener">Köp hos ${esc(butik(o[0]))} ↗</a>`};
  if(x&&x.o.length)return{pris:`<span>Slut i lager hos ${esc(butik(x.o[0][0]))} just nu</span>`,akt:`<a class="btn ghost" href="${esc(x.o[0][0])}" target="_blank" rel="sponsored noopener">Se hos ${esc(butik(x.o[0][0]))} ↗</a>`};
  return null}
 const kopRadHtml=(typ,namn,meta,k)=>`<div class="srad"><div><small>${typ}</small><b>${namn}</b>${k.pris}${meta?`<span>${meta}</span>`:''}</div>${k.akt}</div>`;
 function kopRad(t,n,typ,meta,V,val){const k=kopKnapp(t,V,val);
- const m=[meta,k?`<a href="${begU(t,n)}">Eller köp begagnad</a>`:'Säljs inte ny'].filter(Boolean).join('. ');
+ const m=[meta,t==='skydd'&&val.paket?`Paket med ${esc(val.paket)}`:'',k?`<a href="${begU(t,n)}">Eller köp begagnad</a>`:'Säljs inte ny'].filter(Boolean).join('. ');
  return k?kopRadHtml(typ,esc(n),m,k):rad(typ,esc(n),m,`<a class="btn ghost" href="${begU(t,n)}">Se begagnade</a>`)}
 // Köp alla: leder köparen genom listan butik för butik. Varje klick öppnar nästa vara, köpet görs i butikens egen kassa.
 let kassa=false;const oppnade=new Set();
-const VARA={vagn:'barnvagnen',skydd:'babyskyddet',adapter:'adaptern',bas:'basen'};
-const ordna=x=>Object.keys(x.butiker).sort((a,b)=>x.butiker[b].n-x.butiker[a].n||x.butiker[b].s-x.butiker[a].s).map(h=>[h,Object.entries(x.med).filter(([,o])=>butik(o[0])===h)]);
+const VARA={vagn:'barnvagnen',skydd:'babyskyddet',adapter:'adaptern',bas:'basen',paket:'babyskyddet med bas'};
+const ordna=x=>Object.keys(x.butiker).sort((a,b)=>x.butiker[b].n-x.butiker[a].n||x.butiker[b].s-x.butiker[a].s).map(h=>[h,Object.entries(x.med).filter(([,o])=>butik(o[0])===h).map(([k,o])=>[k==='skydd'&&x.paket?'paket':k,o])]);
 function kassan(x){if(x.antal<2)return'';
  if(!kassa)return `<button type="button" class="btn kopalla" data-kassa="1">Köp alla ${x.antal} saker</button>`;
  const G=ordna(x),alla=G.flatMap(([h,l])=>l.map(([k,o])=>({h,k,o}))),nasta=alla.find(y=>!oppnade.has(y.o[0])),i=alla.indexOf(nasta);
@@ -1719,8 +1733,9 @@ function totalt(V){
  const a=valj(V,false),b=valj(V,true);if(!a.antal||(!a.sum&&!b.sum))return'';
  const x=billigast?b:a,B=Object.entries(x.butiker).sort((p,q)=>q[1].s-p[1].s),n=x.antal-x.utan.filter(u=>/pris visas/.test(u)).length;
  const olika=b.sum<a.sum&&b.b>a.b;
- return `<section class="tot" aria-label="Totalt pris"><div class="summa"><span>Totalt${n<V.length?` för ${n} av ${V.length} saker`:n>1?` för ${n} saker`:''}</span><b>${kr(x.sum)}</b></div>`
+ return `<section class="tot" aria-label="Totalt pris"><div class="summa"><span>Totalt${n<x.V.length?` för ${n} av ${x.V.length} saker`:n>1?` för ${n} saker`:''}</span><b>${kr(x.sum)}</b></div>`
  +(B.length===1?(x.antal>1?`<p>Allt köps hos ${esc(B[0][0])}.</p>`:''):`<ul>${B.map(([h,o])=>`<li><span>${esc(h)}, ${o.n} ${o.n===1?'sak':'saker'}</span><span>${o.s?kr(o.s):'Pris i butiken'}</span></li>`).join('')}</ul>`)
+ +(x.spar>0?`<p>Babyskydd och bas köps som paket. Det är ${kr(x.spar)} billigare än var för sig.</p>`:'')
  +(x.utan.length?`<p>Inte med i summan: ${esc(x.utan.join(', '))}.</p>`:'')
  +(olika?`<div class="valsatt" role="group" aria-label="Hur vill ni köpa?"><button type="button" data-kop="f" aria-pressed="${!billigast}">Färre butiker<small>${kr(a.sum)}, ${a.b} ${a.b===1?'butik':'butiker'}</small></button><button type="button" data-kop="b" aria-pressed="${billigast}">Lägsta pris<small>${kr(b.sum)}, ${b.b} butiker</small></button></div>`:'')
  +kassan(x)+`<p class="liten">${E&&E.d?`Priserna lästes hos butikerna ${new Date(E.d).toLocaleDateString('sv-SE',{day:'numeric',month:'long'})}. `:''}Priset gäller färgen vi länkar till och kan ha ändrats. Frakt kan tillkomma.</p></section>`}
@@ -1730,6 +1745,7 @@ function basRad(V,val){
  if(inbyggd(t.bas))return rad('Bas','Behövs inte','Babyskyddet har egna Isofix-fästen',saker(t)&&!t.villkor?BOCK:'');
  if(balte(t.bas))return rad('Bas','Behövs inte','Babyskyddet fästs med bilens bälte',saker(t)&&!t.villkor?BOCK:'');
  if(medBas(L.s,t.bas))return rad('Bas','Följer med babyskyddet',esc(basKort(t.bas)),saker(t)&&!t.villkor?BOCK:'');
+ if(val.paket)return rad('Bas',esc(basKort(t.bas)),['Ingår i paketet med babyskyddet',t.villkor?'Läs villkoret för bilen här nedanför först':''].filter(Boolean).join('. '),t.villkor?'':BOCK);
  const p=nyProd('bas',t.bas),x=t.villkor?'Läs villkoret för bilen här nedanför först':t.utanBas?'Babyskyddet får också fästas med bilens bälte, utan bas':'';
  if(!saker(t))return rad('Bas',esc(basKort(t.bas)),'Kontrollera bilen här nedanför innan ni köper basen');
  const k=kopKnapp('bas',V,val),m=[paketBas(L.s)?`Babyskyddet säljs med ${esc(paketBas(L.s))}`:p?'':'Vi har inte hittat den ny i en svensk butik',x].filter(Boolean).join('. ');
@@ -1738,16 +1754,16 @@ function basRad(V,val){
 function lista(){
  const h=[],r=L.v&&L.s?match(L.v,L.s):null,VA=varor(L.v,L.s),val=valj(VA,billigast);
  if(L.v)h.push(kopRad('vagn',L.v,'Barnvagn','',VA,val));
- if(L.s)h.push(kopRad('skydd',L.s,'Babyskydd',L.v?(r?'Passar vagnen':'<b style="font:inherit;font-weight:700">Inte bekräftat på vagnen.</b> Fråga vagnens tillverkare innan ni köper'):'',VA,val));
+ if(L.s)h.push(kopRad('skydd',L.s,'Babyskydd',L.v?(r?'Passar vagnen':'<strong>Inte bekräftat på vagnen.</strong> Fråga vagnens tillverkare innan ni köper'):'',VA,val));
  if(r)h.push(ingenAdapter(r)?rad('Adapter','Behövs inte','',BOCK):medfoljer(r)?rad('Adapter',/Swandoo/.test(r.a)?'Följer med babyskyddet':'Följer med vagnen','',BOCK):kopKnapp('adapter',VA,val)?kopRadHtml('Adapter',esc(r.a),'',kopKnapp('adapter',VA,val)):rad('Adapter',esc(r.a),'Finns bara begagnad',`<a class="btn ghost" href="${begU('adapter',L.v)}">Sök begagnad</a>`));
  const bs=basRad(VA,val);if(bs)h.push(bs);
  if(bil()){const u=`../bil/${slug(L.m)}/${L.c}/`,t=L.s?bilStat(L.s):null,sida=x=>`<a href="${u}">${x}</a>`;let txt,ok=false;
   if(!L.s)txt=sida('Se vad som passar i bilen');
   else if(!BB[L.s])txt=UTAN_LISTA[L.s]?esc(UTAN_LISTA[L.s]):`Vi har inte ${esc(gen(listMarke(L.s)))} billista. Kolla bilens instruktionsbok`;
   else if(t.st==='ja'){ok=saker(t)&&!t.villkor;
-   txt=(L.y&&!t.utanAr?`Godkänt för årsmodell ${L.y}${t.kaross?' ('+esc(t.kaross)+')':''}${t.galler?', men bara '+esc(t.galler):''}`:t.ar?`Godkänt för årsmodell ${t.ar}. Kolla att det gäller er bil`:'Godkänt, men listan anger ingen årsmodell')+`. ${t.plats?'Får sitta '+t.plats+', m':'M'}ed ${balte(t.bas)?'bilens bälte':inbyggd(t.bas)?'babyskyddets egna Isofix-fästen':esc(basKort(t.bas))}. ${t.villkor?`<b style="font:inherit;font-weight:700">Tillverkarens villkor:</b> ${esc(t.villkor)}. `:''}${sida('Se hela listan')}`}
+   txt=(L.y&&!t.utanAr?`Godkänt för årsmodell ${L.y}${t.kaross?' ('+esc(t.kaross)+')':''}${t.galler?', men bara '+esc(t.galler):''}`:t.ar?`Godkänt för årsmodell ${t.ar}. Kolla att det gäller er bil`:'Godkänt, men listan anger ingen årsmodell')+`. ${t.plats?'Får sitta '+t.plats+', m':'M'}ed ${balte(t.bas)?'bilens bälte':inbyggd(t.bas)?'babyskyddets egna Isofix-fästen':esc(basKort(t.bas))}. ${t.villkor?`<strong>Tillverkarens villkor:</strong> ${esc(t.villkor)}. `:''}${sida('Se hela listan')}`}
   else if(t.st==='varierar')txt=`Beror på vilken version av bilen ni har. ${sida('Kontrollera i listan')}`;
-  else if(t.st==='nej')txt=`<b style="font:inherit;font-weight:700">Inte godkänt${L.y?' för årsmodell '+L.y:''}</b> på ${esc(gen(listMarke(L.s)))} lista. ${sida('Se vad som är godkänt')}`;
+  else if(t.st==='nej')txt=`<strong>Inte godkänt${L.y?' för årsmodell '+L.y:''}</strong> på ${esc(gen(listMarke(L.s)))} lista. ${sida('Se vad som är godkänt')}`;
   else txt=`${L.y?'Årsmodell '+L.y:'Bilen'} hittar vi inte på ${esc(gen(listMarke(L.s)))} lista för babyskyddet. Kolla bilens instruktionsbok. ${sida('Se vad som är godkänt')}`;
   h.push(rad('Bil',esc(bilNamn()),txt,ok?BOCK:''))}
  L.e.filter(x=>x.trim()).forEach(x=>h.push(rad('Önskas',esc(x),'')));
@@ -1759,7 +1775,7 @@ function valda(n){
 }
 function skyddVal(){
  const ok=bilOk(),pass=S.filter(s=>match(L.v,s)),bada=ok?pass.filter(s=>ok.has(s)):pass,K=bada.length?bada:pass;
- const PK={},pak=s=>PK[s]??=(()=>{const V=varor(L.v,s);return{...valj(V,false),V}})(),helt=s=>{const p=pak(s);return p.b===1&&p.antal===p.V.length&&!p.utan.length},ord=s=>{const r=match(L.v,s);return [rec(s).length?1:0,ingenAdapter(r)||medfoljer(r)?0:adNy(r)?1:2,helt(s)?0:1]};
+ const PK={},pak=s=>PK[s]??=(()=>{const V=varor(L.v,s);return valj(V,false)})(),helt=s=>{const p=pak(s);return p.b===1&&p.antal===p.V.length&&!p.utan.length},ord=s=>{const r=match(L.v,s);return [rec(s).length?1:0,ingenAdapter(r)||medfoljer(r)?0:adNy(r)?1:2,helt(s)?0:1]};
  const ny=K.filter(s=>nyProd('skydd',s)).sort((a,b)=>{const x=ord(a),y=ord(b);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]||sv(a,b)}),ovr=K.filter(s=>!nyProd('skydd',s));
  const rr=s=>{const p=nyProd('skydd',s);return `<button type="button" class="valrad" data-s="${esc(s)}"><span><b>${esc(s)}</b>${p?`<small>${helt(s)?`Hela paketet ${kr(pak(s).sum)}, allt hos ${esc(Object.keys(pak(s).butiker)[0])}`:`Säljs hos ${esc(butik((pak(s).med.skydd||[p.u])[0]))}`}</small>`:''}<small>${adTxt(match(L.v,s))}</small>${rec(s).length?'<small class="rc">Återkallelse, läs mer i nästa steg</small>':''}</span><i>Välj</i></button>`};
  const vad=ok&&bada.length?'både vagnen och bilen':'vagnen';

@@ -1,5 +1,5 @@
 {
- "om": "Samma modell i fler färger och butiker. Används i startpaketet och när varan vi länkar till är slut. En sida här visas bara när butikens egen märkning säger att varan finns i lager och har ett pris (scripts/koppriser.py). marken = adaptern gäller bara de babyskyddsmärken som butiken räknar upp.",
+ "om": "Samma modell i fler färger och butiker. Används i startpaketet och när varan vi länkar till är slut. En sida här visas bara när butikens egen märkning säger att varan finns i lager och har ett pris (scripts/koppriser.py). marken = adaptern gäller bara de babyskyddsmärken som butiken räknar upp. paket = babyskydd och bas i samma köp. Bara paket där butiken skriver ut vilken bas som ingår, och bara när tillverkaren godkänner just den basen till babyskyddet.",
  "vagn": {
   "Cybex Gazelle S": [
    {
@@ -738,7 +738,7 @@
   ],
   "Joie i-Level Recline": [
    {
-    "u": "https://www.jollyroom.se/bilstolar/babyskydd/inkl-bas/joie-i-level-recline-babyskydd-inkl-i-base-encore-eclipse"
+    "u": "https://www.jollyroom.se/bilstolar/babyskydd/inkl-bas/joie-i-level-recline-babyskydd-eclipse"
    }
   ],
   "Maxi-Cosi Cabriofix i-Size": [
@@ -942,5 +942,89 @@
     ]
    }
   ]
+ },
+ "paket": {
+  "Cybex Cloud T": {
+   "Cybex Cloud T i-Size + Base T i-Size": [
+    {
+     "u": "https://www.jollyroom.se/bilstolar/babyskydd/inkl-bas/cybex-cloud-t-i-size-base-t-mirage-grey"
+    },
+    {
+     "u": "https://www.jollyroom.se/bilstolar/babyskydd/inkl-bas/cybex-cloud-t-i-size-plus-babyskydd-inkl-cybex-bas-t-sage-green"
+    },
+    {
+     "u": "https://www.jollyroom.se/bilstolar/babyskydd/inkl-bas/cybex-cloud-t-i-size-plus-bas-peach-pink"
+    },
+    {
+     "u": "https://www.jollyroom.se/bilstolar/babyskydd/inkl-bas/cybex-cloudt-isize-bast-rebluxdenimblue"
+    },
+    {
+     "u": "https://www.jollyroom.se/bilstolar/babyskydd/inkl-bas/cybexcloud-t-i-size-inkl-baset-offwhite"
+    }
+   ]
+  },
+  "Maxi-Cosi Pebble 360": {
+   "Maxi-Cosi Pebble 360 + FamilyFix 360": [
+    {
+     "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/maxi-cosi-pebble-360-babyskydd-inkl-familyfix-360-bas-essential-black"
+    },
+    {
+     "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/maxi-cosi-pebble-360-babyskydd-inkl-familyfix-360-bas-essential-graphite"
+    }
+   ]
+  },
+  "Maxi-Cosi Pebble Pro": {
+   "Maxi-Cosi Pebble Pro i-Size + Familyfix 3": [
+    {
+     "u": "https://www.jollyroom.se/bilstolar/bilbarnstolar/maxi-cosi-pebble-pro-i-size-babyskydd-inkl-family-fix-3-bas-essential-black"
+    }
+   ]
+  },
+  "Maxi-Cosi Cabriofix i-Size": {
+   "Maxi-Cosi CabrioFix I-Size + CabrioFix I-Size Base": [
+    {
+     "u": "https://www.jollyroom.se/bilstolar/babyskydd/babyskydd/maxi-cosi-cabriofix-i-size-babyskydd-inkl-cabriofix-i-size-bas-essential-black"
+    }
+   ]
+  },
+  "BeSafe iZi Go Modular X2": {
+   "BeSafe iZi Modular i-Size base": [
+    {
+     "u": "https://www.jollyroom.se/bilstolar/babyskydd/inkl-bas/besafe-izi-gomodular-x2-bas-freshblackca"
+    }
+   ]
+  },
+  "Joie i-Snug2": {
+   "Joie i-Base Encore": [
+    {
+     "u": "https://www.jollyroom.se/bilstolar/babyskydd/inkl-bas/joie-i-snug-2-babyskydd-inkl-joie-i-base-encore-bas-quartz"
+    }
+   ]
+  },
+  "Nuna Arra Flex": {
+   "Nuna ARRA flex + Base next eller Base curv": [
+    {
+     "u": "https://www.jollyroom.se/bilstolar/babyskydd/inkl-bas/nuna-arra-flex-inkl-bas-chateau"
+    },
+    {
+     "u": "https://www.jollyroom.se/bilstolar/babyskydd/inkl-bas/nuna-arra-flex-inkl-curv-bas-biscotti"
+    },
+    {
+     "u": "https://www.jollyroom.se/bilstolar/babyskydd/inkl-bas/nuna-arra-flex-inkl-curv-bas-cedar"
+    },
+    {
+     "u": "https://www.jollyroom.se/bilstolar/babyskydd/inkl-bas/nuna-arra-flex-inkl-curv-bas-chateau"
+    },
+    {
+     "u": "https://www.jollyroom.se/bilstolar/babyskydd/inkl-bas/nuna-arra-flex-inkl-curv-bas-chestnut"
+    },
+    {
+     "u": "https://www.jollyroom.se/bilstolar/babyskydd/inkl-bas/nuna-arra-flex-inkl-curv-bas-pistachio"
+    },
+    {
+     "u": "https://www.jollyroom.se/bilstolar/babyskydd/inkl-bas/nuna-arra-flex-inkl-curv-bas-thunder"
+    }
+   ]
+  }
  }
 }

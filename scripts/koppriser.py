@@ -110,6 +110,7 @@ def adresser() -> list[str]:
             ut.append(u)
     val = json.loads((ROOT / "data" / "butiksval.json").read_text(encoding="utf-8"))
     ut += [x["u"] for t in ("vagn", "skydd", "bas", "adapter") for lst in val.get(t, {}).values() for x in lst]
+    ut += [x["u"] for d in val.get("paket", {}).values() for lst in d.values() for x in lst]
     return [u for u in dict.fromkeys(ut) if not EJ_KOP.search(u)]
 
 
