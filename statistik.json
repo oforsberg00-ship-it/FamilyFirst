@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-28T08:09:47+00:00",
- "aktiva_totalt": 1356,
- "avslutade_totalt": 1183,
+ "uppdaterad": "2026-12-28T09:52:16+00:00",
+ "aktiva_totalt": 1362,
+ "avslutade_totalt": 1187,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -221,11 +221,11 @@
   },
   "kategori:adaptrar": {
    "aktiva_nu": 41,
-   "median_pris_aktiva": 203,
+   "median_pris_aktiva": 205,
    "antal_priser_aktiva": 41,
-   "avslutade": 64,
+   "avslutade": 65,
    "salda": 34,
-   "andel_salda": 0.53,
+   "andel_salda": 0.52,
    "median_slutpris": 397,
    "slutpriser_som_ar_minstvarden": 13,
    "median_utropspris": 305,
@@ -235,12 +235,12 @@
    "aktiva_nu": 231,
    "median_pris_aktiva": 500,
    "antal_priser_aktiva": 231,
-   "avslutade": 198,
+   "avslutade": 199,
    "salda": 54,
    "andel_salda": 0.27,
    "median_slutpris": 900,
    "slutpriser_som_ar_minstvarden": 3,
-   "median_utropspris": 624,
+   "median_utropspris": 648,
    "median_dagar_till_salj": 4.1
   },
   "kategori:ovrigt": {
@@ -256,10 +256,10 @@
    "median_dagar_till_salj": 4.8
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 635,
+   "aktiva_nu": 639,
    "median_pris_aktiva": 170,
-   "antal_priser_aktiva": 635,
-   "avslutade": 499,
+   "antal_priser_aktiva": 639,
+   "avslutade": 501,
    "salda": 138,
    "andel_salda": 0.28,
    "median_slutpris": 250,
@@ -268,9 +268,9 @@
    "median_dagar_till_salj": 3.8
   },
   "kategori:vagnar": {
-   "aktiva_nu": 443,
+   "aktiva_nu": 445,
    "median_pris_aktiva": 400,
-   "antal_priser_aktiva": 443,
+   "antal_priser_aktiva": 445,
    "avslutade": 418,
    "salda": 123,
    "andel_salda": 0.29,
@@ -650,6 +650,18 @@
    "slutpriser_som_ar_minstvarden": 0,
    "median_utropspris": 1070,
    "median_dagar_till_salj": 2.7
+  },
+  "tillbehor_vagn:Emmaljunga Double SENTO": {
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 990,
+   "antal_priser_aktiva": 1,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
+   "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Emmaljunga NXT 3.0 / Sento": {
    "aktiva_nu": 4,
