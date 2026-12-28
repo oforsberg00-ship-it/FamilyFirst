@@ -150,3 +150,5 @@ main>.w>h2,.faq h3{margin-top:36px}main>.w>.btn{margin-bottom:8px}
 .tabwrap .ftab tr:first-child th{background:var(--alt);font-weight:600;white-space:nowrap}.atab td:first-child{min-width:190px;width:32%}
 main .faq h2,main .faq h3{font-size:21px;line-height:1.25;letter-spacing:-.01em}
 @media(max-width:620px){.tabwrap .ftab td,.tabwrap .ftab th{padding:11px 12px;min-width:92px}.tabwrap .ftab td:first-child{min-width:128px}}
+.las{padding-bottom:0}.markrad{padding-bottom:clamp(56px,8vw,110px)}.mrad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(20px,4vw,56px);margin-top:24px}.mrad h3{font-size:20px;margin:0 0 6px;letter-spacing:-.01em}.mrad a{display:flex;align-items:center;min-height:42px;text-decoration:none;font-size:17px}.mrad a:hover{text-decoration:underline}
+@media(max-width:760px){.mrad{grid-template-columns:1fr 1fr}}
