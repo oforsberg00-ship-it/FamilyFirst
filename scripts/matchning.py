@@ -116,6 +116,8 @@ VAGNAR = [
     ("Hauck Duett 2 / Duett 4", r"hauck", r"\bduett\s?[24]\b", None),
     ("Hauck Vision X / Saturn R / Apollo", r"hauck", r"vision\s?x|saturn\s?r|\bapollo\b", None),
     ("Hauck Atlantic Twin", r"hauck", r"atlantic\s?twin", None),
+    ("Crescent Prestige 2", r"crescent", r"prestige\s?2\b", None),
+    ("Bumprider Connect Mini", r"bump\s?rider", r"connect\s?mini", None),
     ("Easywalker Harvey / Jimmey", r"easy\s?walker", r"harvey|jimmey", None),
 ]
 _VAGNAR = [(n, re.compile(m, re.I), re.compile(p, re.I), re.compile(x, re.I) if x else None) for n, m, p, x in VAGNAR]

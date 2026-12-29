@@ -14,6 +14,8 @@
   function byt(e) {
     var a = e.target.closest && e.target.closest("a[href^='http']");
     if (!a || a.dataset.partner) return;
+    // Bara länkar som är märkta Reklam på sidan. Källänkar till samma tillverkare lämnas orörda.
+    if (getComputedStyle(a, "::after").content.indexOf("Reklam") < 0) return;
     var m = mall(a.href);
     if (!m) return;
     a.dataset.partner = "1";

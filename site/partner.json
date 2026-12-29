@@ -8,6 +8,9 @@
   "jollyroom.se": {"natverk": "Adtraction", "mall": ""},
   "babyshop.com": {"natverk": "Awin", "mall": ""},
   "babyv.se": {"natverk": "", "mall": ""},
-  "maxi-cosi.se": {"natverk": "", "mall": ""}
+  "maxi-cosi.se": {"natverk": "", "mall": ""},
+  "crescentbarnvagnar.se": {"natverk": "Addrevenue", "mall": "https://addrevenue.io/t?a=986149&c=3473885&u={url}"},
+  "bumprider.com": {"natverk": "Addrevenue", "mall": "https://addrevenue.io/t?a=986151&c=3473885&u={url}"},
+  "babyonline.se": {"natverk": "Addrevenue", "mall": "https://addrevenue.io/t?a=987081&c=3473885&u={url}"}
  }
 }

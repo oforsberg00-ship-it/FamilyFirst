@@ -116,7 +116,7 @@ STATUS = {
 }
 BUTIKER = {"bonti.se": "Bonti", "jollyroom": "Jollyroom", "babyshop": "Babyshop", "babyv": "BabyV", "maxi-cosi": "Maxi-Cosi", "bugaboo": "Bugaboo", "cybex": "Cybex", "thule": "Thule", "stokke": "Stokke", "emmaljunga": "Emmaljunga",
            "silvercross": "Silver Cross", "joiebaby": "Joie",
-           "uppababy": "UPPAbaby", "britax": "Britax Römer", "nunababy": "Nuna", "naturalbabyshower": "Natural Baby Shower", "mypram": "MyPram", "kindermaxx": "Kindermaxx", "samueljohnston": "Samuel Johnston", "myfavouritethingsshop": "My Favourite Things", "joolz": "Joolz", "elodiedetails": "Elodie", "hauck": "Hauck", "easywalker": "Easywalker", "kinderkraft": "Kinderkraft"}
+           "uppababy": "UPPAbaby", "britax": "Britax Römer", "nunababy": "Nuna", "naturalbabyshower": "Natural Baby Shower", "mypram": "MyPram", "kindermaxx": "Kindermaxx", "samueljohnston": "Samuel Johnston", "myfavouritethingsshop": "My Favourite Things", "joolz": "Joolz", "elodiedetails": "Elodie", "hauck": "Hauck", "easywalker": "Easywalker", "kinderkraft": "Kinderkraft", "crescentbarnvagnar": "Crescent", "bumprider": "Bumprider"}
 
 
 def s_rad(etikett: str, namn: str, meta: str, akt: str) -> str:
@@ -461,11 +461,11 @@ details.fler .pgrid{margin-top:12px}
 .sekt[hidden]{display:none}
 @media(max-width:560px){.vrad{padding:15px 16px;gap:12px}.vrad>a.ny,.vrad>a.beg{padding:8px 14px;white-space:normal;max-width:45%;text-align:center}.valda li>*{padding:10px 8px 12px}.valda b{font-size:14px}.valda small,.valda em{font-size:13px}.valrad{padding:15px 16px}.valrad i{padding:10px 14px}}
 """
-REKLAM_CSS = ('a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.se/"]::after,a[href*="lekmer.se/"]::after,a.btn[href*="axkid."]::after,a.ny[href*="axkid."]::after,a.btn[href*="emmaljunga.com/"]::after,a.ny[href*="emmaljunga.com/"]::after'
+REKLAM_CSS = ('a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.se/"]::after,a[href*="lekmer.se/"]::after,a.btn[href*="axkid."]::after,a.ny[href*="axkid."]::after,a.btn[href*="emmaljunga.com/"]::after,a.btn[href*="crescentbarnvagnar.se/"]::after,a.ny[href*="crescentbarnvagnar.se/"]::after,a.btn[href*="bumprider.com/"]::after,a.ny[href*="bumprider.com/"]::after,a.btn[href*="babyonline.se/"]::after,a.ny[href*="babyonline.se/"]::after,a.ny[href*="emmaljunga.com/"]::after'
               '{content:"Reklam";font-size:11px;line-height:1;font-weight:700;margin-left:8px;padding:3px 6px;border-radius:6px;border:1px solid currentColor;white-space:nowrap}'
               '.reklamrad{font-size:13px;color:#4b5d59;margin:0 0 12px}')
 LUGN_CSS = LISTA_CSS + ('.fotnav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}.fotnav a{padding:8px 0}'
-                        'a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.se/"]::after,a[href*="lekmer.se/"]::after,a.btn[href*="axkid."]::after,a.ny[href*="axkid."]::after,a.btn[href*="emmaljunga.com/"]::after,a.ny[href*="emmaljunga.com/"]::after{border:0!important;padding:0!important;font-weight:600!important;font-size:12px!important}'
+                        'a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.se/"]::after,a[href*="lekmer.se/"]::after,a.btn[href*="axkid."]::after,a.ny[href*="axkid."]::after,a.btn[href*="emmaljunga.com/"]::after,a.btn[href*="crescentbarnvagnar.se/"]::after,a.ny[href*="crescentbarnvagnar.se/"]::after,a.btn[href*="bumprider.com/"]::after,a.ny[href*="bumprider.com/"]::after,a.btn[href*="babyonline.se/"]::after,a.ny[href*="babyonline.se/"]::after,a.ny[href*="emmaljunga.com/"]::after{border:0!important;padding:0!important;font-weight:600!important;font-size:12px!important}'
             'details.allabil{margin-top:18px}details.allabil>summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px}'
             '.filt{width:100%;max-width:520px;box-sizing:border-box;min-height:52px;border:1.5px solid #cfd8d5;border-radius:14px;padding:0 16px;font:inherit;background:transparent;color:inherit;margin:4px 0 16px}'
             '.svarhuvud{text-align:center;max-width:640px;margin:0 auto;padding:6px 0 28px}.svarhuvud h1{font-size:clamp(22px,4vw,28px);margin:0 0 22px;color:light-dark(#4d5e5b,#a9bbb7);font-weight:700}'
@@ -479,7 +479,7 @@ LUGN_CSS = LISTA_CSS + ('.fotnav{display:flex;flex-wrap:wrap;gap:4px 18px;margin
             '@media(max-width:560px){.slista{padding:2px 18px}.srad{flex-wrap:wrap}.srad>div{flex:1 1 180px}.srad>.btn{width:100%;box-sizing:border-box}}'
             '.tankpa{border-left:3px solid #cfd8d5;padding:2px 0 2px 14px;margin:14px 0}.tankpa p{margin:4px 0}')
 REKLAM_RAD = '<p class="reklamrad">Sidan innehåller reklam genom annonslänkar till butiker.</p>'
-HAR_REKLAM = re.compile(r'(jollyroom\.se/|babyshop\.com/|babyv\.se/|(class="(btn|ny)" href="https://emmaljunga\.com))')
+HAR_REKLAM = re.compile(r'(jollyroom\.se/|babyshop\.com/|babyv\.se/|(class="(btn|ny)" href="https://(emmaljunga\.com|crescentbarnvagnar\.se|bumprider\.com|babyonline\.se)))')
 
 
 def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, str]], ld: dict | None = None) -> None:
@@ -1633,7 +1633,7 @@ const bilarFor=mk=>(B&&B.b[mk])||[];
 const koda=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const avkoda=s=>{try{s=s.replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0))))}catch(e){return null}};
 const fran=()=>{const m=location.hash.match(/l=([A-Za-z0-9_-]+)/);return m?avkoda(m[1]):null};
-const BUTIK={'jollyroom.se':'Jollyroom','babyshop.com':'Babyshop','babyv.se':'BabyV','maxi-cosi.se':'Maxi-Cosi','bugaboo.com':'Bugaboo','easywalker.com':'Easywalker','hauck.de':'Hauck','emmaljunga.com':'Emmaljunga','thule.com':'Thule','joolz.com':'Joolz','stokke.com':'Stokke','cybex-online.com':'Cybex','bonti.se':'Bonti','britax-romer.se':'Britax Römer'};
+const BUTIK={'jollyroom.se':'Jollyroom','babyshop.com':'Babyshop','babyv.se':'BabyV','maxi-cosi.se':'Maxi-Cosi','bugaboo.com':'Bugaboo','easywalker.com':'Easywalker','hauck.de':'Hauck','emmaljunga.com':'Emmaljunga','crescentbarnvagnar.se':'Crescent','bumprider.com':'Bumprider','thule.com':'Thule','joolz.com':'Joolz','stokke.com':'Stokke','cybex-online.com':'Cybex','bonti.se':'Bonti','britax-romer.se':'Britax Römer'};
 const butik=u=>BUTIK[host(u)]||host(u);
 const RECALLS=/*RECALLS*/[];
 const rec=n=>RECALLS.filter(r=>r[0]&&n&&new RegExp(r[0]).test(n));
@@ -2256,7 +2256,7 @@ def bygg_kontakt() -> None:
 {sajtid}""", [("Kontakt", "")])
     sida("cookies/", f"Cookiepolicy – {NAMN}", f"{NAMN} sätter inga egna cookies. Här står vad som sparas i din webbläsare och vad som gäller när du klickar vidare till en butik.",
          f"""<h1>Cookiepolicy</h1>
-<p>Senast uppdaterad 23 december 2026.</p>
+<p>Senast uppdaterad 29 december 2026.</p>
 <p><b>{NAMN} sätter inga cookies.</b> Därför visar vi ingen ruta där du ska godkänna något.</p>
 <h2>Vad är en cookie?</h2>
 <p>En cookie, eller kaka, är en liten textfil som en webbplats sparar i din webbläsare. Den kan användas för att komma ihåg dig eller följa vad du gör.</p>
@@ -2265,7 +2265,7 @@ def bygg_kontakt() -> None:
 <h2>Besöksstatistik</h2>
 <p>Vi räknar besök med GoatCounter, som inte använder cookies.</p>
 <h2>När du klickar vidare till en butik</h2>
-<p>Butikerna har egna cookies och egna regler. Vissa länkar kan vara annonslänkar. Då kan klicket gå via ett annonsnätverk, till exempel Tradedoubler, Awin eller Adtraction. Nätverket och butiken kan då sätta en cookie för att se att köpet kom från oss. Det sker först när du klickar på länken. Du kan blockera eller ta bort cookies i webbläsarens inställningar.</p>
+<p>Butikerna har egna cookies och egna regler. Vissa länkar kan vara annonslänkar. Då kan klicket gå via ett annonsnätverk, till exempel Addrevenue. Nätverket och butiken kan då sätta en cookie för att se att köpet kom från oss. Det sker först när du klickar på länken. Du kan blockera eller ta bort cookies i webbläsarens inställningar.</p>
 <h2>Frågor</h2>
 <p>Mejla {mejl}. Läs också om <a href="{BASE}#integritet">integritet</a>.</p>""", [("Cookies", "")])
 
