@@ -172,3 +172,5 @@ main .faq h2,main .faq h3{font-size:21px;line-height:1.25;letter-spacing:-.01em}
 .bilval[hidden]{display:none!important}.bilval .btn{white-space:nowrap}.valfel{margin:10px 0 0;color:var(--accd);font-weight:600}.valfel:empty{display:none}
 .valjruta{background:var(--alt);border-radius:20px;padding:22px;margin:22px 0}
 @media(max-width:700px){.harval legend{float:none;width:100%;margin:0 0 8px}.harval{gap:6px;margin-bottom:14px}.harval label{flex:1 1 0}.harval span{justify-content:center;padding:0 6px;font-size:15px}.bilval{grid-template-columns:minmax(0,1fr)}.valjruta{padding:18px 16px}}
+.vrd[hidden]{display:none!important}#valjInget{min-height:88px}#valjInget .btn{white-space:nowrap}
+@media(max-width:700px){.harval:has(label:nth-of-type(4)){display:grid;grid-template-columns:1fr 1fr}.harval:has(label:nth-of-type(4)) legend{grid-column:1/-1}#valjInget{min-height:0}}

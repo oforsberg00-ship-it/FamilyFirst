@@ -779,8 +779,9 @@ def bygg_oversikt() -> None:
     body = f"""<h1>Vad passar ihop?</h1>
 <p class="ingress">Välj det ni redan har, så ser ni vad som passar till.</p>
 <div class="valjruta"><form id="valjare" data-bas="../" autocomplete="off">
-<fieldset class="harval"><legend>Vad har ni?</legend><label><input type="radio" name="har" value="vagn" checked><span>Barnvagnen</span></label><label><input type="radio" name="har" value="skydd"><span>Babyskyddet</span></label></fieldset>
+<fieldset class="harval"><legend>Vad har ni?</legend><label><input type="radio" name="har" value="vagn" checked><span>Barnvagnen</span></label><label><input type="radio" name="har" value="skydd"><span>Babyskyddet</span></label><label><input type="radio" name="har" value="inget"><span>Inget än</span></label></fieldset>
 <div class="bilval"><label>Märke<select name="marke"><option value="">Välj märke</option></select></label><label>Modell<select name="modell" disabled><option value="">Välj modell</option></select></label><button class="btn">Se babyskydd som passar</button></div>
+<div class="vrd" id="valjInget" hidden><p>Välj vagn, babyskydd och bil, så får ni en lista där allt passar ihop. Med pris.</p><a class="btn" href="../onskelista/">Bygg ert startpaket</a></div>
 <p class="valfel" role="status"></p>
 </form></div>
 <p>Har ni både vagn och babyskydd? <a href="../#bada">Kolla om de passar ihop</a></p>
