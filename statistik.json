@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-29T11:01:08+00:00",
- "aktiva_totalt": 1367,
- "avslutade_totalt": 1276,
+ "uppdaterad": "2026-12-29T13:03:46+00:00",
+ "aktiva_totalt": 1370,
+ "avslutade_totalt": 1282,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -244,9 +244,9 @@
    "median_dagar_till_salj": null
   },
   "kategori:adaptrar": {
-   "aktiva_nu": 40,
+   "aktiva_nu": 41,
    "median_pris_aktiva": 205,
-   "antal_priser_aktiva": 40,
+   "antal_priser_aktiva": 41,
    "avslutade": 70,
    "salda": 35,
    "andel_salda": 0.5,
@@ -280,11 +280,11 @@
    "median_dagar_till_salj": 4.8
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 652,
-   "median_pris_aktiva": 162,
-   "antal_priser_aktiva": 652,
-   "avslutade": 543,
-   "salda": 148,
+   "aktiva_nu": 650,
+   "median_pris_aktiva": 166,
+   "antal_priser_aktiva": 650,
+   "avslutade": 549,
+   "salda": 149,
    "andel_salda": 0.27,
    "median_slutpris": 250,
    "slutpriser_som_ar_minstvarden": 16,
@@ -292,9 +292,9 @@
    "median_dagar_till_salj": 3.9
   },
   "kategori:vagnar": {
-   "aktiva_nu": 435,
+   "aktiva_nu": 439,
    "median_pris_aktiva": 400,
-   "antal_priser_aktiva": 435,
+   "antal_priser_aktiva": 439,
    "avslutade": 445,
    "salda": 134,
    "andel_salda": 0.3,
@@ -964,7 +964,7 @@
    "median_dagar_till_salj": 3.4
   },
   "vagn:Bugaboo Donkey 3": {
-   "aktiva_nu": 2,
+   "aktiva_nu": 3,
    "median_pris_aktiva": null,
    "antal_priser_aktiva": 0,
    "avslutade": 6,
