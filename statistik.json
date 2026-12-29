@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-29T03:13:00+00:00",
- "aktiva_totalt": 1355,
- "avslutade_totalt": 1266,
+ "uppdaterad": "2026-12-29T07:31:41+00:00",
+ "aktiva_totalt": 1362,
+ "avslutade_totalt": 1269,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -183,6 +183,18 @@
    "median_utropspris": null,
    "median_dagar_till_salj": null
   },
+  "babyskydd:Joie i-Level Recline": {
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 1088,
+   "antal_priser_aktiva": 1,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
+   "median_dagar_till_salj": null
+  },
   "babyskydd:Maxi-Cosi Cabriofix": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 350,
@@ -220,9 +232,9 @@
    "median_dagar_till_salj": null
   },
   "kategori:adaptrar": {
-   "aktiva_nu": 38,
+   "aktiva_nu": 39,
    "median_pris_aktiva": 205,
-   "antal_priser_aktiva": 38,
+   "antal_priser_aktiva": 39,
    "avslutade": 69,
    "salda": 35,
    "andel_salda": 0.51,
@@ -232,9 +244,9 @@
    "median_dagar_till_salj": 4.0
   },
   "kategori:babyskydd": {
-   "aktiva_nu": 230,
-   "median_pris_aktiva": 497,
-   "antal_priser_aktiva": 230,
+   "aktiva_nu": 231,
+   "median_pris_aktiva": 499,
+   "antal_priser_aktiva": 231,
    "avslutade": 212,
    "salda": 58,
    "andel_salda": 0.27,
@@ -256,10 +268,10 @@
    "median_dagar_till_salj": 4.8
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 648,
-   "median_pris_aktiva": 166,
-   "antal_priser_aktiva": 648,
-   "avslutade": 536,
+   "aktiva_nu": 653,
+   "median_pris_aktiva": 165,
+   "antal_priser_aktiva": 653,
+   "avslutade": 539,
    "salda": 146,
    "andel_salda": 0.27,
    "median_slutpris": 250,
@@ -675,6 +687,18 @@
    "median_utropspris": 1245,
    "median_dagar_till_salj": null
   },
+  "tillbehor_vagn:Joolz Day+": {
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 435,
+   "antal_priser_aktiva": 1,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
+   "median_dagar_till_salj": null
+  },
   "tillbehor_vagn:Joolz Geo 3": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 203,
@@ -690,6 +714,18 @@
   "tillbehor_vagn:Nuna Demi Next": {
    "aktiva_nu": 1,
    "median_pris_aktiva": 4500,
+   "antal_priser_aktiva": 1,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
+   "median_dagar_till_salj": null
+  },
+  "tillbehor_vagn:Silver Cross Reef": {
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 187,
    "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
