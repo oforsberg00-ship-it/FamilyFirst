@@ -321,7 +321,7 @@ e = html.escape
 VAGNBILD = (ROOT / "scripts/vagnbild.svg").read_text(encoding="utf-8")
 FOT = """<footer class="sidfot"><div class="fotw">
 <div class="fotom"><a class="logo" href="{u}#hem">""" + LOGO + """Oobilo</a><p>Barnvagn, babyskydd och bil som passar ihop.</p></div>
-<nav aria-label="Kolla"><b>Kolla</b><a href="{u}#kolla">Vagn och babyskydd</a><a href="{u}bil/">Babyskydd i bilen</a><a href="{u}bilbarnstol/">Bilbarnstolar</a><a href="{u}passar/">Alla vagnar och babyskydd</a><a href="{u}marke/">Alla märken</a></nav>
+<nav aria-label="Kolla"><b>Kolla</b><a href="{u}passar/">Vagn och babyskydd</a><a href="{u}bil/">Babyskydd i bilen</a><a href="{u}bilbarnstol/">Bilbarnstolar</a><a href="{u}marke/">Alla märken</a></nav>
 <nav aria-label="Köpa"><b>Köpa</b><a href="{u}onskelista/">Bygg ett startpaket</a><a href="{u}#salj">Köp begagnat</a><a href="{u}#present">Köpa present</a><a href="{u}#sakerhet">Säkerhet och återkallelser</a><a href="{u}guide/">Guide</a></nav>
 <nav aria-label="Om Oobilo"><b>Om Oobilo</b><a href="{u}#om">Om oss</a><a href="{u}#integritet">Integritet</a><a href="{u}cookies/">Cookies</a></nav>
 <nav class="fotkon" aria-label="Kontakt"><b>Kontakt</b><a href="mailto:oscar@oobilo.com">oscar@oobilo.com</a><a href="mailto:filip@oobilo.com">filip@oobilo.com</a><a href="{u}kontakt/">Kontaktsidan</a></nav>
@@ -491,6 +491,7 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
         {"@type": "ListItem", "position": i, "name": t, "item": BASE + (h if h is not None else path)} for i, (t, h) in enumerate(crumbs, 1)]}
     url = BASE + path
     c = " › ".join(f'<a href="{up}{h}">{e(t)}</a>' if h is not None else e(t) for t, h in crumbs)
+    bak = up + next((h for _, h in reversed(crumbs[:-1]) if h is not None), "") or "./"
     doc = f"""<!DOCTYPE html>
 <html lang="sv">
 <head>
@@ -520,8 +521,9 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 {STATS}
 </head>
 <body>
-<header><div class="w"><a class="logo" href="{up}">{LOGO}{NAMN}</a><button type="button" class="menyknapp" aria-expanded="false" aria-controls="meny" onclick="var n=document.getElementById('meny'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Meny</button><nav id="meny"><a href="{up}#kolla">Vagn och babyskydd</a><a href="{up}bil/">I bilen</a><a href="{up}onskelista/">Startpaket</a><a href="{up}#salj">Begagnat</a><a href="{up}guide/">Guide</a></nav></div></header>
+<header><div class="w"><a class="logo" href="{up}">{LOGO}{NAMN}</a><button type="button" class="menyknapp" aria-expanded="false" aria-controls="meny" onclick="var n=document.getElementById('meny'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Meny</button><nav id="meny"><a href="{up}passar/">Vagn och babyskydd</a><a href="{up}bil/">I bilen</a><a href="{up}onskelista/">Startpaket</a><a href="{up}#salj">Begagnat</a><a href="{up}guide/">Guide</a></nav></div></header>
 <main><div class="w">
+<a class="tillbaka" href="{bak}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Tillbaka</a>
 <div class="crumbs">{c}</div>
 {REKLAM_RAD if path == "onskelista/" or HAR_REKLAM.search(body) else ""}
 {body}
@@ -529,6 +531,7 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 </div></main>
 {FOT.replace("{u}", up)}
 <script src="{up}partner.js" defer></script>
+<script>var steg=0;addEventListener("hashchange",function(){{steg++}});document.addEventListener("click",function(e){{var a=e.target.closest(".tillbaka");if(a&&history.length>1&&(steg>0||document.referrer.indexOf(location.origin+"/")===0)){{e.preventDefault();history.back()}}}})</script>
 </body>
 </html>
 """
@@ -679,7 +682,7 @@ def bygg_par(v: str, s: str, r: dict) -> None:
 {'' if utan else ORD_ADAPTER}
 </details>
 <p class="svarfot">Källa: <a href="{e(r['u'])}" target="_blank" rel="noopener">{'tillverkarens egen lista' if r['st'] == 'Tillverkare' else e(kt)}</a>. Följ alltid bruksanvisningen och viktgränserna.</p>
-<p class="svarfot"><a class="btn ghost" href="../../../#kolla">Kolla en annan kombination</a></p>"""
+<p class="svarfot"><a class="btn ghost" href="../../">Kolla en annan kombination</a></p>"""
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{
         "@type": "Question", "name": rubrik,
         "acceptedAnswer": {"@type": "Answer", "text": f"{svar}, {kort}."}}]}
@@ -694,15 +697,21 @@ def gruppera(namn: list[str]) -> "OrderedDict[str, list[str]]":
     return g
 
 
+def korta_listan(kort: list[str], ord_: str, n: int = 6) -> str:
+    """De första raderna syns direkt, resten bakom en knapp. Samma upplägg som på bilsidorna."""
+    return ('<div class="pgrid">' + "".join(kort[:n]) + "</div>"
+            + (f'<details class="fler"><summary>Visa alla {len(kort)} {ord_}</summary><div class="pgrid">' + "".join(kort[n:]) + "</div></details>" if len(kort) > n else ""))
+
+
 def bygg_vagn(v: str) -> None:
     skydd = [s for (vv, s) in PAR if vv == v]
     rader = [r for r in D if r["v"] == v]
     adaptrar = list(OrderedDict.fromkeys(r["a"] for r in rader))
     g = gruppera(skydd)
     vanlig = max(adaptrar, key=lambda a: sum(1 for x in skydd if PAR[(v, x)]["a"] == a)) if skydd else ""
-    lista = '<div class="pgrid">' + "".join(
-        produktkort("skydd", x, f"{slug(x)}/", "", "" if PAR[(v, x)]["a"] == vanlig else PAR[(v, x)]["a"])
-        for x in sorted(skydd, key=lambda x: kort_ordning("skydd", x))) + "</div>"
+    kort_ = [produktkort("skydd", x, f"{slug(x)}/", "", "" if PAR[(v, x)]["a"] == vanlig else PAR[(v, x)]["a"])
+             for x in sorted(skydd, key=lambda x: kort_ordning("skydd", x))]
+    lista = korta_listan(kort_, "babyskydd")
     extra = "".join(f'<div class="tankpa">{e(t)}</div>' for t in anm(v, ""))
     marken = [r["s"] for r in rader if r["s"].startswith("Modeller från")]
     if marken:
@@ -718,17 +727,17 @@ def bygg_vagn(v: str) -> None:
                   + "".join(a_rad(a, xs) for a, xs in sorted(per_a.items(), key=lambda q: -len(q[1]))) + "</table></div>") if skydd else ""
     rubrik = f"Vilka babyskydd passar {v}?"
     desc = f"Babyskydd som passar {v}: {len(skydd)} modeller enligt tillverkarna, bland annat " + ", ".join(skydd[:3]) + ". Se vilken adapter ni behöver och vad den kostar."
+    tillv = all(r["st"] == "Tillverkare" for r in rader)
     body = f"""<h1>{e(rubrik)}</h1>
-<p>{len(skydd)} babyskydd passar {e(v)} enligt våra källor. Gäller vagnmodellerna: {e(rader[0]['m'])}.</p>
-{produktkort("vagn", v, "", "", "Vagnmodeller: " + rader[0]['m'], True)}
-{aterkall_html(v)}{spec_html(v)}
-{extra}
-<h2>Välj ert babyskydd</h2>
-{lista}
+<p class="ingress">{'Godkända enligt tillverkarnas egna listor' if tillv else 'Enligt våra källor'}. Tryck på ett babyskydd för att se vilken adapter ni behöver.</p>
+{aterkall_html(v)}{extra}
+{f'<h2>{len(skydd)} babyskydd passar</h2>{lista}' if skydd else ''}
+<p class="small">Gäller vagnmodellerna: {e(rader[0]['m'])}. Saknas ert babyskydd har vi ingen källa som visar att det passar. Fråga tillverkaren innan ni köper.</p>
 {adaptertab}
-<p class="small">Saknas ert babyskydd? Då har vi ingen källa som visar att det passar. Kontrollera med tillverkaren innan ni köper.</p>
-<p><a href="../../marke/{slug(marke(v))}/barnvagn/">Alla {e(marke(v))}-barnvagnar</a></p>
-<a class="btn ghost" href="../../#kolla">Kolla i guiden</a>"""
+<h2>Om vagnen</h2>
+{produktkort("vagn", v, "", "", "", True)}
+{spec_html(v)}
+<p><a href="../../marke/{slug(marke(v))}/barnvagn/">Alla {e(marke(v))}-barnvagnar</a></p>"""
     ld = faq_ld([(rubrik, f"{len(skydd)} babyskydd passar, bland annat " + ", ".join(skydd[:8]) + ".", []),
                  (f"Vilken adapter behövs till {v}?", " ".join(f"{a}: {', '.join(xs[:6])}." for a, xs in list(per_a.items())[:4]), [])]) if skydd else None
     sida(f"passar/{slug(v)}/", f"{v}: babyskydd och adapter som passar – {NAMN}", desc, body,
@@ -738,22 +747,22 @@ def bygg_vagn(v: str) -> None:
 def bygg_skydd(s: str) -> None:
     vagnar = [v for (v, ss) in PAR if ss == s]
     g = gruppera(vagnar)
-    lista = '<div class="pgrid">' + "".join(
-        produktkort("vagn", v, f"../../passar/{slug(v)}/{slug(s)}/", "", PAR[(v, s)]["a"])
-        for v in sorted(vagnar, key=lambda v: kort_ordning("vagn", v))) + "</div>"
+    lista = korta_listan([produktkort("vagn", v, f"../../passar/{slug(v)}/{slug(s)}/", "", PAR[(v, s)]["a"])
+                          for v in sorted(vagnar, key=lambda v: kort_ordning("vagn", v))], "vagnar")
     extra = "".join(f'<div class="tankpa">{e(t)}</div>' for t in anm("", s) if not re.search("Otter|i-Snug|Mico", t))
     rubrik = f"Vilka barnvagnar passar {s}?"
     desc = f"Barnvagnar som passar {s}: {len(vagnar)} vagnar enligt tillverkarna, bland annat " + ", ".join(vagnar[:3]) + ". Se vilken adapter som behövs."
     body = f"""<h1>{e(rubrik)}</h1>
-<p>{e(s)} passar på {len(vagnar)} {'barnvagn' if len(vagnar) == 1 else 'barnvagnar'} i vår databas. Klicka på vagnen för att se vilken adapter ni behöver.</p>
-{produktkort("skydd", s, "", "", "", True)}
-{aterkall_html(s)}{spec_html(s)}
-{extra}
+<p class="ingress">Enligt våra källor. Tryck på en vagn för att se vilken adapter ni behöver.</p>
+{aterkall_html(s)}{extra}
+<h2>{len(vagnar)} {'vagn' if len(vagnar) == 1 else 'vagnar'} passar</h2>
 {lista}
+<p class="small">Saknas er vagn har vi ingen källa som visar att den passar. Fråga tillverkaren innan ni köper.</p>
+<h2>Om babyskyddet</h2>
+{produktkort("skydd", s, "", "", "", True)}
+{spec_html(s)}
 {SAKERHET_BEG}
-<p class="small">Saknas er vagn? Då har vi ingen källa som visar att den passar. Kontrollera med tillverkaren innan ni köper.</p>
-<p><a href="../../marke/{slug(marke(s))}/babyskydd/">Alla {e(marke(s))}-babyskydd</a></p>
-<a class="btn ghost" href="../../#kolla">Kolla i guiden</a>"""
+<p><a href="../../marke/{slug(marke(s))}/babyskydd/">Alla {e(marke(s))}-babyskydd</a></p>"""
     sida(f"babyskydd/{slug(s)}/", f"{s}: adapter och barnvagnar som passar – {NAMN}", desc, body,
          [("Start", ""), ("Alla vagnar", "passar/"), (s, None)],
          faq_ld([(rubrik, f"{len(vagnar)} {'vagn' if len(vagnar) == 1 else 'vagnar'} enligt våra källor, bland annat " + "; ".join(f"{v} ({PAR[(v, s)]['a']})" for v in vagnar[:6]) + ".", [])]))
@@ -767,10 +776,17 @@ def bygg_oversikt() -> None:
         for v in vs) + "</ul>" for m, vs in gv.items())
     sl = "".join(f'<h3>{e(m)}</h3><ul class="grid">' + "".join(
         f'<li><a href="../babyskydd/{slug(s)}/">{e(s)}</a></li>' for s in ss) + "</ul>" for m, ss in gs.items())
-    body = f"""<h1>Vilket babyskydd passar vilken barnvagn?</h1>
-<p>Här finns alla {len(VAGNAR)} barnvagnar och {len(SKYDD_MED_PAR)} babyskydd i vår databas, med {len(PAR)} kombinationer som passar. Välj er vagn eller ert babyskydd.</p>
-<h2>Barnvagnar</h2>{vl}
-<h2>Babyskydd</h2>{sl}"""
+    body = f"""<h1>Vad passar ihop?</h1>
+<p class="ingress">Välj det ni redan har, så ser ni vad som passar till.</p>
+<div class="valjruta"><form id="valjare" data-bas="../" autocomplete="off">
+<fieldset class="harval"><legend>Vad har ni?</legend><label><input type="radio" name="har" value="vagn" checked><span>Barnvagnen</span></label><label><input type="radio" name="har" value="skydd"><span>Babyskyddet</span></label></fieldset>
+<div class="bilval"><label>Märke<select name="marke"><option value="">Välj märke</option></select></label><label>Modell<select name="modell" disabled><option value="">Välj modell</option></select></label><button class="btn">Se babyskydd som passar</button></div>
+<p class="valfel" role="status"></p>
+</form></div>
+<p>Har ni både vagn och babyskydd? <a href="../#bada">Kolla om de passar ihop</a></p>
+<details class="allabil"><summary>Alla {len(VAGNAR)} barnvagnar</summary>{vl}</details>
+<details class="allabil"><summary>Alla {len(SKYDD_MED_PAR)} babyskydd</summary>{sl}</details>
+<script src="../valj.js"></script>"""
     sida("passar/", f"Vilket babyskydd passar vilken barnvagn? – {NAMN}",
          f"Se vilka babyskydd som passar {len(VAGNAR)} barnvagnar, vilken adapter som behövs och vad den kostar.",
          body, [("Start", ""), ("Alla vagnar", None)])
@@ -814,7 +830,7 @@ def bygg_guide() -> None:
 {faq_html(a['faq'])}
 <h2>Kolla om ert babyskydd passar vagnen</h2>
 <p>Välj vagn och babyskydd, så ser du vilken adapter ni behöver och var uppgiften kommer ifrån.</p>
-<a class="btn" href="../../#kolla">Kolla passform</a>
+<a class="btn" href="../../passar/">Kolla passform</a>
 <h2>Läs mer</h2>{mer}
 <p class="small">Uppdaterad {G.UPPDATERAD}. Allmän information som ersätter inte tillverkarens bruksanvisning eller råd från barnavårdscentralen.</p>"""
         ld = [{"@context": "https://schema.org", "@type": "Article", "headline": a["titel"], "description": a["desc"],
@@ -840,7 +856,7 @@ def bygg_guide() -> None:
 <h2>Vanliga frågor</h2>
 {faq_html(alla_faq)}
 <h2>Redo att kolla?</h2>
-<a class="btn" href="../#kolla">Kolla om det passar</a> <a class="btn ghost" href="../passar/">Se alla vagnar</a>
+<a class="btn" href="../passar/">Kolla om det passar</a>
 <p class="small">Uppdaterad {G.UPPDATERAD}. Allmän information som ersätter inte tillverkarens bruksanvisning.</p>"""
     sida("guide/", f"Guide: babyskydd, barnvagn och säkerhet – {NAMN}",
          "Svar på vanliga frågor om babyskydd och barnvagn: passform och adapter, köpa begagnat, bakåtvänt i bilen och i-Size. Med källor.",
@@ -1368,7 +1384,7 @@ f.addEventListener('click',function(e){var b=e.target.closest('button');if(b){v(
 {('<details class="sekt fall" id="baser"><summary><h2>Baser, platser och årsmodeller</h2></summary><p class="small">Tryck på en bas för att se platser och årsmodeller.</p>' + delar_html + '</details>') if delar else ''}
 <div class="tankpa">Hittar ni inte ert babyskydd här betyder det inte att det inte passar, bara att vi inte har tillverkarens lista för det. Kolla bilens instruktionsbok: står det att en plats är i-Size-godkänd fungerar en i-Size-bas där.</div>
 <h2>Ska babyskyddet sitta på en barnvagn också?</h2>
-<p>Kolla vilken adapter som behövs för er vagn. <a href="../../../#kolla">Kolla passform med vagnen</a></p>
+<p>Kolla vilken adapter som behövs för er vagn. <a href="../../../passar/">Kolla passform med vagnen</a></p>
 <p><a href="../">Alla {e(mk)}-modeller</a> · <a href="../../">Alla bilmärken</a></p>"""
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{
         "@type": "Question", "name": rubrik,
@@ -1604,7 +1620,7 @@ ONSKELISTA_HTML = r"""<style>
 #ol .srad .pris{color:var(--ink);font-weight:700;font-size:17px}
 .tot{background:#CFE6DC;border-radius:14px;padding:22px 24px;margin:14px 0 0;color:#0B2A27}.tot .summa{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px}.tot .summa span{font-size:18px;font-weight:600}.tot .summa b{font:700 38px/1.1 Familjen Grotesk,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .tot p{margin:10px 0 0;font-size:16.5px}.tot ul{list-style:none;margin:12px 0 0;padding:0}.tot li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid rgba(17,38,42,.16);font-size:16.5px}.tot .liten{font-size:14.5px;color:#3a5257}
-.tot .kopalla{width:100%;margin:16px 0 0;justify-content:center;min-height:54px;font-size:18px}.kassa{background:#fff;border-radius:12px;padding:18px 20px;margin:16px 0 0}.kassa h2{margin:0!important;font-size:22px!important}.kassa h3{font-size:16.5px;margin:18px 0 0}.kassa>p{margin:6px 0 14px!important}.kassa>.btn{width:100%;justify-content:center;margin:0;box-sizing:border-box;text-align:center}.kassa .koplista{margin-top:4px}.koplista li.ok span{color:#1b6b45;font-weight:600}.tot li span:last-child{white-space:nowrap}.koplista a{color:inherit;text-underline-offset:3px}
+.tot .kopalla{width:100%;margin:16px 0 0;justify-content:center;min-height:54px;font-size:18px}.kassa{background:#fff;border-radius:12px;padding:18px 20px;margin:16px 0 0}.kassa h2{margin:0!important;font-size:22px!important}.kassa h3{font-size:16.5px;margin:18px 0 0}.kassa>p{margin:6px 0 14px!important}.kassa>.btn{width:100%;justify-content:center;margin:0;box-sizing:border-box;text-align:center}.kassa .koplista{margin-top:4px}.koplista li.ok span{color:#1b6b45;font-weight:600}.tot li span:last-child{white-space:nowrap}.steg{list-style:none;margin:6px 0 10px;padding:0}.tot .steg li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 12px;padding:14px 0;align-items:center}.tot .steg li:first-child{border-top:0}.steg i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 16px/1 "DM Sans",sans-serif;border:1.5px solid #7C958E;box-sizing:border-box}.steg .nu i{background:#0E3B36;border-color:#0E3B36;color:#fff}.steg .ok i{background:#19694A;border-color:#19694A;color:#fff}.steg div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;font-size:17.5px}.steg a:not(.btn){color:inherit;text-underline-offset:3px}.steg .ok a:not(.btn){color:#19694A}.steg p{grid-column:1/-1;margin:8px 0 12px!important}.steg .btn{grid-column:1/-1;width:100%;box-sizing:border-box;justify-content:center;text-align:center;margin:0;white-space:nowrap;padding-left:8px;padding-right:8px}
 .tot .valsatt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}.tot .valsatt button{font:600 16px/1.3 'DM Sans',sans-serif;text-align:left;padding:11px 14px;min-height:48px;border:1px solid rgba(17,38,42,.3);border-radius:10px;background:transparent;color:inherit;cursor:pointer}.tot .valsatt button small{display:block;font-weight:400;font-size:14.5px}.tot .valsatt button[aria-pressed=true]{background:#0E3B36;border-color:#0E3B36;color:#fff}
 @media(max-width:560px){#ol .knappar .btn{flex:1 1 100%;justify-content:center}}
 </style>
@@ -1710,25 +1726,26 @@ function valj1(V,billig){
  const per={},med={};K.forEach((x,i)=>{const o=bast.val[i];med[x.k]=o;const h=butik(o[0]);(per[h]??={s:0,n:0,u:0});per[h].n++;o[1]==null?per[h].u++:per[h].s+=o[1]});
  return{V,p:bast.p,med,sum:bast.sum,butiker:per,b:K.length?bast.b:0,antal:K.length,utan:[...K.filter((x,i)=>bast.val[i][1]==null).map(x=>x.n+' (pris visas i butiken)'),...V.filter(x=>!x.o.some(o=>o[2])).map(x=>x.n+(x.o.length?' (slut i lager)':' (inte hittad ny)'))]}}
 function kopKnapp(k,V,val){const x=V.find(y=>y.k===k),o=val.med[k];
- if(o)return{pris:o[1]!=null?`<span class="pris">${kr(o[1])}</span>`:'',akt:`<a class="btn" href="${esc(o[0])}" target="_blank" rel="sponsored noopener">Köp hos ${esc(butik(o[0]))} ↗</a>`};
+ if(o)return{pris:o[1]!=null?`<span class="pris">${kr(o[1])}</span>`:'',akt:`<a class="btn" data-u="${esc(o[0])}" href="${esc(o[0])}" target="_blank" rel="sponsored noopener">Köp hos ${esc(butik(o[0]))} ↗</a>`};
  if(x&&x.o.length)return{pris:`<span>Slut i lager hos ${esc(butik(x.o[0][0]))} just nu</span>`,akt:`<a class="btn ghost" href="${esc(x.o[0][0])}" target="_blank" rel="sponsored noopener">Se hos ${esc(butik(x.o[0][0]))} ↗</a>`};
  return null}
 const kopRadHtml=(typ,namn,meta,k)=>`<div class="srad"><div><small>${typ}</small><b>${namn}</b>${k.pris}${meta?`<span>${meta}</span>`:''}</div>${k.akt}</div>`;
 function kopRad(t,n,typ,meta,V,val){const k=kopKnapp(t,V,val);
  const m=[meta,t==='skydd'&&val.paket?`Paket med ${esc(val.paket)}`:'',k?`<a href="${begU(t,n)}">Eller köp begagnad</a>`:'Säljs inte ny'].filter(Boolean).join('. ');
  return k?kopRadHtml(typ,esc(n),m,k):rad(typ,esc(n),m,`<a class="btn ghost" href="${begU(t,n)}">Se begagnade</a>`)}
-// Köp alla: leder köparen genom listan butik för butik. Varje klick öppnar nästa vara, köpet görs i butikens egen kassa.
+// Köp alla: ett steg per vara och sist kassan, butik för butik. Butiken har bara en flik åt gången och minns själv varukorgen.
+// Varukorgens adress, kontrollerad hos butiken. Saknas den går sista steget till butikens startsida.
+const KASSA={'jollyroom.se':'https://www.jollyroom.se/kassa'},flik={};
 let kassa=false;const oppnade=new Set();
 const VARA={vagn:'barnvagnen',skydd:'babyskyddet',adapter:'adaptern',bas:'basen',paket:'babyskyddet med bas'};
 const ordna=x=>Object.keys(x.butiker).sort((a,b)=>x.butiker[b].n-x.butiker[a].n||x.butiker[b].s-x.butiker[a].s).map(h=>[h,Object.entries(x.med).filter(([,o])=>butik(o[0])===h).map(([k,o])=>[k==='skydd'&&x.paket?'paket':k,o])]);
 function kassan(x){if(x.antal<2)return'';
  if(!kassa)return `<button type="button" class="btn kopalla" data-kassa="1">Köp alla ${x.antal} saker</button>`;
- const G=ordna(x),alla=G.flatMap(([h,l])=>l.map(([k,o])=>({h,k,o}))),nasta=alla.find(y=>!oppnade.has(y.o[0])),i=alla.indexOf(nasta);
- const sist=nasta?alla[i-1]:alla.at(-1),byter=sist&&nasta&&sist.h!==nasta.h;
- return `<div class="kassa" id="kassa"><h2>${nasta?`Sak ${i+1} av ${alla.length}`:'Alla saker är öppnade'}</h2>`
- +(nasta?`<p>${byter?`<b>Betala hos ${esc(sist.h)} först.</b> Sedan fortsätter ni hos ${esc(nasta.h)}.`:i?'Lägg nästa vara i samma varukorg.':'Butiken öppnas i en ny flik. Lägg varan i varukorgen och kom tillbaka hit.'}</p><a class="btn" data-oppna="1" data-u="${esc(nasta.o[0])}" href="${esc(nasta.o[0])}" target="_blank" rel="sponsored noopener">Öppna ${VARA[nasta.k]} hos ${esc(nasta.h)} ↗</a>`
-  :`<p>${G.length===1?`Gå till varukorgen hos ${esc(G[0][0])} och betala allt på en gång.`:`Betala hos ${esc(sist.h)}, så är ni klara.`}</p>`)
- +G.map(([h,l])=>`<h3>${esc(h)}</h3><ul class="koplista">${l.map(([k,o])=>`<li class="${oppnade.has(o[0])?'ok':''}"><a data-oppna="1" data-u="${esc(o[0])}" href="${esc(o[0])}" target="_blank" rel="sponsored noopener">${VARA[k][0].toUpperCase()+VARA[k].slice(1)}</a><span>${oppnade.has(o[0])?'Öppnad':o[1]!=null?kr(o[1]):'Pris i butiken'}</span></li>`).join('')}</ul>`).join('')
+ const G=ordna(x),S=G.flatMap(([h,l])=>[...l.map(([k,o])=>({h,k,o,id:o[0]})),{h,id:'kassa '+h,b:1,u:KASSA[host(l[0][1][0])]||l[0][1][0].match(/^https?:\/\/[^/]+/)[0]}]),nu=S.find(y=>!oppnade.has(y.id));
+ return `<div class="kassa" id="kassa"><h2>${nu?(G.length>1?`Butik ${G.findIndex(g=>g[0]===nu.h)+1} av ${G.length}: `:'Handla hos ')+esc(nu.h):'Klart!'}</h2><p>${nu?`Allt från ${esc(nu.h)} hamnar i samma varukorg, så ni betalar en gång.`:'Alla varor och kassor är öppnade. Något som saknas? Tryck på det i listan.'}</p>`
+ +G.map(([h])=>{const L=S.filter(y=>y.h===h);return (G.length>1?`<h3>${esc(h)}</h3>`:'')+`<ol class="steg">${L.map((y,n)=>{const ok=oppnade.has(y.id),akt=y===nu,namn=y.b?'Betala i kassan':VARA[y.k][0].toUpperCase()+VARA[y.k].slice(1),u=y.b?y.u:y.o[0];
+  return `<li class="${ok?'ok':akt?'nu':''}"><i>${ok?'✓':n+1}</i><div>${akt?`<b>${namn}</b>`:`<a class="ny" data-oppna="${esc(y.id)}" data-u="${esc(u)}" href="${esc(u)}" target="_blank" rel="sponsored noopener">${namn}</a>`}<span>${y.b?(x.butiker[h].s?kr(x.butiker[h].s):''):y.o[1]!=null?kr(y.o[1]):'Pris i butiken'}</span></div>`
+   +(akt?`<p>${y.b?'Kolla att allt ligger i varukorgen innan ni betalar.':n?'Lägg den i samma varukorg och kom tillbaka hit.':'Tryck på Lägg i varukorgen i butiken och kom sedan tillbaka hit.'}</p><a class="btn" data-oppna="${esc(y.id)}" data-u="${esc(u)}" href="${esc(u)}" target="_blank" rel="sponsored noopener">${y.b?(KASSA[host(u)]?'Till kassan':`Tillbaka till ${esc(h)}`):`Öppna hos ${esc(h)}`} ↗</a>`:'')+'</li>'}).join('')}</ol>`}).join('')
  +`<button type="button" class="text" data-kassa="0">Stäng</button></div>`}
 function totalt(V){
  const a=valj(V,false),b=valj(V,true);if(!a.antal||(!a.sum&&!b.sum))return'';
@@ -1819,7 +1836,9 @@ $('ol').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)
  else if(d.om){minEgen();ga({t:'',v:'',s:'',m:'',c:'',y:0,yx:0,e:[],h:0,k:0})}
  else if(d.spara){L.t=$('t').value.slice(0,80);L.e=$('e').value.split('\n').map(x=>x.trim().slice(0,120)).filter(Boolean).slice(0,30);history.replaceState(null,'','#l='+koda(L));rita()}});
 // Länken öppnas som vanligt. Raden ritas om först efteråt, så att partnerlänken hinner med.
-$('ol').addEventListener('click',ev=>{const a=ev.target.closest('a[data-oppna]');if(!a)return;const u=a.getAttribute('data-u');setTimeout(()=>{oppnade.add(u);const y=scrollY;rita();scrollTo(0,y)},400)});
+$('ol').addEventListener('click',ev=>{const a=ev.target.closest('a[data-u]');if(!a)return;const id=a.dataset.oppna,h=host(a.dataset.u);
+ if(!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey){const w=window.open(a.href,'_blank');if(w){ev.preventDefault();try{if(flik[h]&&!flik[h].closed)flik[h].close()}catch(e){}flik[h]=w}}
+ if(id)setTimeout(()=>{oppnade.add(id);const y=scrollY;rita();scrollTo(0,y)},400)});
 addEventListener('hashchange',()=>{kassa=false;oppnade.clear();L=ren(fran());alla=false;rita();scrollTo(0,0)});
 rita();
 </script>"""
@@ -2085,7 +2104,7 @@ def bygg_resevagnar() -> None:
             f'<div class="tabwrap"><table class="ftab"><tr><th>Vagn</th><th>Hopfälld</th><th>Vikt</th><th>Handbagage</th><th>Babyskydd som passar</th></tr>{rader}</table></div>'
             + faq_html(faq) +
             f'<p class="small">Fler vagnar läggs till efter hand. Alla uppgifter kommer från tillverkarnas egna sidor.</p>'
-            f'<p><a href="{up}marke/">Alla märken</a> · <a href="{up}#kolla">Kolla vilket babyskydd som passar</a></p>')
+            f'<p><a href="{up}marke/">Alla märken</a> · <a href="{up}passar/">Kolla vilket babyskydd som passar</a></p>')
     sida("guide/resevagn-handbagage/", f"Resevagn som handbagage: mått hopfälld och vikt – {NAMN}",
          "Resevagnar som går att ta med som handbagage: " + ", ".join(n for n, _ in vs[:4]) + ". Mått hopfälld, vikt och vilka babyskydd som passar.",
          body, [("Start", ""), ("Guide", "guide/"), ("Resevagn handbagage", None)], faq_ld(faq))
@@ -2225,7 +2244,7 @@ def bygg_rapporter() -> None:
 <h2>Så ska siffrorna läsas</h2>
 <ul class="punkter"><li>Siffran säger inget om hur bra vagnen är, bara hur många babyskydd som är bekräftade.</li><li>En del tillverkare skriver bara ut märken och inte modeller. Då kan fler babyskydd passa än vi visar.</li><li>Senast räknat {datum}.</li></ul>
 <p>Använd gärna siffrorna, ange Oobilo som källa och länka hit.</p>
-<p><a class="btn" href="{up}#kolla">Kolla er vagn</a></p>
+<p><a class="btn" href="{up}passar/">Kolla er vagn</a></p>
 <p><a href="../babyskydd-vanligaste-bilarna/">Så många babyskydd passar i Sveriges vanligaste bilar</a></p>"""
     vdesc = f"{lista[0]} passar {mest} babyskydd. Se de {len(lista)} barnvagnar som passar flest babyskydd enligt tillverkarna, och från vilka märken."
     sida("guide/barnvagnar-som-passar-flest-babyskydd/", "Barnvagnarna som passar flest babyskydd 2026", vdesc, vbody,
@@ -2240,6 +2259,27 @@ def bygg_bilval() -> None:
     for (mk, k), sd in sorted(BIL_SIDOR.items(), key=lambda x: (sv_sort(x[0][0]), sv_sort(x[1]["namn"]))):
         ut.setdefault(mk, [slug(mk), []])[1].append([sd["namn"], k])
     (SITE / "bilval.json").write_text(json.dumps(ut, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+MARKNAMN = {"ABC": "ABC Design"}
+EGNA = ("Baby Monsters", "Babystyle", "Babyzen")
+
+
+def grupper(namn: list[str]) -> list:
+    """Som gruppera, men märken som bara delar första ordet får egna rader."""
+    g: dict = {}
+    for m, xs in gruppera(namn).items():
+        for n in xs:
+            g.setdefault(next((x for x in EGNA if n.startswith(x)), m), []).append(n)
+    return sorted(g.items(), key=lambda x: sv_sort(MARKNAMN.get(x[0], x[0])))
+
+
+def bygg_vagnval() -> None:
+    """Märken och modeller till väljaren för vagn och babyskydd."""
+    def lista(namn):
+        return {MARKNAMN.get(m, m): [[(n[len(MARKNAMN.get(m, m)):].strip() if n.startswith(MARKNAMN.get(m, m) + " ") and " / " not in n[:len(m) + 3] else n), slug(n)] for n in xs] for m, xs in grupper(namn)}
+    (SITE / "vagnval.json").write_text(json.dumps({"vagn": lista([v for v in VAGNAR if any(x == v for (x, _) in PAR)]), "skydd": lista(SKYDD_MED_PAR)},
+                                                  ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 def bygg_kontakt() -> None:
@@ -2292,6 +2332,7 @@ def main() -> None:
     bygg_resevagnar()
     bygg_kontakt()
     bygg_bilval()
+    bygg_vagnval()
     bygg_rapporter()
     idag = date.today().isoformat()
     (SITE / "sitemap.xml").write_text(

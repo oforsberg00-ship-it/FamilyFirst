@@ -902,7 +902,7 @@ a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.s
 <header><div class="wrap">
 <a class="logo" href="#hem"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#ff6b4a"/><path d="M8.5 15.5l4.2 4.2 8.8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Oobilo</a>
 <button type="button" class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="huvudmeny"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Meny</span></button>
-<nav aria-label="Huvudmeny" id="huvudmeny"><a href="#hem" class="mer">Start</a><a href="#kolla">Vagn och babyskydd</a><a href="bil/">I bilen</a><a href="onskelista/">Startpaket</a><a href="#salj">Begagnat</a><a href="guide/">Guide</a></nav>
+<nav aria-label="Huvudmeny" id="huvudmeny"><a href="#hem" class="mer">Start</a><a href="passar/">Vagn och babyskydd</a><a href="bil/">I bilen</a><a href="onskelista/">Startpaket</a><a href="#salj">Begagnat</a><a href="guide/">Guide</a></nav>
 </div></header>
 
 <main>
@@ -914,7 +914,12 @@ a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.s
 <div class="verktyg" id="verktyg">
 <div class="vtabs" role="tablist" aria-label="Vad vill ni göra?"><button type="button" role="tab" id="vt-kolla" aria-controls="vp-kolla" aria-selected="true"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h17a8.5 8.5 0 0 1-17 0zM12.500 11V3.500a8 8 0 0 1 8.500 7.500M4 11L2.500 7H1"/><circle cx="8.500" cy="22" r="1.800"/><circle cx="17" cy="22" r="1.800"/></svg><span class="lang">Vagn och babyskydd</span><span class="kortn">Vagn</span></button><button type="button" role="tab" id="vt-bil" aria-controls="vp-bil" aria-selected="false" tabindex="-1"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-4.500l2-1 2.200-5.200A2 2 0 0 1 9 6h8a2 2 0 0 1 1.800 1.300L21 12.500l2 1V18zM5.500 12.500h15"/><circle cx="7.500" cy="18.500" r="2"/><circle cx="18.500" cy="18.500" r="2"/></svg><span class="lang">I bilen</span><span class="kortn">I bilen</span></button><button type="button" role="tab" id="vt-paket" aria-controls="vp-paket" aria-selected="false" tabindex="-1"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.500L13 3.500l10 5v9.500l-10 5-10-5zM3 8.500l10 5 10-5M13 13.500V23"/></svg><span class="lang">Startpaket</span><span class="kortn">Paket</span></button><button type="button" role="tab" id="vt-beg" aria-controls="vp-beg" aria-selected="false" tabindex="-1"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.500 3H22a1 1 0 0 1 1 1v8.500L13.200 22.300a1.500 1.500 0 0 1-2.100 0l-7.400-7.400a1.500 1.500 0 0 1 0-2.100z"/><circle cx="18.200" cy="7.800" r="1.500"/></svg><span class="lang">Begagnat</span><span class="kortn">Begagnat</span></button></div>
 <div class="vpanel" role="tabpanel" id="vp-kolla" aria-labelledby="vt-kolla">
-<form class="kollaruta" id="hemForm" autocomplete="off">
+<form id="valjare" data-bas="" autocomplete="off">
+<fieldset class="harval"><legend>Vad har ni?</legend><label><input type="radio" name="har" value="vagn" checked><span>Barnvagnen</span></label><label><input type="radio" name="har" value="skydd"><span>Babyskyddet</span></label><label><input type="radio" name="har" value="bada"><span>Båda</span></label></fieldset>
+<div class="bilval"><label>Märke<select name="marke"><option value="">Välj märke</option></select></label><label>Modell<select name="modell" disabled><option value="">Välj modell</option></select></label><button class="btn">Se babyskydd som passar</button></div>
+<p class="valfel" role="status"></p>
+</form>
+<form class="kollaruta" id="hemForm" autocomplete="off" hidden>
 <div class="kfalt"><label for="hemV">Er barnvagn</label><input id="hemV" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hemVL" aria-autocomplete="list" placeholder="Sök modell"><ul id="hemVL" class="klista" role="listbox" aria-label="Barnvagnar" hidden></ul></div>
 <div class="kfalt"><label for="hemS">Ert babyskydd</label><input id="hemS" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hemSL" aria-autocomplete="list" placeholder="Sök modell"><ul id="hemSL" class="klista" role="listbox" aria-label="Babyskydd" hidden></ul></div>
 <div class="ksvar" id="hemSvar" aria-live="polite"><p>Hämtar listorna…</p></div>
@@ -957,6 +962,7 @@ a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.s
 
 <!-- SÄKERHET -->
 <section class="page" id="p-sakerhet">
+<div class="bakrad"><a class="tillbaka" href="#hem"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Tillbaka</a></div>
 <div class="pagehead band"><div class="wrap"><p class="kicker">Säkerhet</p><h1>Köper ni begagnat? Kolla tre saker innan ni betalar</h1><p>En bilbarnstol kan se fin ut och ändå vara för gammal, krockad eller återkallad. Det syns inte på en bild, så fråga säljaren.</p></div></div>
 <div class="band"><div class="wrap">
 <div class="checks">
@@ -974,6 +980,7 @@ a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.s
 
 <!-- KÖP OCH SÄLJ -->
 <section class="page" id="p-salj">
+<div class="bakrad"><a class="tillbaka" href="#hem"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Tillbaka</a></div>
 <div class="band begsida"><div class="wrap">
 <button type="button" class="backbtn" id="begBak" hidden><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Tillbaka</button>
 <h1 id="begRub">Köp begagnat</h1>
@@ -1029,6 +1036,7 @@ a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.s
 
 <!-- PRESENT -->
 <section class="page" id="p-present">
+<div class="bakrad"><a class="tillbaka" href="#hem"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Tillbaka</a></div>
 <div class="pagehead band"><div class="wrap"><p class="kicker">Köpa present</p><h1>Ska ni köpa något till ett barnbarn eller en vän?</h1><p>Många saker måste passa just den vagn eller det babyskydd familjen redan har. Här är det enklaste sättet att köpa rätt, utan att förstöra överraskningen i onödan.</p></div></div>
 <div class="band"><div class="wrap">
 <div class="pres">
@@ -1052,6 +1060,7 @@ a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.s
 
 <!-- OM -->
 <section class="page" id="p-om">
+<div class="bakrad"><a class="tillbaka" href="#hem"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Tillbaka</a></div>
 <div class="pagehead band"><div class="wrap"><p class="kicker">Om oss</p><h1>Två kollegor som tyckte att det borde vara enklare</h1></div></div>
 <div class="band"><div class="wrap story">
 <div>
@@ -1084,6 +1093,7 @@ a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.s
 </div></div>
 </section>
 <section class="page" id="p-integritet">
+<div class="bakrad"><a class="tillbaka" href="#hem"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Tillbaka</a></div>
 <div class="pagehead band"><div class="wrap"><p class="kicker">Integritet</p><h1>Vi samlar inte in uppgifter om dig</h1><p>Senast uppdaterad 29 december 2026.</p></div></div>
 <div class="band"><div class="wrap story"><div>
 <h2>Det här sparas</h2>
@@ -1105,7 +1115,7 @@ a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.s
 
 <footer class="sidfot"><div class="fotw">
 <div class="fotom"><a class="logo" href="#hem"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#ff6b4a"/><path d="M8.5 15.5l4.2 4.2 8.8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Oobilo</a><p>Barnvagn, babyskydd och bil som passar ihop.</p></div>
-<nav aria-label="Kolla"><b>Kolla</b><a href="#kolla">Vagn och babyskydd</a><a href="bil/">Babyskydd i bilen</a><a href="bilbarnstol/">Bilbarnstolar</a><a href="passar/">Alla vagnar och babyskydd</a><a href="marke/">Alla märken</a></nav>
+<nav aria-label="Kolla"><b>Kolla</b><a href="passar/">Vagn och babyskydd</a><a href="bil/">Babyskydd i bilen</a><a href="bilbarnstol/">Bilbarnstolar</a><a href="marke/">Alla märken</a></nav>
 <nav aria-label="Köpa"><b>Köpa</b><a href="onskelista/">Bygg ett startpaket</a><a href="#salj">Köp begagnat</a><a href="#present">Köpa present</a><a href="#sakerhet">Säkerhet och återkallelser</a><a href="guide/">Guide</a></nav>
 <nav aria-label="Om Oobilo"><b>Om Oobilo</b><a href="#om">Om oss</a><a href="#integritet">Integritet</a><a href="cookies/">Cookies</a></nav>
 <nav class="fotkon" aria-label="Kontakt"><b>Kontakt</b><a href="mailto:oscar@oobilo.com">oscar@oobilo.com</a><a href="mailto:filip@oobilo.com">filip@oobilo.com</a><a href="kontakt/">Kontaktsidan</a></nav>
@@ -1773,6 +1783,7 @@ function kombi(inp,ul,typ){
 kombi($('hemV'),$('hemVL'),'v');kombi($('hemS'),$('hemSL'),'s');hemSvar();
 document.addEventListener('click',e=>{if(e.target.closest('a[href="#hem"]')){hem.v=hem.s=null;$('hemV').value=$('hemS').value='';hemSvar()}});
 $('hemForm').addEventListener('submit',e=>e.preventDefault());
+$('valjare').addEventListener('valjbyte',e=>{if(e.detail==='bada')hemSvar();else $('hemBild').className='tb tom'});
 $('hemSvar').addEventListener('click',e=>{const b=e.target.closest('[data-ga]');if(!b)return;e.preventDefault();const g=b.dataset.ga;hist.length=0;st.agd=false;st.allv=false;st.all=false;
  if(g==='vagn'){st.mode='skydd';st.s=hem.s;st.sb=sb(hem.s);st.k=2}
  else{st.mode='vagn';st.har='vagn';st.v=hem.v;st.vb=vb(hem.v);st.sb=null;st.skv=null;if(g==='svar'){st.s=hem.s;st.step=3}else{st.s=null;st.step=2}}
@@ -1813,5 +1824,8 @@ window.addEventListener('hashchange',route);
 route();
 })();
 </script>
+<script src="valj.js"></script>
+<script>(function(){var n=0;addEventListener('hashchange',function(){n++});var egen=document.referrer.indexOf(location.origin+'/')===0;document.addEventListener('click',function(e){var a=e.target.closest('.tillbaka');if(a&&(n>0||egen)&&history.length>1){e.preventDefault();history.back()}})})()</script>
+<script>(function(){function k(){if(location.hash!=='#bada')return;var b=document.querySelector('[name=har][value=bada]');b.checked=true;b.dispatchEvent(new Event('change',{bubbles:true}));document.getElementById('vt-kolla').click()}k();addEventListener('hashchange',k)})()</script>
 </body>
 </html>

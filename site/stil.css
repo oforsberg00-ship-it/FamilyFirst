@@ -160,3 +160,15 @@ main .faq h2,main .faq h3{font-size:21px;line-height:1.25;letter-spacing:-.01em}
 @media(max-width:620px){.stapel{width:44px;margin-right:8px}.rapp .bred{display:none}.rapp td,.rapp th{padding-left:10px;padding-right:6px}.bilrapp td:first-child,.bilrapp th:first-child{width:44px!important}}
 .rapp:not(.bilrapp) td,.rapp:not(.bilrapp) th{width:auto}.rapp:not(.bilrapp) td.bred{width:46%}.rapp .stapel{max-width:100%}
 @media(max-width:620px){.tabwrap .bilrapp td,.tabwrap .bilrapp th{min-width:0;width:auto;padding-left:8px;padding-right:4px}.bilrapp .stapel{width:30px}.bilrapp td:first-child,.bilrapp th:first-child{width:36px!important}}
+
+/* Tillbaka, uppe till vänster på alla sidor utom startsidan */
+.tillbaka{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0 0 4px -4px;padding:0 12px 0 4px;font-weight:600;font-size:17px;color:var(--ink);text-decoration:none;border-radius:10px}.tillbaka:hover{background:var(--alt)}
+.bakrad{width:calc(100% - 2*max(5vw,16px));max-width:1000px;margin:0 auto;padding:16px 0 0}
+/* Väljaren vagn och babyskydd */
+.harval{border:0;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.harval legend{float:left;font-weight:500;font-size:15.5px;margin-right:10px;padding:0}
+.harval label{cursor:pointer;position:relative}.harval input{position:absolute;opacity:0;inset:0}
+.harval span{display:flex;align-items:center;min-height:44px;padding:0 20px;border:1.5px solid var(--falt);border-radius:12px;font-weight:600;font-size:16.5px}
+.harval input:checked+span{background:var(--band);border-color:var(--band);color:#fff}.harval input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.bilval[hidden]{display:none!important}.bilval .btn{white-space:nowrap}.valfel{margin:10px 0 0;color:var(--accd);font-weight:600}.valfel:empty{display:none}
+.valjruta{background:var(--alt);border-radius:20px;padding:22px;margin:22px 0}
+@media(max-width:700px){.harval legend{float:none;width:100%;margin:0 0 8px}.harval{gap:6px;margin-bottom:14px}.harval label{flex:1 1 0}.harval span{justify-content:center;padding:0 6px;font-size:15px}.bilval{grid-template-columns:minmax(0,1fr)}.valjruta{padding:18px 16px}}
