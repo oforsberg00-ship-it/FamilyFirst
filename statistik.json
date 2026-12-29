@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-29T07:57:02+00:00",
- "aktiva_totalt": 1361,
- "avslutade_totalt": 1270,
+ "uppdaterad": "2026-12-29T11:01:08+00:00",
+ "aktiva_totalt": 1367,
+ "avslutade_totalt": 1276,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -231,28 +231,40 @@
    "median_utropspris": 5200,
    "median_dagar_till_salj": null
   },
+  "babyskydd:Maxi-Cosi Pebble 360 Pro": {
+   "aktiva_nu": 1,
+   "median_pris_aktiva": null,
+   "antal_priser_aktiva": 0,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
+   "median_dagar_till_salj": null
+  },
   "kategori:adaptrar": {
-   "aktiva_nu": 39,
+   "aktiva_nu": 40,
    "median_pris_aktiva": 205,
-   "antal_priser_aktiva": 39,
-   "avslutade": 69,
+   "antal_priser_aktiva": 40,
+   "avslutade": 70,
    "salda": 35,
-   "andel_salda": 0.51,
+   "andel_salda": 0.5,
    "median_slutpris": 399,
    "slutpriser_som_ar_minstvarden": 13,
-   "median_utropspris": 302,
+   "median_utropspris": 301,
    "median_dagar_till_salj": 4.0
   },
   "kategori:babyskydd": {
-   "aktiva_nu": 231,
-   "median_pris_aktiva": 499,
-   "antal_priser_aktiva": 231,
-   "avslutade": 212,
+   "aktiva_nu": 234,
+   "median_pris_aktiva": 497,
+   "antal_priser_aktiva": 234,
+   "avslutade": 213,
    "salda": 58,
    "andel_salda": 0.27,
    "median_slutpris": 900,
    "slutpriser_som_ar_minstvarden": 3,
-   "median_utropspris": 624,
+   "median_utropspris": 600,
    "median_dagar_till_salj": 4.1
   },
   "kategori:ovrigt": {
@@ -269,21 +281,21 @@
   },
   "kategori:tillbehor": {
    "aktiva_nu": 652,
-   "median_pris_aktiva": 164,
+   "median_pris_aktiva": 162,
    "antal_priser_aktiva": 652,
-   "avslutade": 540,
-   "salda": 146,
+   "avslutade": 543,
+   "salda": 148,
    "andel_salda": 0.27,
    "median_slutpris": 250,
    "slutpriser_som_ar_minstvarden": 16,
    "median_utropspris": 229,
-   "median_dagar_till_salj": 3.8
+   "median_dagar_till_salj": 3.9
   },
   "kategori:vagnar": {
-   "aktiva_nu": 433,
+   "aktiva_nu": 435,
    "median_pris_aktiva": 400,
-   "antal_priser_aktiva": 433,
-   "avslutade": 444,
+   "antal_priser_aktiva": 435,
+   "avslutade": 445,
    "salda": 134,
    "andel_salda": 0.3,
    "median_slutpris": 790,
@@ -736,9 +748,9 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Silver Cross Wave / Coast": {
-   "aktiva_nu": 0,
-   "median_pris_aktiva": null,
-   "antal_priser_aktiva": 0,
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 1,
+   "antal_priser_aktiva": 1,
    "avslutade": 1,
    "salda": 1,
    "andel_salda": 1.0,
@@ -835,6 +847,18 @@
    "aktiva_nu": 1,
    "median_pris_aktiva": 495,
    "antal_priser_aktiva": 1,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
+   "median_dagar_till_salj": null
+  },
+  "vagn:Baby Jogger City Mini GT2 Double": {
+   "aktiva_nu": 1,
+   "median_pris_aktiva": null,
+   "antal_priser_aktiva": 0,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
