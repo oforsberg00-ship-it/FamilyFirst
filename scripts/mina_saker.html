@@ -1,0 +1,157 @@
+<style>
+#ms{max-width:760px}#ms h1{margin:0 0 16px}#ms~p{display:none}#ms [hidden]{display:none!important}#ms .lagg .btn{justify-content:center}#ms h2{font-size:23px;margin:0 0 6px}#ms .ing{font-size:18px;color:var(--soft);margin:0 0 24px}
+#ms p{margin:0}#ms section{margin:0 0 22px}
+.msnu{background:var(--persika);border-radius:20px;padding:24px}.msnu.lugn{background:var(--mynta)}.msnu h2{font-size:26px!important}.msnu>p{font-size:17.5px}
+.msnu .vallista,.msnu .pgrid{margin-top:16px}.msnu .rad2{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mslangd{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin-top:14px}.mslangd label{display:grid;gap:6px;font-weight:600;font-size:16px}
+.mslangd input{font:600 20px 'DM Sans',Arial,sans-serif;width:120px;box-sizing:border-box;min-height:54px;border:1.5px solid var(--falt);border-radius:12px;padding:0 14px;background:#fff;color:var(--ink)}
+.mssak{display:grid;grid-template-columns:60px minmax(0,1fr);gap:4px 16px;padding:20px 22px;border-top:1px solid var(--line)}.mssak:first-child{border-top:0}
+.mslista{border:1px solid var(--line);border-radius:20px;background:#fff}
+.mssak>svg{grid-row:1/4;width:60px;height:60px;box-sizing:border-box;padding:11px;background:var(--mynta);border-radius:12px}
+.mstopp{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:4px 14px}.mstopp h3{font:700 20px/1.25 var(--rub);margin:0;min-width:0;overflow-wrap:anywhere}.mstopp h3 a{color:inherit;text-decoration:none}.mstopp h3 a:hover{text-decoration:underline}
+.mstagg{font-size:14.5px;font-weight:600;padding:4px 10px;border-radius:7px;background:var(--alt);white-space:nowrap}.mstagg.nu{background:var(--persika)}.mstagg.ok{background:var(--okbg);color:var(--ok)}
+.msfakta{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:16.5px;color:var(--soft)}.msfakta b,.msfakta a{color:var(--ink)}.msfakta .ok::before{content:"✓ ";color:var(--ok);font-weight:700}
+.msgor{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:4px}.msgor button,.msgor a,.mstext{background:none;border:0;padding:8px 0;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;font:600 16px 'DM Sans',Arial,sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.msgor .svag{font-weight:400;color:var(--soft)}
+.msar{font:600 16px 'DM Sans',Arial,sans-serif;min-height:46px;border:1.5px solid var(--falt);border-radius:10px;background:#fff;color:var(--ink);padding:0 10px;margin:6px 0 2px}
+#ms .lagg{border:1px solid var(--line);border-radius:20px;padding:22px;background:#fff}#ms .lagg h2{margin-bottom:14px}#ms .lagg .bilval{margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.msfot{display:grid;gap:0;border-top:1px solid var(--line)}.msfot details{border-bottom:1px solid var(--line)}.msfot summary{cursor:pointer;font-weight:600;font-size:17.5px;min-height:56px;display:flex;align-items:center;justify-content:space-between}.msfot summary::after{content:"+";font-size:24px;font-weight:400}.msfot details[open] summary::after{content:"–"}.msfot summary::-webkit-details-marker{display:none}
+.msfot details>div{padding:0 0 20px;display:grid;gap:12px}.msfot .rad2,.msdel .rad2{display:flex;flex-wrap:wrap;gap:10px}
+.msdel{background:var(--mynta);border-radius:20px;padding:22px}.msdel ul{margin:10px 0 16px;padding-left:20px}
+#msangra{position:fixed;z-index:50;left:50%;bottom:20px;transform:translateX(-50%);background:var(--band);color:#fff;border-radius:12px;padding:6px 8px 6px 20px;display:flex;align-items:center;gap:14px;white-space:nowrap;max-width:calc(100vw - 32px);box-sizing:border-box}#msangra[hidden]{display:none}#msangra button{background:none;border:0;color:#fff;font:700 16px 'DM Sans',Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 12px;cursor:pointer}
+#ms .liten{font-size:15px;color:var(--soft)}
+@media(max-width:560px){.mssak{padding:18px 16px;grid-template-columns:48px minmax(0,1fr);gap:4px 12px}.mssak>svg{width:48px;height:48px;padding:9px}.msnu{padding:20px 18px}#ms .lagg{padding:18px 16px}.msnu .rad2 .btn,.msfot .rad2 .btn,.msdel .rad2 .btn{flex:1 1 100%;justify-content:center}}
+</style>
+<div id="ms"><h1>Mina saker</h1><p class="ing">Håll koll på vagnen, babyskyddet och bilen. Vi visar vad som passar ihop, när något blir för litet och vad som passar sen.</p>
+<div id="msinnehall" aria-live="polite"><p>Hämtar listorna…</p></div></div>
+<div id="msangra" role="status" hidden><span></span><button type="button">Ångra</button></div>
+<noscript><p style="display:block">Mina saker behöver JavaScript för att spara listan i webbläsaren.</p></noscript>
+<script type="module">
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kr=n=>n.toLocaleString('sv-SE')+' kr',hamta=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+const IK={v:'<path d="M3 10h13a7.500 7.500 0 0 1-13 0zM10 10V3a7 7 0 0 1 7 7M16 10l3-5h3M8 15l-2 4M13 15l3 4"/><circle cx="6" cy="21" r="1.700"/><circle cx="16.500" cy="21" r="1.700"/>',
+ s:'<path d="M4 9c0 7 5 11 10 11h5a3 3 0 0 0 1-5.500l-5-2.500-3-6"/><path d="M4 9a8.500 8.500 0 0 1 15 3M4 9l4 1"/>',
+ t:'<path d="M7 3h5l1.500 10H19a2 2 0 0 1 2 2v3H9.500a2 2 0 0 1-2-1.700zM9 18v4M19 18v4"/>',
+ b:'<path d="M3 17v-4l2.500-1L8 7h8l3.500 5 2.500 1v4h-2.500M16 17H9M5.500 17H3M8 12h9"/><circle cx="7.200" cy="17.500" r="1.900"/><circle cx="17.800" cy="17.500" r="1.900"/>'};
+const ikon=t=>`<svg viewBox="0 0 25 25" fill="none" stroke="#0E3B36" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IK[t]}</svg>`;
+const TYP={v:'Barnvagn',s:'Babyskydd',t:'Bilbarnstol',b:'Bil'};
+// Data: s = [namn, slug, märke, [längd från, till], max kg, sida?, återkallelser], t = samma + [bakåtvänt från, till], plustest, i-Size utan lista, [adress, pris, butik]
+const [D,BV]=await Promise.all([hamta('data.json'),hamta('../bilval.json')]);
+const MS=window.MinaSaker,ut=$('msinnehall');
+const bilfil={},SNART=3; // cm kvar när vi säger till
+const nasta=n=>new Date(Date.now()+n*864e5);
+const vara=x=>x.t==='b'?bilen(x):D[x.t].find(r=>r[1]===x.id);
+function bilen(x){const[m,k]=x.id.split('/');for(const mk in BV||{})if(BV[mk][0]===m){const r=BV[mk][1].find(r=>r[1]===k);if(r)return[mk+' '+r[0],x.id,mk]}return null}
+const laddaBil=async m=>bilfil[m]??=(await hamta('bil/'+m+'.json'))||{};
+const bildata=x=>(bilfil[x.id.split('/')[0]]||{})[x.id.split('/')[1]];
+const arFor=x=>{const d=bildata(x);if(!d)return[];const R=[...d.b,...d.t].filter(r=>r[1]);if(!R.length)return[];const nu=new Date().getFullYear()+1,a=Math.max(1995,Math.min(...R.map(r=>r[1]))),b=Math.min(nu,Math.max(...R.map(r=>r[2]||nu)));return Array.from({length:Math.max(0,b-a+1)},(_,i)=>b-i)};
+const iAr=(r,y)=>!r[1]||(r[1]<=y&&(!r[2]||y<=r[2]));
+const hard=r=>!!r[5]&&r[5][0]!=='~';
+// Vad tillverkarens lista säger om en stol eller bas för just årsmodellen. Motstridiga rader ger aldrig ett ja.
+function svar(rader,y){const R=rader.filter(r=>iAr(r,y)),ja=R.filter(r=>r[3]),nej=R.filter(r=>!r[3]);
+ if(!rader.length)return{st:'saknas'};if(!R.length)return{st:'ar'};if(!ja.length)return{st:'nej'};
+ if(nej.length||ja.every(hard))return{st:'varierar'};
+ const r=ja.find(r=>!r[5])||ja.find(r=>!hard(r));if(ja.every(r=>!r[1]))return{st:'utanar',v:r[4]};
+ return{st:'ja',v:[...new Set(ja.map(r=>r[4]).filter(Boolean))].join('. '),k:r[5]?r[5].slice(1):''}}
+function skyddIBil(slug,bil){const d=bildata(bil),i=D.s.findIndex(r=>r[1]===slug);if(!d||!bil.y)return null;
+ const S=(D.bs[i]||[]).map(b=>({b,...svar(d.b.filter(r=>r[0]===b),bil.y)}));if(!S.length)return{st:'ingen'};
+ for(const st of['ja','utanar','varierar','nej','ar','saknas']){const x=S.filter(q=>q.st===st).sort((a,b)=>!!a.v-!!b.v)[0];if(x)return x}}
+function stolIBil(slug,bil){const d=bildata(bil),i=D.t.findIndex(r=>r[1]===slug);if(!d||!bil.y)return null;if(D.t[i][9])return{st:'isize'};return svar(d.t.filter(r=>r[0]===i),bil.y)}
+const bilText=(q,bn,href,vad)=>{const l=t=>`<a href="${href}">${t}</a>`;if(!q)return'';
+ return q.st==='ja'?`<li class="ok">Godkänd i ${l(bn)}${q.k?', '+esc(q.k):''}${q.b!=null&&!/bilens bälte|ingen bas/.test(D.bas[q.b])?' med '+esc(D.bas[q.b]):''}${q.v?`. <b>Villkor:</b> ${esc(q.v)}`:''}</li>`
+ :q.st==='utanar'?`<li>Godkänd i ${l(bn)}, men listan anger ingen årsmodell</li>`
+ :q.st==='varierar'?`<li><b>Beror på vilken version av bilen ni har.</b> ${l('Se listan')}</li>`
+ :q.st==='nej'?`<li><b>Inte godkänd i ${esc(bn)}</b> enligt tillverkarens lista. ${l('Se vad som är godkänt')}</li>`
+ :q.st==='isize'?`<li>Passar på platser märkta i-Size. Kolla bilens instruktionsbok</li>`
+ :`<li>${esc(bn)} står inte på tillverkarens lista för ${vad}. Kolla bilens instruktionsbok</li>`};
+const kopRad=r=>`<article class="vrad"><div><h3><a href="../stol/${r[1]}/">${esc(r[0])}</a></h3><p>${[r[7]?`Bakåtvänd ${r[7][0]}–${r[7][1]} cm`:'',r[8]?'Plustestad':'',r[10][1]?kr(r[10][1]):'','Säljs hos '+esc(r[10][2])].filter(Boolean).join(' · ')}</p>${r.q&&r.q.v?`<p><b>Villkor:</b> ${esc(r.q.v)}</p>`:''}</div><a class="ny" href="${esc(r[10][0])}" target="_blank" rel="sponsored nofollow noopener" aria-label="Köp ${esc(r[0])} hos ${esc(r[10][2])}">Köp ↗</a></article>`;
+// Stolar som får sitta i bilen, är bakåtvända för barnets längd och går att köpa.
+function nastaStolar(bil,cm){return D.t.map(r=>{const c=[...r];c.q=stolIBil(r[1],bil);return c}).filter(r=>r.q&&r.q.st==='ja'&&r[10]&&!r[6].length&&r[7]&&r[7][0]<=cm&&r[7][1]>=cm+10).sort((a,b)=>!!a.q.v-!!b.q.v||b[8]-a[8]||(a[10][1]||1e9)-(b[10][1]||1e9))}
+const datum=d=>new Date(d+'T12:00').toLocaleDateString('sv-SE',{day:'numeric',month:'long'});
+const langdForm=(cm,knapp)=>`<form class="mslangd" data-langd><label>Barnets längd i cm<input type="number" inputmode="decimal" min="40" max="150" step="0.5" required value="${cm||''}"></label><button class="btn">${knapp}</button></form>`;
+function status(r,cm){if(!r||!r[3]||!cm)return null;const kvar=Math.round((r[3][1]-cm)*10)/10;return{kvar,st:kvar<0?'liten':kvar<=SNART?'snart':cm<r[3][0]?'stor':'ok'}}
+const cmt=n=>String(n).replace('.',',')+' cm';
+function nuRuta(o){
+ const cm=o.barn&&o.barn.cm,S=o.saker.filter(x=>x.t==='s'),T=o.saker.filter(x=>x.t==='t'),bil=o.saker.find(x=>x.t==='b'&&x.y)||o.saker.find(x=>x.t==='b');
+ if(!S.length&&!T.length)return'';
+ if(!cm)return `<section class="msnu"><h2>Hur långt är barnet?</h2><p>Då ser ni hur länge ${S.length?'babyskyddet':'stolen'} räcker. Längden sparas bara i er webbläsare.</p>${langdForm('','Spara')}</section>`;
+ const gammal=o.barn.d&&Date.now()-new Date(o.barn.d)>35*864e5;
+ const st=[...S,...T].map(x=>({x,r:vara(x)})).map(q=>({...q,s:status(q.r,cm)})).filter(q=>q.s),passar=st.filter(q=>q.s.st==='ok'),bast=st.filter(q=>q.s.kvar>=0&&q.s.st!=='stor').sort((a,b)=>b.s.kvar-a.s.kvar)[0],akut=st.filter(q=>q.s.st==='liten'||q.s.st==='snart').sort((a,b)=>b.s.kvar-a.s.kvar)[0];
+ const mat=`<details class="slas"><summary>${gammal?'Mät igen':'Ändra längden'}</summary>${langdForm(cm,'Spara')}</details>`;
+ if(akut&&!passar.length){const f=akut.s.st==='liten',kop=bil&&bil.y?nastaStolar(bil,cm):[],bn=bil&&bilen(bil)[0];
+  return `<section class="msnu"><h2>${f?'För litet':'Snart för litet'}: ${esc(akut.r[0])}</h2><p>${f?`Barnet är ${cmt(cm)}. ${esc(akut.r[0])} får användas till ${cmt(akut.r[3][1])}, så det är dags att byta.`:`${akut.s.kvar?`Barnet är ${cmt(cm)} och det är ${cmt(akut.s.kvar)} kvar till gränsen.`:`Barnet är ${cmt(cm)}, och det är gränsen.`} Då hinner ni välja nästa i lugn och ro.`}</p>`
+  +(!bil?'<p style="margin-top:10px">Lägg till er bil här nedanför, så visar vi vilka stolar som är godkända i den.</p>':!bil.y?'<p style="margin-top:10px">Välj årsmodell på bilen här nedanför, så visar vi vilka stolar som är godkända.</p>'
+  :kop.length?`<p style="margin-top:14px"><b>Passar nu och är godkända i ${esc(bn)}, årsmodell ${bil.y}:</b></p><div class="pgrid">${kop.slice(0,4).map(kopRad).join('')}</div><p class="liten" style="margin-top:10px">Pris från butiken ${D.d?datum(D.d.slice(0,10)):''}. Stolarna är bakåtvända. Kolla platserna i bilen innan ni köper.</p><div class="rad2"><a class="btn ghost" href="../bil/${bil.id}/#stolar">Alla godkända stolar och platser</a></div>`
+  :`<div class="rad2"><a class="btn" href="../bil/${bil.id}/#stolar">Se stolar för ${esc(bn)}</a></div>`)+mat+'</section>'}
+ if(gammal)return `<section class="msnu"><h2>Dags att mäta igen</h2><p>Ni skrev ${cmt(cm)} den ${datum(o.barn.d)}. Barn växer fort första året.</p>${langdForm('','Spara ny längd')}</section>`;
+ if(!bast)return `<section class="msnu lugn"><h2>Barnet är ${cmt(cm)}</h2><p>${st.some(q=>q.s.st==='stor')?'Barnet är kortare än minsta längden för det ni har sparat. Kolla bruksanvisningen.':'Vi saknar tillverkarens längdgräns för det ni har sparat. Kolla etiketten på stolen eller bruksanvisningen.'}</p>${mat}</section>`;
+ return `<section class="msnu lugn"><h2>${esc(bast.r[0])} räcker ${cmt(bast.s.kvar)} till</h2><p>Barnet är ${cmt(cm)} och gränsen är ${cmt(bast.r[3][1])}${bast.r[4]?` eller ${String(bast.r[4]).replace('.',',')} kg, det som kommer först`:''}. Mät igen om en månad.</p>${mat}</section>`}
+const rec=r=>r[6].map(q=>`<li><b>Återkallelse: ${esc(q[0])}.</b> ${esc(q[1])} <a href="${esc(q[2])}" target="_blank" rel="noopener">Källa</a></li>`).join('');
+function kort(x,i,o){const r=vara(x);if(!r)return'';const cm=o.barn&&o.barn.cm,li=[],BIL=o.saker.filter(q=>q.t==='b'&&q.y);let tagg='',href='',ar='';
+ if(x.t==='v'){href='../passar/'+r[1]+'/';const vi=D.v.indexOf(r),P=D.p[vi]||{},n=Object.keys(P).length;
+  o.saker.filter(q=>q.t==='s').forEach(q=>{const s=vara(q),a=s&&P[D.s.indexOf(s)];if(s)li.push(a!=null?`<li class="ok"><a href="../passar/${r[1]}/${s[1]}/">${esc(s[0])} passar</a>. Adapter: ${esc(D.a[a])}</li>`:`<li>${esc(s[0])} är inte bekräftat på vagnen</li>`)});
+  li.push(`<li><a href="${href}">Se ${n} babyskydd som passar</a></li>`)}
+ if(x.t==='s'||x.t==='t'){href=x.t==='s'?(r[5]?'../babyskydd/'+r[1]+'/':''):'../stol/'+r[1]+'/';
+  const s=status(r,cm);if(r[3])li.push(`<li>För barn ${r[3][0]}–${r[3][1]} cm${r[4]?`, max ${String(r[4]).replace('.',',')} kg`:''}</li>`);else li.push('<li>Vi saknar tillverkarens längdgräns. Den står på etiketten på stolen.</li>');
+  if(s)tagg=s.st==='liten'?'<span class="mstagg nu">För litet</span>':s.st==='snart'?'<span class="mstagg nu">Byt snart</span>':s.st==='ok'?`<span class="mstagg ok">${cmt(s.kvar)} kvar</span>`:'<span class="mstagg">Passar senare</span>';
+  BIL.forEach(b=>{const bn=bilen(b);li.push(bilText(x.t==='s'?skyddIBil(r[1],b):stolIBil(r[1],b),bn[0]+' '+b.y,'../bil/'+b.id+'/'+(x.t==='t'?'#stolar':''),x.t==='s'?'babyskyddet':'stolen'))})}
+ if(x.t==='b'){href='../bil/'+x.id+'/';const A=arFor(x);
+  ar=A.length?`<label class="liten">Årsmodell <select class="msar" data-ar="${i}"><option value="">Välj år</option>${A.map(y=>`<option${y===x.y?' selected':''}>${y}</option>`).join('')}</select></label>`:'';
+  if(!x.y&&A.length){tagg='<span class="mstagg nu">Välj årsmodell</span>';li.push('<li>Årsmodellen avgör vad som är godkänt. Den står i registreringsbeviset.</li>')}
+  li.push(`<li><a href="${href}">Se babyskydd och bilbarnstolar för bilen</a></li>`)}
+ const salj=x.t==='v'||x.t==='s'?`<a href="../?salj=${x.t==='v'?'vagn':'skydd'}%7C${encodeURIComponent(r[0])}#salj" data-salj>Sälj</a>`:'';
+ return `<article class="mssak">${ikon(x.t)}<div class="mstopp"><h3><small class="liten" style="display:block;font-family:'DM Sans',Arial,sans-serif;font-weight:400;letter-spacing:0">${TYP[x.t]}</small>${href?`<a href="${href}">${esc(r[0])}</a>`:esc(r[0])}</h3>${tagg}</div><div><ul class="msfakta">${x.t!=='b'?rec(r):''}${li.join('')}</ul>${ar}</div><div class="msgor">${salj}<button type="button" class="svag" data-bort="${i}" aria-label="Ta bort ${esc(r[0])}">Ta bort</button></div></article>`}
+// Formuläret för att lägga till
+let typ='v';
+const formHtml=tom=>`<section class="lagg"><h2>${tom?'Vad har ni hemma?':'Lägg till en sak'}</h2><form id="mslagg" autocomplete="off"><fieldset class="harval"><legend>Vad vill ni spara?</legend>${Object.entries(TYP).map(([k,n])=>`<label><input type="radio" name="typ" value="${k}"${k===typ?' checked':''}><span>${n}</span></label>`).join('')}</fieldset><div class="bilval"><label>Märke<select name="mk"></select></label><label>Modell<select name="mo" disabled></select></label><label hidden>Årsmodell<select name="ar"></select></label><button class="btn">Spara</button></div><p class="valfel" role="status"></p></form>${tom?'<p class="liten" style="margin-top:12px">Inget än? <a href="../onskelista/">Bygg ett startpaket</a> där allt passar ihop.</p>':''}</section>`;
+const op=(t,v)=>new Option(t,v);
+function koppla(){const f=$('mslagg');if(!f)return;const{mk,mo,ar}=f.elements,fel=t=>f.querySelector('.valfel').textContent=t||'';
+ const grupp=()=>{if(typ==='b')return Object.fromEntries(Object.entries(BV||{}).map(([m,x])=>[m,x[1].map(r=>[r[0],x[0]+'/'+r[1]])]));const g={};D[typ].forEach(r=>(g[r[2]]??=[]).push([r[0].startsWith(r[2]+' ')?r[0].slice(r[2].length+1):r[0],r[1]]));return g};
+ let G;const marken=()=>{G=grupp();mk.replaceChildren(op('Välj märke',''),...Object.keys(G).sort((a,b)=>a.localeCompare(b,'sv')).map(m=>op(m,m)));modeller()};
+ const modeller=()=>{const r=G[mk.value];mo.replaceChildren(op('Välj modell',''),...(r||[]).map(x=>op(x[0],x[1])));mo.disabled=!r;ar.parentNode.hidden=true;ar.replaceChildren()};
+ const aren=async()=>{ar.parentNode.hidden=true;if(typ!=='b'||!mo.value)return;const id=mo.value;await laddaBil(id.split('/')[0]);if(mo.value!==id)return;const A=arFor({id});if(A.length){ar.replaceChildren(op('Välj år',''),...A.map(y=>op(y,y)),op('Vet inte','0'));ar.parentNode.hidden=false}};
+ f.querySelector('.harval').addEventListener('change',e=>{typ=e.target.value;fel();marken()});mk.addEventListener('change',()=>{fel();modeller()});mo.addEventListener('change',()=>{fel();aren()});ar.addEventListener('change',()=>fel());
+ f.addEventListener('submit',e=>{e.preventDefault();if(!mo.value){fel(mk.value?'Välj modell också.':'Välj märke och modell först.');(mk.value?mo:mk).focus();return}
+  if(!ar.parentNode.hidden&&!ar.value){fel('Välj årsmodell också.');ar.focus();return}
+  if(MS.har(typ,mo.value)){fel('Den finns redan i listan.');return}
+  const ok=MS.lagg(typ,mo.value,+ar.value||0);typ=typ==='v'?'s':typ==='s'?'b':typ;rita().then(()=>{if(!ok)$('mslagg').querySelector('.valfel').textContent='Webbläsaren låter oss inte spara. Listan försvinner när ni stänger fliken.'})});
+ marken()}
+// Länken: #dela=v.bugaboo-fox-5~s.cybex-cloud-t~b.volvo/xc60.2021. Det efter # skickas aldrig till oss. Barnets längd är inte med.
+const lank=o=>location.origin+location.pathname+'#dela='+o.saker.map(x=>x.t+'.'+x.id+(x.y?'.'+x.y:'')).join('~');
+const delad=()=>{const m=location.hash.match(/^#dela=([a-z0-9.\/~-]{1,2000})$/);if(!m)return null;return m[1].split('~').slice(0,30).map(q=>{const[t,id,y]=q.split('.');const x={t,id};if(t==='b'&&+y>=1990&&+y<=2035)x.y=+y;return x}).filter(x=>MS.giltig(x)&&vara(x))};
+function delRuta(o){const L=delad();if(!L||!L.length)return'';const nya=L.filter(x=>!o.saker.some(q=>q.t===x.t&&q.id===x.id));if(!nya.length)return'';
+ return `<section class="msdel"><h2>Lägg till från länken?</h2><ul>${nya.map(x=>`<li>${esc(vara(x)[0])}${x.y?', '+x.y:''}</li>`).join('')}</ul><div class="rad2"><button type="button" class="btn" data-ta>Lägg till ${nya.length===1?'den':'alla '+nya.length}</button><button type="button" class="btn ghost" data-nej>Nej tack</button></div></section>`}
+// Kalendern: en påminnelse i månaden, med länken till listan i anteckningen.
+const tva=n=>String(n).padStart(2,'0');
+function forsta(){const d=nasta(30);if(d.getDate()>28)d.setDate(28);return d.getFullYear()+tva(d.getMonth()+1)+tva(d.getDate())}
+const PTITEL='Mät barnet och kolla sakerna',ptext=o=>'Skriv in den nya längden, så ser ni om något håller på att bli för litet.\n\nEr lista: '+lank(o);
+const google=o=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(PTITEL)+'&dates='+forsta()+'T090000/'+forsta()+'T091500&ctz=Europe/Stockholm&recur='+encodeURIComponent('RRULE:FREQ=MONTHLY;COUNT=24')+'&details='+encodeURIComponent(ptext(o));
+function ics(o){const f=s=>s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n'),vik=l=>{const u=[];while(l.length>60){u.push(l.slice(0,60));l=' '+l.slice(60)}u.push(l);return u.join('\r\n')};
+ return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Oobilo//Mina saker//SV','BEGIN:VEVENT','UID:mina-saker@oobilo.se','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+forsta()+'T090000','DURATION:PT15M','RRULE:FREQ=MONTHLY;COUNT=24','SUMMARY:'+f(PTITEL),'DESCRIPTION:'+f(ptext(o)),'URL:'+lank(o),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+f(PTITEL),'TRIGGER:PT0S','END:VALARM','END:VEVENT','END:VCALENDAR',''].map(vik).join('\r\n')}
+const fot=o=>`<section class="msfot"><details id="mspam"><summary>Påminn oss en gång i månaden</summary><div><p>Lägg en påminnelse i er kalender om att mäta barnet. Länken till listan följer med, så att ni hittar tillbaka.</p><div class="rad2"><button type="button" class="btn" data-ics>iPhone eller Outlook</button><a class="btn ghost" data-pam href="${esc(google(o))}" target="_blank" rel="noopener">Google Kalender ↗</a></div></div></details>
+<details><summary>Skicka listan till en annan telefon</summary><div><p>Skicka länken till er partner eller er själva. Barnets längd följer inte med.</p><div class="rad2"><button type="button" class="btn" data-dela>Skicka listan</button></div><p class="liten" role="status" id="mskop"></p></div></details>
+<details><summary>Var sparas listan?</summary><div><p>Bara i den här webbläsaren. Vi har inga konton och kan inte se vad ni har sparat. Därför kan listan försvinna om ni rensar webbläsaren eller inte är här på ett tag, särskilt på iPhone. Skicka länken till er själva, så får ni tillbaka den med ett tryck.</p><div><button type="button" class="mstext" data-tom>Ta bort allt</button></div></div></details></section>`;
+let senast=null,klocka;
+function angra(text,forut){senast=forut;const a=$('msangra');a.querySelector('span').textContent=text;a.hidden=false;clearTimeout(klocka);klocka=setTimeout(()=>a.hidden=true,8000)}
+$('msangra').querySelector('button').addEventListener('click',()=>{if(senast)MS.spara(senast);$('msangra').hidden=true;rita()});
+async function rita(){
+ if(!D){ut.innerHTML='<p>Listorna kunde inte hämtas. Ladda om sidan.</p>';return}
+ const o=MS.las();await Promise.all([...new Set(o.saker.filter(x=>x.t==='b').map(x=>x.id.split('/')[0]))].map(laddaBil));
+ const ordn={v:0,s:1,t:2,b:3},K=o.saker.map((x,i)=>[x,i]).filter(([x])=>vara(x)).sort((a,b)=>ordn[a[0].t]-ordn[b[0].t]);
+ const antal=K.length;document.querySelector('#ms .ing').hidden=antal>0;
+ ut.innerHTML=delRuta(o)+(antal?nuRuta(o)+`<section class="mslista">${K.map(([x,i])=>kort(x,i,o)).join('')}</section>`:'')+formHtml(!antal)+(antal?fot(o):'<p class="liten">Listan sparas bara i er egen webbläsare. Inget konto behövs.</p>');koppla()}
+ut.addEventListener('submit',e=>{const f=e.target.closest('[data-langd]');if(!f)return;e.preventDefault();const cm=+f.querySelector('input').value;if(!(cm>=40&&cm<=150))return;const o=MS.las(),d=new Date();o.barn={cm,d:d.getFullYear()+'-'+tva(d.getMonth()+1)+'-'+tva(d.getDate())};MS.spara(o);MS.rakna('langd');rita()});
+ut.addEventListener('change',e=>{const s=e.target.closest('[data-ar]');if(!s)return;const o=MS.las(),x=o.saker[+s.dataset.ar];if(!x)return;if(+s.value)x.y=+s.value;else delete x.y;MS.spara(o);rita()});
+ut.addEventListener('click',async e=>{const b=e.target.closest('button,a');if(!b)return;const o=MS.las();
+ if(b.dataset.bort!=null){const forut=JSON.parse(JSON.stringify(o)),[x]=o.saker.splice(+b.dataset.bort,1);MS.spara(o);await rita();angra((vara(x)||['Saken'])[0]+' är borttagen',forut)}
+ else if('tom'in b.dataset){MS.spara({saker:[],barn:null});await rita();angra('Allt är borttaget',o);scrollTo(0,0)}
+ else if('ta'in b.dataset){delad().forEach(x=>MS.lagg(x.t,x.id,x.y));history.replaceState(null,'',location.pathname);rita()}
+ else if('nej'in b.dataset){history.replaceState(null,'',location.pathname);rita()}
+ else if('salj'in b.dataset)MS.rakna('salj');
+ else if('pam'in b.dataset)MS.rakna('paminnelse');
+ else if('ics'in b.dataset){MS.rakna('paminnelse');const a=document.createElement('a'),u=URL.createObjectURL(new Blob([ics(o)],{type:'text/calendar;charset=utf-8'}));a.href=u;a.download='mina-saker.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
+ else if('dela'in b.dataset){MS.rakna('delat');const url=lank(o);if(navigator.share){navigator.share({title:'Mina saker på Oobilo',url}).catch(()=>{});return}
+  try{await navigator.clipboard.writeText(url);$('mskop').textContent='Länken är kopierad. Klistra in den i ett sms eller mejl.'}catch(_){prompt('Kopiera länken:',url)}}});
+addEventListener('hashchange',rita);addEventListener('pageshow',e=>{if(e.persisted)rita()});addEventListener('storage',rita);
+rita();
+</script>

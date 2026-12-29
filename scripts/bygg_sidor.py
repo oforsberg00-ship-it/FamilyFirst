@@ -322,7 +322,7 @@ VAGNBILD = (ROOT / "scripts/vagnbild.svg").read_text(encoding="utf-8")
 FOT = """<footer class="sidfot"><div class="fotw">
 <div class="fotom"><a class="logo" href="{u}#hem">""" + LOGO + """Oobilo</a><p>Barnvagn, babyskydd och bil som passar ihop.</p></div>
 <nav aria-label="Kolla"><b>Kolla</b><a href="{u}passar/">Vagn och babyskydd</a><a href="{u}bil/">Babyskydd i bilen</a><a href="{u}bilbarnstol/">Bilbarnstolar</a><a href="{u}marke/">Alla märken</a></nav>
-<nav aria-label="Köpa"><b>Köpa</b><a href="{u}onskelista/">Bygg ett startpaket</a><a href="{u}#salj">Köp begagnat</a><a href="{u}#present">Köpa present</a><a href="{u}#sakerhet">Säkerhet och återkallelser</a><a href="{u}guide/">Guide</a></nav>
+<nav aria-label="Köpa"><b>Köpa</b><a href="{u}mina-saker/">Mina saker</a><a href="{u}onskelista/">Bygg ett startpaket</a><a href="{u}#salj">Köp begagnat</a><a href="{u}#present">Köpa present</a><a href="{u}#sakerhet">Säkerhet och återkallelser</a><a href="{u}guide/">Guide</a></nav>
 <nav aria-label="Om Oobilo"><b>Om Oobilo</b><a href="{u}#om">Om oss</a><a href="{u}#integritet">Integritet</a><a href="{u}cookies/">Cookies</a></nav>
 <nav class="fotkon" aria-label="Kontakt"><b>Kontakt</b><a href="mailto:oscar@oobilo.com">oscar@oobilo.com</a><a href="mailto:filip@oobilo.com">filip@oobilo.com</a><a href="{u}kontakt/">Kontaktsidan</a></nav>
 </div><p class="fotfin">Oobilo ersätter inte bruksanvisningen. Följ alltid viktgränser och anvisningar för vagn, adapter och babyskydd. Uppgifterna kontrollerades december 2026. Länkar till butiker kan vara annonslänkar: köper ni något kan vi få en liten provision. Det påverkar aldrig vad vi visar.</p></footer>"""
@@ -393,6 +393,12 @@ IKON = {
     "vagn": '<svg width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 18c0-6 4.5-10.5 11-10.5h3c1.6 0 2.6 1.6 1.8 3.1L18 18z" fill="currentColor" opacity=".45"/><path d="M7 18h18v2.5A3.5 3.5 0 0 1 21.5 24h-11A3.5 3.5 0 0 1 7 20.5z" fill="currentColor" opacity=".7"/><circle cx="10" cy="27" r="2.3" fill="currentColor"/><circle cx="22" cy="27" r="2.3" fill="currentColor"/></svg>',
     "skydd": '<svg width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 14h20l-2.6 8.5H7z" fill="currentColor" opacity=".7"/><path d="M14.5 14a9.5 9.5 0 0 1 9.5-9.5V14" fill="currentColor" opacity=".45"/><path d="M6 14c2-6 7-9 14-9" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>',
 }
+
+
+def sak_knapp(*saker: str) -> str:
+    """Knappen som sparar saken i besökarens egen lista, se site/saker.js. En sak är t.ex. "v:bugaboo-fox-5"."""
+    txt = "Vi har båda, spara i Mina saker" if len(saker) > 1 else "Vi har bilen, spara i Mina saker" if saker[0][0] == "b" else "Vi har den, spara i Mina saker"
+    return f'<div class="sparsak" data-sak="{" ".join(saker)}"><button type="button"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>{txt}</button></div>'
 
 
 def kort_ordning(typ: str, namn: str) -> tuple:
@@ -521,16 +527,17 @@ def sida(path: str, title: str, desc: str, body: str, crumbs: list[tuple[str, st
 {STATS}
 </head>
 <body>
-<header><div class="w"><a class="logo" href="{up}">{LOGO}{NAMN}</a><button type="button" class="menyknapp" aria-expanded="false" aria-controls="meny" onclick="var n=document.getElementById('meny'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Meny</button><nav id="meny"><a href="{up}passar/">Vagn och babyskydd</a><a href="{up}bil/">I bilen</a><a href="{up}onskelista/">Startpaket</a><a href="{up}#salj">Begagnat</a><a href="{up}guide/">Guide</a></nav></div></header>
+<header><div class="w"><a class="logo" href="{up}">{LOGO}{NAMN}</a><button type="button" class="menyknapp" aria-expanded="false" aria-controls="meny" onclick="var n=document.getElementById('meny'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Meny</button><nav id="meny"><a href="{up}passar/">Vagn och babyskydd</a><a href="{up}bil/">I bilen</a><a href="{up}onskelista/">Startpaket</a><a href="{up}#salj">Begagnat</a><a href="{up}guide/">Guide</a><a href="{up}mina-saker/">Mina saker</a></nav></div></header>
 <main><div class="w">
 <a class="tillbaka" href="{bak}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Tillbaka</a>
 <div class="crumbs">{c}</div>
-{REKLAM_RAD if path == "onskelista/" or HAR_REKLAM.search(body) else ""}
+{REKLAM_RAD if path in ("onskelista/", "mina-saker/") or HAR_REKLAM.search(body) else ""}
 {body}
 <p style="margin-top:28px"><button class="btn ghost" type="button" onclick="if(navigator.share){{navigator.share({{title:document.title,url:location.href}}).catch(function(){{}})}}else{{var b=this;navigator.clipboard.writeText(location.href).then(function(){{b.textContent='Länken är kopierad'}})}}">Dela sidan</button></p>
 </div></main>
 {FOT.replace("{u}", up)}
 <script src="{up}partner.js" defer></script>
+<script src="{up}saker.js"></script>
 <script>var steg=0;addEventListener("hashchange",function(){{steg++}});document.addEventListener("click",function(e){{var a=e.target.closest(".tillbaka");if(a&&history.length>1&&(steg>0||document.referrer.indexOf(location.origin+"/")===0)){{e.preventDefault();history.back()}}}})</script>
 </body>
 </html>
@@ -672,6 +679,7 @@ def bygg_par(v: str, s: str, r: dict) -> None:
 {kop_rad('Barnvagn', 'vagn', v, True)}
 {('<details class="slas"><summary>Läs innan ni köper</summary>' + ''.join(f'<p>{e(t)}</p>' for t in las) + '</details>') if las else ''}
 </div>
+{sak_knapp("v:" + slug(v), "s:" + slug(s))}
 {saljs_nu(v, s)}
 <details class="slas mer"><summary>Mer</summary>
 <p>Gäller vagnmodellerna: {e(r['m'])}.</p>
@@ -730,6 +738,7 @@ def bygg_vagn(v: str) -> None:
     tillv = all(r["st"] == "Tillverkare" for r in rader)
     body = f"""<h1>{e(rubrik)}</h1>
 <p class="ingress">{'Godkända enligt tillverkarnas egna listor' if tillv else 'Enligt våra källor'}. Tryck på ett babyskydd för att se vilken adapter ni behöver.</p>
+{sak_knapp("v:" + slug(v))}
 {aterkall_html(v)}{extra}
 {f'<h2>{len(skydd)} babyskydd passar</h2>{lista}' if skydd else ''}
 <p class="small">Gäller vagnmodellerna: {e(rader[0]['m'])}. Saknas ert babyskydd har vi ingen källa som visar att det passar. Fråga tillverkaren innan ni köper.</p>
@@ -754,6 +763,7 @@ def bygg_skydd(s: str) -> None:
     desc = f"Barnvagnar som passar {s}: {len(vagnar)} vagnar enligt tillverkarna, bland annat " + ", ".join(vagnar[:3]) + ". Se vilken adapter som behövs."
     body = f"""<h1>{e(rubrik)}</h1>
 <p class="ingress">Enligt våra källor. Tryck på en vagn för att se vilken adapter ni behöver.</p>
+{sak_knapp("s:" + slug(s))}
 {aterkall_html(s)}{extra}
 <h2>{len(vagnar)} {'vagn' if len(vagnar) == 1 else 'vagnar'} passar</h2>
 {lista}
@@ -1378,6 +1388,7 @@ def bygg_bil(mk: str, nyckel: str, sd: dict) -> None:
 f.addEventListener('click',function(e){var b=e.target.closest('button');if(b){v(b.dataset.f);history.replaceState(null,'','#'+b.dataset.f)}});v(location.hash==='#stolar'?'stolar':'babyskydd')})()</script>""" if flikar else "")
     body = f"""<h1>{e(rubrik)}</h1>
 <p class="ingress">{ingress}</p>
+{sak_knapp(f"b:{slug(mk)}/{nyckel}")}
 {flikar}
 {('<section class="sekt" id="babyskydd"><h2>' + str(len(kop)) + ' babyskydd är ' + ('godkänt' if len(kop) == 1 else 'godkända') + '</h2><div class="pgrid">' + ''.join(kop[:6]) + '</div>' + (f'<details class="fler"><summary>Visa alla {len(kop)} babyskydd</summary><div class="pgrid">' + ''.join(kop[6:]) + '</div></details>' if len(kop) > 6 else '') + '<p class="small">Basen köps oftast separat. Babyskyddet ska alltid sitta bakåtvänt, och aldrig framför en aktiverad krockkudde.</p></section>') if kop else ''}
 {stol_html}
@@ -1489,6 +1500,7 @@ def bygg_stol(namn: str, v: dict, typ: str) -> None:
     om_bas = (f"<p>Basen används med: {', '.join(e(x) for x in anvands)}.</p>" if anvands else "")
     body = f"""<h1>{e(rubrik)}{pt_html}</h1>
 <p>Enligt {e(v.get('marke', ''))}s egen lista är {e(namn)} godkänd i {antal} bilmodeller och årsmodeller från {len(per_marke)} bilmärken. Tryck på ett märke för att se modeller, årsmodeller och platser.</p>
+{sak_knapp("t:" + slug(namn)) if typ == "bilbarnstol" else ""}
 {pris_html("stol", namn) if typ == "bilbarnstol" else ""}{kop_stol(namn) or kop_bas(namn)}
 {aterkall_html(namn)}{spec_html(namn)}
 {om_bas}
@@ -1860,7 +1872,7 @@ def bygg_isize_stolar() -> None:
         m = s.get("marke") or marke(n)
         vad = "babyskydd" if s["typ"] == "babyskydd" else "bilbarnstol"
         body = (f"<h1>I vilka bilar passar {e(n)}?</h1>"
-                f'<div class="tankpa">{e(ISIZE_TEXT)}</div>'
+                f'<div class="tankpa">{e(ISIZE_TEXT)}</div>{sak_knapp("t:" + slug(n)) if vad == "bilbarnstol" else ""}'
                 f"{aterkall_html(n)}{kop_stol(n)}{spec_html(n)}{SAKERHET_BEG}"
                 f'<p><a href="../../marke/{slug(m)}/{"babyskydd" if vad == "babyskydd" else "bilbarnstol"}/">Alla {e(m)}-{"babyskydd" if vad == "babyskydd" else "bilbarnstolar"}</a> · '
                 f'<a href="../../guide/bakatvand-bilbarnstol/">Bakåtvända bilbarnstolar</a></p>')
@@ -2254,6 +2266,64 @@ def bygg_rapporter() -> None:
            "author": {"@type": "Organization", "name": NAMN, "url": BASE}, "publisher": {"@type": "Organization", "name": NAMN, "url": BASE}}, faq_ld(vfaq)])
 
 
+def bygg_mina_saker() -> None:
+    """Mina saker: föräldern sparar det de har i sin egen webbläsare. Här byggs bara listorna som sidan jämför mot."""
+    ut = SITE / "mina-saker"
+    (ut / "bil").mkdir(parents=True, exist_ok=True)
+    fil = SITE / "koppriser.json"
+    K = json.loads(fil.read_text(encoding="utf-8")) if fil.exists() else {"uppdaterad": None, "u": {}}
+    marknamn = {n: MARKNAMN.get(m, m) for xs in (VAGNAR, sorted(set(SKYDD) | set(BILBAS), key=sv_sort)) for m, ns in grupper(xs) for n in ns}
+    def aterkallad(n):
+        return [[r[1], r[2], r[3]] for r in RECALLS if r[0] and re.search(r[0], n)]
+    def grund(n, har_sida, mk):
+        sp = SPECS.get(n, {})
+        return [n, slug(n), mk, sp.get("lang"), sp.get("vikt"), int(har_sida), aterkallad(n)]
+    skydd = sorted(set(SKYDD) | set(BILBAS), key=sv_sort)
+    stolar = sorted([n for n, v in BILAR["baser"].items() if v.get("typ") == "bilbarnstol" and any(r[4] for r in v.get("bilar", []))]
+                    + [n for n in isize_stolar() if SPECS[n]["typ"] == "bilbarnstol"], key=sv_sort)
+    baser = sorted(SKYDD_FOR_BAS, key=sv_sort)
+    bidx, tidx, sidx = ({n: i for i, n in enumerate(xs)} for xs in (baser, stolar, skydd))
+    def kop(n):
+        if not (p := ny_prod("stol", n)):
+            return None
+        flode = (PRISER.get("stol") or {}).get(n)
+        if flode:
+            return [flode[2], flode[0], flode[1] or butik(flode[2])]
+        k = K["u"].get(p["u"])
+        return None if k and not k[1] else [p["u"], k[0] if k else None, butik(p["u"])]
+    tr = []
+    for n in stolar:
+        sp, i_lista = SPECS.get(n, {}), n in BILAR["baser"]
+        # Bara den bakåtvända längden används för förslag. Stolar som även går att vända framåt behöver tillverkarens bakåtvända gräns.
+        bak = sp.get("bak")
+        tr.append(grund(n, True, (BILAR["baser"][n].get("marke") if i_lista else sp.get("marke")) or marke(n)) + [bak, int(n in PLUSTEST), int(not i_lista), kop(n)])
+    adaptrar: dict[str, int] = {}
+    par: dict[int, dict] = {}
+    for (v, s), r in PAR.items():
+        par.setdefault(VAGNAR.index(v), {})[sidx[s]] = adaptrar.setdefault(r["a"], len(adaptrar))
+    data = {"d": K["uppdaterad"], "v": [grund(v, True, marknamn[v]) for v in VAGNAR], "s": [grund(s, s in SKYDD_MED_PAR, marknamn[s]) for s in skydd], "t": tr,
+            "p": par, "a": list(adaptrar), "bas": baser, "bs": {sidx[s]: [bidx[b] for b in bb if b in bidx] for s, bb in BILBAS.items()}}
+    for t in ("v", "s", "t"):
+        slugar = [r[1] for r in data[t]]
+        if len(slugar) != len(set(slugar)):
+            raise SystemExit(f"Två saker har samma adress i Mina saker ({t})")
+    (ut / "data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # En rad per stol eller bas och årsspann: [nummer, från, till, godkänd, tillverkarens villkor, ev. variant]. Samma form som i önskelistan.
+    def rader(d, idx):
+        return [list(x) if x[5] else list(x[:5]) for x in sorted({
+            (idx[b], r[2] or 0, r[3] or 0, int(bool(r[4])),
+             "; ".join(x for x in ("har bilen förvaringsfack i golvet, fråga bilens tillverkare först" if len(r) > 5 and r[5] else "", str(r[6]) if len(r) > 6 and r[6] else "") if x), VARIANT.get(id(r), ""))
+            for b, rs in d.items() if b in idx for r in rs})]
+    per: dict[str, dict] = {}
+    for (mk, k), sd in BIL_SIDOR.items():
+        per.setdefault(slug(mk), {})[k] = {"b": rader(sd["baser"], bidx), "t": rader(sd["stolar"], tidx)}
+    for mk, d in per.items():
+        (ut / "bil" / f"{mk}.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    sida("mina-saker/", f"Mina saker: håll koll på vagn, babyskydd och bil – {NAMN}",
+         "Spara barnvagnen, babyskyddet och bilen ni har. Se vad som passar ihop, när babyskyddet blir för litet och vilken bilbarnstol som är godkänd i er bil.",
+         (ROOT / "scripts" / "mina_saker.html").read_text(encoding="utf-8"), [("Start", ""), ("Mina saker", None)])
+
+
 def bygg_bilval() -> None:
     """Liten lista med bilmärken och modeller till valet på startsidan."""
     ut: dict = {}
@@ -2302,7 +2372,7 @@ def bygg_kontakt() -> None:
 <h2>Vad är en cookie?</h2>
 <p>En cookie, eller kaka, är en liten textfil som en webbplats sparar i din webbläsare. Den kan användas för att komma ihåg dig eller följa vad du gör.</p>
 <h2>Det här sparas i din webbläsare</h2>
-<p>Dina val i guiden, filtren under Köp och sälj, länet du väljer och annonsutkast sparas i webbläsarens egen lagring, så att de finns kvar nästa gång. Det är inte cookies, och vi kan inte se innehållet. Du tar bort det genom att rensa webbplatsdata i webbläsaren.</p>
+<p>Det du lägger in i Mina saker, även barnets längd, sparas i webbläsarens egen lagring. Det gör också dina val i guiden, filtren under Köp och sälj, länet du väljer och annonsutkast. På så sätt finns de kvar nästa gång. Det är inte cookies, och vi kan inte se innehållet. Du tar bort det genom att rensa webbplatsdata i webbläsaren.</p>
 <h2>Besöksstatistik</h2>
 <p>Vi räknar besök med GoatCounter, som inte använder cookies.</p>
 <h2>När du klickar vidare till en butik</h2>
@@ -2312,7 +2382,7 @@ def bygg_kontakt() -> None:
 
 
 def main() -> None:
-    for d in ("passar", "babyskydd", "guide", "bil", "stol", "bilbarnstol", "onskelista", "marke", "kontakt", "cookies"):
+    for d in ("passar", "babyskydd", "guide", "bil", "stol", "bilbarnstol", "onskelista", "marke", "kontakt", "cookies", "mina-saker"):
         shutil.rmtree(SITE / d, ignore_errors=True)
     URLS.append(BASE)
     bygg_oversikt()
@@ -2334,6 +2404,7 @@ def main() -> None:
     bygg_kontakt()
     bygg_bilval()
     bygg_vagnval()
+    bygg_mina_saker()
     bygg_rapporter()
     idag = date.today().isoformat()
     (SITE / "sitemap.xml").write_text(

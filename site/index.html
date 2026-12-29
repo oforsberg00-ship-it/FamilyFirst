@@ -902,7 +902,7 @@ a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.s
 <header><div class="wrap">
 <a class="logo" href="#hem"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#ff6b4a"/><path d="M8.5 15.5l4.2 4.2 8.8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Oobilo</a>
 <button type="button" class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="huvudmeny"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Meny</span></button>
-<nav aria-label="Huvudmeny" id="huvudmeny"><a href="#hem" class="mer">Start</a><a href="passar/">Vagn och babyskydd</a><a href="bil/">I bilen</a><a href="onskelista/">Startpaket</a><a href="#salj">Begagnat</a><a href="guide/">Guide</a></nav>
+<nav aria-label="Huvudmeny" id="huvudmeny"><a href="#hem" class="mer">Start</a><a href="passar/">Vagn och babyskydd</a><a href="bil/">I bilen</a><a href="onskelista/">Startpaket</a><a href="#salj">Begagnat</a><a href="guide/">Guide</a><a href="mina-saker/">Mina saker</a></nav>
 </div></header>
 
 <main>
@@ -932,6 +932,8 @@ a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.s
 <div class="vpanel" role="tabpanel" id="vp-beg" aria-labelledby="vt-beg" hidden><form class="vrd" id="hemSok"><label class="kfalt" for="hemQ"><span>Vad letar ni efter?</span><input id="hemQ" type="search" placeholder="Till exempel Bugaboo Fox"></label><button class="btn">Sök begagnat</button></form></div>
 </div>
 </div></div>
+
+<div class="hemdel"><a class="kallband" id="msHem" href="mina-saker/"><span class="kt">Mina saker</span><span class="kp">Spara det ni har. Se när det blir för litet och vad som passar sen.</span><span class="kl">Lägg in era saker</span></a></div>
 
 <div class="hemdel" id="hemBeg" hidden><div class="hrubb"><h2>Begagnat just nu</h2><a href="#salj">Visa alla</a></div><div class="begrad" id="hemBegL"></div><p class="hint">Annonser från Tradera.</p></div>
 
@@ -1099,7 +1101,7 @@ a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.s
 <div class="band"><div class="wrap story"><div>
 <h2>Det här sparas</h2>
 <p>Sajten har inga konton och ingen annonsspårning. Vi sätter inga egna kakor. Klickar du vidare till en butik kan butiken eller ett annonsnätverk göra det, läs mer i vår <a href="cookies/">cookiepolicy</a>.</p><p>Vi räknar besök med GoatCounter, en tjänst som inte använder kakor och inte sparar IP-adresser eller något som pekar ut dig. Vi ser bara hur många som besöker varje sida, ungefär varifrån de kom (till exempel Google) och hur många som klickar vidare till butiker. Det hjälper oss att veta vad som är användbart.</p>
-<p>Dina val i guiden, filtren under Köp och sälj och annonsen du skriver i säljverktyget sparas bara i din egen webbläsare, så att de finns kvar nästa gång. Vi kan inte se dem. Du tar bort dem genom att rensa webbplatsdata i webbläsaren.</p>
+<p>I Mina saker kan du spara vagn, babyskydd, bilbarnstol, bil och barnets längd. Allt sparas bara i din egen webbläsare och vi kan inte se det. Vi räknar hur ofta knapparna används, men inte vilka saker det gäller. Skickar du listan som en länk ligger sakerna i länken, men inte barnets längd. Lägger du påminnelsen i Google Kalender får Google den länken.</p><p>Dina val i guiden, filtren under Köp och sälj och annonsen du skriver i säljverktyget sparas också bara i din egen webbläsare, så att de finns kvar nästa gång. Vi kan inte se dem. Du tar bort dem genom att rensa webbplatsdata i webbläsaren.</p>
 <h2>Andra tjänster</h2>
 <p>Sajten ligger hos GitHub Pages. GitHub tar emot din IP-adress när sidan laddas, som alla webbservrar gör. Bilderna i annonserna under Köp och sälj hämtas direkt från Tradera, och när du klickar på en annons hamnar du hos Tradera. Då gäller deras villkor. Samma sak gäller länkarna till Blocket och Facebook Marketplace. Om du trycker på Närmast mig frågar webbläsaren om din plats. Den används bara i din webbläsare för att välja närmaste län och skickas inte till oss eller någon annan. Länet du väljer sparas i din webbläsare.</p>
 <h2>Länkar som vi kan få betalt för</h2>
@@ -1117,7 +1119,7 @@ a[href*="jollyroom.se/"]::after,a[href*="babyshop.com/"]::after,a[href*="babyv.s
 <footer class="sidfot"><div class="fotw">
 <div class="fotom"><a class="logo" href="#hem"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#ff6b4a"/><path d="M8.5 15.5l4.2 4.2 8.8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Oobilo</a><p>Barnvagn, babyskydd och bil som passar ihop.</p></div>
 <nav aria-label="Kolla"><b>Kolla</b><a href="passar/">Vagn och babyskydd</a><a href="bil/">Babyskydd i bilen</a><a href="bilbarnstol/">Bilbarnstolar</a><a href="marke/">Alla märken</a></nav>
-<nav aria-label="Köpa"><b>Köpa</b><a href="onskelista/">Bygg ett startpaket</a><a href="#salj">Köp begagnat</a><a href="#present">Köpa present</a><a href="#sakerhet">Säkerhet och återkallelser</a><a href="guide/">Guide</a></nav>
+<nav aria-label="Köpa"><b>Köpa</b><a href="mina-saker/">Mina saker</a><a href="onskelista/">Bygg ett startpaket</a><a href="#salj">Köp begagnat</a><a href="#present">Köpa present</a><a href="#sakerhet">Säkerhet och återkallelser</a><a href="guide/">Guide</a></nav>
 <nav aria-label="Om Oobilo"><b>Om Oobilo</b><a href="#om">Om oss</a><a href="#integritet">Integritet</a><a href="cookies/">Cookies</a></nav>
 <nav class="fotkon" aria-label="Kontakt"><b>Kontakt</b><a href="mailto:oscar@oobilo.com">oscar@oobilo.com</a><a href="mailto:filip@oobilo.com">filip@oobilo.com</a><a href="kontakt/">Kontaktsidan</a></nav>
 </div><p class="fotfin">Oobilo ersätter inte bruksanvisningen. Följ alltid viktgränser och anvisningar för vagn, adapter och babyskydd. Uppgifterna kontrollerades december 2026. Länkar till butiker kan vara annonslänkar: köper ni något kan vi få en liten provision. Det påverkar aldrig vad vi visar.</p></footer>
@@ -1722,6 +1724,9 @@ saljForm();sellModel=$('sellModell').value;$('sellModellSok').value=sellModel;
  $('sellIngar').querySelectorAll('input').forEach(x=>x.checked=(u.ingar||[]).includes(x.value));
  saljForm({target:$('sellModell')});if(u.pris)$('sellPris').value=u.pris;saljForm({target:$('sellPris')});
  $('sellNote').textContent='Vi har fyllt i annonsen ni sparade senast.'})(lasUtkast());
+// Från Mina saker: ?salj=vagn|Bugaboo Fox 5 öppnar säljverktyget med modellen ifylld.
+let saljFran=null;try{const q=(new URLSearchParams(location.search).get('salj')||'').split('|');if((q[0]==='vagn'?V:q[0]==='skydd'?S:[]).includes(q[1]))saljFran=q}catch(e){}
+if(saljFran&&sellModel!==saljFran[1]){$('sellTyp').value=saljFran[0];sellModel='';['sellAr','sellPris'].forEach(i=>$(i).value='');$('sellKrock').checked=false;saljForm({target:$('sellTyp')});msValj(saljFran[1]);$('sellNote').textContent=''}
 $('saljHosOss').addEventListener('click',()=>{sparaUtkast();const i=$('hosOssInfo');i.hidden=false;
  i.innerHTML='<b>Försäljning hos oss öppnar snart.</b> Er annons är sparad i den här webbläsaren, så ni behöver inte fylla i den igen. Under tiden kan ni lägga ut den på Tradera, Blocket eller Marketplace med länkarna nedan.'});
 const PAGES=['hem','kolla','sakerhet','salj','present','om','integritet'];
@@ -1823,9 +1828,11 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-alt]');if(
 window.removeEventListener('hashchange',visaTidigt);document.documentElement.removeAttribute('data-sida');
 window.addEventListener('hashchange',route);
 route();
+if(saljFran&&location.hash==='#salj'){const d=document.querySelector('#salj-sjalv details');d.open=true;const till=()=>$('salj-sjalv').scrollIntoView();till();setTimeout(till,400)}
 })();
 </script>
 <script src="valj.js"></script>
+<script src="saker.js"></script>
 <script>(function(){var n=0;addEventListener('hashchange',function(){n++});var egen=document.referrer.indexOf(location.origin+'/')===0;document.addEventListener('click',function(e){var a=e.target.closest('.tillbaka');if(a&&(n>0||egen)&&history.length>1){e.preventDefault();history.back()}})})()</script>
 <script>(function(){function k(){if(location.hash!=='#bada')return;var b=document.querySelector('[name=har][value=bada]');b.checked=true;b.dispatchEvent(new Event('change',{bubbles:true}));document.getElementById('vt-kolla').click()}k();addEventListener('hashchange',k)})()</script>
 </body>
