@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-30T16:08:27+00:00",
- "aktiva_totalt": 1412,
- "avslutade_totalt": 1357,
+ "uppdaterad": "2026-12-30T22:07:36+00:00",
+ "aktiva_totalt": 1423,
+ "avslutade_totalt": 1403,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 0,
@@ -40,9 +40,9 @@
    "median_dagar_till_salj": null
   },
   "babyskydd:BeSafe iZi Go Modular X2": {
-   "aktiva_nu": 0,
-   "median_pris_aktiva": null,
-   "antal_priser_aktiva": 0,
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 1195,
+   "antal_priser_aktiva": 1,
    "avslutade": 1,
    "salda": 0,
    "andel_salda": 0.0,
@@ -223,7 +223,7 @@
    "aktiva_nu": 1,
    "median_pris_aktiva": null,
    "antal_priser_aktiva": 0,
-   "avslutade": 2,
+   "avslutade": 3,
    "salda": 0,
    "andel_salda": 0.0,
    "median_slutpris": null,
@@ -256,27 +256,27 @@
    "median_dagar_till_salj": null
   },
   "kategori:adaptrar": {
-   "aktiva_nu": 43,
+   "aktiva_nu": 45,
    "median_pris_aktiva": 205,
-   "antal_priser_aktiva": 43,
-   "avslutade": 71,
+   "antal_priser_aktiva": 45,
+   "avslutade": 73,
    "salda": 36,
-   "andel_salda": 0.51,
+   "andel_salda": 0.49,
    "median_slutpris": 397,
    "slutpriser_som_ar_minstvarden": 13,
    "median_utropspris": 300,
    "median_dagar_till_salj": 4.0
   },
   "kategori:babyskydd": {
-   "aktiva_nu": 240,
-   "median_pris_aktiva": 497,
-   "antal_priser_aktiva": 240,
-   "avslutade": 224,
-   "salda": 62,
-   "andel_salda": 0.28,
+   "aktiva_nu": 234,
+   "median_pris_aktiva": 490,
+   "antal_priser_aktiva": 234,
+   "avslutade": 235,
+   "salda": 64,
+   "andel_salda": 0.27,
    "median_slutpris": 900,
    "slutpriser_som_ar_minstvarden": 3,
-   "median_utropspris": 649,
+   "median_utropspris": 650,
    "median_dagar_till_salj": 3.8
   },
   "kategori:ovrigt": {
@@ -292,28 +292,28 @@
    "median_dagar_till_salj": 3.9
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 686,
+   "aktiva_nu": 704,
    "median_pris_aktiva": 170,
-   "antal_priser_aktiva": 686,
-   "avslutade": 592,
-   "salda": 159,
+   "antal_priser_aktiva": 704,
+   "avslutade": 617,
+   "salda": 166,
    "andel_salda": 0.27,
    "median_slutpris": 250,
-   "slutpriser_som_ar_minstvarden": 17,
+   "slutpriser_som_ar_minstvarden": 18,
    "median_utropspris": 225,
-   "median_dagar_till_salj": 3.8
+   "median_dagar_till_salj": 4.0
   },
   "kategori:vagnar": {
-   "aktiva_nu": 438,
+   "aktiva_nu": 435,
    "median_pris_aktiva": 400,
-   "antal_priser_aktiva": 438,
-   "avslutade": 464,
-   "salda": 140,
+   "antal_priser_aktiva": 435,
+   "avslutade": 472,
+   "salda": 143,
    "andel_salda": 0.3,
-   "median_slutpris": 778,
-   "slutpriser_som_ar_minstvarden": 4,
+   "median_slutpris": 780,
+   "slutpriser_som_ar_minstvarden": 5,
    "median_utropspris": 500,
-   "median_dagar_till_salj": 5.0
+   "median_dagar_till_salj": 5.4
   },
   "tillbehor_babyskydd:BeSafe iZi Go": {
    "aktiva_nu": 1,
@@ -496,9 +496,9 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Baby Jogger City Mini GT2": {
-   "aktiva_nu": 1,
-   "median_pris_aktiva": 412,
-   "antal_priser_aktiva": 1,
+   "aktiva_nu": 2,
+   "median_pris_aktiva": 479,
+   "antal_priser_aktiva": 2,
    "avslutade": 1,
    "salda": 0,
    "andel_salda": 0.0,
@@ -547,13 +547,13 @@
    "aktiva_nu": 2,
    "median_pris_aktiva": 208,
    "antal_priser_aktiva": 2,
-   "avslutade": 6,
-   "salda": 1,
-   "andel_salda": 0.17,
-   "median_slutpris": 399,
+   "avslutade": 7,
+   "salda": 2,
+   "andel_salda": 0.29,
+   "median_slutpris": 357,
    "slutpriser_som_ar_minstvarden": 0,
    "median_utropspris": 399,
-   "median_dagar_till_salj": 2.8
+   "median_dagar_till_salj": 4.0
   },
   "tillbehor_vagn:Bugaboo Butterfly (första generationen)": {
    "aktiva_nu": 1,
@@ -569,7 +569,7 @@
   },
   "tillbehor_vagn:Bugaboo Cameleon 3": {
    "aktiva_nu": 1,
-   "median_pris_aktiva": 444,
+   "median_pris_aktiva": 355,
    "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
@@ -604,9 +604,9 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Bugaboo Donkey 3": {
-   "aktiva_nu": 4,
-   "median_pris_aktiva": 650,
-   "antal_priser_aktiva": 4,
+   "aktiva_nu": 5,
+   "median_pris_aktiva": 800,
+   "antal_priser_aktiva": 5,
    "avslutade": 4,
    "salda": 1,
    "andel_salda": 0.25,
@@ -640,16 +640,16 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Bugaboo Fox": {
-   "aktiva_nu": 17,
+   "aktiva_nu": 15,
    "median_pris_aktiva": 150,
-   "antal_priser_aktiva": 17,
-   "avslutade": 20,
-   "salda": 11,
-   "andel_salda": 0.55,
+   "antal_priser_aktiva": 15,
+   "avslutade": 23,
+   "salda": 13,
+   "andel_salda": 0.57,
    "median_slutpris": 229,
    "slutpriser_som_ar_minstvarden": 0,
    "median_utropspris": 449,
-   "median_dagar_till_salj": 3.5
+   "median_dagar_till_salj": 4.0
   },
   "tillbehor_vagn:Bugaboo Fox 5 / Fox 5 Renew": {
    "aktiva_nu": 3,
@@ -713,7 +713,7 @@
   },
   "tillbehor_vagn:Emmaljunga NXT 3.0 / Sento": {
    "aktiva_nu": 2,
-   "median_pris_aktiva": 380,
+   "median_pris_aktiva": 435,
    "antal_priser_aktiva": 2,
    "avslutade": 4,
    "salda": 1,
