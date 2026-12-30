@@ -3051,6 +3051,36 @@
    "godk": "ECE R129 (i-Size)",
    "not": "Engo-basen passar inte Cosmo, Ultralite eller i-Size Aerofix.",
    "kalla": "https://www.venicci.co.uk/product/isofix-base-engo"
+  },
+  "BeSafe Go Beyond": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    87
+   ],
+   "alder": "upp till ca 18 månader",
+   "bak": [
+    40,
+    87
+   ],
+   "montering": "ISOFIX-bas eller bilens trepunktsbälte",
+   "kalla": "https://www.besafe.com/sv/bilstolar/babyskydd/besafe-go-beyond/"
+  },
+  "Emmaljunga Go Beyond by BeSafe": {
+   "typ": "babyskydd",
+   "lang": [
+    40,
+    87
+   ],
+   "alder": "upp till ca 18 månader",
+   "bak": [
+    40,
+    87
+   ],
+   "montering": "ISOFIX-bas eller bilens trepunktsbälte",
+   "kalla": "https://www.besafe.com/sv/bilstolar/babyskydd/besafe-go-beyond/",
+   "marke": "BeSafe",
+   "vikt": 13
   }
  }
 }

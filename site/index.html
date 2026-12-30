@@ -1211,7 +1211,7 @@ function kopLista(r){
  let h='<div class="slista">';
  const agd='<i class="sbock" aria-hidden="true">✓</i>';
  if(st.agd)h+=kopRad(kop[2],esc(kop[1]),`Har ni redan. <button type="button" class="linkbtn" data-agd="0">Ändra</button>`,agd);
- else h+=kopRad(kop[2],esc(kop[1]),(p?(lik(p.n)!==lik(kop[1])?'Säljs som '+esc(p.n)+'. ':''):beg?'Säljs inte ny, finns begagnad. ':'Finns inte att köpa just nu. ')+`<button type="button" class="linkbtn" data-agd="1">Vi har redan ${harSkydd?'den':'det'}</button>`,
+ else h+=kopRad(kop[2],esc(kop[1]),(p?(lik(p.n)!==lik(kop[1])?'Säljs som '+esc(p.n)+'. ':''):beg?'Vi har inte hittat den ny, finns begagnad. ':'Vi har inte hittat den ny i butik. ')+`<button type="button" class="linkbtn" data-agd="1">Vi har redan ${harSkydd?'den':'det'}</button>`,
   p?kopKnapp(p):beg?begKnapp(kop[0],kop[1]):'');
  const kg=(String(r.n||'').match(/[Mm]ax (\d+) kg/)||NOTES.filter(([f])=>f(st.v,st.s)).map(([,n])=>n.match(/upp till (\d+) kg|max (\d+) kg/)).find(Boolean)||[]).slice(1).find(Boolean);
  const max=kg?`Max ${kg} kg`:'';let notKr=null,rn=r.n||'';

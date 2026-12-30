@@ -94,7 +94,7 @@ def prod_rad(typ: str, n: str) -> str:
     p = ny_prod(typ, n)
     t = "Barnvagn" if typ == "vagn" else "Babyskydd"
     info = (f'<p class="small">Säljs ny som {e(p["n"])}</p>' if p and re.sub(r"[^a-z0-9]", "", p["n"].lower()) != re.sub(r"[^a-z0-9]", "", n.lower())
-            else "" if p else '<p class="small">Går inte att köpa ny i Sverige just nu</p>')
+            else "" if p else '<p class="small">Vi har inte hittat den ny i en svensk butik</p>')
     ny = f'<a class="btn" href="{e(p["u"])}" target="_blank" rel="sponsored noopener">Köp ny hos {e(butik(p["u"]))} ↗</a> ' if p else ""
     return (f'<div class="row"><b>{t}: {e(n)}</b></div>{info}<p>{ny}'
             f'<a class="btn ghost" href="{e(beg_url(n))}" target="_blank" rel="noopener">Begagnad på Tradera ↗</a></p>')
@@ -131,7 +131,7 @@ def kop_rad(etikett: str, typ: str, n: str, tyst: bool = False) -> str:
         return s_rad(etikett, e(n), "" if lika else "Säljs som " + e(p["n"]),
                      f'<a class="btn{" ghost" if tyst else ""}" href="{e(p["u"])}" target="_blank" rel="sponsored noopener">Köp hos {e(butik(p["u"]))} ↗</a>')
     beg = beg_knapp(typ, n, False)
-    return s_rad(etikett, e(n), "Finns bara begagnad" if beg else "Finns inte att köpa just nu", beg)
+    return s_rad(etikett, e(n), "Finns bara begagnad" if beg else "Vi har inte hittat den ny i butik", beg)
 
 
 ORD_ADAPTER = ('<details class="ord"><summary>Vad är en adapter?</summary><p>En adapter är två små fästen som sätts på vagnens ram. '
@@ -427,11 +427,11 @@ def produktkort(typ: str, namn: str, href: str = "", tagg: str = "", under: str 
             meta.append(f'<a href="{beg_url}">{beg_txt}</a>')
         knapp = f'<a class="ny" href="{e(u)}" target="_blank" rel="sponsored nofollow noopener" aria-label="Köp {e(namn)} hos {e(b)}">Köp ↗</a>'
     elif L:
-        meta.append("Säljs inte ny")
+        meta.append("Vi har inte hittat den ny i butik")
         meta[-1] = f"Säljs inte ny · {beg_txt}"
         knapp = f'<a class="beg" href="{beg_url}">Se begagnade</a>'
     else:
-        meta.append("Säljs inte ny")
+        meta.append("Vi har inte hittat den ny i butik")
         knapp = f'<a class="beg" href="{beg_url}">Sök begagnad</a>'
     rubrik = f'<a href="{e(href)}">{e(namn)}</a>' if href else e(namn)
     img = f'<img src="{e(bild)}" alt="" loading="lazy" referrerpolicy="no-referrer">' if bild else ""
@@ -648,7 +648,7 @@ def bygg_par(v: str, s: str, r: dict) -> None:
     kort = "ingen adapter behövs" if utan else "adaptern följer med" if medf else f"med {r['a']}" + (f" ({pris})" if pris else "")
     desc = f"{svar}, {kort}. {s} på {v}: var ni köper delarna, viktgräns och länk till {'tillverkarens lista' if r['st'] == 'Tillverkare' else 'källan'}."
     n_text = r.get("n") or ""
-    m_pris = re.match(r"(\d[\d ]*) kr på \S+?\.\s*", n_text) if not pris else None
+    m_pris = re.match(r"(\d[\d ]*) kr på \S+\.(?:\s+|$)", n_text) if not pris else None
     if m_pris:
         pris, n_text = m_pris.group(1) + " kr", n_text[m_pris.end():]
     alla_n = [n_text] + anm(v, s)
@@ -1744,7 +1744,7 @@ function kopKnapp(k,V,val){const x=V.find(y=>y.k===k),o=val.med[k];
  return null}
 const kopRadHtml=(typ,namn,meta,k)=>`<div class="srad"><div><small>${typ}</small><b>${namn}</b>${k.pris}${meta?`<span>${meta}</span>`:''}</div>${k.akt}</div>`;
 function kopRad(t,n,typ,meta,V,val){const k=kopKnapp(t,V,val);
- const m=[meta,t==='skydd'&&val.paket?`Paket med ${esc(val.paket)}`:'',k?`<a href="${begU(t,n)}">Eller köp begagnad</a>`:'Säljs inte ny'].filter(Boolean).join('. ');
+ const m=[meta,t==='skydd'&&val.paket?`Paket med ${esc(val.paket)}`:'',k?`<a href="${begU(t,n)}">Eller köp begagnad</a>`:'Vi har inte hittat den ny i butik'].filter(Boolean).join('. ');
  return k?kopRadHtml(typ,esc(n),m,k):rad(typ,esc(n),m,`<a class="btn ghost" href="${begU(t,n)}">Se begagnade</a>`)}
 // Köp alla: ett steg per vara och sist kassan, butik för butik. Butiken har bara en flik åt gången och minns själv varukorgen.
 // Varukorgens adress, kontrollerad hos butiken. Saknas den går sista steget till butikens startsida.
