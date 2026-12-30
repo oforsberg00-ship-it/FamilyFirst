@@ -6,7 +6,7 @@ var minne=null; // om webbläsaren inte låter oss spara finns listan kvar tills
 function giltig(x){return x&&/^[vstb]$/.test(x.t)&&(x.t==='b'?/^[a-z0-9-]+\/[a-z0-9-]+$/:/^[a-z0-9-]+$/).test(x.id)}
 function las(){var o=null;try{o=JSON.parse(localStorage.getItem(NYCKEL)||'null')}catch(e){}o=minne||o||{};
  return{saker:(Array.isArray(o.saker)?o.saker:[]).filter(giltig),barn:o.barn&&+o.barn.cm>0?{cm:+o.barn.cm,d:String(o.barn.d||'')}:null}}
-function spara(o){try{localStorage.setItem(NYCKEL,JSON.stringify(o));minne=null;return true}catch(e){minne=o;return false}finally{marke()}}
+function spara(o){try{localStorage.setItem(NYCKEL,JSON.stringify(o));minne=null;if(o.saker.length&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});return true}catch(e){minne=o;return false}finally{marke()}}
 function har(t,id){return las().saker.some(function(x){return x.t===t&&x.id===id})}
 function lagg(t,id,y){var o=las();if(o.saker.some(function(x){return x.t===t&&x.id===id&&(!y||x.y===y)}))return true;
  var x={t:t,id:id};if(y)x.y=y;o.saker.push(x);rakna('lagt-till-'+{v:'vagn',s:'babyskydd',t:'stol',b:'bil'}[t]);return spara(o)}

@@ -118,7 +118,8 @@ function koppla(){const f=$('mslagg');if(!f)return;const{mk,mo,ar}=f.elements,fe
  marken()}
 // Länken: #dela=v.bugaboo-fox-5~s.cybex-cloud-t~b.volvo/xc60.2021. Det efter # skickas aldrig till oss. Barnets längd är inte med.
 const lank=o=>location.origin+location.pathname+'#dela='+o.saker.map(x=>x.t+'.'+x.id+(x.y?'.'+x.y:'')).join('~');
-const delad=()=>{const m=location.hash.match(/^#dela=([a-z0-9.\/~-]{1,2000})$/);if(!m)return null;return m[1].split('~').slice(0,30).map(q=>{const[t,id,y]=q.split('.');const x={t,id};if(t==='b'&&+y>=1990&&+y<=2035)x.y=+y;return x}).filter(x=>MS.giltig(x)&&vara(x))};
+let egenHash=null; // adressen vi själva skrev senast, den är ingen delad lista
+const delad=()=>{if(egenHash!==null&&location.hash===egenHash)return null;const m=location.hash.match(/^#dela=([a-z0-9.\/~-]{1,2000})$/);if(!m)return null;return m[1].split('~').slice(0,30).map(q=>{const[t,id,y]=q.split('.');const x={t,id};if(t==='b'&&+y>=1990&&+y<=2035)x.y=+y;return x}).filter(x=>MS.giltig(x)&&vara(x))};
 function delRuta(o){const L=delad();if(!L||!L.length)return'';const nya=L.filter(x=>!o.saker.some(q=>q.t===x.t&&q.id===x.id));if(!nya.length)return'';
  return `<section class="msdel"><h2>Lägg till från länken?</h2><ul>${nya.map(x=>`<li>${esc(vara(x)[0])}${x.y?', '+x.y:''}</li>`).join('')}</ul><div class="rad2"><button type="button" class="btn" data-ta>Lägg till ${nya.length===1?'den':'alla '+nya.length}</button><button type="button" class="btn ghost" data-nej>Nej tack</button></div></section>`}
 // Kalendern: en påminnelse i månaden, med länken till listan i anteckningen.
@@ -129,17 +130,28 @@ const google=o=>'https://calendar.google.com/calendar/render?action=TEMPLATE&tex
 function ics(o){const f=s=>s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n'),vik=l=>{const u=[];while(l.length>60){u.push(l.slice(0,60));l=' '+l.slice(60)}u.push(l);return u.join('\r\n')};
  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Oobilo//Mina saker//SV','BEGIN:VEVENT','UID:mina-saker@oobilo.se','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+forsta()+'T090000','DURATION:PT15M','RRULE:FREQ=MONTHLY;COUNT=24','SUMMARY:'+f(PTITEL),'DESCRIPTION:'+f(ptext(o)),'URL:'+lank(o),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+f(PTITEL),'TRIGGER:PT0S','END:VALARM','END:VEVENT','END:VCALENDAR',''].map(vik).join('\r\n')}
 const fot=o=>`<section class="msfot"><details id="mspam"><summary>Påminn oss en gång i månaden</summary><div><p>Lägg en påminnelse i er kalender om att mäta barnet. Länken till listan följer med, så att ni hittar tillbaka.</p><div class="rad2"><button type="button" class="btn" data-ics>iPhone eller Outlook</button><a class="btn ghost" data-pam href="${esc(google(o))}" target="_blank" rel="noopener">Google Kalender ↗</a></div></div></details>
-<details><summary>Skicka listan till en annan telefon</summary><div><p>Skicka länken till er partner eller er själva. Barnets längd följer inte med.</p><div class="rad2"><button type="button" class="btn" data-dela>Skicka listan</button></div><p class="liten" role="status" id="mskop"></p></div></details>
+<details><summary>Skicka listan till en annan telefon</summary><div><p>Skicka länken till er partner eller er själva. Barnets längd följer inte med.</p><div class="rad2"><button type="button" class="btn" data-dela>Skicka listan</button></div><p class="liten" role="status"></p></div></details>
 <details><summary>Var sparas listan?</summary><div><p>Bara i den här webbläsaren. Vi har inga konton och kan inte se vad ni har sparat. Därför kan listan försvinna om ni rensar webbläsaren eller inte är här på ett tag, särskilt på iPhone. Skicka länken till er själva, så får ni tillbaka den med ett tryck.</p><div><button type="button" class="mstext" data-tom>Ta bort allt</button></div></div></details></section>`;
+// Webbläsaren inuti Instagram, TikTok, Facebook med flera slänger ofta det som sparas när den stängs.
+const iApp=/Instagram|FBAN|FBAV|FB_IAB|Messenger|TikTok|musical_ly|BytedanceWebview|Snapchat|LinkedInApp|Pinterest|; wv\)/i.test(navigator.userAgent);
+const appRuta=()=>iApp?`<section class="msnu"><h2>Öppna sidan i er vanliga webbläsare</h2><p>Ni är inne i en annan app, och där försvinner listan ofta. Tryck på menyn uppe i hörnet och välj att öppna i Safari eller Chrome.</p></section>`:'';
+const SKICKAD='oobilo-ms-skickad',skickad=()=>{try{return localStorage.getItem(SKICKAD)}catch(e){return null}};
+const kvarRuta=()=>skickad()?'':`<section class="msdel"><h2>Så försvinner inte listan</h2><p>Den ligger bara i den här webbläsaren. Skicka länken till er själva, så får ni tillbaka den med ett tryck.</p><div class="rad2" style="margin-top:14px"><button type="button" class="btn" data-dela>Skicka till mig själv</button></div><p class="liten" role="status" style="margin-top:8px"></p></section>`;
 let senast=null,klocka;
 function angra(text,forut){senast=forut;const a=$('msangra');a.querySelector('span').textContent=text;a.hidden=false;clearTimeout(klocka);klocka=setTimeout(()=>a.hidden=true,8000)}
 $('msangra').querySelector('button').addEventListener('click',()=>{if(senast)MS.spara(senast);$('msangra').hidden=true;rita()});
 async function rita(){
  if(!D){ut.innerHTML='<p>Listorna kunde inte hämtas. Ladda om sidan.</p>';return}
  const o=MS.las();await Promise.all([...new Set(o.saker.filter(x=>x.t==='b').map(x=>x.id.split('/')[0]))].map(laddaBil));
+ const L=delad();
+ // Tom webbläsare och en lista i adressen: läs in den direkt, så fungerar bokmärken och länken man skickat till sig själv.
+ if(L&&L.length&&!o.saker.length){MS.spara({saker:L,barn:o.barn});return rita()}
  const ordn={v:0,s:1,t:2,b:3},K=o.saker.map((x,i)=>[x,i]).filter(([x])=>vara(x)).sort((a,b)=>ordn[a[0].t]-ordn[b[0].t]);
  const antal=K.length;document.querySelector('#ms .ing').hidden=antal>0;
- ut.innerHTML=delRuta(o)+(antal?nuRuta(o)+`<section class="mslista">${K.map(([x,i])=>kort(x,i,o)).join('')}</section>`:'')+formHtml(!antal)+(antal?fot(o):'<p class="liten">Listan sparas bara i er egen webbläsare. Inget konto behövs.</p>');koppla()}
+ const fraga=delRuta(o);
+ // Adressen bär alltid med sig listan. Det efter # skickas inte till oss.
+ if(!fraga){history.replaceState(null,'',antal?lank(o):location.pathname);egenHash=location.hash}
+ ut.innerHTML=appRuta()+fraga+(antal?nuRuta(o)+`<section class="mslista">${K.map(([x,i])=>kort(x,i,o)).join('')}</section>`+kvarRuta():'')+formHtml(!antal)+(antal?fot(o):'<p class="liten">Listan sparas bara i er egen webbläsare. Inget konto behövs.</p>');koppla()}
 ut.addEventListener('submit',e=>{const f=e.target.closest('[data-langd]');if(!f)return;e.preventDefault();const cm=+f.querySelector('input').value;if(!(cm>=40&&cm<=150))return;const o=MS.las(),d=new Date();o.barn={cm,d:d.getFullYear()+'-'+tva(d.getMonth()+1)+'-'+tva(d.getDate())};MS.spara(o);MS.rakna('langd');rita()});
 ut.addEventListener('change',e=>{const s=e.target.closest('[data-ar]');if(!s)return;const o=MS.las(),x=o.saker[+s.dataset.ar];if(!x)return;if(+s.value)x.y=+s.value;else delete x.y;MS.spara(o);rita()});
 ut.addEventListener('click',async e=>{const b=e.target.closest('button,a');if(!b)return;const o=MS.las();
@@ -150,8 +162,8 @@ ut.addEventListener('click',async e=>{const b=e.target.closest('button,a');if(!b
  else if('salj'in b.dataset)MS.rakna('salj');
  else if('pam'in b.dataset)MS.rakna('paminnelse');
  else if('ics'in b.dataset){MS.rakna('paminnelse');const a=document.createElement('a'),u=URL.createObjectURL(new Blob([ics(o)],{type:'text/calendar;charset=utf-8'}));a.href=u;a.download='mina-saker.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
- else if('dela'in b.dataset){MS.rakna('delat');const url=lank(o);if(navigator.share){navigator.share({title:'Mina saker på Oobilo',url}).catch(()=>{});return}
-  try{await navigator.clipboard.writeText(url);$('mskop').textContent='Länken är kopierad. Klistra in den i ett sms eller mejl.'}catch(_){prompt('Kopiera länken:',url)}}});
+ else if('dela'in b.dataset){MS.rakna('delat');const url=lank(o);const klar=()=>{try{localStorage.setItem(SKICKAD,'1')}catch(_){}};if(navigator.share){navigator.share({title:'Mina saker på Oobilo',url}).then(klar).catch(()=>{});return}
+  try{await navigator.clipboard.writeText(url);klar();b.closest('section,details').querySelector('[role=status]').textContent='Länken är kopierad. Klistra in den i ett sms eller mejl.'}catch(_){prompt('Kopiera länken:',url)}}});
 addEventListener('hashchange',rita);addEventListener('pageshow',e=>{if(e.persisted)rita()});addEventListener('storage',rita);
 rita();
 </script>
