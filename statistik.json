@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-30T01:36:51+00:00",
- "aktiva_totalt": 1391,
- "avslutade_totalt": 1331,
+ "uppdaterad": "2026-12-30T07:56:04+00:00",
+ "aktiva_totalt": 1397,
+ "avslutade_totalt": 1333,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 1,
@@ -271,7 +271,7 @@
    "aktiva_nu": 238,
    "median_pris_aktiva": 495,
    "antal_priser_aktiva": 238,
-   "avslutade": 219,
+   "avslutade": 220,
    "salda": 60,
    "andel_salda": 0.27,
    "median_slutpris": 910,
@@ -292,10 +292,10 @@
    "median_dagar_till_salj": 3.9
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 673,
+   "aktiva_nu": 679,
    "median_pris_aktiva": 170,
-   "antal_priser_aktiva": 673,
-   "avslutade": 576,
+   "antal_priser_aktiva": 679,
+   "avslutade": 577,
    "salda": 154,
    "andel_salda": 0.27,
    "median_slutpris": 250,
@@ -545,7 +545,7 @@
   },
   "tillbehor_vagn:Bugaboo Bee 5": {
    "aktiva_nu": 2,
-   "median_pris_aktiva": 158,
+   "median_pris_aktiva": 208,
    "antal_priser_aktiva": 2,
    "avslutade": 6,
    "salda": 1,
@@ -1133,7 +1133,7 @@
   },
   "vagn:Stokke / Babyzen YOYO": {
    "aktiva_nu": 4,
-   "median_pris_aktiva": 1500,
+   "median_pris_aktiva": 1300,
    "antal_priser_aktiva": 3,
    "avslutade": 6,
    "salda": 6,
