@@ -1800,6 +1800,7 @@ const bilLista=()=>BV||(BV=hamta('bilval.json',nyast,{}).then(j=>{const nu=hbM.v
 if('IntersectionObserver' in window){const io=new IntersectionObserver(x=>{if(x.some(y=>y.isIntersecting)){io.disconnect();bilLista()}},{rootMargin:'600px'});io.observe($('hemBil'))}else bilLista();
 hbM.addEventListener('change',async()=>{const j=await bilLista(),m=j[hbM.value];hbK.disabled=!m;hbK.innerHTML='<option value="">Välj modell</option>'+(m?m[1].map(([n,u])=>`<option value="${esc(u)}">${esc(n)}</option>`).join(''):'')});
 $('hemBil').addEventListener('submit',async e=>{e.preventDefault();const j=await bilLista(),m=j[hbM.value];location.href=m?`bil/${m[0]}/${hbK.value?hbK.value+'/':''}`:'bil/'});
+if(window.sokval)sokval($('hemBil'),{bil:true,etikett:'Er bil',exempel:'Sök, t.ex. Volvo XC60',items:()=>bilLista().then(j=>Object.keys(j).flatMap(m=>j[m][1].map(x=>({m,n:x[0],v:x[1]}))))});
 // Annonser med bild där vi känner igen modellen
 {const sedd=new Set(),A=[...((LD&&LD.listings)||[])].sort((a,b)=>b.id-a.id).filter(l=>{const n=l.section==='vagnar'?l.vagn:l.section==='babyskydd'?l.skydd:null;if(!l.image||!n||!l.price||l.price<100||sedd.has(n)||RECF(n).length)return false;const k=l.section==='vagnar'?fits(n).length:vagnarFor(n).length;if(!k)return false;sedd.add(n);l.pt=l.section==='vagnar'?`Passar ${k} babyskydd`:`Passar ${k} ${k===1?'vagn':'vagnar'}`;return true}).slice(0,5);
  if(A.length>=4){$('hemBegL').innerHTML=A.map(l=>annonsKort(l,l.pt)).join('');$('hemBeg').hidden=false}}
@@ -1831,6 +1832,7 @@ route();
 if(saljFran&&location.hash==='#salj'){const d=document.querySelector('#salj-sjalv details');d.open=true;const till=()=>$('salj-sjalv').scrollIntoView();till();setTimeout(till,400)}
 })();
 </script>
+<script src="sokval.js"></script>
 <script src="valj.js"></script>
 <script src="saker.js"></script>
 <script>(function(){var n=0;addEventListener('hashchange',function(){n++});var egen=document.referrer.indexOf(location.origin+'/')===0;document.addEventListener('click',function(e){var a=e.target.closest('.tillbaka');if(a&&(n>0||egen)&&history.length>1){e.preventDefault();history.back()}})})()</script>

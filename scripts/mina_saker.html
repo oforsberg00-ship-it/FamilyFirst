@@ -26,6 +26,7 @@
 <div id="msinnehall" aria-live="polite"><p>Hämtar listorna…</p></div></div>
 <div id="msangra" role="status" hidden><span></span><button type="button">Ångra</button></div>
 <noscript><p style="display:block">Mina saker behöver JavaScript för att spara listan i webbläsaren.</p></noscript>
+<script src="../sokval.js"></script>
 <script type="module">
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const kr=n=>n.toLocaleString('sv-SE')+' kr',hamta=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
@@ -110,12 +111,15 @@ function koppla(){const f=$('mslagg');if(!f)return;const{mk,mo,ar}=f.elements,fe
  let G;const marken=()=>{G=grupp();mk.replaceChildren(op('Välj märke',''),...Object.keys(G).sort((a,b)=>a.localeCompare(b,'sv')).map(m=>op(m,m)));modeller()};
  const modeller=()=>{const r=G[mk.value];mo.replaceChildren(op('Välj modell',''),...(r||[]).map(x=>op(x[0],x[1])));mo.disabled=!r;ar.parentNode.hidden=true;ar.replaceChildren()};
  const aren=async()=>{ar.parentNode.hidden=true;if(typ!=='b'||!mo.value)return;const id=mo.value;await laddaBil(id.split('/')[0]);if(mo.value!==id)return;const A=arFor({id});if(A.length){ar.replaceChildren(op('Välj år',''),...A.map(y=>op(y,y)),op('Vet inte','0'));ar.parentNode.hidden=false}};
- f.querySelector('.harval').addEventListener('change',e=>{typ=e.target.value;fel();marken()});mk.addEventListener('change',()=>{fel();modeller()});mo.addEventListener('change',()=>{fel();aren()});ar.addEventListener('change',()=>fel());
+ const EX={v:'Bugaboo Fox',s:'Cloud T',t:'Minikid',b:'Volvo XC60'};let sok=null;
+ f.querySelector('.harval').addEventListener('change',e=>{typ=e.target.value;fel();marken();sok&&sok.byt()});mk.addEventListener('change',()=>{fel();modeller()});mo.addEventListener('change',()=>{fel();aren()});ar.addEventListener('change',()=>fel());
  f.addEventListener('submit',e=>{e.preventDefault();if(!mo.value){fel(mk.value?'Välj modell också.':'Välj märke och modell först.');(mk.value?mo:mk).focus();return}
   if(!ar.parentNode.hidden&&!ar.value){fel('Välj årsmodell också.');ar.focus();return}
   if(MS.har(typ,mo.value)){fel('Den finns redan i listan.');return}
   const ok=MS.lagg(typ,mo.value,+ar.value||0);typ=typ==='v'?'s':typ==='s'?'b':typ;rita().then(()=>{if(!ok)$('mslagg').querySelector('.valfel').textContent='Webbläsaren låter oss inte spara. Listan försvinner när ni stänger fliken.'})});
- marken()}
+ marken();
+ // Märket hämtas ur listan när en träff väljs i sökfältet, så året för bilen dyker upp av sig självt.
+ sok=sokval(f.querySelector('.bilval'),{get bil(){return typ==='b'},etikett:()=>({v:'Er barnvagn',s:'Ert babyskydd',t:'Er bilbarnstol',b:'Er bil'})[typ],exempel:()=>'Sök, t.ex. '+EX[typ],items:()=>{const G=grupp();return Object.keys(G).flatMap(m=>G[m].map(x=>({m,n:x[0],v:x[1]})))}})}
 // Länken: #dela=v.bugaboo-fox-5~s.cybex-cloud-t~b.volvo/xc60.2021. Det efter # skickas aldrig till oss. Barnets längd är inte med.
 const lank=o=>location.origin+location.pathname+'#dela='+o.saker.map(x=>x.t+'.'+x.id+(x.y?'.'+x.y:'')).join('~');
 let egenHash=null; // adressen vi själva skrev senast, den är ingen delad lista

@@ -182,3 +182,9 @@ main .faq h2,main .faq h3{font-size:21px;line-height:1.25;letter-spacing:-.01em}
 @media(min-width:901px) and (max-width:1120px){header nav a{padding:0 9px!important;font-size:15.5px!important}}
 #salj-sjalv{scroll-margin-top:80px}
 #msHem{background:var(--persika)}
+
+/* Sökfältet som ersätter märke och modell, se sokval.js */
+.bilval.soks{grid-template-columns:minmax(0,1fr) auto}.bilval.soks>label[hidden]{display:none}.bilval.soks>.kfalt{scroll-margin-top:84px}#ms .lagg .bilval.soks>.kfalt{grid-column:1/-1}
+.soks .kfalt input{padding-left:46px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%230E3B36' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='8.500' cy='8.500' r='6'/%3E%3Cpath d='M13.200 13.200L18 18'/%3E%3C/svg%3E") no-repeat 16px center}
+.klista li{min-height:24px;font-size:17px}.klista small.vidare{color:var(--soft);font-weight:400}
+@media(max-width:700px){.bilval.soks{grid-template-columns:minmax(0,1fr)}}

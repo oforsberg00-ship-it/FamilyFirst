@@ -797,6 +797,7 @@ def bygg_oversikt() -> None:
 <p>Har ni både vagn och babyskydd? <a href="../#bada">Kolla om de passar ihop</a></p>
 <details class="allabil"><summary>Alla {len(VAGNAR)} barnvagnar</summary>{vl}</details>
 <details class="allabil"><summary>Alla {len(SKYDD_MED_PAR)} babyskydd</summary>{sl}</details>
+<script src="../sokval.js"></script>
 <script src="../valj.js"></script>"""
     sida("passar/", f"Vilket babyskydd passar vilken barnvagn? – {NAMN}",
          f"Se vilka babyskydd som passar {len(VAGNAR)} barnvagnar, vilken adapter som behövs och vad den kostar.",
