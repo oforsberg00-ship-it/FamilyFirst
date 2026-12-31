@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-30T22:07:36+00:00",
- "aktiva_totalt": 1423,
- "avslutade_totalt": 1403,
+ "uppdaterad": "2026-12-31T01:19:24+00:00",
+ "aktiva_totalt": 1420,
+ "avslutade_totalt": 1410,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 0,
@@ -268,16 +268,16 @@
    "median_dagar_till_salj": 4.0
   },
   "kategori:babyskydd": {
-   "aktiva_nu": 234,
+   "aktiva_nu": 232,
    "median_pris_aktiva": 490,
-   "antal_priser_aktiva": 234,
-   "avslutade": 235,
-   "salda": 64,
+   "antal_priser_aktiva": 232,
+   "avslutade": 237,
+   "salda": 65,
    "andel_salda": 0.27,
    "median_slutpris": 900,
    "slutpriser_som_ar_minstvarden": 3,
    "median_utropspris": 650,
-   "median_dagar_till_salj": 3.8
+   "median_dagar_till_salj": 4.0
   },
   "kategori:ovrigt": {
    "aktiva_nu": 5,
@@ -292,22 +292,22 @@
    "median_dagar_till_salj": 3.9
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 704,
+   "aktiva_nu": 703,
    "median_pris_aktiva": 170,
-   "antal_priser_aktiva": 704,
-   "avslutade": 617,
-   "salda": 166,
+   "antal_priser_aktiva": 703,
+   "avslutade": 621,
+   "salda": 167,
    "andel_salda": 0.27,
    "median_slutpris": 250,
    "slutpriser_som_ar_minstvarden": 18,
    "median_utropspris": 225,
-   "median_dagar_till_salj": 4.0
+   "median_dagar_till_salj": 3.9
   },
   "kategori:vagnar": {
    "aktiva_nu": 435,
    "median_pris_aktiva": 400,
    "antal_priser_aktiva": 435,
-   "avslutade": 472,
+   "avslutade": 473,
    "salda": 143,
    "andel_salda": 0.3,
    "median_slutpris": 780,
@@ -640,9 +640,9 @@
    "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Bugaboo Fox": {
-   "aktiva_nu": 15,
+   "aktiva_nu": 16,
    "median_pris_aktiva": 150,
-   "antal_priser_aktiva": 15,
+   "antal_priser_aktiva": 16,
    "avslutade": 23,
    "salda": 13,
    "andel_salda": 0.57,
@@ -652,16 +652,16 @@
    "median_dagar_till_salj": 4.0
   },
   "tillbehor_vagn:Bugaboo Fox 5 / Fox 5 Renew": {
-   "aktiva_nu": 3,
-   "median_pris_aktiva": 800,
-   "antal_priser_aktiva": 3,
-   "avslutade": 0,
-   "salda": 0,
-   "andel_salda": null,
-   "median_slutpris": null,
+   "aktiva_nu": 2,
+   "median_pris_aktiva": 1150,
+   "antal_priser_aktiva": 2,
+   "avslutade": 1,
+   "salda": 1,
+   "andel_salda": 1.0,
+   "median_slutpris": 495,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": null,
-   "median_dagar_till_salj": null
+   "median_utropspris": 495,
+   "median_dagar_till_salj": 3.3
   },
   "tillbehor_vagn:Cybex Eezy S": {
    "aktiva_nu": 1,
@@ -881,8 +881,8 @@
   },
   "vagn:Baby Jogger City Mini GT2 Double": {
    "aktiva_nu": 1,
-   "median_pris_aktiva": null,
-   "antal_priser_aktiva": 0,
+   "median_pris_aktiva": 8000,
+   "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
    "andel_salda": null,
