@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2026-12-31T12:43:30+00:00",
- "aktiva_totalt": 1425,
- "avslutade_totalt": 1429,
+ "uppdaterad": "2026-12-31T18:48:40+00:00",
+ "aktiva_totalt": 1423,
+ "avslutade_totalt": 1451,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 0,
@@ -40,16 +40,16 @@
    "median_dagar_till_salj": null
   },
   "babyskydd:BeSafe iZi Go Modular X2": {
-   "aktiva_nu": 1,
-   "median_pris_aktiva": 1195,
-   "antal_priser_aktiva": 1,
-   "avslutade": 1,
-   "salda": 0,
-   "andel_salda": 0.0,
-   "median_slutpris": null,
+   "aktiva_nu": 0,
+   "median_pris_aktiva": null,
+   "antal_priser_aktiva": 0,
+   "avslutade": 2,
+   "salda": 1,
+   "andel_salda": 0.5,
+   "median_slutpris": 1195,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": 1299,
-   "median_dagar_till_salj": null
+   "median_utropspris": 1247,
+   "median_dagar_till_salj": 0.7
   },
   "babyskydd:BeSafe iZi Go Modular i-Size": {
    "aktiva_nu": 1,
@@ -256,9 +256,9 @@
    "median_dagar_till_salj": null
   },
   "kategori:adaptrar": {
-   "aktiva_nu": 45,
+   "aktiva_nu": 46,
    "median_pris_aktiva": 205,
-   "antal_priser_aktiva": 45,
+   "antal_priser_aktiva": 46,
    "avslutade": 73,
    "salda": 36,
    "andel_salda": 0.49,
@@ -269,15 +269,15 @@
   },
   "kategori:babyskydd": {
    "aktiva_nu": 230,
-   "median_pris_aktiva": 497,
+   "median_pris_aktiva": 490,
    "antal_priser_aktiva": 230,
-   "avslutade": 242,
-   "salda": 70,
+   "avslutade": 243,
+   "salda": 71,
    "andel_salda": 0.29,
-   "median_slutpris": 862,
+   "median_slutpris": 900,
    "slutpriser_som_ar_minstvarden": 3,
-   "median_utropspris": 649,
-   "median_dagar_till_salj": 4.3
+   "median_utropspris": 650,
+   "median_dagar_till_salj": 4.2
   },
   "kategori:ovrigt": {
    "aktiva_nu": 5,
@@ -292,11 +292,11 @@
    "median_dagar_till_salj": 3.9
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 712,
+   "aktiva_nu": 717,
    "median_pris_aktiva": 170,
-   "antal_priser_aktiva": 712,
-   "avslutade": 630,
-   "salda": 172,
+   "antal_priser_aktiva": 717,
+   "avslutade": 642,
+   "salda": 176,
    "andel_salda": 0.27,
    "median_slutpris": 250,
    "slutpriser_som_ar_minstvarden": 19,
@@ -304,11 +304,11 @@
    "median_dagar_till_salj": 3.9
   },
   "kategori:vagnar": {
-   "aktiva_nu": 433,
+   "aktiva_nu": 425,
    "median_pris_aktiva": 400,
-   "antal_priser_aktiva": 433,
-   "avslutade": 478,
-   "salda": 145,
+   "antal_priser_aktiva": 425,
+   "avslutade": 487,
+   "salda": 147,
    "andel_salda": 0.3,
    "median_slutpris": 775,
    "slutpriser_som_ar_minstvarden": 5,
@@ -674,6 +674,18 @@
    "slutpriser_som_ar_minstvarden": 0,
    "median_utropspris": 495,
    "median_dagar_till_salj": 3.3
+  },
+  "tillbehor_vagn:Cybex Balios S / Talos S": {
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 1800,
+   "antal_priser_aktiva": 1,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
+   "median_dagar_till_salj": null
   },
   "tillbehor_vagn:Cybex Eezy S": {
    "aktiva_nu": 1,
@@ -1156,15 +1168,15 @@
    "median_dagar_till_salj": null
   },
   "vagn:Stokke / Babyzen YOYO": {
-   "aktiva_nu": 4,
+   "aktiva_nu": 3,
    "median_pris_aktiva": 1300,
    "antal_priser_aktiva": 3,
-   "avslutade": 6,
+   "avslutade": 7,
    "salda": 6,
-   "andel_salda": 1.0,
+   "andel_salda": 0.86,
    "median_slutpris": 1250,
    "slutpriser_som_ar_minstvarden": 1,
-   "median_utropspris": 1090,
+   "median_utropspris": 1100,
    "median_dagar_till_salj": 1.4
   },
   "vagn:Stokke Trailz": {
