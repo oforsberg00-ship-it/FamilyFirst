@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2027-01-01T01:39:48+00:00",
- "aktiva_totalt": 1421,
- "avslutade_totalt": 1478,
+ "uppdaterad": "2027-01-01T08:24:24+00:00",
+ "aktiva_totalt": 1439,
+ "avslutade_totalt": 1479,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 0,
@@ -268,9 +268,9 @@
    "median_dagar_till_salj": 4.0
   },
   "kategori:babyskydd": {
-   "aktiva_nu": 228,
+   "aktiva_nu": 230,
    "median_pris_aktiva": 450,
-   "antal_priser_aktiva": 228,
+   "antal_priser_aktiva": 230,
    "avslutade": 249,
    "salda": 71,
    "andel_salda": 0.29,
@@ -292,9 +292,9 @@
    "median_dagar_till_salj": 3.9
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 721,
+   "aktiva_nu": 732,
    "median_pris_aktiva": 175,
-   "antal_priser_aktiva": 721,
+   "antal_priser_aktiva": 732,
    "avslutade": 656,
    "salda": 178,
    "andel_salda": 0.27,
@@ -304,10 +304,10 @@
    "median_dagar_till_salj": 4.0
   },
   "kategori:vagnar": {
-   "aktiva_nu": 421,
+   "aktiva_nu": 426,
    "median_pris_aktiva": 400,
-   "antal_priser_aktiva": 421,
-   "avslutade": 492,
+   "antal_priser_aktiva": 426,
+   "avslutade": 493,
    "salda": 148,
    "andel_salda": 0.3,
    "median_slutpris": 778,
@@ -349,6 +349,18 @@
    "median_slutpris": null,
    "slutpriser_som_ar_minstvarden": 0,
    "median_utropspris": 700,
+   "median_dagar_till_salj": null
+  },
+  "tillbehor_babyskydd:Britax Römer Baby-Safe Core": {
+   "aktiva_nu": 1,
+   "median_pris_aktiva": 495,
+   "antal_priser_aktiva": 1,
+   "avslutade": 0,
+   "salda": 0,
+   "andel_salda": null,
+   "median_slutpris": null,
+   "slutpriser_som_ar_minstvarden": 0,
+   "median_utropspris": null,
    "median_dagar_till_salj": null
   },
   "tillbehor_babyskydd:Britax Römer Baby-Safe i-Size": {
