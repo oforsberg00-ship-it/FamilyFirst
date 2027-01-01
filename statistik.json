@@ -1,7 +1,7 @@
 {
- "uppdaterad": "2027-01-01T17:28:08+00:00",
- "aktiva_totalt": 1496,
- "avslutade_totalt": 1504,
+ "uppdaterad": "2027-01-01T23:41:40+00:00",
+ "aktiva_totalt": 1494,
+ "avslutade_totalt": 1547,
  "per_grupp": {
   "babyskydd:Axkid Modukid Infant": {
    "aktiva_nu": 0,
@@ -256,27 +256,27 @@
    "median_dagar_till_salj": null
   },
   "kategori:adaptrar": {
-   "aktiva_nu": 46,
-   "median_pris_aktiva": 205,
-   "antal_priser_aktiva": 46,
-   "avslutade": 75,
+   "aktiva_nu": 48,
+   "median_pris_aktiva": 208,
+   "antal_priser_aktiva": 48,
+   "avslutade": 77,
    "salda": 38,
-   "andel_salda": 0.51,
+   "andel_salda": 0.49,
    "median_slutpris": 397,
    "slutpriser_som_ar_minstvarden": 13,
-   "median_utropspris": 300,
+   "median_utropspris": 302,
    "median_dagar_till_salj": 4.0
   },
   "kategori:babyskydd": {
    "aktiva_nu": 238,
    "median_pris_aktiva": 495,
    "antal_priser_aktiva": 238,
-   "avslutade": 252,
+   "avslutade": 257,
    "salda": 72,
-   "andel_salda": 0.29,
+   "andel_salda": 0.28,
    "median_slutpris": 862,
    "slutpriser_som_ar_minstvarden": 3,
-   "median_utropspris": 649,
+   "median_utropspris": 648,
    "median_dagar_till_salj": 4.3
   },
   "kategori:ovrigt": {
@@ -292,24 +292,24 @@
    "median_dagar_till_salj": 4.8
   },
   "kategori:tillbehor": {
-   "aktiva_nu": 770,
-   "median_pris_aktiva": 175,
-   "antal_priser_aktiva": 770,
-   "avslutade": 665,
-   "salda": 184,
-   "andel_salda": 0.28,
+   "aktiva_nu": 776,
+   "median_pris_aktiva": 179,
+   "antal_priser_aktiva": 776,
+   "avslutade": 687,
+   "salda": 187,
+   "andel_salda": 0.27,
    "median_slutpris": 250,
-   "slutpriser_som_ar_minstvarden": 21,
+   "slutpriser_som_ar_minstvarden": 22,
    "median_utropspris": 220,
    "median_dagar_till_salj": 3.9
   },
   "kategori:vagnar": {
-   "aktiva_nu": 436,
+   "aktiva_nu": 426,
    "median_pris_aktiva": 416,
-   "antal_priser_aktiva": 436,
-   "avslutade": 504,
-   "salda": 154,
-   "andel_salda": 0.31,
+   "antal_priser_aktiva": 426,
+   "avslutade": 518,
+   "salda": 156,
+   "andel_salda": 0.3,
    "median_slutpris": 778,
    "slutpriser_som_ar_minstvarden": 6,
    "median_utropspris": 500,
@@ -329,7 +329,7 @@
   },
   "tillbehor_babyskydd:BeSafe iZi Go Modular": {
    "aktiva_nu": 1,
-   "median_pris_aktiva": 275,
+   "median_pris_aktiva": 235,
    "antal_priser_aktiva": 1,
    "avslutade": 0,
    "salda": 0,
@@ -749,7 +749,7 @@
   },
   "tillbehor_vagn:Emmaljunga NXT 3.0 / Sento": {
    "aktiva_nu": 2,
-   "median_pris_aktiva": 435,
+   "median_pris_aktiva": 475,
    "antal_priser_aktiva": 2,
    "avslutade": 4,
    "salda": 1,
@@ -1024,9 +1024,9 @@
    "median_dagar_till_salj": null
   },
   "vagn:Bugaboo Donkey 2": {
-   "aktiva_nu": 3,
+   "aktiva_nu": 4,
    "median_pris_aktiva": 4300,
-   "antal_priser_aktiva": 3,
+   "antal_priser_aktiva": 4,
    "avslutade": 2,
    "salda": 1,
    "andel_salda": 0.5,
@@ -1084,15 +1084,15 @@
    "median_dagar_till_salj": 1.5
   },
   "vagn:Bugaboo Fox": {
-   "aktiva_nu": 4,
-   "median_pris_aktiva": 2374,
-   "antal_priser_aktiva": 4,
-   "avslutade": 4,
+   "aktiva_nu": 3,
+   "median_pris_aktiva": 3199,
+   "antal_priser_aktiva": 3,
+   "avslutade": 5,
    "salda": 2,
-   "andel_salda": 0.5,
+   "andel_salda": 0.4,
    "median_slutpris": 2940,
    "slutpriser_som_ar_minstvarden": 0,
-   "median_utropspris": 3050,
+   "median_utropspris": 2900,
    "median_dagar_till_salj": 13.8
   },
   "vagn:Cybex Balios S / Talos S": {
@@ -1144,10 +1144,10 @@
    "median_dagar_till_salj": 1.7
   },
   "vagn:Elodie Mondo": {
-   "aktiva_nu": 1,
+   "aktiva_nu": 0,
    "median_pris_aktiva": null,
    "antal_priser_aktiva": 0,
-   "avslutade": 1,
+   "avslutade": 2,
    "salda": 0,
    "andel_salda": 0.0,
    "median_slutpris": null,
@@ -1181,15 +1181,15 @@
   },
   "vagn:Stokke / Babyzen YOYO": {
    "aktiva_nu": 3,
-   "median_pris_aktiva": 1300,
-   "antal_priser_aktiva": 3,
-   "avslutade": 7,
-   "salda": 6,
-   "andel_salda": 0.86,
-   "median_slutpris": 1250,
+   "median_pris_aktiva": 1500,
+   "antal_priser_aktiva": 2,
+   "avslutade": 8,
+   "salda": 7,
+   "andel_salda": 0.88,
+   "median_slutpris": 1260,
    "slutpriser_som_ar_minstvarden": 1,
-   "median_utropspris": 1100,
-   "median_dagar_till_salj": 1.4
+   "median_utropspris": 1200,
+   "median_dagar_till_salj": 1.8
   },
   "vagn:Stokke Trailz": {
    "aktiva_nu": 3,
